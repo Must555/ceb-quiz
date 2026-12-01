@@ -133,12 +133,12 @@ export function importerJoueur(code) {
 }
 
 // ---- Code compact (QR code) : profil allégé, compressé (deflate), en base64 « URL ».
-// Allégé : sans l'historique des questions vues, 5 dernières sessions, 21 derniers jours (assez pour le bilan parents).
+// Allégé : sans l'historique des questions vues (CEB et Maths), 5 dernières sessions, 21 derniers jours (assez pour le bilan parents).
 const PREFIXE_COMPACT = 'z1.';
 const derniers = (o, n) => Object.fromEntries(Object.entries(o ?? {}).sort(([a], [b]) => a.localeCompare(b)).slice(-n));
 export function profilAllege(j) {
   const a = { ...j, historique: [], sessions: (j.sessions ?? []).slice(-5), jours: derniers(j.jours, 21) };
-  if (j.maths) a.maths = { ...j.maths, jours: derniers(j.maths.jours, 21) };
+  if (j.maths) a.maths = { ...j.maths, jours: derniers(j.maths.jours, 21), vus: {} }; // exercices vus : restent sur l'appareil
   return a;
 }
 async function transformer(octets, Flux) {

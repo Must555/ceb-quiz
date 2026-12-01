@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = 'd79b1267cbb5';
+const VERSION = 'e108c78c1f38';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -348,6 +348,7 @@ const FICHIERS = [
  "js/maths/notions/p4/nombres-100000.js",
  "js/maths/page-annee.js",
  "js/maths/page-notion.js",
+ "js/maths/profil.js",
  "js/maths/progression.js",
  "manifest.webmanifest"
 ];

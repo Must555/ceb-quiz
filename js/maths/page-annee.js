@@ -3,6 +3,7 @@
 //   <span data-annee-etoiles="p4"></span>                         → « 2 étoiles sur 3 »
 import * as store from '../app/store.js';
 import { nbEtoiles, NIVEAUX } from './progression.js';
+import { brancherProfil } from './profil.js';
 
 const joueur = store.joueurActif();
 const etoilesHtml = (n) => Array.from({ length: NIVEAUX }, (_, i) => `<i class="${i < n ? 'ok' : ''}">★</i>`).join('');
@@ -20,9 +21,10 @@ document.querySelectorAll('[data-annee-etoiles]').forEach((el) => {
 const qui = document.getElementById('joueur-maths');
 if (qui) {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const prefixe = qui.dataset.racine ?? '../';
+  const ouvrir = brancherProfil(qui.dataset.racine ?? '../');
   qui.innerHTML = joueur
-    ? `<span>Tu joues en tant que <b>${esc(joueur.pseudo)}</b>.</span> <a href="${prefixe}app/">Changer de joueur</a>`
-    : `<span>Pour garder tes étoiles, choisis ton joueur (sans compte, sans e-mail).</span> <a href="${prefixe}app/">Choisir mon joueur</a>`;
+    ? `<span>Tu joues en tant que <b>${esc(joueur.pseudo)}</b>.</span> <button type="button" class="lien-profil">Changer de joueur</button>`
+    : `<span>Pour garder tes étoiles, choisis ton joueur (sans compte, sans e-mail).</span> <button type="button" class="lien-profil">Choisir mon joueur</button>`;
+  qui.querySelector('.lien-profil').addEventListener('click', ouvrir);
 }
 addEventListener('pageshow', (ev) => { if (ev.persisted) location.reload(); });

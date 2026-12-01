@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { enLettres, espacer, chiffre } from '../js/maths/lettres.js';
 import * as P4N1 from '../js/maths/notions/p4/nombres-100000.js';
 import { etapeNumeration } from '../js/maths/manips/numeration.js';
-import { enregistrerSerie, etoilesDe, resumeAnnee, resumeMaths, cleNotion, SEUIL, NB_QUESTIONS } from '../js/maths/progression.js';
+import { enregistrerSerie, etoilesDe, resumeAnnee, resumeMaths, cleNotion, memoriserVus, vusDe, MAX_VUS, SEUIL, NB_QUESTIONS } from '../js/maths/progression.js';
 import { genererMaths, MAX_TITRE, MAX_DESCRIPTION } from '../scripts/maths.mjs';
 import * as store from '../js/app/store.js';
 import { qrMatrice, qrSvg, capacite } from '../js/app/qr.js';
@@ -93,13 +93,18 @@ test('P4 « nombres jusqu\'à 100 000 » : 3 × 500 séries sans doublon ni erre
   }
 });
 
-test('tableau de numération : échanges, bornes', () => {
-  assert.deepEqual(etapeNumeration(9, 0, 1, 100000), { valeur: 10, message: '10 unités = 1 dizaine : on échange !' });
-  assert.equal(etapeNumeration(9900, 2, 1, 100000).message, '10 centaines = 1 unité de mille : on échange !');
-  assert.equal(etapeNumeration(10, 0, -1, 100000).message, 'On défait 1 dizaine en 10 unités.');
-  assert.equal(etapeNumeration(90000, 4, 1, 100000).valeur, 100000);
+test('tableau de numération : chaque rang tourne de 0 à 9, sans dépasser 100 000', () => {
+  assert.deepEqual(etapeNumeration(9, 0, 1, 100000), { valeur: 0, message: 'Après 9, la roue des unités revient à 0.' });
+  assert.deepEqual(etapeNumeration(0, 0, -1, 100000), { valeur: 9, message: 'Avant 0, la roue des unités revient à 9.' });
+  assert.equal(etapeNumeration(45302, 1, -1, 100000).valeur, 45392, 'les autres rangs ne bougent pas');
+  assert.equal(etapeNumeration(45992, 2, 1, 100000).valeur, 45092);
+  assert.equal(etapeNumeration(5, 3, 1, 100000).valeur, 1005);
+  assert.equal(etapeNumeration(0, 5, 1, 100000).valeur, 100000);
   assert.equal(etapeNumeration(100000, 0, 1, 100000).valeur, 100000, 'on ne dépasse pas 100 000');
-  assert.equal(etapeNumeration(0, 0, -1, 100000).valeur, 0);
+  assert.equal(etapeNumeration(5, 5, 1, 100000).valeur, 5, '100 005 refusé');
+  assert.equal(etapeNumeration(0, 4, -1, 100000).valeur, 90000);
+  assert.equal(etapeNumeration(100000, 5, -1, 100000).valeur, 0, '1 centaine de mille − 1 = 0');
+  assert.equal(etapeNumeration(0, 5, -1, 100000).valeur, 0, '900 000 refusé');
 });
 
 test('étoiles : une par niveau à 8 sur 10, enregistrées dans le profil', () => {
@@ -122,6 +127,24 @@ test('étoiles : une par niveau à 8 sur 10, enregistrées dans le profil', () =
   assert.equal(m.semaine.questions, 50); assert.equal(m.recentes[0].cle, cle); assert.ok(m.actif);
   for (let d = 1; d <= 130; d++) enregistrerSerie(j, cle, 0, 5, 10, `2027-${String(1 + Math.floor((d - 1) / 28)).padStart(2, '0')}-${String(1 + ((d - 1) % 28)).padStart(2, '0')}`);
   assert.equal(Object.keys(j.maths.jours).length, 120, 'on garde 120 jours au plus');
+});
+
+test('exercices déjà vus : ils ne reviennent pas aux séances suivantes', () => {
+  const j = store.nouveauJoueur('Tom', 'renard', '#fff');
+  const cle = 'p4/nombres-100000', rnd = graine(7);
+  const vusTous = [];
+  for (let seance = 0; seance < 30; seance++) {
+    const deja = vusDe(j, cle);
+    const qs = Array.from({ length: NB_QUESTIONS }, () => P4N1.creerQuestion(0, deja, rnd));
+    const ids = qs.map((q) => q.n);
+    for (const n of ids) assert.ok(!vusTous.slice(-MAX_VUS).includes(n), `${n} déjà vu dans une séance précédente`);
+    vusTous.push(...ids);
+    memoriserVus(j, cle, ids);
+  }
+  assert.equal(j.maths.vus[cle].length, MAX_VUS);
+  memoriserVus(j, cle, [1, 2]);
+  assert.equal(j.maths.vus[cle].length, MAX_VUS, 'on garde les 300 derniers');
+  assert.deepEqual(j.maths.vus[cle].slice(-2), [1, 2]);
 });
 
 test('pages générées : entrée, 6 années, notions prêtes ; noindex tant que ce n\'est pas lancé', async () => {
@@ -157,7 +180,7 @@ test('code de sauvegarde compact : aller-retour, historique local conservé, anc
   const recu = await store.lireCode(code);
   assert.equal(recu.pseudo, 'Noé'); assert.equal(recu.xp, 1234);
   assert.deepEqual(recu.maths.notions['p4/nombres-100000'].e, [1, 0, 0]);
-  assert.equal(recu.historique.length, 0); assert.equal(recu.sessions.length, 5); assert.equal(Object.keys(recu.jours).length, 21);
+  assert.equal(recu.historique.length, 0); assert.deepEqual(recu.maths.vus, {}); assert.equal(recu.sessions.length, 5); assert.equal(Object.keys(recu.jours).length, 21);
   // Installé sur un appareil qui a déjà ce joueur : l'historique local reste.
   store.installerJoueur({ ...j });
   const installe = store.installerJoueur(recu);

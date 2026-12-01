@@ -1,17 +1,20 @@
-// Manipulation « tableau de numération » : + et − par rang, avec échanges (10 unités = 1 dizaine…).
+// Manipulation « tableau de numération » : + et − par rang (chaque rang de 0 à 9).
 // Le nombre s'affiche en chiffres (classes colorées) et en lettres.
 import { enLettres, espacer, chiffre, RANGS, SIGLES, singulier } from '../lettres.js';
 
+
 const NOMS_CLASSES = ['Classe des unités simples', 'Classe des mille'];
 
+// Chaque rang tourne comme une roue : + après 9 revient à 0, − avant 0 revient à 9 (les autres rangs ne bougent pas).
+// Demande de l'utilisateur (01/12/2026). On ne dépasse jamais le plus grand nombre de l'année (max).
 export function etapeNumeration(valeur, r, d, max) {
-  const nouveau = valeur + d * 10 ** r;
+  const c = chiffre(valeur, r);
+  const nouveauChiffre = (c + d + 10) % 10;
+  const nouveau = valeur + (nouveauChiffre - c) * 10 ** r;
   if (nouveau > max) return { valeur, message: `Cette année, on s'arrête à ${espacer(max)}. Les nombres plus grands, c'est pour l'année suivante !` };
-  if (nouveau < 0) return { valeur, message: 'Il n\'y a plus rien à enlever.' };
-  const avant = chiffre(valeur, r);
   let message = '';
-  if (d > 0 && avant === 9) message = `10 ${RANGS[r]} = 1 ${singulier(RANGS[r + 1])} : on échange !`;
-  else if (d < 0 && avant === 0) message = `On défait 1 ${singulier(RANGS[r + 1])} en 10 ${RANGS[r]}.`;
+  if (d > 0 && c === 9) message = `Après 9, la roue des ${RANGS[r]} revient à 0.`;
+  else if (d < 0 && c === 0) message = `Avant 0, la roue des ${RANGS[r]} revient à 9.`;
   return { valeur: nouveau, message };
 }
 
