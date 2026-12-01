@@ -735,3 +735,5 @@ a.btn { text-decoration:none; }
 /* Code de sauvegarde en QR code (Réglages) : toujours sur fond blanc, même en ambiance sombre. */
 .qr-boite { background:#fff; border-radius:14px; padding:10px; max-width:320px; margin:12px auto; }
 .qr-boite svg { display:block; width:100%; height:auto; }
+.qr-aide { margin:0 0 8px; font-size:14px; color:var(--mute); }
+.qr-boite { max-width:340px; }

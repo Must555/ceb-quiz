@@ -233,3 +233,5 @@ button.btn-jouer { border:0; cursor:pointer; display:inline-flex; align-items:ce
 .pose .retenues { color:#d9534f; font-size:15px; }
 .pose.grande { font-size:30px; display:block; width:max-content; margin:6px auto; }
 .pose.grande .retenues { font-size:20px; }
+.qr-aide { margin:0 0 8px; font-size:14px; color:var(--mute); }
+.profil-maths .qr-boite { max-width:340px; }

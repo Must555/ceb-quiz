@@ -10,7 +10,7 @@ import { ADRESSE_SIGNALEMENT, messageSignalement, lienMailto } from './signaler.
 import { nouvelleGraine, decoderDefi, lienDefi, optionsDefi, comparer, empreinteDonnees, NB_QUESTIONS_DEFI } from './defi-amis.js';
 import { AVATARS, avatarDe, emojiAvatar, imgAvatar } from './avatars.js';
 import { ic } from './icones.js';
-import { qrSvg, capacite } from './qr.js';
+import { blocQR } from './qr-sauvegarde.js';
 import { resumeMaths } from '../maths/progression.js';
 import { observer as illustrerEmojis } from './illustrer.js';
 import { CEB, LIMITES, hashPin, pinValide, verifierPin, etatTemps, bilanSemaine, indicateurCEB, planRevision, joursEntre, jourCourt, dateLongue } from './parents.js';
@@ -1489,7 +1489,7 @@ function afficherReglages() {
     </section>
     <section class="carte">
       <p class="etape-titre">🔑 Code de sauvegarde</p>
-      <p class="mute" style="margin:0 0 10px;font-size:14px">Ta progression est gardée sur cet appareil. Pour la retrouver ailleurs, copie ce code et colle-le sur l'autre appareil (« J'ai un code de sauvegarde »), ou scanne le QR code avec l'autre appareil.</p>
+      <p class="mute" style="margin:0 0 10px;font-size:14px">Ta progression est gardée sur cet appareil. Pour la retrouver sur un autre appareil : scanne le <b>QR code</b> avec cet appareil-là, ou <b>copie ton code</b> (un long texte), envoie-le-toi (message, e-mail) et colle-le sur l'autre appareil dans « J'ai un code de sauvegarde ».</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="copier">📋 Copier mon code</button>${store.compactDisponible() ? '<button class="btn" id="montrer-qr">📱 Afficher le QR code</button>' : ''}</div>
       <div id="qr-zone"></div>
     </section>
@@ -1533,20 +1533,13 @@ function afficherReglages() {
   $('#r-parents', el).onclick = () => afficherParents(afficherReglages);
   $('#copier', el).onclick = async () => {
     const code = store.exporterJoueur(joueur);
-    try { await navigator.clipboard.writeText(code); toast('Code copié ! 📋'); }
+    try { await navigator.clipboard.writeText(code); toast('Code copié ! Colle-le sur l\'autre appareil, dans « J\'ai un code de sauvegarde ». 📋'); }
     catch { $('#copier', el).insertAdjacentHTML('afterend', `<textarea readonly style="margin-top:10px">${esc(code)}</textarea>`); }
   };
   $('#montrer-qr', el)?.addEventListener('click', async () => {
     const zone = $('#qr-zone', el);
-    try {
-      const lien = `${location.origin}${location.pathname}#import=${await store.exporterCompact(store.joueurActif() ?? joueur)}`;
-      if (new TextEncoder().encode(lien).length > capacite(40, 'L')) {
-        zone.innerHTML = '<p class="mute" style="margin:10px 0 0">Ta progression est trop grande pour un QR code : utilise « Copier mon code ».</p>';
-        return;
-      }
-      zone.innerHTML = `<div class="qr-boite">${qrSvg(lien, { niveau: 'L', titre: 'QR code de sauvegarde' })}</div>
-        <p class="mute" style="margin:0;font-size:14px">Sur l'autre appareil, ouvre l'appareil photo et vise ce code : le lien ouvre Mission CEB et propose d'importer ta progression. Ce code contient ta progression : ne le partage pas.</p>`;
-    } catch { zone.innerHTML = '<p class="mute" style="margin:10px 0 0">Le QR code n\'a pas pu être créé : utilise « Copier mon code ».</p>'; }
+    try { zone.innerHTML = await blocQR(store.joueurActif() ?? joueur, `${location.origin}${location.pathname}`); }
+    catch { zone.innerHTML = '<p class="mute" style="margin:10px 0 0">Le QR code n\'a pas pu être créé : utilise « Copier mon code ».</p>'; }
   });
   let confirme = false;
   $('#supprimer', el).onclick = () => {

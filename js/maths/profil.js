@@ -2,7 +2,7 @@
 // sans quitter Mission Maths. Même profil que Mission CEB (localStorage « missionceb.v1 »).
 import * as store from '../app/store.js';
 import { AVATARS, avatarDe, emojiAvatar } from '../app/avatars.js';
-import { qrSvg, capacite } from '../app/qr.js';
+import { blocQR } from '../app/qr-sauvegarde.js';
 
 const COULEURS = ['#ffcf99', '#a7f3d0', '#bfdbfe', '#f5d0fe', '#fecaca', '#fde68a'];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,8 +33,10 @@ export function brancherProfil(racine) {
 ${joueurs.length ? `<div class="liste-joueurs">${joueurs.map((x) => `<button type="button" class="joueur-m${x.id === j?.id ? ' actif' : ''}" data-id="${esc(x.id)}">${pastille(x)}<b>${esc(x.pseudo)}</b>${x.id === j?.id ? '<small>c\'est moi</small>' : ''}</button>`).join('')}</div>
 <button type="button" class="btn-l" data-a="nouveau">➕ Nouveau joueur</button>` : ''}
 ${joueurs.length ? '' : formulaire()}
-${j ? `<h3>🔑 Code de sauvegarde de ${esc(j.pseudo)}</h3>
-<p class="mute-t">Pour retrouver tes étoiles sur un autre appareil : scanne le QR code avec cet appareil-là, ou copie le code.</p>
+${j ? `<h3>🎨 Mon avatar</h3>
+<div class="grille-av" data-zone="avatar">${AVATARS.map((a) => `<button type="button" data-changer-av="${esc(a.id)}" aria-label="${esc(a.nom)}" aria-pressed="${a.id === j.avatar}">${img(a.id)}</button>`).join('')}</div>
+<h3>🔑 Code de sauvegarde de ${esc(j.pseudo)}</h3>
+<p class="mute-t">Pour retrouver ta progression sur un autre appareil, deux façons :<br>• <b>QR code</b> : vise-le avec l'appareil photo de l'autre appareil ;<br>• <b>Copier mon code</b> : copie un long texte, envoie-le-toi (message, e-mail) et colle-le sur l'autre appareil dans « J'ai un code de sauvegarde ».</p>
 <div class="actions-g">${store.compactDisponible() ? '<button type="button" class="btn-l" data-a="qr">📱 Afficher le QR code</button>' : ''}<button type="button" class="btn-l" data-a="copier">📋 Copier mon code</button></div>
 <div class="qr-zone"></div>` : ''}
 <details class="import"><summary>J'ai un code de sauvegarde</summary>
@@ -77,22 +79,23 @@ ${j ? `<h3>🔑 Code de sauvegarde de ${esc(j.pseudo)}</h3>
     if (!b) return;
     if (b.classList.contains('fermer')) return dlg.close();
     if (b.dataset.id) { store.choisirJoueur(b.dataset.id); return recharger(); }
+    if (b.dataset.changerAv) { store.modifier((j) => { j.avatar = b.dataset.changerAv; }); return recharger(); }
     const a = b.dataset.a;
     if (a === 'nouveau') {
       dlg.innerHTML = `<button type="button" class="fermer" aria-label="Fermer">✕</button><h2>Nouveau joueur</h2>${formulaire()}`;
       brancherFormulaire();
     } else if (a === 'qr') {
       const zone = dlg.querySelector('.qr-zone');
-      try {
-        const lien = `${new URL(racine + 'app/', location.href).href}#import=${await store.exporterCompact(store.joueurActif())}`;
-        zone.innerHTML = new TextEncoder().encode(lien).length > capacite(40, 'L')
-          ? '<p class="mute-t">Ta progression est trop grande pour un QR code : utilise « Copier mon code ».</p>'
-          : `<div class="qr-boite">${qrSvg(lien, { niveau: 'L', titre: 'QR code de sauvegarde' })}</div><p class="mute-t">Sur l'autre appareil, ouvre l'appareil photo et vise ce code. Il contient ta progression : ne le partage pas.</p>`;
-      } catch { zone.innerHTML = '<p class="mute-t">Le QR code n\'a pas pu être créé : utilise « Copier mon code ».</p>'; }
+      try { zone.innerHTML = await blocQR(store.joueurActif(), new URL(racine + 'app/', location.href).href); }
+      catch { zone.innerHTML = '<p class="mute-t">Le QR code n\'a pas pu être créé : utilise « Copier mon code ».</p>'; }
     } else if (a === 'copier') {
       const code = store.exporterJoueur(store.joueurActif());
-      try { await navigator.clipboard.writeText(code); b.textContent = '✔ Code copié'; }
-      catch { dlg.querySelector('.qr-zone').innerHTML = `<textarea readonly rows="3">${esc(code)}</textarea>`; }
+      try {
+        await navigator.clipboard.writeText(code);
+        b.textContent = '✔ Code copié';
+        dlg.querySelector('.qr-zone').innerHTML = '<p class="mute-t">Le code est copié. Colle-le dans un message pour toi, puis, sur l\'autre appareil, dans « J\'ai un code de sauvegarde ».</p>';
+        setTimeout(() => { b.textContent = '📋 Copier mon code'; }, 2500);
+      } catch { dlg.querySelector('.qr-zone').innerHTML = `<p class="mute-t">Sélectionne et copie ce code :</p><textarea readonly rows="3">${esc(code)}</textarea>`; }
     } else if (a === 'importer') {
       const zone = dlg.querySelector('.import');
       try { store.installerJoueur(await store.lireCode(zone.querySelector('textarea').value)); recharger(); }
