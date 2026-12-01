@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = '81df9959c274';
+const VERSION = '78fa7308bb11';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -323,6 +323,7 @@ const FICHIERS = [
  "js/app/imprimer.js",
  "js/app/parents.js",
  "js/app/progression.js",
+ "js/app/qr-sauvegarde.js",
  "js/app/qr.js",
  "js/app/question-ui.js",
  "js/app/signaler.js",

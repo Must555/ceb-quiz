@@ -192,6 +192,35 @@ test('code de sauvegarde compact : aller-retour, historique local conservé, anc
   assert.throws(() => store.installerJoueur({ pseudo: 'sans id' }));
 });
 
+test('QR code par paliers : un gros profil tient toujours, l\'import complète sans effacer', async () => {
+  const { LIEN_MAX } = await import('../js/app/qr-sauvegarde.js');
+  const j = store.nouveauJoueur('Gros', '🦊', '#fff');
+  j.xp = 18450;
+  for (let i = 0; i < 4000; i++) j.historique.push(`q-${i}`);
+  for (let i = 0; i < 50; i++) j.sessions.push({ mode: 'entrainement', questions: 20, bonnes: 15, i });
+  for (let d = 1; d <= 60; d++) j.jours[`2026-10-${String(d).padStart(2, '0')}`] = { questions: 40, bonnes: 30, sessions: 2, secondes: 1200 + d, mat: { ma: d, fr: 40 - d } };
+  for (let i = 0; i < 190; i++) j.notions[`notion-${i}`] = { r: Array.from({ length: 12 }, (_, k) => ((i * k) % 3) / 2), vu: `2026-11-${10 + (i % 18)}` };
+  for (let i = 0; i < 150; i++) j.aRevoir[`m:modele-${i}`] = { notion: `notion-${i}`, boite: 1 + (i % 4), due: `2026-12-0${1 + (i % 9)}` };
+  enregistrerSerie(j, 'p4/decimaux', 1, 9, 10, '2026-12-01');
+  const base = 'https://missionceb.be/app/#import=';
+  const r = await store.exporterPourQR(j, LIEN_MAX - base.length);
+  assert.ok(r.tient, 'le QR code est créé');
+  assert.ok(r.palier >= 1, 'ce gros profil est allégé');
+  assert.ok((base + r.code).length <= LIEN_MAX);
+  const recu = await store.lireCode(r.code);
+  assert.deepEqual(recu.maths.notions['p4/decimaux'].e, [0, 1, 0], 'les étoiles Mission Maths voyagent toujours');
+  assert.equal(recu.xp, 18450);
+  // Sur un appareil qui a déjà ce joueur : ce que le QR n'apporte pas reste.
+  store.installerJoueur(JSON.parse(JSON.stringify(j)));
+  const installe = store.installerJoueur(recu);
+  assert.equal(Object.keys(installe.jours).length, 60, 'les jours de l\'appareil restent');
+  assert.equal(installe.sessions.length, 50);
+  assert.equal(installe._qr, undefined);
+  // Petit profil : tout passe (palier 0).
+  const p = store.nouveauJoueur('Petit', '🦊', '#fff');
+  assert.equal((await store.exporterPourQR(p, LIEN_MAX - base.length)).palier, 0);
+});
+
 test('QR code : tailles, motifs de repérage, capacité', () => {
   assert.equal(qrMatrice('HELLO').length, 21);
   assert.equal(capacite(1, 'M'), 14); assert.equal(capacite(40, 'L'), 2953); assert.equal(capacite(40, 'M'), 2331);

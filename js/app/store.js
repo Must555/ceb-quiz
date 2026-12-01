@@ -118,11 +118,14 @@ export function exporterJoueur(j) {
 
 // Installe un joueur reçu (code copié ou QR code). Si ce joueur existe déjà sur l'appareil et que le code
 // ne contient pas l'historique des questions vues (code compact), on garde celui de l'appareil.
-export function installerJoueur(j) {
-  if (!j || typeof j !== 'object' || !j.id || !j.pseudo) throw new Error('Code invalide');
+export function installerJoueur(recu) {
+  if (!recu || typeof recu !== 'object' || !recu.id || !recu.pseudo) throw new Error('Code invalide');
+  const { _qr, ...j } = recu;
   const s = lire();
   const local = s.joueurs[j.id];
-  s.joueurs[j.id] = { ...nouveauJoueur(j.pseudo, j.avatar, j.couleur), ...j, historique: j.historique?.length ? j.historique : local?.historique ?? [] };
+  // Ce que le code n'apporte pas (QR code allégé) reste tel quel sur l'appareil.
+  const maths = local?.maths && j.maths ? { ...local.maths, ...j.maths, notions: { ...local.maths.notions, ...j.maths.notions }, jours: j.maths.jours ?? local.maths.jours, vus: { ...local.maths.vus, ...j.maths.vus } } : j.maths ?? local?.maths;
+  s.joueurs[j.id] = { ...nouveauJoueur(j.pseudo, j.avatar, j.couleur), ...local, ...j, ...(maths ? { maths } : {}), historique: j.historique?.length ? j.historique : local?.historique ?? [] };
   s.actif = j.id;
   ecrire();
   return s.joueurs[j.id];
@@ -154,9 +157,36 @@ function depuisB64url(t) {
   const bin = atob(t.replace(/-/g, '+').replace(/_/g, '/'));
   return Uint8Array.from(bin, (c) => c.charCodeAt(0));
 }
+// QR code par paliers : on emporte le plus de progression possible dans la taille permise.
+//   palier 0 : profil allégé (ci-dessus) ;
+//   palier 1 : sans jours ni sessions, coach résumé (5 derniers résultats par notion) ;
+//   palier 2 : l'essentiel — joueur, niveau (XP), gemmes, badges, série, étoiles Mission Maths.
+const ESSENTIEL = ['id', 'pseudo', 'avatar', 'couleur', 'theme', 'confort', 'creeLe', 'xp', 'gemmes', 'serie', 'badges', 'totalQuestions', 'totalBonnes'];
+export function profilPalier(j, palier) {
+  if (palier === 0) return profilAllege(j);
+  const maths = j.maths ? { notions: j.maths.notions ?? {} } : undefined;
+  if (palier === 1) {
+    const notions = Object.fromEntries(Object.entries(j.notions ?? {}).map(([k, n]) => [k, { ...n, r: (n.r ?? []).slice(-5) }]));
+    const { historique, sessions, jours, ...reste } = j;
+    void historique; void sessions; void jours;
+    return { ...reste, notions, maths, _qr: 1 };
+  }
+  return { ...Object.fromEntries(ESSENTIEL.filter((k) => k in j).map((k) => [k, j[k]])), maths, _qr: 2 };
+}
+async function compacter(objet) {
+  return PREFIXE_COMPACT + versB64url(await transformer(new TextEncoder().encode(JSON.stringify(objet)), CompressionStream));
+}
+export async function exporterPourQR(j, longueurMax) {
+  for (const palier of [0, 1, 2]) {
+    const code = await compacter(profilPalier(j, palier));
+    if (code.length <= longueurMax || palier === 2) return { code, palier, tient: code.length <= longueurMax };
+  }
+  return null;
+}
+
 export const compactDisponible = () => typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
 export async function exporterCompact(j) {
-  return PREFIXE_COMPACT + versB64url(await transformer(new TextEncoder().encode(JSON.stringify(profilAllege(j))), CompressionStream));
+  return compacter(profilAllege(j));
 }
 // Lit un code (compact « z1.… » ou ancien code complet) sans rien installer.
 export async function lireCode(code) {
