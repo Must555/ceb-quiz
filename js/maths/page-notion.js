@@ -1,7 +1,8 @@
 // Page d'une notion Mission Maths : manipulation, exercices sur 3 niveaux, étoiles enregistrées dans le profil.
 // La page est générée par scripts/maths.mjs ; <body data-annee="p4" data-notion="nombres-100000" data-manip="numeration" data-max="100000">.
 import * as store from '../app/store.js';
-import { cleNotion, enregistrerSerie, etoilesDe, nbEtoiles, NB_QUESTIONS, NIVEAUX, SEUIL } from './progression.js';
+import { brancherProfil } from './profil.js';
+import { cleNotion, enregistrerSerie, etoilesDe, nbEtoiles, memoriserVus, vusDe, MAX_VUS, NB_QUESTIONS, NIVEAUX, SEUIL } from './progression.js';
 
 const { annee, notion, manip, max } = document.body.dataset;
 const cle = cleNotion(annee, notion);
@@ -17,9 +18,11 @@ function bandeauJoueur() {
   const el = $('#joueur-maths');
   if (!el) return;
   el.innerHTML = joueur
-    ? `<span>Tu joues en tant que <b>${esc(joueur.pseudo)}</b> : tes étoiles sont enregistrées.</span> <a href="../../app/">Changer de joueur</a>`
-    : `<span>Pour garder tes étoiles, choisis ton joueur (sans compte, sans e-mail).</span> <a href="../../app/">Choisir mon joueur</a>`;
+    ? `<span>Tu joues en tant que <b>${esc(joueur.pseudo)}</b> : tes étoiles sont enregistrées.</span> <button type="button" class="lien-profil">Changer de joueur</button>`
+    : `<span>Pour garder tes étoiles, choisis ton joueur (sans compte, sans e-mail).</span> <button type="button" class="lien-profil">Choisir mon joueur</button>`;
+  el.querySelector('.lien-profil').addEventListener('click', ouvrirProfil);
 }
+const ouvrirProfil = brancherProfil('../../');
 
 function majEtoiles() {
   const e = etoiles();
@@ -39,8 +42,10 @@ const mod = await import(`./notions/${annee}/${notion}.js`);
 const exo = $('#exo');
 let serie = null;
 
+// Exercices déjà vus : gardés dans le profil (séances suivantes) ou, sans joueur, le temps de la visite.
+let vusVisite = [];
 function demarrer(niveau) {
-  const deja = new Set();
+  const deja = joueur ? vusDe(joueur, cle) : new Set(vusVisite);
   serie = { niveau, i: 0, bons: 0, questions: Array.from({ length: NB_QUESTIONS }, () => mod.creerQuestion(niveau, deja)) };
   poser();
 }
@@ -77,11 +82,13 @@ function corriger(reponse, bouton) {
 
 function bilan() {
   let gagnee = false;
+  const ids = serie.questions.map((q) => q.n);
   if (joueur) {
     store.recharger(); // relu : l'enfant a pu jouer ou changer de joueur dans un autre onglet
     joueur = store.joueurActif();
-    if (joueur) store.modifier((j) => { gagnee = enregistrerSerie(j, cle, serie.niveau, serie.bons).etoileGagnee; });
+    if (joueur) store.modifier((j) => { gagnee = enregistrerSerie(j, cle, serie.niveau, serie.bons).etoileGagnee; memoriserVus(j, cle, ids); });
   }
+  vusVisite = [...vusVisite, ...ids].slice(-MAX_VUS);
   if (!joueur) { gagnee = !etoilesVisite[serie.niveau] && serie.bons >= SEUIL; if (serie.bons >= SEUIL) etoilesVisite[serie.niveau] = true; }
   majEtoiles();
   const reussi = serie.bons >= SEUIL;

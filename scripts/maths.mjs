@@ -45,7 +45,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 <body${data}>
 <header class="haut"><div class="barre-haut"><a class="marque" href="${racine}maths/"><img src="${racine}assets/icones/logo-96.webp" width="44" height="44" alt=""><span>Mission Maths<small>par Mission CEB</small></span></a>
 <nav class="menu annees-menu" aria-label="Années">${['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].map((a) => `<a href="${racine}maths/${a}/"${a === annee ? ' class="actif" aria-current="page"' : ''}>${a.toUpperCase()}</a>`).join('')}</nav>
-<a class="btn-jouer" href="${racine}app/">Mon profil</a></div></header>
+<button type="button" class="btn-jouer" id="btn-profil">Mon profil</button></div></header>
 <main>
 `;
 }

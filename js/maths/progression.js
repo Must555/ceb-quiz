@@ -2,11 +2,13 @@
 // Logique pure (testée dans tests/maths.test.js) : on passe le joueur, on reçoit le joueur modifié.
 //   j.maths.notions['p4/nombres-100000'] = { e: [0|1, 0|1, 0|1], meilleur: [n, n, n], series, vu }
 //   j.maths.jours['2026-12-01'] = { q, b }   (questions et bonnes réponses du jour, pour les parents)
+//   j.maths.vus['p4/nombres-100000'] = [45302, …]   (derniers exercices vus : ils ne reviennent pas aux séances suivantes)
 import { aujourdhui } from '../app/store.js';
 
 export const NB_QUESTIONS = 10;
 export const SEUIL = 8; // une étoile par niveau à 8 bonnes réponses sur 10 (décision du 01/12/2026)
 export const NIVEAUX = 3;
+export const MAX_VUS = 300; // par notion : les 30 dernières séries
 
 export const cleNotion = (annee, id) => `${annee}/${id}`;
 
@@ -14,6 +16,7 @@ function maths(j) {
   j.maths ??= { notions: {}, jours: {} };
   j.maths.notions ??= {};
   j.maths.jours ??= {};
+  j.maths.vus ??= {};
   return j.maths;
 }
 
@@ -41,6 +44,15 @@ export function enregistrerSerie(j, cle, niveau, bonnes, total = NB_QUESTIONS, j
   const jours = Object.keys(m.jours).sort();
   for (const k of jours.slice(0, Math.max(0, jours.length - 120))) delete m.jours[k];
   return { etoileGagnee: !avant && !!n.e[niveau], etoiles: etoilesDe(j, cle) };
+}
+
+// Exercices déjà vus (d'une séance à l'autre) : identifiants renvoyés par la notion (ici, le nombre de la question).
+export const vusDe = (j, cle) => new Set(j?.maths?.vus?.[cle] ?? []);
+export function memoriserVus(j, cle, ids) {
+  const m = maths(j);
+  const liste = [...(m.vus[cle] ?? []).filter((x) => !ids.includes(x)), ...ids];
+  m.vus[cle] = liste.slice(-MAX_VUS);
+  return m.vus[cle];
 }
 
 const notionsDe = (annee) => annee.domaines.flatMap((d) => d.notions.map((n) => ({ ...n, domaine: d.id })));
