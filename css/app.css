@@ -731,3 +731,7 @@ a.btn { text-decoration:none; }
 .carte { border-radius:20px; }
 .btn { border-radius:16px; }
 .mode, .matiere { border-radius:20px; }
+
+/* Code de sauvegarde en QR code (Réglages) : toujours sur fond blanc, même en ambiance sombre. */
+.qr-boite { background:#fff; border-radius:14px; padding:10px; max-width:320px; margin:12px auto; }
+.qr-boite svg { display:block; width:100%; height:auto; }

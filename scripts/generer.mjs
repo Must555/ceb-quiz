@@ -7,6 +7,7 @@
 // Le test tests/generation.test.js échoue si ces fichiers ne sont plus à jour.
 
 import { readFile, writeFile, readdir, mkdir, rm } from 'node:fs/promises';
+import { genererMaths } from './maths.mjs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { chargerDonnees, genererVariante, createRng, bonneReponseLisible, livretsReels, estJouable, normaliserTexte } from '../js/engine/index.js';
@@ -601,14 +602,17 @@ export async function generer() {
   out['ceb-2027/index.html'] = pageCeb2027(CEB27);
   out['reviser-le-ceb/index.html'] = pageReviser();
   out['enseignants/index.html'] = pageEnseignants();
+  // Mission Maths (/maths/) : pages générées par scripts/maths.mjs.
+  const MATHS = await genererMaths(lireJson);
+  Object.assign(out, MATHS.out);
   // Date de dernière modification du contenu (lastmod) : Google relit d'abord les pages modifiées.
   // Fiches : champ miseAJour, à mettre à jour à chaque changement de contenu de la fiche.
-  const dateDe = { [`${SITE}ceb-2027/`]: CEB27.miseAJour, ...Object.fromEntries(fiches.filter((f) => f.miseAJour).map((f) => [`${SITE}fiches/${f.id}.html`, f.miseAJour])) };
+  const dateDe = { ...MATHS.dates, [`${SITE}ceb-2027/`]: CEB27.miseAJour, ...Object.fromEntries(fiches.filter((f) => f.miseAJour).map((f) => [`${SITE}fiches/${f.id}.html`, f.miseAJour])) };
   out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[SITE, `${SITE}ceb-2027/`, `${SITE}enseignants/`, `${SITE}examens/`, `${SITE}exercices/`, `${SITE}reviser-le-ceb/`, `${SITE}fiches/`,
   ...examens.map((ex) => `${SITE}examens/${slugExamen(ex)}.html`), ...Object.values(SLUG).map((x) => `${SITE}exercices/${x}.html`),
-  ...fiches.map((f) => `${SITE}fiches/${f.id}.html`)].map((u) => `<url><loc>${u}</loc>${dateDe[u] ? `<lastmod>${dateDe[u]}</lastmod>` : ''}</url>`).join('\n')}
+  ...fiches.map((f) => `${SITE}fiches/${f.id}.html`), ...MATHS.sitemap].map((u) => `<url><loc>${u}</loc>${dateDe[u] ? `<lastmod>${dateDe[u]}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `;
   out['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /maquettes/\nDisallow: /relecture/\nDisallow: /moteur.html\nDisallow: /archives/\n\nSitemap: ${SITE}sitemap.xml\n`;
@@ -631,6 +635,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await mkdir(new URL('fiches/', RACINE), { recursive: true });
   for (const ancien of await readdir(new URL('fiches/', RACINE))) if (!out[`fiches/${ancien}`]) await rm(new URL(`fiches/${ancien}`, RACINE));
   for (const d of ['examens/', 'exercices/', 'ceb-2027/', 'reviser-le-ceb/', 'enseignants/', 'relecture/']) await mkdir(new URL(d, RACINE), { recursive: true });
-  for (const [p, c] of Object.entries(out)) await writeFile(new URL(p, RACINE), c);
+  for (const [p, c] of Object.entries(out)) { await mkdir(new URL(p.replace(/[^/]*$/, ''), RACINE), { recursive: true }); await writeFile(new URL(p, RACINE), c); }
   console.log(`${Object.keys(out).length} fichiers générés (${Object.keys(out).filter((p) => p.startsWith('fiches/')).length} pages de fiches).`);
 }

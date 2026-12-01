@@ -1,0 +1,1521 @@
+{
+ "_doc": "Mission Maths : plan des 188 notions (claude/plan-maths.md, validé le 01/12/2026). Source : référentiel de mathématiques du tronc commun (FWB), bloc et pages. statut : 'pret' = page en ligne ; 'a-venir' = pas encore rédigée (l'id peut encore changer jusqu'à son lot). publie : false tant que Mission Maths n'est pas lancée (pages en noindex, absentes du sitemap).",
+ "publie": false,
+ "source": "https://ifpc-fwb.be/v5/documents/tc/refMATH.pdf",
+ "domaines": [
+  {
+   "id": "nombres",
+   "nom": "Nombres et calculs"
+  },
+  {
+   "id": "mesures",
+   "nom": "Grandeurs et mesures"
+  },
+  {
+   "id": "geometrie",
+   "nom": "Géométrie"
+  },
+  {
+   "id": "donnees",
+   "nom": "Données et logique"
+  }
+ ],
+ "annees": [
+  {
+   "id": "p1",
+   "nom": "1re primaire",
+   "domaines": [
+    {
+     "id": "nombres",
+     "nom": "Nombres et calculs",
+     "notions": [
+      {
+       "id": "compter-20",
+       "titre": "Compter jusqu'à 20 (et la comptine jusqu'à 39)",
+       "bloc": "3.1",
+       "pages": "31",
+       "statut": "a-venir"
+      },
+      {
+       "id": "quantites-coup-oeil",
+       "titre": "Reconnaitre les quantités d'un coup d'œil (paquets de 2, 5, 10)",
+       "bloc": "3.1",
+       "pages": "31",
+       "statut": "a-venir"
+      },
+      {
+       "id": "lire-ecrire-nombres-20",
+       "titre": "Lire et écrire les nombres jusqu'à 20 (le zéro de 10 et 20)",
+       "bloc": "3.1",
+       "pages": "32",
+       "statut": "a-venir"
+      },
+      {
+       "id": "dizaines-unites-20",
+       "titre": "Dizaines et unités jusqu'à 20",
+       "bloc": "3.1",
+       "pages": "32",
+       "statut": "a-venir"
+      },
+      {
+       "id": "compter-2-5",
+       "titre": "Compter par 2 et par 5",
+       "bloc": "3.1",
+       "pages": "31-32",
+       "statut": "a-venir"
+      },
+      {
+       "id": "decomposer-recomposer-nombres-20",
+       "titre": "Décomposer et recomposer les nombres jusqu'à 20",
+       "bloc": "3.1",
+       "pages": "32",
+       "statut": "a-venir"
+      },
+      {
+       "id": "comparer",
+       "titre": "Comparer : plus que, moins que, autant ; <, >, =",
+       "bloc": "3.1",
+       "pages": "32",
+       "statut": "a-venir"
+      },
+      {
+       "id": "ranger-placer-bande-numerique",
+       "titre": "Ranger et placer sur la bande numérique ; avant, après, entre",
+       "bloc": "3.1",
+       "pages": "32",
+       "statut": "a-venir"
+      },
+      {
+       "id": "additions-10",
+       "titre": "Les additions jusqu'à 10 (les « maisons » du 10)",
+       "bloc": "3.2",
+       "pages": "33",
+       "statut": "a-venir"
+      },
+      {
+       "id": "soustractions-10",
+       "titre": "Les soustractions jusqu'à 10",
+       "bloc": "3.2",
+       "pages": "33",
+       "statut": "a-venir"
+      },
+      {
+       "id": "additionner-soustraire-20",
+       "titre": "Additionner et soustraire jusqu'à 20 ; le signe = et le signe ≠",
+       "bloc": "3.2",
+       "pages": "33",
+       "statut": "a-venir"
+      },
+      {
+       "id": "problemes-addition-soustraction",
+       "titre": "Problèmes d'addition et de soustraction",
+       "bloc": "3.2",
+       "pages": "33",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "mesures",
+     "nom": "Grandeurs et mesures",
+     "notions": [
+      {
+       "id": "plus-long-plus-lourd",
+       "titre": "Plus long, plus lourd, plus court : comparer",
+       "bloc": "2.1",
+       "pages": "28",
+       "statut": "a-venir"
+      },
+      {
+       "id": "mesurer-etalon",
+       "titre": "Mesurer avec un étalon (mains, crayons…)",
+       "bloc": "2.2",
+       "pages": "29",
+       "statut": "a-venir"
+      },
+      {
+       "id": "durees",
+       "titre": "Les durées : plus long, plus court",
+       "bloc": "2.1-2.2",
+       "pages": "28-29",
+       "statut": "a-venir"
+      },
+      {
+       "id": "euro",
+       "titre": "L'euro : acheter jusqu'à 20 €",
+       "bloc": "2.2",
+       "pages": "29",
+       "statut": "a-venir"
+      },
+      {
+       "id": "contour-surface",
+       "titre": "Contour et surface",
+       "bloc": "2.3",
+       "pages": "29",
+       "statut": "a-venir"
+      },
+      {
+       "id": "moitie-quart",
+       "titre": "La moitié et le quart",
+       "bloc": "2.4",
+       "pages": "30",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "geometrie",
+     "nom": "Géométrie",
+     "notions": [
+      {
+       "id": "situer",
+       "titre": "Se situer : sur, sous, dans, entre, premier, dernier…",
+       "bloc": "1.1",
+       "pages": "26",
+       "statut": "a-venir"
+      },
+      {
+       "id": "avancer-reculer-piste",
+       "titre": "Avancer et reculer sur une piste",
+       "bloc": "1.1",
+       "pages": "26",
+       "statut": "a-venir"
+      },
+      {
+       "id": "carre-rectangle-triangle-disque",
+       "titre": "Carré, rectangle, triangle, disque",
+       "bloc": "1.2",
+       "pages": "27",
+       "statut": "a-venir"
+      },
+      {
+       "id": "cube-pave-cylindre-boule",
+       "titre": "Cube, pavé, cylindre, boule",
+       "bloc": "1.2",
+       "pages": "27",
+       "statut": "a-venir"
+      },
+      {
+       "id": "faces-solides",
+       "titre": "Les faces des solides (empreintes)",
+       "bloc": "1.2",
+       "pages": "27",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "donnees",
+     "nom": "Données et logique",
+     "notions": [
+      {
+       "id": "trier-classer",
+       "titre": "Trier et classer ; ensembles et tableaux",
+       "bloc": "4.1",
+       "pages": "34",
+       "statut": "a-venir"
+      },
+      {
+       "id": "enigmes-logiques",
+       "titre": "Énigmes logiques (tableau de 9 cases)",
+       "bloc": "4.1",
+       "pages": "34",
+       "statut": "a-venir"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "nom": "2e primaire",
+   "domaines": [
+    {
+     "id": "nombres",
+     "nom": "Nombres et calculs",
+     "notions": [
+      {
+       "id": "nombres-100",
+       "titre": "Les nombres jusqu'à 100 : lire, dire, écrire",
+       "bloc": "3.1",
+       "pages": "43-44",
+       "statut": "a-venir"
+      },
+      {
+       "id": "dizaines-unites",
+       "titre": "Dizaines et unités ; le zéro",
+       "bloc": "3.1",
+       "pages": "43-44",
+       "statut": "a-venir"
+      },
+      {
+       "id": "tableau-nombres-100",
+       "titre": "Le tableau des nombres jusqu'à 100",
+       "bloc": "3.1",
+       "pages": "44",
+       "statut": "a-venir"
+      },
+      {
+       "id": "compter-2-5-10",
+       "titre": "Compter par 2, par 5, par 10",
+       "bloc": "3.1",
+       "pages": "43",
+       "statut": "a-venir"
+      },
+      {
+       "id": "pair-impair",
+       "titre": "Pair et impair",
+       "bloc": "3.1",
+       "pages": "43",
+       "statut": "a-venir"
+      },
+      {
+       "id": "comparer-ranger-encadrer",
+       "titre": "Comparer, ranger, encadrer",
+       "bloc": "3.1",
+       "pages": "44",
+       "statut": "a-venir"
+      },
+      {
+       "id": "decomposer-nombres",
+       "titre": "Décomposer les nombres (dont 100 = 50 + 50 = 2 × 50)",
+       "bloc": "3.1",
+       "pages": "44",
+       "statut": "a-venir"
+      },
+      {
+       "id": "doubles-moities",
+       "titre": "Doubles et moitiés",
+       "bloc": "3.1-3.2",
+       "pages": "43-45",
+       "statut": "a-venir"
+      },
+      {
+       "id": "tables-addition",
+       "titre": "Les tables d'addition",
+       "bloc": "3.2",
+       "pages": "45",
+       "statut": "a-venir"
+      },
+      {
+       "id": "additionner-soustraire-100",
+       "titre": "Additionner et soustraire jusqu'à 100",
+       "bloc": "3.2",
+       "pages": "45-46",
+       "statut": "a-venir"
+      },
+      {
+       "id": "multiplication",
+       "titre": "La multiplication : des paquets de…",
+       "bloc": "3.2",
+       "pages": "45",
+       "statut": "a-venir"
+      },
+      {
+       "id": "tables-2-5-10",
+       "titre": "Les tables de 2, 5 et 10",
+       "bloc": "3.1-3.2",
+       "pages": "44-45",
+       "statut": "a-venir"
+      },
+      {
+       "id": "egalites-operation-inverse",
+       "titre": "Les égalités (12 + 7 = 19 ; 15 + 5 = 4 × 5) et vérifier par l'opération inverse",
+       "bloc": "3.2",
+       "pages": "46",
+       "statut": "a-venir"
+      },
+      {
+       "id": "problemes",
+       "titre": "Problèmes ; inventer un énoncé",
+       "bloc": "3.2",
+       "pages": "46",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "mesures",
+     "nom": "Grandeurs et mesures",
+     "notions": [
+      {
+       "id": "longueur-largeur-hauteur",
+       "titre": "Longueur, largeur, hauteur : comparer",
+       "bloc": "2.1",
+       "pages": "39",
+       "statut": "a-venir"
+      },
+      {
+       "id": "metre-centimetre",
+       "titre": "Le mètre et le centimètre",
+       "bloc": "2.2",
+       "pages": "40-41",
+       "statut": "a-venir"
+      },
+      {
+       "id": "kilo-litre",
+       "titre": "Le kilo et le litre",
+       "bloc": "2.2",
+       "pages": "40-41",
+       "statut": "a-venir"
+      },
+      {
+       "id": "lire-heure",
+       "titre": "Lire l'heure",
+       "bloc": "2.2",
+       "pages": "41",
+       "statut": "a-venir"
+      },
+      {
+       "id": "secondes-minutes",
+       "titre": "Secondes et minutes (1 min = 60 s)",
+       "bloc": "2.2",
+       "pages": "40-41",
+       "statut": "a-venir"
+      },
+      {
+       "id": "estimer-mesure",
+       "titre": "Estimer une mesure",
+       "bloc": "2.2",
+       "pages": "41",
+       "statut": "a-venir"
+      },
+      {
+       "id": "acheter-100",
+       "titre": "Acheter jusqu'à 100 €",
+       "bloc": "2.2",
+       "pages": "41",
+       "statut": "a-venir"
+      },
+      {
+       "id": "perimetre",
+       "titre": "Le périmètre : la longueur du contour",
+       "bloc": "2.3",
+       "pages": "41",
+       "statut": "a-venir"
+      },
+      {
+       "id": "demi-quart-trois-quarts",
+       "titre": "Demi, quart, trois quarts",
+       "bloc": "2.4",
+       "pages": "42",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "geometrie",
+     "nom": "Géométrie",
+     "notions": [
+      {
+       "id": "devant-derriere-droite-gauche",
+       "titre": "Devant, derrière, à droite, à gauche",
+       "bloc": "1.1",
+       "pages": "36",
+       "statut": "a-venir"
+      },
+      {
+       "id": "reperer-dans-quadrillage",
+       "titre": "Se repérer dans un quadrillage",
+       "bloc": "1.1",
+       "pages": "36",
+       "statut": "a-venir"
+      },
+      {
+       "id": "figures",
+       "titre": "Les figures : côtés, sommets, angles droits ; le cercle",
+       "bloc": "1.2",
+       "pages": "37",
+       "statut": "a-venir"
+      },
+      {
+       "id": "solides",
+       "titre": "Les solides : faces, arêtes, sommets",
+       "bloc": "1.2",
+       "pages": "37",
+       "statut": "a-venir"
+      },
+      {
+       "id": "tracer-latte",
+       "titre": "Tracer à la latte ; axes de symétrie",
+       "bloc": "1.2",
+       "pages": "37-38",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "donnees",
+     "nom": "Données et logique",
+     "notions": [
+      {
+       "id": "ensembles-arbre-tableau-diagramme",
+       "titre": "Ensembles, arbre, tableau, diagramme à bandes",
+       "bloc": "4.1",
+       "pages": "47",
+       "statut": "a-venir"
+      },
+      {
+       "id": "enigmes-logiques",
+       "titre": "Énigmes logiques (9 cases)",
+       "bloc": "4.1",
+       "pages": "47",
+       "statut": "a-venir"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "nom": "3e primaire",
+   "domaines": [
+    {
+     "id": "nombres",
+     "nom": "Nombres et calculs",
+     "notions": [
+      {
+       "id": "nombres-1000",
+       "titre": "Les nombres jusqu'à 1 000 : centaines, dizaines, unités",
+       "bloc": "3.1",
+       "pages": "58-59",
+       "statut": "a-venir"
+      },
+      {
+       "id": "compter-10-20-25-50",
+       "titre": "Compter par 10, 20, 25, 50, 100, 200, 250",
+       "bloc": "3.1",
+       "pages": "58-59",
+       "statut": "a-venir"
+      },
+      {
+       "id": "droite-graduee-1000",
+       "titre": "La droite graduée jusqu'à 1 000",
+       "bloc": "3.1",
+       "pages": "59",
+       "statut": "a-venir"
+      },
+      {
+       "id": "comparer-ranger-encadrer",
+       "titre": "Comparer, ranger, encadrer",
+       "bloc": "3.1",
+       "pages": "59",
+       "statut": "a-venir"
+      },
+      {
+       "id": "decomposer-nombres-1000",
+       "titre": "Décomposer les nombres et 1 000",
+       "bloc": "3.1",
+       "pages": "59",
+       "statut": "a-venir"
+      },
+      {
+       "id": "double-moitie-quadruple-quart",
+       "titre": "Double, moitié, quadruple, quart",
+       "bloc": "3.1",
+       "pages": "58",
+       "statut": "a-venir"
+      },
+      {
+       "id": "multiples-diviseurs",
+       "titre": "Multiples et diviseurs : premiers pas",
+       "bloc": "3.1",
+       "pages": "58",
+       "statut": "a-venir"
+      },
+      {
+       "id": "tables-3-4-6",
+       "titre": "Les tables de 3, 4 et 6 (liens 2-4 et 3-6)",
+       "bloc": "3.1-3.2",
+       "pages": "59-60",
+       "statut": "a-venir"
+      },
+      {
+       "id": "suites-nombres",
+       "titre": "Les suites de nombres",
+       "bloc": "3.1",
+       "pages": "59",
+       "statut": "a-venir"
+      },
+      {
+       "id": "division-signe",
+       "titre": "La division et le signe « : »",
+       "bloc": "3.2",
+       "pages": "60",
+       "statut": "a-venir"
+      },
+      {
+       "id": "calcul-mental",
+       "titre": "Calcul mental : décomposer, compenser",
+       "bloc": "3.2",
+       "pages": "61",
+       "statut": "a-venir"
+      },
+      {
+       "id": "multiplier-diviser-10-100",
+       "titre": "× 10, × 100, × 20, × 4, × 8 ; : 10 et : 4",
+       "bloc": "3.2",
+       "pages": "61",
+       "statut": "a-venir"
+      },
+      {
+       "id": "additions-soustractions-ecrites",
+       "titre": "Additions et soustractions écrites (avec emprunt)",
+       "bloc": "3.2",
+       "pages": "61",
+       "statut": "a-venir"
+      },
+      {
+       "id": "parentheses-egalites-fausses-egalites",
+       "titre": "Parenthèses, égalités et fausses égalités",
+       "bloc": "3.2",
+       "pages": "60-61",
+       "statut": "a-venir"
+      },
+      {
+       "id": "estimer-verifier-resoudre-problemes",
+       "titre": "Estimer, vérifier, résoudre des problèmes",
+       "bloc": "3.2",
+       "pages": "61-62",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "mesures",
+     "nom": "Grandeurs et mesures",
+     "notions": [
+      {
+       "id": "longueurs",
+       "titre": "Les longueurs : m, dm, cm, km",
+       "bloc": "2.2",
+       "pages": "53",
+       "statut": "a-venir"
+      },
+      {
+       "id": "capacites-masses",
+       "titre": "Capacités et masses : l, cl, kg, g",
+       "bloc": "2.2",
+       "pages": "53",
+       "statut": "a-venir"
+      },
+      {
+       "id": "euros-centimes",
+       "titre": "€ et centimes : les achats",
+       "bloc": "2.2",
+       "pages": "54",
+       "statut": "a-venir"
+      },
+      {
+       "id": "lire-heure",
+       "titre": "Lire l'heure : quarts et demi-heures",
+       "bloc": "2.2",
+       "pages": "53-54",
+       "statut": "a-venir"
+      },
+      {
+       "id": "durees",
+       "titre": "Durées : secondes, minutes, heures, jours, années",
+       "bloc": "2.2",
+       "pages": "53",
+       "statut": "a-venir"
+      },
+      {
+       "id": "perimetre-rectangle-carre",
+       "titre": "Le périmètre du rectangle et du carré",
+       "bloc": "2.3",
+       "pages": "55",
+       "statut": "a-venir"
+      },
+      {
+       "id": "aire-carreaux",
+       "titre": "L'aire en carreaux ; même périmètre, autres rectangles",
+       "bloc": "2.3",
+       "pages": "55",
+       "statut": "a-venir"
+      },
+      {
+       "id": "tiers-sixiemes-huitiemes",
+       "titre": "Tiers, sixièmes, huitièmes : numérateur et dénominateur",
+       "bloc": "2.4",
+       "pages": "56",
+       "statut": "a-venir"
+      },
+      {
+       "id": "fractions-egales",
+       "titre": "Fractions égales ; ranger des fractions",
+       "bloc": "2.4",
+       "pages": "56",
+       "statut": "a-venir"
+      },
+      {
+       "id": "graphes-fleches-tableaux",
+       "titre": "Graphes fléchés et tableaux (proportionnalité)",
+       "bloc": "2.5",
+       "pages": "57",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "geometrie",
+     "nom": "Géométrie",
+     "notions": [
+      {
+       "id": "reperer-plan",
+       "titre": "Se repérer sur un plan ; quadrillage codé",
+       "bloc": "1.1",
+       "pages": "48-49",
+       "statut": "a-venir"
+      },
+      {
+       "id": "triangles",
+       "titre": "Les triangles : rectangle, isocèle, équilatéral",
+       "bloc": "1.2",
+       "pages": "49-50",
+       "statut": "a-venir"
+      },
+      {
+       "id": "diagonales-medianes-carre-rectangle",
+       "titre": "Diagonales et médianes du carré et du rectangle ; l'équerre",
+       "bloc": "1.2",
+       "pages": "50",
+       "statut": "a-venir"
+      },
+      {
+       "id": "cone-pyramide",
+       "titre": "Cône et pyramide ; développement du cube",
+       "bloc": "1.2",
+       "pages": "50-51",
+       "statut": "a-venir"
+      },
+      {
+       "id": "glisser-retourner",
+       "titre": "Glisser et retourner",
+       "bloc": "1.3",
+       "pages": "51-52",
+       "statut": "a-venir"
+      },
+      {
+       "id": "symetrie-dans-quadrillage",
+       "titre": "La symétrie dans un quadrillage",
+       "bloc": "1.3",
+       "pages": "52",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "donnees",
+     "nom": "Données et logique",
+     "notions": [
+      {
+       "id": "trier-deux-criteres",
+       "titre": "Trier avec deux critères : ensembles qui se croisent, arbres, diagrammes",
+       "bloc": "4.1",
+       "pages": "62",
+       "statut": "a-venir"
+      },
+      {
+       "id": "enigmes-logiques",
+       "titre": "Énigmes logiques (16 cases)",
+       "bloc": "4.1",
+       "pages": "62",
+       "statut": "a-venir"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "nom": "4e primaire",
+   "domaines": [
+    {
+     "id": "nombres",
+     "nom": "Nombres et calculs",
+     "notions": [
+      {
+       "id": "nombres-100000",
+       "titre": "Les nombres jusqu'à 100 000 : lire, écrire, classes",
+       "bloc": "3.1",
+       "pages": "73-74",
+       "statut": "pret"
+      },
+      {
+       "id": "decomposer",
+       "titre": "Décomposer et recomposer les nombres",
+       "bloc": "3.1",
+       "pages": "74",
+       "statut": "a-venir"
+      },
+      {
+       "id": "comparer-ranger",
+       "titre": "Comparer, ranger, encadrer ; compter par 125, 250, 500, 1 000",
+       "bloc": "3.1",
+       "pages": "73-74",
+       "statut": "a-venir"
+      },
+      {
+       "id": "decimaux",
+       "titre": "Dixièmes, centièmes, millièmes ; la droite graduée",
+       "bloc": "3.1",
+       "pages": "73-74",
+       "statut": "a-venir"
+      },
+      {
+       "id": "tables-7-8-9",
+       "titre": "Les tables de 7, 8, 9 ; multiples et diviseurs",
+       "bloc": "3.1-3.2",
+       "pages": "73-75",
+       "statut": "a-venir"
+      },
+      {
+       "id": "calcul-mental",
+       "titre": "Calcul mental : décomposer, distribuer, compenser (× 9, × 11, × 5, × 50 ; : 10, : 100, : 5, : 4, : 8)",
+       "bloc": "3.2",
+       "pages": "75-76",
+       "statut": "a-venir"
+      },
+      {
+       "id": "egalites",
+       "titre": "Égalités et fausses égalités ; parenthèses",
+       "bloc": "3.2",
+       "pages": "75",
+       "statut": "a-venir"
+      },
+      {
+       "id": "calcul-ecrit",
+       "titre": "Calcul écrit : additions et soustractions (dixièmes), multiplication par un nombre d'un chiffre ; estimer et vérifier",
+       "bloc": "3.2",
+       "pages": "76",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "mesures",
+     "nom": "Grandeurs et mesures",
+     "notions": [
+      {
+       "id": "longueurs-mm-km",
+       "titre": "Les longueurs de mm à km ; convertir avec l'abaque",
+       "bloc": "2.2",
+       "pages": "68-69",
+       "statut": "a-venir"
+      },
+      {
+       "id": "capacites-masses",
+       "titre": "Capacités (ml à l) et masses (mg à kg)",
+       "bloc": "2.2",
+       "pages": "68-69",
+       "statut": "a-venir"
+      },
+      {
+       "id": "mesures-decimaux",
+       "titre": "Les mesures et les décimaux (20 cl = 0,2 l)",
+       "bloc": "2.2",
+       "pages": "69",
+       "statut": "a-venir"
+      },
+      {
+       "id": "aire",
+       "titre": "L'aire : cm² et m²",
+       "bloc": "2.1-2.2",
+       "pages": "67-68",
+       "statut": "a-venir"
+      },
+      {
+       "id": "perimetre-polygone",
+       "titre": "Le périmètre d'un polygone",
+       "bloc": "2.3",
+       "pages": "70",
+       "statut": "a-venir"
+      },
+      {
+       "id": "aire-rectangle-carre",
+       "titre": "L'aire du rectangle et du carré ; même aire, autres rectangles",
+       "bloc": "2.3",
+       "pages": "70",
+       "statut": "a-venir"
+      },
+      {
+       "id": "volume",
+       "titre": "Le volume : combien de cubes ?",
+       "bloc": "2.3",
+       "pages": "70",
+       "statut": "a-venir"
+      },
+      {
+       "id": "heure-seconde",
+       "titre": "L'heure à la seconde ; durées dans une heure",
+       "bloc": "2.2",
+       "pages": "68-69",
+       "statut": "a-venir"
+      },
+      {
+       "id": "annees-decennies-siecles",
+       "titre": "Années, décennies, siècles",
+       "bloc": "2.2",
+       "pages": "68",
+       "statut": "a-venir"
+      },
+      {
+       "id": "achats",
+       "titre": "Achats : 1 + 1 gratuit, 2e à moitié prix, bénéfice et perte",
+       "bloc": "2.2",
+       "pages": "69",
+       "statut": "a-venir"
+      },
+      {
+       "id": "fractions",
+       "titre": "Les fractions : cinquièmes, dixièmes, centièmes…",
+       "bloc": "2.4",
+       "pages": "71",
+       "statut": "a-venir"
+      },
+      {
+       "id": "additionner-fractions-multiplier-nombre",
+       "titre": "Additionner des fractions, multiplier par un nombre",
+       "bloc": "2.4",
+       "pages": "71",
+       "statut": "a-venir"
+      },
+      {
+       "id": "tableaux-proportionnalite",
+       "titre": "Tableaux de proportionnalité (prix au kg)",
+       "bloc": "2.5",
+       "pages": "72",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "geometrie",
+     "nom": "Géométrie",
+     "notions": [
+      {
+       "id": "reperer-plan-code",
+       "titre": "Se repérer sur un plan codé : itinéraire ; de face, de dos, de profil",
+       "bloc": "1.1",
+       "pages": "63-64",
+       "statut": "a-venir"
+      },
+      {
+       "id": "parallelogramme-losange",
+       "titre": "Parallélogramme et losange",
+       "bloc": "1.2",
+       "pages": "64-65",
+       "statut": "a-venir"
+      },
+      {
+       "id": "angles-droits-aigus-obtus",
+       "titre": "Angles droits, aigus, obtus",
+       "bloc": "1.2",
+       "pages": "64",
+       "statut": "a-venir"
+      },
+      {
+       "id": "paralleles-perpendiculaires",
+       "titre": "Parallèles et perpendiculaires (//, ⊥) ; tracer à l'équerre",
+       "bloc": "1.2",
+       "pages": "64-65",
+       "statut": "a-venir"
+      },
+      {
+       "id": "hauteurs-medianes-diagonales-axes",
+       "titre": "Hauteurs, médianes, diagonales, axes de symétrie",
+       "bloc": "1.2",
+       "pages": "64-65",
+       "statut": "a-venir"
+      },
+      {
+       "id": "developpements-cube-pave",
+       "titre": "Développements du cube et du pavé",
+       "bloc": "1.2",
+       "pages": "65",
+       "statut": "a-venir"
+      },
+      {
+       "id": "glisser-retourner-pivoter",
+       "titre": "Glisser, retourner, pivoter",
+       "bloc": "1.3",
+       "pages": "66",
+       "statut": "a-venir"
+      },
+      {
+       "id": "agrandir-reduire-dans-quadrillage",
+       "titre": "Agrandir et réduire dans un quadrillage",
+       "bloc": "1.3",
+       "pages": "66",
+       "statut": "a-venir"
+      },
+      {
+       "id": "frises-pavages",
+       "titre": "Frises et pavages",
+       "bloc": "1.3",
+       "pages": "66",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "donnees",
+     "nom": "Données et logique",
+     "notions": [
+      {
+       "id": "poser-question-recolter-donnees",
+       "titre": "Poser une question et récolter des données",
+       "bloc": "4.1",
+       "pages": "77",
+       "statut": "a-venir"
+      },
+      {
+       "id": "trier-trois-criteres",
+       "titre": "Trier avec trois critères ; arbres, tableaux, diagrammes",
+       "bloc": "4.1",
+       "pages": "77",
+       "statut": "a-venir"
+      },
+      {
+       "id": "enigmes-logiques",
+       "titre": "Énigmes logiques (16 cases)",
+       "bloc": "4.1",
+       "pages": "77",
+       "statut": "a-venir"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "nom": "5e primaire",
+   "domaines": [
+    {
+     "id": "nombres",
+     "nom": "Nombres et calculs",
+     "notions": [
+      {
+       "id": "nombres-million",
+       "titre": "Les nombres jusqu'au million",
+       "bloc": "3.1",
+       "pages": "88",
+       "statut": "a-venir"
+      },
+      {
+       "id": "decimaux-millieme",
+       "titre": "Les décimaux jusqu'au millième ; la droite graduée",
+       "bloc": "3.1",
+       "pages": "88",
+       "statut": "a-venir"
+      },
+      {
+       "id": "compter-dixiemes",
+       "titre": "Compter par 0,1 ; 0,2 ; 0,5 ; 0,25 ; 0,125",
+       "bloc": "3.1",
+       "pages": "88",
+       "statut": "a-venir"
+      },
+      {
+       "id": "comparer-encadrer-dixieme",
+       "titre": "Comparer, encadrer au dixième ; décomposer 1",
+       "bloc": "3.1",
+       "pages": "88",
+       "statut": "a-venir"
+      },
+      {
+       "id": "calcul-mental",
+       "titre": "Calcul mental : × 0,1, × 0,5, × 0,25, × 9, × 99, × 11, × 101, × 110, × 25 ; : 50, : 25",
+       "bloc": "3.2",
+       "pages": "89-90",
+       "statut": "a-venir"
+      },
+      {
+       "id": "additions-soustractions-decimaux",
+       "titre": "Additions et soustractions de décimaux",
+       "bloc": "3.2",
+       "pages": "89-90",
+       "statut": "a-venir"
+      },
+      {
+       "id": "multiplication-ecrite",
+       "titre": "Multiplication écrite (multiplicateur de 2 chiffres)",
+       "bloc": "3.2",
+       "pages": "89-90",
+       "statut": "a-venir"
+      },
+      {
+       "id": "division-ecrite",
+       "titre": "Division écrite (diviseur d'un chiffre)",
+       "bloc": "3.2",
+       "pages": "89-90",
+       "statut": "a-venir"
+      },
+      {
+       "id": "estimer-calculatrice",
+       "titre": "Estimer et utiliser la calculatrice à bon escient",
+       "bloc": "3.2",
+       "pages": "90",
+       "statut": "a-venir"
+      },
+      {
+       "id": "resoudre-problemes",
+       "titre": "Résoudre des problèmes",
+       "bloc": "3.2",
+       "pages": "90",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "mesures",
+     "nom": "Grandeurs et mesures",
+     "notions": [
+      {
+       "id": "aires",
+       "titre": "Les aires : m², dm², cm², mm²",
+       "bloc": "2.2",
+       "pages": "83-84",
+       "statut": "a-venir"
+      },
+      {
+       "id": "volume",
+       "titre": "Le volume : le cm³",
+       "bloc": "2.2",
+       "pages": "83-84",
+       "statut": "a-venir"
+      },
+      {
+       "id": "prefixes-conversions",
+       "titre": "Préfixes et conversions (kilo, hecto, déca, déci, centi, milli)",
+       "bloc": "2.2",
+       "pages": "85",
+       "statut": "a-venir"
+      },
+      {
+       "id": "eau",
+       "titre": "L'eau : 1 dm³ = 1 l = 1 kg",
+       "bloc": "2.2",
+       "pages": "85",
+       "statut": "a-venir"
+      },
+      {
+       "id": "durees",
+       "titre": "Durées : heure de départ, heure d'arrivée",
+       "bloc": "2.2",
+       "pages": "85",
+       "statut": "a-venir"
+      },
+      {
+       "id": "millenaire",
+       "titre": "Millénaire ; centièmes de seconde",
+       "bloc": "2.2",
+       "pages": "84",
+       "statut": "a-venir"
+      },
+      {
+       "id": "achats",
+       "titre": "Achats : remises jusqu'à 70 %",
+       "bloc": "2.2",
+       "pages": "85",
+       "statut": "a-venir"
+      },
+      {
+       "id": "perimetre-polygone",
+       "titre": "Périmètre d'un polygone ; aire du parallélogramme",
+       "bloc": "2.3",
+       "pages": "86",
+       "statut": "a-venir"
+      },
+      {
+       "id": "volume-boite",
+       "titre": "Volume d'une boite",
+       "bloc": "2.3",
+       "pages": "86",
+       "statut": "a-venir"
+      },
+      {
+       "id": "fractions-plus-grandes-1",
+       "titre": "Les fractions plus grandes que 1",
+       "bloc": "2.4",
+       "pages": "87",
+       "statut": "a-venir"
+      },
+      {
+       "id": "pourcentages",
+       "titre": "Les pourcentages : 10, 20, 25, 50 %",
+       "bloc": "2.4",
+       "pages": "87",
+       "statut": "a-venir"
+      },
+      {
+       "id": "fraction-decimal-pourcentage",
+       "titre": "Fraction, décimal, pourcentage",
+       "bloc": "2.4",
+       "pages": "87",
+       "statut": "a-venir"
+      },
+      {
+       "id": "echelles-cartes",
+       "titre": "Les échelles (1/100, 1/50, 1/20) et les cartes",
+       "bloc": "2.5",
+       "pages": "87",
+       "statut": "a-venir"
+      },
+      {
+       "id": "proportionnalite",
+       "titre": "Proportionnalité : distance et durée",
+       "bloc": "2.2-2.5",
+       "pages": "85-87",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "geometrie",
+     "nom": "Géométrie",
+     "notions": [
+      {
+       "id": "plans-itineraires",
+       "titre": "Plans et itinéraires",
+       "bloc": "1.1",
+       "pages": "78-79",
+       "statut": "a-venir"
+      },
+      {
+       "id": "quadrilateres-trapeze",
+       "titre": "Les quadrilatères, dont le trapèze",
+       "bloc": "1.2",
+       "pages": "79",
+       "statut": "a-venir"
+      },
+      {
+       "id": "triangles-selon-angles-cotes",
+       "titre": "Les triangles selon leurs angles et leurs côtés",
+       "bloc": "1.2",
+       "pages": "79",
+       "statut": "a-venir"
+      },
+      {
+       "id": "cercle",
+       "titre": "Le cercle : centre, rayon, diamètre ; tracer au compas",
+       "bloc": "1.2",
+       "pages": "79-80",
+       "statut": "a-venir"
+      },
+      {
+       "id": "notations",
+       "titre": "Notations : A, a, [AB], //, ⊥",
+       "bloc": "1.2",
+       "pages": "80",
+       "statut": "a-venir"
+      },
+      {
+       "id": "prismes-pyramides-developpements",
+       "titre": "Prismes, pyramides et développements ; assemblages de 3 cubes",
+       "bloc": "1.2",
+       "pages": "79-80",
+       "statut": "a-venir"
+      },
+      {
+       "id": "reconnaitre-mouvement",
+       "titre": "Reconnaitre un mouvement ; agrandir × 2, réduire de moitié",
+       "bloc": "1.3",
+       "pages": "81",
+       "statut": "a-venir"
+      },
+      {
+       "id": "frises-pavages-rosaces",
+       "titre": "Frises, pavages, rosaces",
+       "bloc": "1.3",
+       "pages": "81",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "donnees",
+     "nom": "Données et logique",
+     "notions": [
+      {
+       "id": "trois-ensembles-croisent",
+       "titre": "Trois ensembles qui se croisent ; diagrammes",
+       "bloc": "4.1",
+       "pages": "91-92",
+       "statut": "a-venir"
+      },
+      {
+       "id": "enigmes-logiques",
+       "titre": "Énigmes logiques (25 cases)",
+       "bloc": "4.1",
+       "pages": "92",
+       "statut": "a-venir"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "nom": "6e primaire",
+   "domaines": [
+    {
+     "id": "nombres",
+     "nom": "Nombres et calculs",
+     "notions": [
+      {
+       "id": "grands-nombres-milliards",
+       "titre": "Les grands nombres jusqu'aux milliards ; le rôle du zéro",
+       "bloc": "3.1",
+       "pages": "103",
+       "statut": "a-venir"
+      },
+      {
+       "id": "encadrer-centieme-millieme",
+       "titre": "Encadrer au centième et au millième ; la droite graduée",
+       "bloc": "3.1",
+       "pages": "103-104",
+       "statut": "a-venir"
+      },
+      {
+       "id": "multiples-diviseurs-regularites-tables",
+       "titre": "Multiples, diviseurs et régularités des tables jusqu'à 100",
+       "bloc": "3.1",
+       "pages": "104",
+       "statut": "a-venir"
+      },
+      {
+       "id": "calcul-mental",
+       "titre": "Calcul mental : × 0,1, × 0,5, × 0,25, × 250 ; : 0,1, : 0,5, : 0,25",
+       "bloc": "3.2",
+       "pages": "104-105",
+       "statut": "a-venir"
+      },
+      {
+       "id": "egalites-fausses-egalites",
+       "titre": "Égalités et fausses égalités",
+       "bloc": "3.2",
+       "pages": "104",
+       "statut": "a-venir"
+      },
+      {
+       "id": "additions-soustractions-millieme",
+       "titre": "Additions et soustractions jusqu'au millième",
+       "bloc": "3.2",
+       "pages": "105",
+       "statut": "a-venir"
+      },
+      {
+       "id": "multiplier-decimaux",
+       "titre": "Multiplier des décimaux",
+       "bloc": "3.2",
+       "pages": "105",
+       "statut": "a-venir"
+      },
+      {
+       "id": "diviser",
+       "titre": "Diviser (diviseur jusqu'à 20, quotient au dixième)",
+       "bloc": "3.2",
+       "pages": "105",
+       "statut": "a-venir"
+      },
+      {
+       "id": "estimer-calculatrice",
+       "titre": "Estimer et utiliser la calculatrice",
+       "bloc": "3.2",
+       "pages": "105-106",
+       "statut": "a-venir"
+      },
+      {
+       "id": "problemes-plusieurs-etapes",
+       "titre": "Problèmes en plusieurs étapes (3 calculs au plus)",
+       "bloc": "3.2",
+       "pages": "106",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "mesures",
+     "nom": "Grandeurs et mesures",
+     "notions": [
+      {
+       "id": "are-hectare-centiare",
+       "titre": "Are, hectare, centiare",
+       "bloc": "2.2",
+       "pages": "97-98",
+       "statut": "a-venir"
+      },
+      {
+       "id": "volumes",
+       "titre": "Les volumes : m³, dm³, cm³, mm³",
+       "bloc": "2.2",
+       "pages": "97-98",
+       "statut": "a-venir"
+      },
+      {
+       "id": "toutes-conversions",
+       "titre": "Toutes les conversions (synthèse)",
+       "bloc": "2.2",
+       "pages": "98",
+       "statut": "a-venir"
+      },
+      {
+       "id": "durees-plus-heure",
+       "titre": "Durées de plus d'une heure ; l'horaire d'une journée",
+       "bloc": "2.2",
+       "pages": "98-99",
+       "statut": "a-venir"
+      },
+      {
+       "id": "aire-triangle",
+       "titre": "L'aire du triangle",
+       "bloc": "2.3",
+       "pages": "99",
+       "statut": "a-venir"
+      },
+      {
+       "id": "aire-losange-trapeze",
+       "titre": "L'aire du losange et du trapèze",
+       "bloc": "2.3",
+       "pages": "99",
+       "statut": "a-venir"
+      },
+      {
+       "id": "volume-cube-pave",
+       "titre": "Le volume du cube et du pavé",
+       "bloc": "2.3",
+       "pages": "99-100",
+       "statut": "a-venir"
+      },
+      {
+       "id": "meme-perimetre-aires-differentes",
+       "titre": "Même périmètre, aires différentes",
+       "bloc": "2.3",
+       "pages": "100",
+       "statut": "a-venir"
+      },
+      {
+       "id": "calculer-pourcentage",
+       "titre": "Calculer un pourcentage",
+       "bloc": "2.4",
+       "pages": "100-101",
+       "statut": "a-venir"
+      },
+      {
+       "id": "fractions-equivalentes",
+       "titre": "Fractions équivalentes ; comparer des fractions",
+       "bloc": "2.4",
+       "pages": "101",
+       "statut": "a-venir"
+      },
+      {
+       "id": "calculer-fractions",
+       "titre": "Calculer avec les fractions",
+       "bloc": "2.4",
+       "pages": "100-101",
+       "statut": "a-venir"
+      },
+      {
+       "id": "echelles-distances-carte",
+       "titre": "Échelles (jusqu'à 1/250 000) et distances sur une carte",
+       "bloc": "2.5",
+       "pages": "102",
+       "statut": "a-venir"
+      },
+      {
+       "id": "proportionnalite",
+       "titre": "Proportionnalité : tableaux et graphes (synthèse)",
+       "bloc": "2.5",
+       "pages": "102",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "geometrie",
+     "nom": "Géométrie",
+     "notions": [
+      {
+       "id": "quadrillage-code-itineraires",
+       "titre": "Quadrillage codé et itinéraires",
+       "bloc": "1.1",
+       "pages": "93-94",
+       "statut": "a-venir"
+      },
+      {
+       "id": "polygones-reguliers",
+       "titre": "Les polygones réguliers (jusqu'au décagone)",
+       "bloc": "1.2",
+       "pages": "94-95",
+       "statut": "a-venir"
+      },
+      {
+       "id": "solides-prisme",
+       "titre": "Les solides, dont le prisme (synthèse)",
+       "bloc": "1.2",
+       "pages": "94-95",
+       "statut": "a-venir"
+      },
+      {
+       "id": "tracer-latte-equerre-compas",
+       "titre": "Tracer à la latte, à l'équerre et au compas",
+       "bloc": "1.2",
+       "pages": "95-96",
+       "statut": "a-venir"
+      },
+      {
+       "id": "developpement-cube",
+       "titre": "Développement du cube ; assemblages de 5 cubes",
+       "bloc": "1.2",
+       "pages": "96",
+       "statut": "a-venir"
+      },
+      {
+       "id": "glisser-retourner-pivoter",
+       "titre": "Glisser, retourner, pivoter ; agrandir et réduire",
+       "bloc": "1.3",
+       "pages": "96-97",
+       "statut": "a-venir"
+      },
+      {
+       "id": "frises-pavages-rosaces",
+       "titre": "Frises, pavages, rosaces",
+       "bloc": "1.3",
+       "pages": "97",
+       "statut": "a-venir"
+      }
+     ]
+    },
+    {
+     "id": "donnees",
+     "nom": "Données et logique",
+     "notions": [
+      {
+       "id": "arbres-plusieurs-branches",
+       "titre": "Arbres à plusieurs branches ; ensembles",
+       "bloc": "4.1",
+       "pages": "107",
+       "statut": "a-venir"
+      },
+      {
+       "id": "diagrammes-bandes-batonnets-circulaires",
+       "titre": "Diagrammes à bandes, en bâtonnets, circulaires",
+       "bloc": "4.1",
+       "pages": "107",
+       "statut": "a-venir"
+      },
+      {
+       "id": "enigmes-logiques",
+       "titre": "Énigmes logiques (25 cases)",
+       "bloc": "4.1",
+       "pages": "107",
+       "statut": "a-venir"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

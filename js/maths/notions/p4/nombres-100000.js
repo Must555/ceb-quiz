@@ -1,0 +1,74 @@
+// P4 · Nombres et calculs · « Les nombres jusqu'à 100 000 » (référentiel FWB, 4e primaire, bloc 3.1, p. 73-74).
+// Exercices générés : 3 niveaux, 10 questions par série, jamais deux fois le même nombre dans une série.
+import { enLettres, espacer, chiffre, RANGS, SIGLES } from '../../lettres.js';
+
+export const NIVEAUX = [
+  { nom: 'Découverte', detail: 'Nombres jusqu\'à 9 999', emoji: '1f331' },
+  { nom: 'Entrainement', detail: 'Nombres jusqu\'à 99 999', emoji: '1f680' },
+  { nom: 'Défi', detail: 'Avec des zéros et des pièges', emoji: '1f3c6' },
+];
+
+const entre = (rnd, a, b) => a + Math.floor(rnd() * (b - a + 1));
+const melanger = (t, rnd) => { for (let i = t.length - 1; i > 0; i--) { const k = Math.floor(rnd() * (i + 1)); [t[i], t[k]] = [t[k], t[i]]; } return t; };
+
+export function tirerNombre(niveau, rnd = Math.random) {
+  if (niveau === 0) return entre(rnd, 1000, 9999);
+  if (niveau === 1) return entre(rnd, 10000, 99999);
+  // Défi : 5 chiffres dont au moins un zéro après le premier chiffre.
+  const c = [entre(rnd, 1, 9), entre(rnd, 0, 9), entre(rnd, 0, 9), entre(rnd, 0, 9), entre(rnd, 0, 9)];
+  c[entre(rnd, 1, 4)] = 0;
+  if (rnd() < 0.5) c[entre(rnd, 1, 4)] = 0;
+  return Number(c.join(''));
+}
+
+// Trois nombres faux mais vraisemblables : zéros oubliés, zéro déplacé ou en trop (pièges), puis voisins.
+export function troisAutres(n, pieges, rnd = Math.random) {
+  const s = String(n);
+  const piegesZero = pieges ? melanger([Number(s.replace(/0/g, '')), Number(s.replace(/0/, '')), Number(s.slice(0, -1)),
+    Number(s.slice(0, 2) + '0' + s.slice(2, 4)), Number(s[0] + s.slice(2) + '0')], rnd) : [];
+  const voisins = melanger([1, 10, 100, 1000, 10000].flatMap((p) => [n + p, n - p]), rnd);
+  const autres = [];
+  for (const x of [...piegesZero.slice(0, 2), ...voisins, ...piegesZero.slice(2)]) {
+    if (Number.isInteger(x) && x > 0 && x <= 100000 && x !== n && !autres.includes(x)) autres.push(x);
+    if (autres.length === 3) break;
+  }
+  return autres;
+}
+
+const grand = (t) => `<span class="grand">${t}</span>`;
+
+export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
+  let n;
+  do { n = tirerNombre(niveau, rnd); } while (deja.has(n));
+  deja.add(n);
+  const types = [['chiffres', 'rang'], ['chiffres', 'rang', 'lettres'], ['chiffres', 'zeros', 'lettres']][niveau];
+  const type = types[entre(rnd, 0, types.length - 1)];
+  if (type === 'chiffres') return { type, n, enonce: `Écris ce nombre en chiffres :${grand(enLettres(n))}`, saisie: true, bonne: espacer(n) };
+  if (type === 'rang') {
+    const r = entre(rnd, 0, String(n).length - 1);
+    return { type, n, r, enonce: `Dans ${grand(espacer(n))}quel est le chiffre des <b>${RANGS[r]}</b> ?`, saisie: true, bonne: String(chiffre(n, r)) };
+  }
+  if (type === 'lettres') {
+    const choix = melanger([n, ...troisAutres(n, niveau === 2, rnd)], rnd);
+    return { type, n, enonce: `Comment lit-on ${grand(espacer(n))}`, choix: choix.map(enLettres), bonne: enLettres(n) };
+  }
+  const choix = melanger([n, ...troisAutres(n, true, rnd)], rnd);
+  return { type, n, enonce: `Quel nombre s'écrit en lettres :${grand(enLettres(n))}`, choix: choix.map((x) => espacer(x)), bonne: espacer(n) };
+}
+
+// Réponse tapée : on accepte « 45302 », « 45 302 », « 45.302 ».
+const net = (x) => String(x).replace(/[\s  .]/g, '');
+export const estJuste = (q, reponse) => (q.choix ? reponse === q.bonne : net(reponse) === net(q.bonne));
+
+function tableauMini(n) {
+  const rs = [5, 4, 3, 2, 1, 0].filter((r) => r < String(n).length);
+  return `<span class="mini" style="grid-template-columns:repeat(${rs.length},auto)">${rs.map((r) => `<span class="t">${SIGLES[r]}</span>`).join('')}${rs.map((r) => `<span>${chiffre(n, r)}</span>`).join('')}</span>`;
+}
+
+export function explication(q) {
+  if (q.type === 'rang') return `<p>Place le nombre dans le tableau, rang par rang, en partant de la droite :</p>${tableauMini(q.n)}<p>Le chiffre des ${RANGS[q.r]} est <b>${chiffre(q.n, q.r)}</b>.</p>`;
+  const m = Math.floor(q.n / 1000), s = q.n % 1000;
+  return `<p>Avant « mille » : <b>${m}</b> (classe des mille). Après « mille » : <b>${String(s).padStart(3, '0')}</b> (classe des unités simples, toujours 3 chiffres).</p>${tableauMini(q.n)}<p><b>${espacer(q.n)}</b> se lit « ${enLettres(q.n)} ».</p>`;
+}
+
+export const bravo = (q) => (q.type === 'rang' ? '' : `${espacer(q.n)} = ${enLettres(q.n)}.`);

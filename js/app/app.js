@@ -10,6 +10,8 @@ import { ADRESSE_SIGNALEMENT, messageSignalement, lienMailto } from './signaler.
 import { nouvelleGraine, decoderDefi, lienDefi, optionsDefi, comparer, empreinteDonnees, NB_QUESTIONS_DEFI } from './defi-amis.js';
 import { AVATARS, avatarDe, emojiAvatar, imgAvatar } from './avatars.js';
 import { ic } from './icones.js';
+import { qrSvg, capacite } from './qr.js';
+import { resumeMaths } from '../maths/progression.js';
 import { observer as illustrerEmojis } from './illustrer.js';
 import { CEB, LIMITES, hashPin, pinValide, verifierPin, etatTemps, bilanSemaine, indicateurCEB, planRevision, joursEntre, jourCourt, dateLongue } from './parents.js';
 
@@ -85,7 +87,17 @@ async function demarrer() {
   joueur = store.joueurActif();
   // Documents du portfolio : un toucher les ouvre en grand (zoom).
   document.addEventListener('click', (e) => { const img = e.target.closest?.('.doc img'); if (img) ouvrirZoom(img.src, img.alt); });
-  joueur ? afficherAccueil() : afficherConnexion();
+  // QR code de sauvegarde scanné : #import=… (après le #, rien n'est envoyé au serveur).
+  let recu = null;
+  if (location.hash.startsWith('#import=')) {
+    const codeImport = decodeURIComponent(location.hash.slice('#import='.length));
+    history.replaceState(null, '', location.pathname + location.search);
+    try { recu = await store.lireCode(codeImport); if (!recu?.id || !recu.pseudo) recu = null; } catch { recu = null; }
+    if (!recu) setTimeout(() => toast('Ce QR code ne fonctionne pas : refais-le sur l\'autre appareil.'), 400);
+  }
+  if (recu) afficherImport(recu);
+  else if (joueur) afficherAccueil();
+  else afficherConnexion();
   installerHorsLigne();
 }
 
@@ -165,6 +177,21 @@ const ava = (j, taille = 44) => `<span class="pastille-ava${avatarDe(j.avatar).i
 const boutonAvatar = (a, sel) => `<button data-a="${a.id}" class="${sel ? 'sel' : ''}" aria-label="${a.nom}" title="${a.nom}" aria-pressed="${sel}">${imgAvatar(a.id)}</button>`;
 const nomDomaine = (id) => donnees.catalogue.matieres.flatMap((m) => m.domaines).find((d) => d.id === id)?.nom ?? id;
 
+// Import d'un joueur depuis un QR code : on demande confirmation avant de l'installer.
+function afficherImport(recu) {
+  const el = $('#ecran-connexion');
+  const existe = store.listeJoueurs().some((j) => j.id === recu.id);
+  el.innerHTML = `<div class="connexion"><div class="connexion-boite"><section class="carte">
+    <h1 style="margin-bottom:12px">Importer une progression</h1>
+    <div class="apercu-joueur">${ava(recu, 56)}<div><b style="font-family:var(--titre);font-size:20px">${esc(recu.pseudo)}</b><div class="mute">Niveau ${niveau(recu.xp ?? 0).n} · ${recu.xp ?? 0} XP</div></div></div>
+    <p class="mute">${existe ? 'Ce joueur existe déjà sur cet appareil : sa progression sera remplacée par celle du QR code.' : 'Ce joueur sera ajouté sur cet appareil.'}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-cta" id="imp-oui">Oui, importer</button><button class="btn" id="imp-non">Non, annuler</button></div>
+  </section></div></div>`;
+  montrer('ecran-connexion');
+  $('#imp-oui', el).onclick = () => { joueur = store.installerJoueur(recu); appliquerTheme(joueur.theme); toast(`Content de te revoir, ${joueur.pseudo} !`); afficherAccueil(); };
+  $('#imp-non', el).onclick = () => { joueur = store.joueurActif(); joueur ? afficherAccueil() : afficherConnexion(); };
+}
+
 // ============================================================ Connexion
 function afficherConnexion(forcerCreation = false) {
   const joueurs = store.listeJoueurs();
@@ -214,8 +241,8 @@ function afficherConnexion(forcerCreation = false) {
     $$('.joueur-ligne', el).forEach((b) => b.onclick = () => { joueur = store.choisirJoueur(b.dataset.id); appliquerTheme(joueur.theme); afficherAccueil(); });
     $('#nouveau-joueur', el).onclick = () => afficherConnexion(true);
     $('#aller-parents', el).onclick = () => afficherParents(() => afficherConnexion());
-    $('#importer', el).onclick = () => {
-      try { joueur = store.importerJoueur($('#code-import', el).value); appliquerTheme(joueur.theme); toast(`Content de te revoir, ${joueur.pseudo} !`); afficherAccueil(); }
+    $('#importer', el).onclick = async () => {
+      try { joueur = store.installerJoueur(await store.lireCode($('#code-import', el).value)); appliquerTheme(joueur.theme); toast(`Content de te revoir, ${joueur.pseudo} !`); afficherAccueil(); }
       catch { $('#err-import', el).textContent = 'Ce code ne fonctionne pas. Vérifie qu\'il est complet.'; }
     };
     return;
@@ -1462,8 +1489,9 @@ function afficherReglages() {
     </section>
     <section class="carte">
       <p class="etape-titre">🔑 Code de sauvegarde</p>
-      <p class="mute" style="margin:0 0 10px;font-size:14px">Ta progression est gardée sur cet appareil. Pour la retrouver ailleurs, copie ce code et colle-le sur l'autre appareil (« J'ai un code de sauvegarde »).</p>
-      <button class="btn" id="copier">📋 Copier mon code</button>
+      <p class="mute" style="margin:0 0 10px;font-size:14px">Ta progression est gardée sur cet appareil. Pour la retrouver ailleurs, copie ce code et colle-le sur l'autre appareil (« J'ai un code de sauvegarde »), ou scanne le QR code avec l'autre appareil.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="copier">📋 Copier mon code</button>${store.compactDisponible() ? '<button class="btn" id="montrer-qr">📱 Afficher le QR code</button>' : ''}</div>
+      <div id="qr-zone"></div>
     </section>
     <section class="carte">
       <p class="etape-titre">👪 Pour les parents</p>
@@ -1508,6 +1536,18 @@ function afficherReglages() {
     try { await navigator.clipboard.writeText(code); toast('Code copié ! 📋'); }
     catch { $('#copier', el).insertAdjacentHTML('afterend', `<textarea readonly style="margin-top:10px">${esc(code)}</textarea>`); }
   };
+  $('#montrer-qr', el)?.addEventListener('click', async () => {
+    const zone = $('#qr-zone', el);
+    try {
+      const lien = `${location.origin}${location.pathname}#import=${await store.exporterCompact(store.joueurActif() ?? joueur)}`;
+      if (new TextEncoder().encode(lien).length > capacite(40, 'L')) {
+        zone.innerHTML = '<p class="mute" style="margin:10px 0 0">Ta progression est trop grande pour un QR code : utilise « Copier mon code ».</p>';
+        return;
+      }
+      zone.innerHTML = `<div class="qr-boite">${qrSvg(lien, { niveau: 'L', titre: 'QR code de sauvegarde' })}</div>
+        <p class="mute" style="margin:0;font-size:14px">Sur l'autre appareil, ouvre l'appareil photo et vise ce code : le lien ouvre Mission CEB et propose d'importer ta progression. Ce code contient ta progression : ne le partage pas.</p>`;
+    } catch { zone.innerHTML = '<p class="mute" style="margin:10px 0 0">Le QR code n\'a pas pu être créé : utilise « Copier mon code ».</p>'; }
+  });
   let confirme = false;
   $('#supprimer', el).onclick = () => {
     if (!confirme) { confirme = true; $('#confirm-suppr', el).textContent = 'Toute ta progression sera effacée. Clique encore une fois pour confirmer.'; return; }
@@ -1584,6 +1624,7 @@ function afficherParents(retour) {
       afficherParents(retour);
     });
     $('#p-plan-tout', el)?.addEventListener('click', (e) => { $('#p-plan-suite', el).hidden = false; e.target.remove(); });
+    blocMaths(enfant, $('#p-maths', el));
   }
 }
 
@@ -1688,6 +1729,8 @@ function blocsEnfant(j, reglages) {
       : '<p>Le CEB est commencé ou passé : plus de plan à proposer.</p>'}
   </section>
 
+  <section class="carte" id="p-maths" hidden></section>
+
   <section class="carte no-print">
     <h2>⏳ Temps d'écran</h2>
     <p>Aujourd'hui : <b>${temps.minutes} min</b> de jeu${temps.limite != null ? ` sur ${temps.limite} min autorisées` : ''}.</p>
@@ -1696,6 +1739,23 @@ function blocsEnfant(j, reglages) {
     <p class="mute">Quand la limite est atteinte, la partie en cours se termine normalement, puis le jeu propose une pause jusqu'au lendemain. Les examens papier restent possibles.</p>
     ${limite != null ? `<div class="p-bonus"><span>Aujourd'hui seulement :</span><button class="btn petit" data-bonus="15">+15 min</button><button class="btn petit" data-bonus="30">+30 min</button><button class="btn petit" data-bonus="illimite">Sans limite</button></div>` : ''}
   </section>`;
+}
+
+// Mission Maths (/maths/) : étoiles par année, affichées seulement si l'enfant a commencé.
+async function blocMaths(j, zone) {
+  if (!zone || !j.maths) return;
+  try {
+    const plan = await (await fetch('data/maths/plan.json')).json();
+    const r = resumeMaths(j, plan);
+    if (!r.actif) return;
+    zone.innerHTML = `<h2>🧮 Mission Maths</h2>
+      <p>Cette semaine : <b>${r.semaine.questions}</b> question${r.semaine.questions > 1 ? 's' : ''} de maths${r.semaine.questions ? `, <b>${Math.round((r.semaine.bonnes / r.semaine.questions) * 100)} %</b> de bonnes réponses` : ''}.</p>
+      <table class="p-table"><thead><tr><th>Année</th><th>Notions prêtes</th><th>Étoiles</th></tr></thead><tbody>
+      ${r.annees.filter((a) => a.pretes).map((a) => `<tr><td>${esc(a.nom)}</td><td>${a.commencees} commencée${a.commencees > 1 ? 's' : ''} sur ${a.pretes}</td><td>${a.etoiles} / ${a.max} ⭐</td></tr>`).join('')}</tbody></table>
+      ${r.recentes.length ? `<p class="mute">Dernières notions travaillées : ${r.recentes.map((n) => `${esc(n.titre)} (${esc(n.annee)}, ${n.etoiles}/3 ⭐)`).join(' · ')}.</p>` : ''}
+      <p class="no-print"><a class="btn" href="maths/">Ouvrir Mission Maths</a></p>`;
+    zone.hidden = false;
+  } catch { /* hors ligne : on n'affiche rien */ }
 }
 
 function blocComprendre() {

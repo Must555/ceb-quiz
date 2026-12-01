@@ -8,6 +8,11 @@ const MAX_HISTORIQUE = 4000; // ids de questions déjà vues (préférence anti-
 
 let memoire = null; // copie en mémoire, source de vérité pendant la visite
 
+// Plusieurs onglets (application + pages Mission Maths) : quand un autre onglet enregistre,
+// on relit le stockage à la prochaine lecture au lieu d'écraser ses changements.
+if (typeof addEventListener === 'function') addEventListener('storage', (e) => { if (e.key === CLE || e.key === null) memoire = null; });
+export function recharger() { memoire = null; }
+
 function lire() {
   if (memoire) return memoire;
   try { memoire = JSON.parse(localStorage.getItem(CLE)) || null; } catch { memoire = null; }
@@ -111,14 +116,53 @@ export function exporterJoueur(j) {
   return btoa(unescape(encodeURIComponent(brut)));
 }
 
-export function importerJoueur(code) {
-  const j = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-  if (!j || !j.id || !j.pseudo) throw new Error('Code invalide');
+// Installe un joueur reçu (code copié ou QR code). Si ce joueur existe déjà sur l'appareil et que le code
+// ne contient pas l'historique des questions vues (code compact), on garde celui de l'appareil.
+export function installerJoueur(j) {
+  if (!j || typeof j !== 'object' || !j.id || !j.pseudo) throw new Error('Code invalide');
   const s = lire();
-  s.joueurs[j.id] = { ...nouveauJoueur(j.pseudo, j.avatar, j.couleur), ...j };
+  const local = s.joueurs[j.id];
+  s.joueurs[j.id] = { ...nouveauJoueur(j.pseudo, j.avatar, j.couleur), ...j, historique: j.historique?.length ? j.historique : local?.historique ?? [] };
   s.actif = j.id;
   ecrire();
   return s.joueurs[j.id];
+}
+
+export function importerJoueur(code) {
+  return installerJoueur(JSON.parse(decodeURIComponent(escape(atob(code.trim())))));
+}
+
+// ---- Code compact (QR code) : profil allégé, compressé (deflate), en base64 « URL ».
+// Allégé : sans l'historique des questions vues, 5 dernières sessions, 21 derniers jours (assez pour le bilan parents).
+const PREFIXE_COMPACT = 'z1.';
+const derniers = (o, n) => Object.fromEntries(Object.entries(o ?? {}).sort(([a], [b]) => a.localeCompare(b)).slice(-n));
+export function profilAllege(j) {
+  const a = { ...j, historique: [], sessions: (j.sessions ?? []).slice(-5), jours: derniers(j.jours, 21) };
+  if (j.maths) a.maths = { ...j.maths, jours: derniers(j.maths.jours, 21) };
+  return a;
+}
+async function transformer(octets, Flux) {
+  const flux = new Blob([octets]).stream().pipeThrough(new Flux('deflate-raw'));
+  return new Uint8Array(await new Response(flux).arrayBuffer());
+}
+function versB64url(octets) {
+  let bin = '';
+  for (let i = 0; i < octets.length; i += 0x8000) bin += String.fromCharCode(...octets.subarray(i, i + 0x8000));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function depuisB64url(t) {
+  const bin = atob(t.replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+export const compactDisponible = () => typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
+export async function exporterCompact(j) {
+  return PREFIXE_COMPACT + versB64url(await transformer(new TextEncoder().encode(JSON.stringify(profilAllege(j))), CompressionStream));
+}
+// Lit un code (compact « z1.… » ou ancien code complet) sans rien installer.
+export async function lireCode(code) {
+  const c = String(code ?? '').trim();
+  if (c.startsWith(PREFIXE_COMPACT)) return JSON.parse(new TextDecoder().decode(await transformer(depuisB64url(c.slice(PREFIXE_COMPACT.length)), DecompressionStream)));
+  return JSON.parse(decodeURIComponent(escape(atob(c))));
 }
 
 // Réglages de l'espace parents (communs à l'appareil) : PIN haché, limites de temps, bonus du jour.

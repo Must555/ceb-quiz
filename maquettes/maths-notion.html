@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maquette – Mission Maths – Les nombres jusqu'à 100 000 (4e primaire)</title>
+<link rel="icon" href="../assets/icones/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="stylesheet" href="../css/polices.css">
+<link rel="stylesheet" href="../css/fiches.css">
+<style>
+/* Maquette Mission Maths : compléments à fiches.css (même identité que les fiches). */
+.marque small { display:block; font:700 12px/1 'Atkinson Hyperlegible','Atkinson secours',sans-serif; color:#cfdcff; margin-top:3px; letter-spacing:.02em; }
+.annees-menu a.actif { background:rgba(255,255,255,.18); }
+.notion { max-width:820px; }
+.notion-tete { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; }
+.etape { font-size:14px; font-weight:700; color:var(--mute); margin:0; }
+.etoiles { display:flex; gap:4px; align-items:center; font-size:14px; color:var(--mute); font-weight:700; }
+.etoiles img { width:26px; height:26px; filter:grayscale(1) opacity(.35); }
+.etoiles img.ok { filter:none; }
+.objectifs { list-style:none; padding:0; margin:4px 0 0; display:grid; gap:6px; }
+.objectifs li { display:flex; gap:10px; align-items:flex-start; }
+.objectifs li::before { content:''; flex:none; width:22px; height:22px; margin-top:3px; border-radius:50%; background:var(--soleil); box-shadow:inset 0 0 0 6px color-mix(in srgb, var(--soleil) 55%, #fff); }
+.bloc { background:var(--panel); border:1px solid var(--ligne); border-radius:22px; padding:20px 24px; margin:0 0 18px; max-width:820px; }
+.bloc > h2 { display:flex; align-items:center; gap:10px; margin:0 0 10px; font-size:24px; }
+.bloc > h2 .num { display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--bleu); color:#fff; font-size:18px; flex:none; }
+.bloc > p { margin:0 0 12px; }
+
+/* Je découvre : tableau de numération à manipuler */
+.manip { border:2px dashed var(--ligne); border-radius:18px; padding:14px; background:var(--panel2); }
+.classes { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.classe { border-radius:14px; overflow:hidden; border:2px solid var(--c); background:var(--panel); }
+.classe.mille { --c:#2f6fe0; } .classe.simples { --c:#e0a40f; }
+.classe > b { display:block; text-align:center; background:var(--c); color:#fff; font:800 15px/1.2 var(--titre); padding:6px 4px; }
+.classe.simples > b { color:#1d1a0b; }
+.rangs { display:grid; grid-template-columns:repeat(3, 1fr); }
+.rang { display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 2px 10px; border-left:1px solid var(--ligne); }
+.rang:first-child { border-left:0; }
+.rang abbr { text-decoration:none; font-weight:700; font-size:14px; color:var(--mute); }
+.rang output { font:800 40px/1 var(--titre); min-width:1ch; text-align:center; }
+.rang button { width:40px; height:36px; border-radius:10px; border:0; background:var(--bleu); color:#fff; font:800 22px/1 var(--titre); cursor:pointer; }
+.rang button:hover { background:var(--bleu-v); }
+.rang button:focus-visible { outline:3px solid var(--soleil); outline-offset:2px; }
+.lecture { margin:14px 0 0; display:grid; gap:6px; text-align:center; }
+.lecture .chiffres { font:800 clamp(34px, 7vw, 46px)/1 var(--titre); letter-spacing:.02em; }
+.lecture .chiffres .cl-m { color:#2f6fe0; } .lecture .chiffres .cl-s { color:var(--soleil-f); }
+.lecture .lettres { font-size:19px; font-weight:700; overflow-wrap:anywhere; }
+.bulle { min-height:1.6em; margin:10px 0 0; text-align:center; font-weight:700; color:var(--bleu-v); }
+.actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px; }
+.btn-l { border:0; cursor:pointer; padding:10px 14px; border-radius:12px; font:800 16px/1.1 var(--titre); background:var(--panel); color:var(--txt); box-shadow:inset 0 0 0 2px var(--ligne); }
+.btn-l:hover { box-shadow:inset 0 0 0 2px var(--bleu-v); }
+.btn-p { border:0; cursor:pointer; padding:12px 18px; border-radius:14px; font:800 17px/1.1 var(--titre); background:var(--soleil); color:#1d1a0b; box-shadow:0 3px 0 var(--soleil-f); }
+
+/* Je retiens */
+.retiens { border:2px solid var(--bleu-v); border-radius:18px; padding:6px 18px 10px; background:color-mix(in srgb, var(--bleu-v) 7%, var(--panel)); }
+.retiens ul { padding-left:20px; margin:8px 0; } .retiens li { margin-bottom:6px; }
+.schema { width:100%; max-width:520px; display:block; margin:10px auto 4px; }
+
+/* Exemples et pièges */
+.pas { counter-reset:pas; list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+.pas > li { border:1px solid var(--ligne); border-radius:16px; padding:12px 16px; background:var(--panel2); }
+.pas > li > b { display:block; font:800 19px/1.2 var(--titre); margin-bottom:6px; }
+.pas ol { margin:0; padding-left:22px; } .pas ol li { margin-bottom:4px; }
+.res { display:inline-block; margin-top:6px; padding:3px 12px; border-radius:10px; background:var(--soleil); color:#1d1a0b; font-weight:800; }
+.pieges { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+.pieges li { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; border-left:4px solid #d9534f; background:color-mix(in srgb, #d9534f 7%, var(--panel)); border-radius:0 14px 14px 0; padding:10px 14px; }
+.pieges .pi { display:block; width:24px; height:24px; color:#d9534f; grid-row:span 2; margin-top:2px; }
+.pieges .non { color:#c0392b; font-weight:700; } .pieges .oui { color:#2e8b57; font-weight:700; }
+@media (prefers-color-scheme: dark) { .pieges .non { color:#ff9a8f; } .pieges .oui { color:#7fd6a3; } }
+
+/* Je m'entraine */
+.niveaux { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin:0 0 14px; }
+.niveau { text-align:left; cursor:pointer; border:2px solid var(--ligne); background:var(--panel); color:var(--txt); border-radius:16px; padding:12px; font:inherit; display:grid; gap:2px; }
+.niveau img { width:34px; height:34px; }
+.niveau b { font:800 19px/1.1 var(--titre); }
+.niveau small { color:var(--mute); font-size:14px; line-height:1.3; }
+.niveau[aria-pressed="true"] { border-color:var(--bleu-v); box-shadow:0 0 0 3px color-mix(in srgb, var(--bleu-v) 30%, transparent); }
+.niveau .et { width:22px; height:22px; filter:grayscale(1) opacity(.35); } .niveau .et.ok { filter:none; }
+.exo { border:2px solid var(--ligne); border-radius:18px; padding:16px; background:var(--panel2); }
+.exo-haut { display:flex; justify-content:space-between; gap:10px; font-size:15px; font-weight:700; color:var(--mute); }
+.barre { height:10px; border-radius:99px; background:var(--ligne); overflow:hidden; margin:8px 0 14px; }
+.barre i { display:block; height:100%; width:0; background:var(--soleil); transition:width .3s; }
+.enonce { font-size:20px; font-weight:700; margin:0 0 12px; }
+.enonce .grand { display:block; font:800 30px/1.2 var(--titre); color:var(--bleu-v); margin-top:6px; overflow-wrap:anywhere; }
+.saisie { display:flex; gap:8px; flex-wrap:wrap; }
+.saisie input { flex:1 1 160px; min-width:0; font:800 26px/1 var(--titre); padding:10px 14px; border-radius:12px; border:2px solid var(--ligne); background:var(--panel); color:var(--txt); }
+.saisie input:focus { outline:3px solid var(--soleil); border-color:var(--bleu-v); }
+.choix-q { display:grid; gap:8px; }
+.choix-q button { text-align:left; cursor:pointer; font:700 18px/1.3 'Atkinson Hyperlegible','Atkinson secours',sans-serif; padding:12px 14px; border-radius:12px; border:2px solid var(--ligne); background:var(--panel); color:var(--txt); overflow-wrap:anywhere; }
+.choix-q button:hover:not(:disabled) { border-color:var(--bleu-v); }
+.choix-q button.bon { border-color:#2e8b57; background:color-mix(in srgb, #2e8b57 14%, var(--panel)); }
+.choix-q button.faux { border-color:#d9534f; background:color-mix(in srgb, #d9534f 12%, var(--panel)); }
+.retour { margin-top:12px; border-radius:14px; padding:12px 14px; display:none; }
+.retour.vu { display:block; }
+.retour.bravo { background:color-mix(in srgb, #2e8b57 14%, var(--panel)); border:1px solid #2e8b57; }
+.retour.oups { background:color-mix(in srgb, #d9534f 10%, var(--panel)); border:1px solid #d9534f; }
+.retour p { margin:0 0 6px; }
+.retour .mini { display:inline-grid; grid-template-columns:repeat(6, auto); gap:2px; margin:6px 0; font-size:14px; text-align:center; }
+.retour .mini span { padding:2px 8px; border-radius:6px; background:var(--panel); border:1px solid var(--ligne); }
+.retour .mini span.t { font-weight:700; color:var(--mute); border:0; background:none; }
+.suite { margin-top:10px; }
+.bilan { text-align:center; } .bilan b { font:800 26px/1.2 var(--titre); display:block; margin-bottom:6px; }
+
+/* Fiche, parents, chemin */
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:820px; }
+.duo .bloc { margin:0; }
+.chemin { list-style:none; padding:0; margin:0; display:grid; gap:6px; counter-reset:c; }
+.chemin li { counter-increment:c; }
+.chemin a { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:12px; text-decoration:none; color:var(--txt); font-weight:700; font-size:16px; line-height:1.3; }
+.chemin a::before { content:counter(c); flex:none; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--panel2); border:2px solid var(--ligne); font-size:14px; }
+.chemin a[aria-current] { background:var(--panel2); } .chemin a[aria-current]::before { background:var(--soleil); border-color:var(--soleil-f); color:#1d1a0b; }
+.chemin a:hover { background:var(--panel2); }
+.precsuiv { display:flex; justify-content:space-between; gap:10px; max-width:820px; margin:0 0 18px; }
+.precsuiv a { font-weight:700; }
+.precsuiv .vide { visibility:hidden; }
+.maquette-note { max-width:820px; font-size:14px; color:var(--mute); border:1px dashed var(--ligne); border-radius:12px; padding:8px 12px; margin:0 0 14px; }
+
+@media (max-width:820px) { .duo { grid-template-columns:1fr; } }
+@media (max-width:560px) {
+  .bloc { padding:16px 14px; } .manip { padding:10px 8px; } .classes { gap:6px; }
+  .rang output { font-size:32px; } .rang button { width:34px; height:32px; font-size:20px; }
+  .rang abbr { font-size:13px; } .classe > b { font-size:13px; }
+  .niveaux { grid-template-columns:1fr; } .niveau { grid-template-columns:auto 1fr auto; align-items:center; gap:4px 10px; }
+  .niveau small { grid-column:2; } .niveau img { grid-row:span 2; } .niveau .ets { grid-row:span 2; grid-column:3; }
+  .bloc > h2 { font-size:21px; }
+}
+</style>
+</head>
+<body>
+<header class="haut"><div class="barre-haut"><a class="marque" href="#"><img src="../assets/icones/logo-96.webp" width="44" height="44" alt=""><span>Mission Maths<small>par Mission CEB</small></span></a>
+<nav class="menu annees-menu" aria-label="Années"><a href="#">P1</a><a href="#">P2</a><a href="#">P3</a><a href="#" class="actif" aria-current="page">P4</a><a href="#">P5</a><a href="#">P6</a></nav>
+<a class="btn-jouer" href="#">Mon profil</a></div></header>
+<main>
+<p class="maquette-note">Maquette (étape 2) : la page n'est pas en ligne. Les boutons de navigation ne mènent nulle part ; la manipulation et les exercices fonctionnent.</p>
+<nav class="fil" aria-label="Fil d'Ariane"><a href="#">Mission Maths</a> › <a href="#">4e primaire</a> › <a href="#">Nombres et calculs</a> › <span>Les nombres jusqu'à 100 000</span></nav>
+
+<article class="fiche notion">
+<div class="notion-tete"><p class="etape">4e primaire · Nombres et calculs · Notion 1 sur 8</p>
+<div class="etoiles" aria-label="Étoiles gagnées"><span id="nb-et">0 / 3</span><img class="et-h" src="../assets/emoji/2b50.webp" alt=""><img class="et-h" src="../assets/emoji/2b50.webp" alt=""><img class="et-h" src="../assets/emoji/2b50.webp" alt=""></div></div>
+<h1><img class="emo" src="../assets/emoji/1f522.webp" alt="" width="36" height="36"> Les nombres jusqu'à 100 000</h1>
+<p><b>Tu vas apprendre à :</b></p>
+<ul class="objectifs">
+<li>lire et écrire les nombres jusqu'à 100 000 ;</li>
+<li>repérer les classes et les rangs d'un nombre ;</li>
+<li>ne jamais oublier un zéro.</li>
+</ul>
+</article>
+
+<section class="bloc" aria-labelledby="t1">
+<h2 id="t1"><span class="num">1</span>Je découvre</h2>
+<p>Clique sur <b>+</b> et <b>−</b> pour construire un nombre. Que se passe-t-il quand un rang dépasse 9 ?</p>
+<div class="manip">
+<div class="classes">
+<div class="classe mille"><b>Classe des mille</b><div class="rangs">
+<div class="rang"><button type="button" data-r="5" data-d="1" aria-label="Ajouter une centaine de mille">+</button><abbr title="centaines de mille">CM</abbr><output id="r5">0</output><button type="button" data-r="5" data-d="-1" aria-label="Enlever une centaine de mille">−</button></div>
+<div class="rang"><button type="button" data-r="4" data-d="1" aria-label="Ajouter une dizaine de mille">+</button><abbr title="dizaines de mille">DM</abbr><output id="r4">0</output><button type="button" data-r="4" data-d="-1" aria-label="Enlever une dizaine de mille">−</button></div>
+<div class="rang"><button type="button" data-r="3" data-d="1" aria-label="Ajouter une unité de mille">+</button><abbr title="unités de mille">UM</abbr><output id="r3">0</output><button type="button" data-r="3" data-d="-1" aria-label="Enlever une unité de mille">−</button></div>
+</div></div>
+<div class="classe simples"><b>Classe des unités simples</b><div class="rangs">
+<div class="rang"><button type="button" data-r="2" data-d="1" aria-label="Ajouter une centaine">+</button><abbr title="centaines">C</abbr><output id="r2">0</output><button type="button" data-r="2" data-d="-1" aria-label="Enlever une centaine">−</button></div>
+<div class="rang"><button type="button" data-r="1" data-d="1" aria-label="Ajouter une dizaine">+</button><abbr title="dizaines">D</abbr><output id="r1">0</output><button type="button" data-r="1" data-d="-1" aria-label="Enlever une dizaine">−</button></div>
+<div class="rang"><button type="button" data-r="0" data-d="1" aria-label="Ajouter une unité">+</button><abbr title="unités">U</abbr><output id="r0">0</output><button type="button" data-r="0" data-d="-1" aria-label="Enlever une unité">−</button></div>
+</div></div>
+</div>
+<div class="lecture" aria-live="polite"><div class="chiffres" id="chiffres">0</div><div class="lettres" id="lettres">zéro</div></div>
+<p class="bulle" id="bulle"></p>
+<div class="actions"><button type="button" class="btn-l" id="hasard">🎲 Un nombre au hasard</button><button type="button" class="btn-l" id="zero">Remettre à zéro</button></div>
+</div>
+</section>
+
+<section class="bloc" aria-labelledby="t2">
+<h2 id="t2"><span class="num">2</span>Je retiens</h2>
+<div class="retiens">
+<svg class="schema" viewBox="0 0 520 112" role="img" aria-label="Le nombre 45 302 découpé en deux classes : 45 dans la classe des mille, 302 dans la classe des unités simples">
+<rect x="10" y="10" width="245" height="64" rx="12" fill="none" stroke="#2f6fe0" stroke-width="3"/>
+<rect x="265" y="10" width="245" height="64" rx="12" fill="none" stroke="#e0a40f" stroke-width="3"/>
+<g font-family="Baloo 2, sans-serif" font-weight="800" font-size="40" text-anchor="middle">
+<text x="132" y="57" fill="#2f6fe0">4</text><text x="172" y="57" fill="#2f6fe0">5</text>
+<text x="347" y="57" fill="#c98f00">3</text><text x="387" y="57" fill="#c98f00">0</text><text x="427" y="57" fill="#c98f00">2</text></g>
+<g font-family="Atkinson Hyperlegible, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">
+<text x="132" y="102">« quarante-cinq-mille »</text><text x="387" y="102">« trois-cent-deux »</text></g>
+</svg>
+<ul>
+<li>Un grand nombre se découpe en <b>classes de 3 chiffres</b>, en partant de la droite.</li>
+<li>La <b>classe des unités simples</b> : centaines (C), dizaines (D), unités (U). La <b>classe des mille</b> : centaines de mille (CM), dizaines de mille (DM), unités de mille (UM).</li>
+<li><b>Pour lire</b> : je lis la classe des mille, je dis « mille », puis je lis la classe des unités simples.</li>
+<li><b>Pour écrire</b> : je laisse un espace entre les classes. Un <b>0</b> garde la place d'un rang vide.</li>
+<li>10 unités font 1 dizaine, 10 dizaines font 1 centaine… et 10 dizaines de mille font <b>100 000</b> (cent-mille).</li>
+</ul>
+</div>
+</section>
+
+<section class="bloc" aria-labelledby="t3">
+<h2 id="t3"><span class="num">3</span>Exemples expliqués</h2>
+<ol class="pas">
+<li><b>Lire 70 405</b><ol><li>Classe des mille : 70 → « septante-mille ».</li><li>Classe des unités simples : 405 → « quatre-cent-cinq ».</li></ol><span class="res">septante-mille-quatre-cent-cinq</span></li>
+<li><b>Écrire « quatre-vingt-mille-six-cent-douze »</b><ol><li>Avant « mille » : quatre-vingt → 80 dans la classe des mille.</li><li>Après « mille » : six-cent-douze → 612.</li></ol><span class="res">80 612</span></li>
+<li><b>Écrire « douze-mille-neuf »</b><ol><li>Avant « mille » : douze → 12.</li><li>Après « mille » : neuf → la classe doit avoir 3 chiffres : 009.</li></ol><span class="res">12 009</span></li>
+</ol>
+</section>
+
+<section class="bloc" aria-labelledby="t4">
+<h2 id="t4"><span class="num">4</span>Attention aux pièges</h2>
+<ul class="pieges">
+<li><svg class="pi" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240.26,186.1,152.81,34.23h0a28.74,28.74,0,0,0-49.62,0L15.74,186.1a27.45,27.45,0,0,0,0,27.71A28.31,28.31,0,0,0,40.55,228h174.9a28.31,28.31,0,0,0,24.79-14.19A27.45,27.45,0,0,0,240.26,186.1Zm-20.8,15.7a4.46,4.46,0,0,1-4,2.2H40.55a4.46,4.46,0,0,1-4-2.2,3.56,3.56,0,0,1,0-3.73L124,46.2a4.77,4.77,0,0,1,8,0l87.44,151.87A3.56,3.56,0,0,1,219.46,201.8ZM116,136V104a12,12,0,0,1,24,0v32a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,176Z"/></svg><b>Oublier les zéros</b><span>« vingt-trois-mille-huit » : <span class="non">238</span> ou <span class="non">2 308</span> ✗ → <span class="oui">23 008</span> ✓. Après l'espace, il y a toujours 3 chiffres.</span></li>
+<li><svg class="pi" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240.26,186.1,152.81,34.23h0a28.74,28.74,0,0,0-49.62,0L15.74,186.1a27.45,27.45,0,0,0,0,27.71A28.31,28.31,0,0,0,40.55,228h174.9a28.31,28.31,0,0,0,24.79-14.19A27.45,27.45,0,0,0,240.26,186.1Zm-20.8,15.7a4.46,4.46,0,0,1-4,2.2H40.55a4.46,4.46,0,0,1-4-2.2,3.56,3.56,0,0,1,0-3.73L124,46.2a4.77,4.77,0,0,1,8,0l87.44,151.87A3.56,3.56,0,0,1,219.46,201.8ZM116,136V104a12,12,0,0,1,24,0v32a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,176Z"/></svg><b>Mal placer l'espace</b><span>On groupe par 3 <b>en partant de la droite</b> : <span class="non">453 02</span> ✗ → <span class="oui">45 302</span> ✓.</span></li>
+<li><svg class="pi" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240.26,186.1,152.81,34.23h0a28.74,28.74,0,0,0-49.62,0L15.74,186.1a27.45,27.45,0,0,0,0,27.71A28.31,28.31,0,0,0,40.55,228h174.9a28.31,28.31,0,0,0,24.79-14.19A27.45,27.45,0,0,0,240.26,186.1Zm-20.8,15.7a4.46,4.46,0,0,1-4,2.2H40.55a4.46,4.46,0,0,1-4-2.2,3.56,3.56,0,0,1,0-3.73L124,46.2a4.77,4.77,0,0,1,8,0l87.44,151.87A3.56,3.56,0,0,1,219.46,201.8ZM116,136V104a12,12,0,0,1,24,0v32a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,176Z"/></svg><b>Chiffre des… ou nombre de… ?</b><span>Dans 45 302, le <b>chiffre</b> des unités de mille est 5, mais le <b>nombre</b> de milliers est 45.</span></li>
+<li><svg class="pi" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240.26,186.1,152.81,34.23h0a28.74,28.74,0,0,0-49.62,0L15.74,186.1a27.45,27.45,0,0,0,0,27.71A28.31,28.31,0,0,0,40.55,228h174.9a28.31,28.31,0,0,0,24.79-14.19A27.45,27.45,0,0,0,240.26,186.1Zm-20.8,15.7a4.46,4.46,0,0,1-4,2.2H40.55a4.46,4.46,0,0,1-4-2.2,3.56,3.56,0,0,1,0-3.73L124,46.2a4.77,4.77,0,0,1,8,0l87.44,151.87A3.56,3.56,0,0,1,219.46,201.8ZM116,136V104a12,12,0,0,1,24,0v32a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,176Z"/></svg><b>« Mille » ne prend jamais de s</b><span><span class="non">deux-milles</span> ✗ → <span class="oui">deux-mille</span> ✓.</span></li>
+</ul>
+</section>
+
+<section class="bloc" aria-labelledby="t5" id="entrainement">
+<h2 id="t5"><span class="num">5</span>Je m'entraine</h2>
+<p>Choisis ton niveau : 10 questions, une étoile si tu en réussis au moins 8. Les questions changent à chaque fois.</p>
+<div class="niveaux" role="group" aria-label="Niveau">
+<button type="button" class="niveau" data-n="0" aria-pressed="true"><img src="../assets/emoji/1f331.webp" alt=""><b>Découverte</b><small>Nombres jusqu'à 9 999</small><span class="ets"><img class="et" src="../assets/emoji/2b50.webp" alt=""></span></button>
+<button type="button" class="niveau" data-n="1" aria-pressed="false"><img src="../assets/emoji/1f680.webp" alt=""><b>Entrainement</b><small>Nombres jusqu'à 99 999</small><span class="ets"><img class="et" src="../assets/emoji/2b50.webp" alt=""></span></button>
+<button type="button" class="niveau" data-n="2" aria-pressed="false"><img src="../assets/emoji/1f3c6.webp" alt=""><b>Défi</b><small>Avec des zéros et des pièges</small><span class="ets"><img class="et" src="../assets/emoji/2b50.webp" alt=""></span></button>
+</div>
+<div class="exo" id="exo" aria-live="polite"></div>
+</section>
+
+<div class="duo">
+<section class="bloc" aria-labelledby="t6">
+<h2 id="t6"><img class="ic" src="../assets/emoji/1f5a8.webp" alt=""> Fiche à imprimer</h2>
+<p>12 exercices et leur corrigé. Une nouvelle fiche à chaque fois.</p>
+<button type="button" class="btn-p">Imprimer une fiche</button>
+</section>
+<section class="bloc" aria-labelledby="t7">
+<h2 id="t7"><img class="ic" src="../assets/emoji/1f46a.webp" alt=""> Parents et enseignants</h2>
+<p class="mute-t">Attendu visé : référentiel de mathématiques du tronc commun (FWB), 4e primaire, champ 3, bloc 3.1 : lire et écrire les nombres jusqu'à 100 000, rangs et classes (p. 73-74).</p>
+<p class="mute-t"><a href="https://ifpc-fwb.be/v5/documents/tc/refMATH.pdf">Voir le référentiel officiel</a></p>
+</section>
+</div>
+<p></p>
+<nav class="precsuiv" aria-label="Notions voisines"><a class="vide" href="#">←</a><a href="#">Notion suivante : Décomposer et recomposer →</a></nav>
+
+<section class="bloc" aria-labelledby="t8">
+<h2 id="t8">Ton chemin en Nombres et calculs (4e)</h2>
+<ol class="chemin">
+<li><a href="#" aria-current="page">Les nombres jusqu'à 100 000</a></li>
+<li><a href="#">Décomposer et recomposer</a></li>
+<li><a href="#">Comparer, ranger, encadrer</a></li>
+<li><a href="#">Dixièmes, centièmes, millièmes</a></li>
+<li><a href="#">Les tables de 7, 8 et 9</a></li>
+<li><a href="#">Calcul mental</a></li>
+<li><a href="#">Égalités et fausses égalités</a></li>
+<li><a href="#">Calcul écrit</a></li>
+</ol>
+</section>
+</main>
+<footer class="pied">Mission Maths · par Mission CEB · sans publicité, sans compte, rien n'est envoyé.</footer>
+
+<script>
+'use strict';
+/* ---- Nombres en lettres (belge, orthographe rectifiée : traits d'union partout) ---- */
+const UNITES = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+const DIZAINES = ['', '', 'vingt','trente','quarante','cinquante','soixante','septante','quatre-vingt','nonante'];
+function moins100(n, final) {
+  if (n < 20) return UNITES[n];
+  const d = Math.floor(n / 10), u = n % 10;
+  if (d === 8) return u === 0 ? (final ? 'quatre-vingts' : 'quatre-vingt') : 'quatre-vingt-' + UNITES[u];
+  if (u === 0) return DIZAINES[d];
+  return DIZAINES[d] + (u === 1 ? '-et-un' : '-' + UNITES[u]);
+}
+function moins1000(n, final) {
+  const c = Math.floor(n / 100), r = n % 100;
+  const morceaux = [];
+  if (c === 1) morceaux.push('cent');
+  else if (c > 1) morceaux.push(UNITES[c] + '-cent' + (r === 0 && final ? 's' : ''));
+  if (r > 0) morceaux.push(moins100(r, final));
+  return morceaux.join('-');
+}
+function enLettres(n) {
+  if (n === 0) return 'zéro';
+  const m = Math.floor(n / 1000), r = n % 1000;
+  const morceaux = [];
+  if (m === 1) morceaux.push('mille');
+  else if (m > 1) morceaux.push(moins1000(m, false) + '-mille');
+  if (r > 0) morceaux.push(moins1000(r, true));
+  return morceaux.join('-');
+}
+const espacer = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const RANGS = ['unités', 'dizaines', 'centaines', 'unités de mille', 'dizaines de mille', 'centaines de mille'];
+const SIGLES = ['U', 'D', 'C', 'UM', 'DM', 'CM'];
+const chiffre = (n, r) => Math.floor(n / 10 ** r) % 10;
+
+/* ---- Je découvre : tableau de numération avec échanges ---- */
+let valeur = 0;
+const bulle = document.getElementById('bulle');
+function afficher() {
+  for (let r = 0; r < 6; r++) document.getElementById('r' + r).textContent = chiffre(valeur, r);
+  const m = Math.floor(valeur / 1000), s = valeur % 1000;
+  document.getElementById('chiffres').innerHTML = m
+    ? `<span class="cl-m">${espacer(m)}</span> <span class="cl-s">${String(s).padStart(3, '0')}</span>`
+    : `<span class="cl-s">${s}</span>`;
+  document.getElementById('lettres').textContent = enLettres(valeur);
+}
+document.querySelectorAll('.rang button').forEach((b) => b.addEventListener('click', () => {
+  const r = Number(b.dataset.r), d = Number(b.dataset.d);
+  const nouveau = valeur + d * 10 ** r;
+  if (nouveau > 100000) { bulle.textContent = 'Cette année, on s\'arrête à 100 000. Les nombres plus grands, c\'est pour la 5e !'; return; }
+  if (nouveau < 0) { bulle.textContent = 'Il n\'y a plus rien à enlever.'; return; }
+  const avant = chiffre(valeur, r);
+  valeur = nouveau;
+  if (d > 0 && avant === 9) bulle.textContent = `10 ${RANGS[r]} = 1 ${RANGS[r + 1].replace(/s\b/g, '')} : on échange !`;
+  else if (d < 0 && avant === 0) bulle.textContent = `On défait 1 ${RANGS[r + 1].replace(/s\b/g, '')} en 10 ${RANGS[r]}.`;
+  else bulle.textContent = '';
+  afficher();
+}));
+document.getElementById('hasard').addEventListener('click', () => { valeur = 1000 + Math.floor(Math.random() * 99000); bulle.textContent = 'Lis ce nombre à voix haute, puis vérifie avec la ligne en dessous.'; afficher(); });
+document.getElementById('zero').addEventListener('click', () => { valeur = 0; bulle.textContent = ''; afficher(); });
+afficher();
+
+/* ---- Je m'entraine : 3 niveaux, 10 questions, explication à chaque erreur ---- */
+const exo = document.getElementById('exo');
+const etoiles = [false, false, false];
+let serie = null;
+const hasard = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function tirerNombre(niveau) {
+  if (niveau === 0) return hasard(1000, 9999);
+  if (niveau === 1) return hasard(10000, 99999);
+  /* Défi : 5 chiffres dont au moins un zéro après le premier chiffre */
+  const c = [hasard(1, 9), hasard(0, 9), hasard(0, 9), hasard(0, 9), hasard(0, 9)];
+  c[hasard(1, 4)] = 0;
+  if (hasard(0, 1)) c[hasard(1, 4)] = 0;
+  return Number(c.join(''));
+}
+function tableauMini(n) {
+  const rs = [5, 4, 3, 2, 1, 0].filter((r) => r < String(n).length);
+  return `<span class="mini" style="grid-template-columns:repeat(${rs.length},auto)">${rs.map((r) => `<span class="t">${SIGLES[r]}</span>`).join('')}${rs.map((r) => `<span>${chiffre(n, r)}</span>`).join('')}</span>`;
+}
+/* Trois nombres faux mais vraisemblables : zéros oubliés, zéro déplacé ou en trop, voisins. */
+function troisAutres(n, pieges) {
+  const s = String(n), melanger = (t) => t.sort(() => Math.random() - 0.5);
+  const piegesZero = pieges ? melanger([Number(s.replace(/0/g, '')), Number(s.replace(/0/, '')), Number(s.slice(0, -1)),
+    Number(s.slice(0, 2) + '0' + s.slice(2, 4)), Number(s[0] + s.slice(2) + '0')]) : [];
+  const voisins = melanger([1, 10, 100, 1000, 10000].flatMap((p) => [n + p, n - p]));
+  const autres = [];
+  for (const x of [...piegesZero.slice(0, 2), ...voisins, ...piegesZero.slice(2)]) {
+    if (Number.isInteger(x) && x > 0 && x <= 100000 && x !== n && !autres.includes(x)) autres.push(x);
+    if (autres.length === 3) break;
+  }
+  return autres;
+}
+function creerQuestion(niveau, deja) {
+  let n; do { n = tirerNombre(niveau); } while (deja.has(n)); deja.add(n);
+  const types = niveau === 0 ? ['chiffres', 'rang'] : niveau === 1 ? ['chiffres', 'rang', 'lettres'] : ['chiffres', 'zeros', 'lettres'];
+  const type = types[hasard(0, types.length - 1)];
+  if (type === 'chiffres') return { type, n, enonce: `Écris ce nombre en chiffres :<span class="grand">${enLettres(n)}</span>`, bonne: String(n) };
+  if (type === 'rang') { const r = hasard(0, String(n).length - 1); return { type, n, r, enonce: `Dans <span class="grand">${espacer(n)}</span>quel est le chiffre des <b>${RANGS[r]}</b> ?`, bonne: String(chiffre(n, r)) }; }
+  if (type === 'lettres') {
+    const choix = [n, ...troisAutres(n, niveau === 2)].sort(() => Math.random() - 0.5);
+    return { type, n, enonce: `Comment lit-on <span class="grand">${espacer(n)}</span>`, choix: choix.map(enLettres), bonne: enLettres(n) };
+  }
+  const choix = [n, ...troisAutres(n, true)].sort(() => Math.random() - 0.5);
+  return { type, n, enonce: `Quel nombre s'écrit en lettres :<span class="grand">${enLettres(n)}</span>`, choix: choix.map(espacer), bonne: espacer(n) };
+}
+function explication(q) {
+  const m = Math.floor(q.n / 1000), s = q.n % 1000;
+  if (q.type === 'rang') return `<p>Place le nombre dans le tableau, rang par rang, en partant de la droite :</p>${tableauMini(q.n)}<p>Le chiffre des ${RANGS[q.r]} est <b>${chiffre(q.n, q.r)}</b>.</p>`;
+  return `<p>Avant « mille » : <b>${m}</b> (classe des mille). Après « mille » : <b>${String(s).padStart(3, '0')}</b> (classe des unités simples, toujours 3 chiffres).</p>${tableauMini(q.n)}<p><b>${espacer(q.n)}</b> se lit « ${enLettres(q.n)} ».</p>`;
+}
+function demarrer(niveau) {
+  const deja = new Set();
+  serie = { niveau, i: 0, bons: 0, questions: Array.from({ length: 10 }, () => creerQuestion(niveau, deja)) };
+  poser();
+}
+function poser() {
+  const q = serie.questions[serie.i];
+  const entree = q.choix
+    ? `<div class="choix-q">${q.choix.map((c) => `<button type="button">${c}</button>`).join('')}</div>`
+    : `<form class="saisie" autocomplete="off"><input inputmode="numeric" aria-label="Ta réponse" placeholder="Ta réponse"><button class="btn-p">Vérifier</button></form>`;
+  exo.innerHTML = `<div class="exo-haut"><span>Question ${serie.i + 1} sur 10</span><span>${serie.bons} bonne${serie.bons > 1 ? 's' : ''} réponse${serie.bons > 1 ? 's' : ''}</span></div>
+<div class="barre"><i style="width:${serie.i * 10}%"></i></div><p class="enonce">${q.enonce}</p>${entree}<div class="retour" id="retour"></div>`;
+  if (q.choix) exo.querySelectorAll('.choix-q button').forEach((b) => b.addEventListener('click', () => corriger(b.textContent, b)));
+  else { const f = exo.querySelector('form'); f.addEventListener('submit', (e) => { e.preventDefault(); const v = f.querySelector('input').value; if (v.trim()) corriger(v); }); }
+}
+function corriger(reponse, bouton) {
+  const q = serie.questions[serie.i];
+  const net = (x) => String(x).replace(/[\s .]/g, '');
+  const ok = q.choix ? reponse === q.bonne : net(reponse) === q.bonne;
+  if (ok) serie.bons++;
+  if (q.choix) exo.querySelectorAll('.choix-q button').forEach((b) => { b.disabled = true; if (b.textContent === q.bonne) b.classList.add('bon'); else if (b === bouton) b.classList.add('faux'); });
+  else exo.querySelectorAll('form input, form button').forEach((x) => { x.disabled = true; });
+  const retour = document.getElementById('retour');
+  retour.className = 'retour vu ' + (ok ? 'bravo' : 'oups');
+  retour.innerHTML = (ok ? `<p><b>Bravo !</b> ${q.type === 'rang' ? '' : `${espacer(q.n)} = ${enLettres(q.n)}.`}</p>` : `<p><b>Pas encore.</b> La bonne réponse est <b>${q.type === 'chiffres' ? espacer(q.n) : q.bonne}</b>.</p>${explication(q)}`)
+    + `<button type="button" class="btn-p suite">${serie.i < 9 ? 'Question suivante' : 'Voir mon résultat'}</button>`;
+  retour.querySelector('.suite').addEventListener('click', () => { serie.i++; serie.i < 10 ? poser() : bilan(); });
+  retour.querySelector('.suite').focus();
+}
+function bilan() {
+  const gagne = serie.bons >= 8;
+  if (gagne) etoiles[serie.niveau] = true;
+  document.querySelectorAll('.niveau .et').forEach((e, i) => e.classList.toggle('ok', etoiles[i]));
+  document.querySelectorAll('.et-h').forEach((e, i) => e.classList.toggle('ok', i < etoiles.filter(Boolean).length));
+  document.getElementById('nb-et').textContent = `${etoiles.filter(Boolean).length} / 3`;
+  exo.innerHTML = `<div class="bilan"><b>${serie.bons} / 10 ${gagne ? '⭐ Une étoile de plus !' : ''}</b><p>${gagne ? 'Tu peux passer au niveau suivant.' : 'Encore un effort : il faut 8 bonnes réponses. Relis « Je retiens », puis réessaie.'}</p>
+<div class="actions"><button type="button" class="btn-p" id="rejouer">Une nouvelle série</button>${gagne && serie.niveau < 2 ? '<button type="button" class="btn-l" id="monter">Niveau suivant</button>' : ''}</div></div>`;
+  document.getElementById('rejouer').addEventListener('click', () => demarrer(serie.niveau));
+  const monter = document.getElementById('monter');
+  if (monter) monter.addEventListener('click', () => choisirNiveau(serie.niveau + 1));
+}
+function choisirNiveau(n) {
+  document.querySelectorAll('.niveau').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.n) === n)));
+  demarrer(n);
+}
+document.querySelectorAll('.niveau').forEach((b) => b.addEventListener('click', () => choisirNiveau(Number(b.dataset.n))));
+demarrer(0);
+</script>
+</body>
+</html>

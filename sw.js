@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = 'b960745538d4';
+const VERSION = 'd79b1267cbb5';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -256,6 +256,7 @@ const FICHIERS = [
  "assets/ui/xp.webp",
  "css/app.css",
  "css/fiches.css",
+ "css/maths.css",
  "css/papier.css",
  "css/polices.css",
  "data/banque/francais.json",
@@ -287,6 +288,8 @@ const FICHIERS = [
  "data/fiches-ma.json",
  "data/fiches-sc.json",
  "data/fiches.json",
+ "data/maths/notions/p4-nombres-100000.json",
+ "data/maths/plan.json",
  "data/modeles/familles-fr.json",
  "data/modeles/familles-hg.json",
  "data/modeles/familles-ma.json",
@@ -313,6 +316,7 @@ const FICHIERS = [
  "js/app/imprimer.js",
  "js/app/parents.js",
  "js/app/progression.js",
+ "js/app/qr.js",
  "js/app/question-ui.js",
  "js/app/signaler.js",
  "js/app/store.js",
@@ -339,6 +343,12 @@ const FICHIERS = [
  "js/engine/random.js",
  "js/engine/session.js",
  "js/engine/traces.js",
+ "js/maths/lettres.js",
+ "js/maths/manips/numeration.js",
+ "js/maths/notions/p4/nombres-100000.js",
+ "js/maths/page-annee.js",
+ "js/maths/page-notion.js",
+ "js/maths/progression.js",
  "manifest.webmanifest"
 ];
 
