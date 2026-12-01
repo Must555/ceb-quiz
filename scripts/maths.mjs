@@ -73,7 +73,7 @@ function schemaClasses(n) {
 }
 
 // ------------------------------------------------------------------ page d'une notion
-function pageNotion(plan, annee, n, c) {
+function pageNotion(plan, annee, n, c, niveauxModule = null) {
   const racine = '../../';
   const toutes = notionsDe(annee);
   const duDomaine = toutes.filter((x) => x.domaine.id === n.domaine.id);
@@ -88,9 +88,9 @@ function pageNotion(plan, annee, n, c) {
     ariane([['Mission Maths', `${SITE}maths/`], [annee.nom, `${SITE}maths/${annee.id}/`], [n.domaine.nom, `${SITE}maths/${annee.id}/#${n.domaine.id}`], [c.titre]]),
     { '@context': 'https://schema.org', '@type': 'LearningResource', name: c.titre, description, inLanguage: 'fr-BE', learningResourceType: 'Cours et exercices', educationalLevel: annee.nom, about: 'Mathématiques', isAccessibleForFree: true, url: lienNotion(annee, n), dateModified: c.miseAJour },
   ];
-  const niveaux = c.niveaux ?? null;
+  const niveaux = c.niveaux ?? niveauxModule;
   return tete({ racine, titre, description, chemin: `maths/${annee.id}/${n.id}.html`, publie: plan.publie, jsonld, annee: annee.id,
-    data: ` data-annee="${annee.id}" data-notion="${n.id}"${c.decouvrir?.manip ? ` data-manip="${c.decouvrir.manip}" data-max="${c.decouvrir.max ?? ''}"` : ''}` }) + `<nav class="fil" aria-label="Fil d'Ariane"><a href="../">Mission Maths</a> › <a href="./">${esc(annee.nom)}</a> › <a href="./#${n.domaine.id}">${esc(n.domaine.nom)}</a> › <span>${T(esc(c.titre))}</span></nav>
+    data: ` data-annee="${annee.id}" data-notion="${n.id}"${c.decouvrir?.manip ? ` data-manip="${c.decouvrir.manip}" data-options="${esc(JSON.stringify(c.decouvrir.options ?? {}))}"` : ''}` }) + `<nav class="fil" aria-label="Fil d'Ariane"><a href="../">Mission Maths</a> › <a href="./">${esc(annee.nom)}</a> › <a href="./#${n.domaine.id}">${esc(n.domaine.nom)}</a> › <span>${T(esc(c.titre))}</span></nav>
 <p class="joueur-maths" id="joueur-maths"></p>
 <article class="fiche notion">
 <div class="notion-tete"><p class="etape">${esc(annee.nom)} · ${esc(n.domaine.nom)} · Notion ${rang + 1} sur ${duDomaine.length}</p>
@@ -134,8 +134,8 @@ ${c.retiens.schema?.type === 'classes' ? schemaClasses(c.retiens.schema.nombre) 
 <div class="duo">
 <section class="bloc" aria-labelledby="t6">
 <h2 id="t6">${emoji(racine, '1f5a8')} Fiche à imprimer</h2>
-<p>Des exercices et leur corrigé. Une nouvelle fiche à chaque fois.</p>
-<p class="mute-t">Bientôt disponible.</p>
+<p>12 exercices (4 par niveau) et leur corrigé. Une nouvelle fiche à chaque fois.</p>
+<a class="btn-p" href="../fiche.html?notion=${annee.id}/${n.id}">Préparer une fiche</a>
 </section>
 <section class="bloc" aria-labelledby="t7">
 <h2 id="t7">${emoji(racine, '1f46a')} Parents et enseignants</h2>
@@ -212,10 +212,39 @@ function pageEntree(plan) {
 ` + pied(racine) + '</body>\n</html>\n';
 }
 
+// ------------------------------------------------------------------ fiche à imprimer (remplie par js/maths/page-fiche.js)
+function pageFiche() {
+  const racine = '../';
+  return `<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche à imprimer – Mission Maths</title>
+<meta name="description" content="Fiche d'exercices de maths à imprimer, avec son corrigé.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="${racine}assets/icones/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="stylesheet" href="${racine}css/polices.css">
+<link rel="stylesheet" href="${racine}css/fiches.css">
+<link rel="stylesheet" href="${racine}css/maths.css">
+</head>
+<body class="page-fiche">
+<div class="barre-fiche no-print"><a id="retour" href="./">← Retour à la notion</a><button type="button" class="btn-p" id="imprimer">🖨️ Imprimer</button><button type="button" class="btn-l" id="autre">Une autre fiche</button></div>
+<main class="feuille">
+<header class="entete-fiche"><div><h1 id="titre">Fiche</h1><p id="sous-titre"></p></div><p class="nom-date">Prénom : ……………………<br>Date : ……………………</p></header>
+<ol class="exercices" id="exercices"></ol>
+<section class="corrige"><h2>Corrigé</h2><ol id="corrige"></ol></section>
+</main>
+<script type="module" src="${racine}js/maths/page-fiche.js"></script>
+</body>
+</html>
+`;
+}
+
 // ------------------------------------------------------------------ point d'entrée
 export async function genererMaths(lireJson) {
   const plan = await lireJson('data/maths/plan.json');
-  const out = { 'maths/index.html': pageEntree(plan) };
+  const out = { 'maths/index.html': pageEntree(plan), 'maths/fiche.html': pageFiche() };
   const urls = [`${SITE}maths/`];
   const dates = {};
   for (const annee of plan.annees) {
@@ -223,7 +252,8 @@ export async function genererMaths(lireJson) {
     urls.push(`${SITE}maths/${annee.id}/`);
     for (const n of notionsDe(annee).filter((x) => x.statut === 'pret')) {
       const c = await lireJson(`data/maths/notions/${annee.id}-${n.id}.json`);
-      out[`maths/${annee.id}/${n.id}.html`] = pageNotion(plan, annee, n, c);
+      const mod = await import(new URL(`../js/maths/notions/${annee.id}/${n.id}.js`, import.meta.url));
+      out[`maths/${annee.id}/${n.id}.html`] = pageNotion(plan, annee, n, c, mod.NIVEAUX);
       urls.push(lienNotion(annee, n));
       if (c.miseAJour) dates[lienNotion(annee, n)] = c.miseAJour;
     }

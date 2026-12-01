@@ -4,7 +4,7 @@ import * as store from '../app/store.js';
 import { brancherProfil } from './profil.js';
 import { cleNotion, enregistrerSerie, etoilesDe, nbEtoiles, memoriserVus, vusDe, MAX_VUS, NB_QUESTIONS, NIVEAUX, SEUIL } from './progression.js';
 
-const { annee, notion, manip, max } = document.body.dataset;
+const { annee, notion, manip, options } = document.body.dataset;
 const cle = cleNotion(annee, notion);
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -46,6 +46,7 @@ let serie = null;
 let vusVisite = [];
 function demarrer(niveau) {
   const deja = joueur ? vusDe(joueur, cle) : new Set(vusVisite);
+  deja.serie = new Set(); // jamais deux fois le même exercice dans une série, même si tout a déjà été vu
   serie = { niveau, i: 0, bons: 0, questions: Array.from({ length: NB_QUESTIONS }, () => mod.creerQuestion(niveau, deja)) };
   poser();
 }
@@ -53,7 +54,7 @@ function demarrer(niveau) {
 function poser() {
   const q = serie.questions[serie.i];
   const entree = q.choix
-    ? `<div class="choix-q">${q.choix.map((c) => `<button type="button">${c}</button>`).join('')}</div>`
+    ? `<div class="choix-q">${q.choix.map((c) => `<button type="button">${esc(c)}</button>`).join('')}</div>`
     : '<form class="saisie" autocomplete="off"><input inputmode="numeric" aria-label="Ta réponse" placeholder="Ta réponse"><button class="btn-p">Vérifier</button></form>';
   exo.innerHTML = `<div class="exo-haut"><span>Question ${serie.i + 1} sur ${NB_QUESTIONS}</span><span>${serie.bons} bonne${serie.bons > 1 ? 's' : ''} réponse${serie.bons > 1 ? 's' : ''}</span></div>
 <div class="barre"><i style="width:${(serie.i / NB_QUESTIONS) * 100}%"></i></div><p class="enonce">${q.enonce}</p>${entree}<div class="retour"></div>`;
@@ -73,7 +74,7 @@ function corriger(reponse, bouton) {
   else exo.querySelectorAll('form input, form button').forEach((x) => { x.disabled = true; });
   const retour = $('.retour', exo);
   retour.className = `retour vu ${ok ? 'bravo' : 'oups'}`;
-  retour.innerHTML = (ok ? `<p><b>Bravo !</b> ${mod.bravo(q)}</p>` : `<p><b>Pas encore.</b> La bonne réponse est <b>${q.bonne}</b>.</p>${mod.explication(q)}`)
+  retour.innerHTML = (ok ? `<p><b>Bravo !</b> ${mod.bravo(q)}</p>` : `<p><b>Pas encore.</b> La bonne réponse est <b>${esc(q.bonne)}</b>.</p>${mod.explication(q)}`)
     + `<button type="button" class="btn-p suite">${serie.i < NB_QUESTIONS - 1 ? 'Question suivante' : 'Voir mon résultat'}</button>`;
   const suite = $('.suite', retour);
   suite.addEventListener('click', () => { serie.i++; if (serie.i < NB_QUESTIONS) poser(); else bilan(); });
@@ -82,7 +83,7 @@ function corriger(reponse, bouton) {
 
 function bilan() {
   let gagnee = false;
-  const ids = serie.questions.map((q) => q.n);
+  const ids = serie.questions.map((q) => q.id ?? q.n);
   if (joueur) {
     store.recharger(); // relu : l'enfant a pu jouer ou changer de joueur dans un autre onglet
     joueur = store.joueurActif();
@@ -109,7 +110,7 @@ document.querySelectorAll('.niveau').forEach((b) => b.addEventListener('click', 
 // ------------------------------------------------------------------ démarrage
 if (manip) {
   const { monter } = await import(`./manips/${manip}.js`);
-  monter($('#manip'), { max: Number(max) || undefined });
+  monter($('#manip'), JSON.parse(options || '{}'));
 }
 bandeauJoueur();
 majEtoiles();

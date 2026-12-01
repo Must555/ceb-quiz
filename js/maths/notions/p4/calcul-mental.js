@@ -1,0 +1,60 @@
+// P4 · Nombres et calculs · « Calcul mental : décomposer, distribuer, compenser »
+// (référentiel FWB, 4e primaire, bloc 3.2, p. 75-76 : égalités jusqu'à 10 000 pour + et −, jusqu'à 1 000 pour × et : ;
+// calcul mental par décomposition, distributivité, compensation ; multiplications par 9, 11, 5, 50 ;
+// divisions par 10, 100, 5, 4, 8).
+import { espacer } from '../../lettres.js';
+import { entre, choisir, sansDoublon, lireNombre, grand } from '../../outils.js';
+
+export const NIVEAUX = [
+  { nom: 'Découverte', detail: '× 5, : 10, : 100, + 99, − 99', emoji: '1f331' },
+  { nom: 'Entrainement', detail: '× 9, × 11, × 50, : 4, distribuer', emoji: '1f680' },
+  { nom: 'Défi', detail: ': 5, : 8, × 11, compenser plus loin', emoji: '1f3c6' },
+];
+
+const e = (n) => espacer(n);
+
+// Chaque stratégie fabrique un calcul et ses étapes (texte), avec le résultat.
+export const STRATEGIES = {
+  x5: { nom: '× 5', creer: (rnd) => { const n = entre(rnd, 12, 198); return { calcul: `${e(n)} × 5`, resultat: n * 5, etapes: [`× 5, c'est × 10 puis la moitié.`, `${e(n)} × 10 = ${e(n * 10)}`, `la moitié de ${e(n * 10)}, c'est ${e(n * 5)}`] }; } },
+  x9: { nom: '× 9', creer: (rnd) => { const n = entre(rnd, 12, 99); return { calcul: `${n} × 9`, resultat: n * 9, etapes: [`× 9, c'est × 10 moins 1 fois le nombre.`, `${n} × 10 = ${e(n * 10)}`, `${e(n * 10)} − ${n} = ${e(n * 9)}`] }; } },
+  x11: { nom: '× 11', creer: (rnd) => { const n = entre(rnd, 12, 90); return { calcul: `${n} × 11`, resultat: n * 11, etapes: [`× 11, c'est × 10 plus 1 fois le nombre.`, `${n} × 10 = ${e(n * 10)}`, `${e(n * 10)} + ${n} = ${e(n * 11)}`] }; } },
+  x50: { nom: '× 50', creer: (rnd) => { const n = entre(rnd, 3, 20); return { calcul: `${n} × 50`, resultat: n * 50, etapes: [`× 50, c'est × 100 puis la moitié.`, `${n} × 100 = ${e(n * 100)}`, `la moitié de ${e(n * 100)}, c'est ${e(n * 50)}`] }; } },
+  d10: { nom: ': 10', creer: (rnd) => { const q = entre(rnd, 3, 100); return { calcul: `${e(q * 10)} : 10`, resultat: q, etapes: [`: 10 : chaque chiffre recule d'un rang (on enlève le 0 des unités).`, `${e(q * 10)} : 10 = ${q}`] }; } },
+  d100: { nom: ': 100', creer: (rnd) => { const q = entre(rnd, 2, 10); return { calcul: `${e(q * 100)} : 100`, resultat: q, etapes: [`: 100 : chaque chiffre recule de deux rangs (on enlève deux 0).`, `${e(q * 100)} : 100 = ${q}`] }; } },
+  d5: { nom: ': 5', creer: (rnd) => { const q = entre(rnd, 12, 200); return { calcul: `${e(q * 5)} : 5`, resultat: q, etapes: [`: 5, c'est × 2 puis : 10.`, `${e(q * 5)} × 2 = ${e(q * 10)}`, `${e(q * 10)} : 10 = ${q}`] }; } },
+  d4: { nom: ': 4', creer: (rnd) => { const q = entre(rnd, 12, 250); return { calcul: `${e(q * 4)} : 4`, resultat: q, etapes: [`: 4, c'est la moitié de la moitié.`, `la moitié de ${e(q * 4)}, c'est ${e(q * 2)}`, `la moitié de ${e(q * 2)}, c'est ${q}`] }; } },
+  d8: { nom: ': 8', creer: (rnd) => { const q = entre(rnd, 12, 125); return { calcul: `${e(q * 8)} : 8`, resultat: q, etapes: [`: 8, c'est prendre la moitié trois fois de suite.`, `la moitié de ${e(q * 8)}, c'est ${e(q * 4)}`, `la moitié de ${e(q * 4)}, c'est ${e(q * 2)}`, `la moitié de ${e(q * 2)}, c'est ${q}`] }; } },
+  plus99: { nom: 'Compenser (+ 99)', creer: (rnd) => { const a = entre(rnd, 120, 4000), k = choisir(rnd, [99, 98, 199]); const r = 100 * Math.ceil(k / 100); return { calcul: `${e(a)} + ${k}`, resultat: a + k, etapes: [`${k}, c'est ${r} − ${r - k} : j'ajoute ${r}, puis j'enlève ${r - k}.`, `${e(a)} + ${r} = ${e(a + r)}`, `${e(a + r)} − ${r - k} = ${e(a + k)}`] }; } },
+  moins99: { nom: 'Compenser (− 99)', creer: (rnd) => { const a = entre(rnd, 300, 9000), k = choisir(rnd, [99, 98, 199, 198]); const r = 100 * Math.ceil(k / 100); return { calcul: `${e(a)} − ${k}`, resultat: a - k, etapes: [`${k}, c'est ${r} − ${r - k} : j'enlève ${r}, puis je rajoute ${r - k}.`, `${e(a)} − ${r} = ${e(a - r)}`, `${e(a - r)} + ${r - k} = ${e(a - k)}`] }; } },
+  decomposer: { nom: 'Décomposer', creer: (rnd) => {
+    const a = entre(rnd, 11, 89) * 100, b = entre(rnd, 11, 49) * 10;
+    if (b % 100 === 0) return null;
+    if (rnd() < 0.5 && a + b <= 10000) return { calcul: `${e(a)} + ${b}`, resultat: a + b, etapes: [`Je décompose ${b} = ${Math.floor(b / 100) * 100} + ${b % 100}.`, `${e(a)} + ${Math.floor(b / 100) * 100} = ${e(a + Math.floor(b / 100) * 100)}`, `${e(a + Math.floor(b / 100) * 100)} + ${b % 100} = ${e(a + b)}`] };
+    return { calcul: `${e(a)} − ${b}`, resultat: a - b, etapes: [`Je décompose ${b} = ${Math.floor(b / 100) * 100} + ${b % 100}.`, `${e(a)} − ${Math.floor(b / 100) * 100} = ${e(a - Math.floor(b / 100) * 100)}`, `${e(a - Math.floor(b / 100) * 100)} − ${b % 100} = ${e(a - b)}`] };
+  } },
+  distribuer: { nom: 'Distribuer', creer: (rnd) => {
+    const a = entre(rnd, 3, 9); const b = entre(rnd, 12, Math.min(99, Math.floor(1000 / a)));
+    if (b % 10 === 0) return null;
+    const d = Math.floor(b / 10) * 10, u = b % 10;
+    return { calcul: `${a} × ${b}`, resultat: a * b, etapes: [`${b} = ${d} + ${u} : ${a} × ${b} = (${a} × ${d}) + (${a} × ${u}).`, `${a} × ${d} = ${e(a * d)} et ${a} × ${u} = ${a * u}`, `${e(a * d)} + ${a * u} = ${e(a * b)}`] };
+  } },
+};
+
+const PAR_NIVEAU = [
+  ['x5', 'd10', 'd100', 'plus99', 'moins99', 'decomposer'],
+  ['x9', 'x11', 'x50', 'd4', 'distribuer', 'plus99', 'moins99', 'decomposer'],
+  ['d5', 'd8', 'x11', 'x9', 'distribuer', 'plus99', 'moins99'],
+];
+
+export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
+  return sansDoublon(deja, () => {
+    const s = choisir(rnd, PAR_NIVEAU[niveau]);
+    const c = STRATEGIES[s].creer(rnd);
+    if (!c) return null;
+    return { type: s, id: `${s}-${c.calcul}`, ...c, enonce: `Calcule de tête :${grand(c.calcul)}`, saisie: true, bonne: e(c.resultat) };
+  });
+}
+
+export const estJuste = (q, reponse) => lireNombre(reponse) === q.resultat;
+export const explication = (q) => `<p>Astuce « ${STRATEGIES[q.type].nom} » :</p><ol class="etapes-calc">${q.etapes.map((x) => `<li>${x}</li>`).join('')}</ol><p>${q.calcul} = <b>${e(q.resultat)}</b></p>`;
+export const bravo = (q) => `${q.calcul} = ${e(q.resultat)}.`;

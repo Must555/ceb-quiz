@@ -94,7 +94,7 @@ test('P4 « nombres jusqu\'à 100 000 » : 3 × 500 séries sans doublon ni erre
 });
 
 test('tableau de numération : chaque rang tourne de 0 à 9, sans dépasser 100 000', () => {
-  assert.deepEqual(etapeNumeration(9, 0, 1, 100000), { valeur: 0, message: 'Après 9, la roue des unités revient à 0.' });
+  assert.deepEqual(etapeNumeration(9, 0, 1, 100000), { valeur: 0, message: 'Après 9, la roue des unités revient à 0 (ici, pas d\'échange : pour avancer, clique sur + de la colonne de gauche).' });
   assert.deepEqual(etapeNumeration(0, 0, -1, 100000), { valeur: 9, message: 'Avant 0, la roue des unités revient à 9.' });
   assert.equal(etapeNumeration(45302, 1, -1, 100000).valeur, 45392, 'les autres rangs ne bougent pas');
   assert.equal(etapeNumeration(45992, 2, 1, 100000).valeur, 45092);
@@ -150,7 +150,7 @@ test('exercices déjà vus : ils ne reviennent pas aux séances suivantes', () =
 test('pages générées : entrée, 6 années, notions prêtes ; noindex tant que ce n\'est pas lancé', async () => {
   const { out, sitemap } = await genererMaths(async (c) => JSON.parse(lire(c)));
   const pretes = plan.annees.flatMap((a) => notions(a).filter((n) => n.statut === 'pret').map((n) => `maths/${a.id}/${n.id}.html`));
-  assert.deepEqual(Object.keys(out).sort(), ['maths/index.html', ...plan.annees.map((a) => `maths/${a.id}/index.html`), ...pretes].sort());
+  assert.deepEqual(Object.keys(out).sort(), ['maths/index.html', 'maths/fiche.html', ...plan.annees.map((a) => `maths/${a.id}/index.html`), ...pretes].sort());
   assert.deepEqual(sitemap, []);
   for (const [chemin, html] of Object.entries(out)) {
     assert.match(html, /<meta name="robots" content="noindex">/, chemin);
