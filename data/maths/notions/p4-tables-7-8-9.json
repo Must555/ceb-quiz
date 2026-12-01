@@ -1,0 +1,42 @@
+{
+ "_doc": "Mission Maths, P4, Nombres et calculs, notion 5. Rédigé le 01/12/2026 (pilote). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "tables-7-8-9",
+ "titre": "Les tables de 7, 8 et 9",
+ "emoji": "1f9ee",
+ "miseAJour": "2026-12-01",
+ "seo": {
+  "titre": "Les tables de 7, 8 et 9 – Maths 4e primaire",
+  "description": "Apprendre les tables de 7, 8 et 9 avec des astuces (8 = double de 4, 9 = 10 moins 1), multiples et diviseurs. Exercices corrigés qui changent à chaque fois."
+ },
+ "objectifs": [
+  "connaitre par cœur les tables de 7, 8 et 9 ;",
+  "retrouver un résultat grâce aux liens entre les tables ;",
+  "reconnaitre un multiple et un diviseur."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis le nombre de rangées et de points par rangée. Essaie 8 rangées, puis 6 rangées, puis 9 rangées : que remarques-tu ?",
+  "manip": "rectangle",
+  "options": { "a": 8, "b": 7 }
+ },
+ "retiens": {
+  "points": [
+   "Table de 7 : 7, 14, 21, 28, 35, 42, 49, 56, 63, 70.",
+   "Table de 8 : 8, 16, 24, 32, 40, 48, 56, 64, 72, 80. <b>8 fois, c'est le double de 4 fois</b> : 8 × 7 = 2 × 28 = 56.",
+   "Table de 9 : 9, 18, 27, 36, 45, 54, 63, 72, 81, 90. <b>9 fois, c'est 10 fois moins 1 fois</b> : 9 × 6 = 60 − 6 = 54.",
+   "L'ordre ne change rien : 7 × 8 = 8 × 7. Et la division retrouve le nombre caché : 56 : 8 = 7 car 8 × 7 = 56.",
+   "Un <b>multiple</b> de 8 est dans la table de 8 (16, 24, 56…). 8 est un <b>diviseur</b> de 56 : 56 : 8 = 7, il ne reste rien."
+  ]
+ },
+ "exemples": [
+  { "titre": "Retrouver 8 × 6", "etapes": ["4 × 6 = 24.", "8, c'est le double de 4 : 24 + 24 = 48."], "resultat": "8 × 6 = 48" },
+  { "titre": "Retrouver 9 × 7", "etapes": ["10 × 7 = 70.", "9 fois, c'est une fois de moins : 70 − 7 = 63."], "resultat": "9 × 7 = 63" },
+  { "titre": "Calculer 72 : 9", "etapes": ["Je cherche : 9 × … = 72.", "9 × 8 = 72."], "resultat": "72 : 9 = 8" }
+ ],
+ "pieges": [
+  { "titre": "Confondre 7 × 8 et 6 × 8", "texte": "7 × 8 = <u>56</u> ✓ ; 6 × 8 = 48. Astuce : « 5, 6, 7, 8 » → 56 = 7 × 8." },
+  { "titre": "Se tromper avec l'astuce du 9", "texte": "9 × 6 = (10 × 6) − <b>6</b> = 60 − 6 = 54 ✓ (on enlève 6, pas 1 : <s>59</s> ✗)." },
+  { "titre": "Multiple ou diviseur ?", "texte": "56 est un <b>multiple</b> de 8 (il est dans la table de 8) ; 8 est un <b>diviseur</b> de 56. <s>8 est un multiple de 56</s> ✗." }
+ ],
+ "parents": "Tables de multiplication T7, T8, T9 de mémoire et leurs régularités (T2, T4, T8 ; T3, T6, T9) ; multiple et diviseur (bloc 3.2, p. 75 : toutes les tables jusqu'à T10)."
+}

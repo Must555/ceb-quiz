@@ -41,19 +41,20 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   let n;
   do { n = tirerNombre(niveau, rnd); } while (deja.has(n));
   deja.add(n);
+  const id = n;
   const types = [['chiffres', 'rang'], ['chiffres', 'rang', 'lettres'], ['chiffres', 'zeros', 'lettres']][niveau];
   const type = types[entre(rnd, 0, types.length - 1)];
-  if (type === 'chiffres') return { type, n, enonce: `Écris ce nombre en chiffres :${grand(enLettres(n))}`, saisie: true, bonne: espacer(n) };
+  if (type === 'chiffres') return { type, id, n, enonce: `Écris ce nombre en chiffres :${grand(enLettres(n))}`, saisie: true, bonne: espacer(n) };
   if (type === 'rang') {
     const r = entre(rnd, 0, String(n).length - 1);
-    return { type, n, r, enonce: `Dans ${grand(espacer(n))}quel est le chiffre des <b>${RANGS[r]}</b> ?`, saisie: true, bonne: String(chiffre(n, r)) };
+    return { type, id, n, r, enonce: `Dans ${grand(espacer(n))}quel est le chiffre des <b>${RANGS[r]}</b> ?`, saisie: true, bonne: String(chiffre(n, r)) };
   }
   if (type === 'lettres') {
     const choix = melanger([n, ...troisAutres(n, niveau === 2, rnd)], rnd);
-    return { type, n, enonce: `Comment lit-on ${grand(espacer(n))}`, choix: choix.map(enLettres), bonne: enLettres(n) };
+    return { type, id, n, enonce: `Comment lit-on ${grand(`${espacer(n)} ?`)}`, choix: choix.map(enLettres), bonne: enLettres(n) };
   }
   const choix = melanger([n, ...troisAutres(n, true, rnd)], rnd);
-  return { type, n, enonce: `Quel nombre s'écrit en lettres :${grand(enLettres(n))}`, choix: choix.map((x) => espacer(x)), bonne: espacer(n) };
+  return { type, id, n, enonce: `Voici un nombre écrit en lettres :${grand(enLettres(n))}Quel est ce nombre en chiffres ?`, choix: choix.map((x) => espacer(x)), bonne: espacer(n) };
 }
 
 // Réponse tapée : on accepte « 45302 », « 45 302 », « 45.302 ».
@@ -68,7 +69,9 @@ function tableauMini(n) {
 export function explication(q) {
   if (q.type === 'rang') return `<p>Place le nombre dans le tableau, rang par rang, en partant de la droite :</p>${tableauMini(q.n)}<p>Le chiffre des ${RANGS[q.r]} est <b>${chiffre(q.n, q.r)}</b>.</p>`;
   const m = Math.floor(q.n / 1000), s = q.n % 1000;
-  return `<p>Avant « mille » : <b>${m}</b> (classe des mille). Après « mille » : <b>${String(s).padStart(3, '0')}</b> (classe des unités simples, toujours 3 chiffres).</p>${tableauMini(q.n)}<p><b>${espacer(q.n)}</b> se lit « ${enLettres(q.n)} ».</p>`;
+  const avant = m === 1 ? 'on dit seulement « mille » : <b>1</b> dans la classe des mille' : `Avant « mille » : <b>${m}</b> (classe des mille)`;
+  const apres = s === 0 ? 'Rien après « mille » : la classe des unités simples s\'écrit <b>000</b>' : `Après « mille » : <b>${String(s).padStart(3, '0')}</b> (classe des unités simples, toujours 3 chiffres)`;
+  return `<p>${avant[0].toUpperCase()}${avant.slice(1)}. ${apres}.</p>${tableauMini(q.n)}<p><b>${espacer(q.n)}</b> se lit « ${enLettres(q.n)} ».</p>`;
 }
 
 export const bravo = (q) => (q.type === 'rang' ? '' : `${espacer(q.n)} = ${enLettres(q.n)}.`);

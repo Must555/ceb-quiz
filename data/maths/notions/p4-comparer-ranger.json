@@ -1,0 +1,43 @@
+{
+ "_doc": "Mission Maths · P4 · Nombres et calculs · notion 3. Rédigé le 01/12/2026 (pilote). Balises permises : <b>, <s> (réponse fausse), <u> (bonne réponse).",
+ "annee": "p4",
+ "id": "comparer-ranger",
+ "titre": "Comparer, ranger et encadrer les nombres",
+ "emoji": "1f4c8",
+ "miseAJour": "2026-12-01",
+ "seo": {
+  "titre": "Comparer, ranger, encadrer les nombres – Maths 4e primaire",
+  "description": "Comparer des nombres jusqu'à 100 000 avec < et >, les ranger, les encadrer et compter par 125, 250, 500 ou 1 000. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "comparer deux nombres avec les signes &lt;, &gt; et = ;",
+  "ranger des nombres du plus petit au plus grand (ou l'inverse) ;",
+  "encadrer un nombre et continuer une suite (de 125 en 125, de 250 en 250…)."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis le bon signe entre les deux nombres. Le comparateur te montre ensuite, rang par rang, où les deux nombres deviennent différents.",
+  "manip": "comparateur",
+  "options": { "max": 100000 }
+ },
+ "retiens": {
+  "points": [
+   "&lt; veut dire « est plus petit que » ; &gt; veut dire « est plus grand que ». La pointe du signe montre toujours le plus petit nombre : 3 &lt; 8 et 8 &gt; 3.",
+   "Pour comparer : 1) le nombre qui a <b>le plus de chiffres</b> est le plus grand ; 2) s'ils ont autant de chiffres, je compare <b>rang par rang en partant de la gauche</b>, jusqu'au premier chiffre différent.",
+   "<b>Ranger</b> dans l'ordre croissant, c'est du plus petit au plus grand ; dans l'ordre décroissant, du plus grand au plus petit.",
+   "<b>Encadrer au millier près</b>, c'est trouver le millier juste avant et le millier juste après : 45 000 &lt; 45 302 &lt; 46 000.",
+   "Dans une <b>suite</b>, on ajoute (ou on enlève) toujours le même nombre : 1 250 ; 1 375 ; 1 500 ; 1 625 (de 125 en 125)."
+  ]
+ },
+ "exemples": [
+  { "titre": "Comparer 47 385 et 47 358", "etapes": ["Même nombre de chiffres (5).", "Rangs pareils : 4 DM, 7 UM, 3 C. Premier rang différent : les dizaines, 8 > 5."], "resultat": "47 385 > 47 358" },
+  { "titre": "Encadrer 62 718 à la centaine près", "etapes": ["La centaine juste avant : 62 700.", "La centaine juste après : 62 800."], "resultat": "62 700 < 62 718 < 62 800" },
+  { "titre": "Continuer la suite 750 ; 1 000 ; 1 250 ; …", "etapes": ["De 750 à 1 000, on ajoute 250 ; de 1 000 à 1 250 aussi.", "1 250 + 250 = 1 500."], "resultat": "1 500" }
+ ],
+ "pieges": [
+  { "titre": "Regarder seulement le premier chiffre", "texte": "9 875 et 12 004 : 9 est plus grand que 1, mais 9 875 n'a que 4 chiffres → <u>9 875 &lt; 12 004</u> ✓ (et pas <s>9 875 &gt; 12 004</s>)." },
+  { "titre": "Se tromper de sens pour le signe", "texte": "La pointe vers le plus petit : <u>45 302 &gt; 45 230</u> ✓, <s>45 302 &lt; 45 230</s> ✗." },
+  { "titre": "Encadrer avec le mauvais millier", "texte": "45 302 au millier près : <s>40 000 &lt; 45 302 &lt; 50 000</s> ✗ (ça, c'est à la dizaine de mille près) → <u>45 000 &lt; 45 302 &lt; 46 000</u> ✓." },
+  { "titre": "Changer de pas dans une suite", "texte": "1 125 ; 1 250 ; 1 375 ; … : le pas est 125 → <u>1 500</u> ✓, pas <s>1 400</s> ✗." }
+ ],
+ "parents": "Comparer et ordonner des nombres de trois à six chiffres (ici jusqu'à 100 000), les placer et les encadrer ; chaines numériques de 100 en 100, de 125 en 125, de 200 en 200, de 250 en 250, de 500 en 500 jusqu'à 2 000 et de 1 000 en 1 000 jusqu'à 20 000."
+}

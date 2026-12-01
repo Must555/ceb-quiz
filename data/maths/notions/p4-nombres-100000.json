@@ -17,7 +17,7 @@
  "decouvrir": {
   "consigne": "Clique sur <b>+</b> et <b>−</b> pour construire un nombre, puis lis-le à voix haute. Vérifie avec la ligne en dessous.",
   "manip": "numeration",
-  "max": 100000
+  "options": { "max": 100000 }
  },
  "retiens": {
   "schema": { "type": "classes", "nombre": 45302 },

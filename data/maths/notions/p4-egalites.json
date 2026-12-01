@@ -1,0 +1,42 @@
+{
+ "_doc": "Mission Maths · P4 · Nombres et calculs · notion 7. Rédigé le 01/12/2026 (pilote). Limites du référentiel P4 : égalité-équivalence jusqu'à 200 ; parenthèses. Les priorités opératoires ne sont pas au programme : tout calcul à plusieurs opérations a des parenthèses. Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "egalites",
+ "titre": "Égalités et fausses égalités",
+ "emoji": "2696",
+ "miseAJour": "2026-12-01",
+ "seo": {
+  "titre": "Égalités, fausses égalités, parenthèses – Maths 4e primaire",
+  "description": "Le signe = veut dire « autant des deux côtés » : égalités vraies ou fausses, nombre manquant, parenthèses. Balance à manipuler et exercices corrigés."
+ },
+ "objectifs": [
+  "comprendre que le signe = veut dire « autant des deux côtés » ;",
+  "trouver le nombre qui manque dans une égalité et corriger une fausse égalité ;",
+  "calculer d'abord ce qui est entre parenthèses."
+ ],
+ "decouvrir": {
+  "consigne": "La balance est en équilibre quand les deux côtés valent autant. Règle le nombre du plateau de droite avec <b>+</b> et <b>−</b>.",
+  "manip": "balance",
+  "options": { "max": 100 }
+ },
+ "retiens": {
+  "points": [
+   "Le signe <b>=</b> veut dire « vaut autant que ». Ce n'est pas seulement « ça donne » : 45 + 37 = 40 + 42 est vrai, car les deux côtés valent 82.",
+   "Une égalité est <b>vraie</b> si les deux côtés ont la même valeur ; sinon, elle est <b>fausse</b> et on écrit ≠ (« n'est pas égal à »).",
+   "Pour trouver un nombre manquant, je calcule le côté complet, puis je cherche ce qu'il faut de l'autre côté : 30 + 20 = 45 + … → 50 = 45 + 5.",
+   "Pour <b>corriger</b> une fausse égalité, je change un seul nombre pour que les deux côtés valent autant.",
+   "On calcule toujours d'abord ce qui est <b>entre parenthèses</b> : (6 + 4) × 5 = 10 × 5 = 50, mais 6 + (4 × 5) = 6 + 20 = 26."
+  ]
+ },
+ "exemples": [
+  { "titre": "45 + 37 = 40 + … : quel nombre manque ?", "etapes": ["Côté gauche : 45 + 37 = 82.", "Côté droit : 40 + … = 82, donc … = 42."], "resultat": "42" },
+  { "titre": "6 × 8 = 50 − 2 : vraie ou fausse ?", "etapes": ["Gauche : 6 × 8 = 48.", "Droite : 50 − 2 = 48."], "resultat": "Vraie : 48 = 48" },
+  { "titre": "Calculer 120 − (35 + 25)", "etapes": ["D'abord la parenthèse : 35 + 25 = 60.", "Puis 120 − 60."], "resultat": "60" }
+ ],
+ "pieges": [
+  { "titre": "Écrire le résultat du côté gauche", "texte": "45 + 37 = 40 + … : <s>82</s> ✗ (c'est la valeur de gauche) → <u>42</u> ✓, car 40 + 42 = 82." },
+  { "titre": "Enchainer les calculs dans une seule ligne", "texte": "<s>45 + 37 = 82 + 5 = 87</s> ✗ : 82 n'est pas égal à 87. On écrit plutôt deux égalités : 45 + 37 = 82, puis 82 + 5 = 87." },
+  { "titre": "Oublier les parenthèses", "texte": "(6 + 4) × 5 : <s>6 + 20 = 26</s> ✗ (j'ai commencé par 4 × 5) → 10 × 5 = <u>50</u> ✓. On calcule d'abord la parenthèse." }
+ ],
+ "parents": "Égalité en termes de résultat et d'équivalence (jusqu'à 200) ; ajuster les fausses égalités ; parenthèses."
+}

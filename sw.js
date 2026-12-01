@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = 'e108c78c1f38';
+const VERSION = '81df9959c274';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -288,7 +288,14 @@ const FICHIERS = [
  "data/fiches-ma.json",
  "data/fiches-sc.json",
  "data/fiches.json",
+ "data/maths/notions/p4-calcul-ecrit.json",
+ "data/maths/notions/p4-calcul-mental.json",
+ "data/maths/notions/p4-comparer-ranger.json",
+ "data/maths/notions/p4-decimaux.json",
+ "data/maths/notions/p4-decomposer.json",
+ "data/maths/notions/p4-egalites.json",
  "data/maths/notions/p4-nombres-100000.json",
+ "data/maths/notions/p4-tables-7-8-9.json",
  "data/maths/plan.json",
  "data/modeles/familles-fr.json",
  "data/modeles/familles-hg.json",
@@ -344,9 +351,24 @@ const FICHIERS = [
  "js/engine/session.js",
  "js/engine/traces.js",
  "js/maths/lettres.js",
+ "js/maths/manips/balance.js",
+ "js/maths/manips/comparateur.js",
+ "js/maths/manips/droite.js",
  "js/maths/manips/numeration.js",
+ "js/maths/manips/posee.js",
+ "js/maths/manips/rectangle.js",
+ "js/maths/manips/strategies.js",
+ "js/maths/notions/p4/calcul-ecrit.js",
+ "js/maths/notions/p4/calcul-mental.js",
+ "js/maths/notions/p4/comparer-ranger.js",
+ "js/maths/notions/p4/decimaux.js",
+ "js/maths/notions/p4/decomposer.js",
+ "js/maths/notions/p4/egalites.js",
  "js/maths/notions/p4/nombres-100000.js",
+ "js/maths/notions/p4/tables-7-8-9.js",
+ "js/maths/outils.js",
  "js/maths/page-annee.js",
+ "js/maths/page-fiche.js",
  "js/maths/page-notion.js",
  "js/maths/profil.js",
  "js/maths/progression.js",

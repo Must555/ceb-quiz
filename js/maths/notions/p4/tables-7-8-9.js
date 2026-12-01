@@ -1,0 +1,78 @@
+// P4 · Nombres et calculs · « Les tables de 7, 8, 9 ; multiples et diviseurs »
+// (référentiel FWB, 4e primaire, bloc 3.1, p. 73-74 : T7, T8, T9 et leurs régularités (T2, T4, T8 ; T3, T6, T9) ;
+// pair/impair, multiple/diviseur ; bloc 3.2, p. 75 : toutes les tables jusqu'à T10 de mémoire).
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+
+export const NIVEAUX = [
+  { nom: 'Découverte', detail: 'Tables de 7, 8 et 9', emoji: '1f331' },
+  { nom: 'Entrainement', detail: 'Facteurs cachés et divisions', emoji: '1f680' },
+  { nom: 'Défi', detail: 'Multiples, diviseurs et liens entre tables', emoji: '1f3c6' },
+];
+
+const TABLES = [7, 8, 9];
+
+export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
+  const types = [['produit', 'produit', 'produit', 'manquant'], ['produit', 'manquant', 'division', 'division'], ['multiple', 'diviseur', 'lien', 'manquant', 'division']][niveau];
+  return sansDoublon(deja, () => {
+    const type = choisir(rnd, types);
+    const t = choisir(rnd, TABLES), f = entre(rnd, niveau === 0 ? 1 : 2, 10);
+    if (type === 'produit') {
+      const [a, b] = rnd() < 0.5 ? [t, f] : [f, t];
+      return { type, id: `p-${a}x${b}`, a, b, enonce: `Calcule :${grand(`${a} × ${b}`)}`, saisie: true, bonne: String(a * b) };
+    }
+    if (type === 'manquant') {
+      return { type, id: `m-${t}x${f}`, a: t, b: f, enonce: `Quel nombre manque ?${grand(`${t} × … = ${t * f}`)}`, saisie: true, bonne: String(f) };
+    }
+    if (type === 'division') {
+      return { type, id: `d-${t * f}:${t}`, a: t * f, b: t, enonce: `Calcule :${grand(`${t * f} : ${t}`)}`, saisie: true, bonne: String(f) };
+    }
+    if (type === 'multiple') {
+      // « 56 est-il un multiple de 8 ? » : oui ou non (la moitié des fois, un nombre voisin d'un multiple).
+      const oui = rnd() < 0.5;
+      const n = oui ? t * f : t * f + entre(rnd, 1, t - 1);
+      return { type, id: `mu-${n}-${t}`, n, t, enonce: `${grand(String(n))}est-il un multiple de <b>${t}</b> ?`, choix: ['Oui', 'Non'], bonne: oui ? 'Oui' : 'Non' };
+    }
+    if (type === 'diviseur') {
+      // « Quel nombre est un diviseur de 72 ? » parmi 4 nombres de 2 à 10.
+      const n = t * f;
+      const diviseurs = [2, 3, 4, 5, 6, 7, 8, 9, 10].filter((d) => n % d === 0 && d !== n);
+      const non = [2, 3, 4, 5, 6, 7, 8, 9, 10].filter((d) => n % d !== 0);
+      if (!diviseurs.length || non.length < 3) return null;
+      const bonne = choisir(rnd, diviseurs);
+      const choix = melanger([bonne, ...melanger([...non], rnd).slice(0, 3)].map(String), rnd);
+      return { type, id: `dv-${n}-${bonne}`, n, enonce: `Quel nombre est un <b>diviseur</b> de ${grand(String(n))}<small>(il divise ${n} sans reste)</small>`, choix, bonne: String(bonne) };
+    }
+    // lien entre tables : 8 × 7 = 2 × (4 × 7) ; 9 × 6 = 10 × 6 − 6 ; 6 × 7 = 2 × (3 × 7)
+    const sorte = choisir(rnd, ['double8', 'neuf', 'double6']);
+    if (sorte === 'double8') {
+      const g = entre(rnd, 3, 9);
+      return { type, sorte, id: `l8-${g}`, g, enonce: `4 × ${g} = ${4 * g}. Combien font ${grand(`8 × ${g} ?`)}`, saisie: true, bonne: String(8 * g) };
+    }
+    if (sorte === 'neuf') {
+      const g = entre(rnd, 3, 9);
+      return { type, sorte, id: `l9-${g}`, g, enonce: `10 × ${g} = ${10 * g}. Combien font ${grand(`9 × ${g} ?`)}`, saisie: true, bonne: String(9 * g) };
+    }
+    const g = entre(rnd, 4, 9);
+    return { type, sorte, id: `l6-${g}`, g, enonce: `3 × ${g} = ${3 * g}. Combien font ${grand(`6 × ${g} ?`)}`, saisie: true, bonne: String(6 * g) };
+  });
+}
+
+export function estJuste(q, reponse) {
+  if (q.choix) return reponse === q.bonne;
+  return lireNombre(reponse) === Number(q.bonne);
+}
+
+const ligneTable = (t) => Array.from({ length: 10 }, (_, i) => t * (i + 1)).join(', ');
+
+export function explication(q) {
+  if (q.type === 'produit') { const t = TABLES.includes(q.a) ? q.a : q.b; return `<p>Table de ${t} : ${ligneTable(t)}.</p><p>${q.a} × ${q.b} = <b>${q.a * q.b}</b>${q.a !== q.b ? ` (et aussi ${q.b} × ${q.a} : l'ordre ne change rien).` : '.'}</p>`; }
+  if (q.type === 'manquant') return `<p>Je cherche combien de fois ${q.a} il faut pour faire ${q.a * q.b}. Table de ${q.a} : ${ligneTable(q.a)}.</p><p>${q.a} × <b>${q.b}</b> = ${q.a * q.b}.</p>`;
+  if (q.type === 'division') return `<p>${q.a} : ${q.b}, c'est chercher : ${q.b} × … = ${q.a}.</p><p>${q.b} × ${q.bonne} = ${q.a}, donc ${q.a} : ${q.b} = <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'multiple') return `<p>Un multiple de ${q.t} est dans la table de ${q.t} (et au-delà) : ${ligneTable(q.t)}.</p><p>${q.n % q.t === 0 ? `${q.n} = ${q.t} × ${q.n / q.t} : <b>oui</b>.` : `${q.n} n'y est pas : ${q.t} × ${Math.floor(q.n / q.t)} = ${q.t * Math.floor(q.n / q.t)} et il reste ${q.n % q.t} : <b>non</b>.`}</p>`;
+  if (q.type === 'diviseur') return `<p>Un diviseur de ${q.n} divise ${q.n} sans reste : ${q.n} : ${q.bonne} = ${q.n / Number(q.bonne)}.</p><p>Diviseurs de ${q.n} entre 2 et 10 : ${[2, 3, 4, 5, 6, 7, 8, 9, 10].filter((d) => q.n % d === 0 && d !== q.n).join(', ')}.</p>`;
+  if (q.sorte === 'double8') return `<p>8, c'est le double de 4 : 8 × ${q.g} = 2 × (4 × ${q.g}) = 2 × ${4 * q.g} = <b>${8 * q.g}</b>.</p>`;
+  if (q.sorte === 'neuf') return `<p>9 fois, c'est 10 fois moins 1 fois : 9 × ${q.g} = (10 × ${q.g}) − ${q.g} = ${10 * q.g} − ${q.g} = <b>${9 * q.g}</b>.</p>`;
+  return `<p>6, c'est le double de 3 : 6 × ${q.g} = 2 × (3 × ${q.g}) = 2 × ${3 * q.g} = <b>${6 * q.g}</b>.</p>`;
+}
+
+export const bravo = (q) => (q.type === 'produit' ? `${q.a} × ${q.b} = ${q.a * q.b}.` : q.type === 'division' ? `${q.a} : ${q.b} = ${q.bonne}.` : '');
