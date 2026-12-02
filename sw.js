@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = '5732bc2fdbb6';
+const VERSION = '42c0b60d3448';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -290,14 +290,19 @@ const FICHIERS = [
  "data/fiches.json",
  "data/maths/notions/p1-additionner-soustraire-20.json",
  "data/maths/notions/p1-additions-10.json",
+ "data/maths/notions/p1-avancer-reculer-piste.json",
+ "data/maths/notions/p1-carre-rectangle-triangle-disque.json",
  "data/maths/notions/p1-comparer.json",
  "data/maths/notions/p1-compter-2-5.json",
  "data/maths/notions/p1-compter-20.json",
  "data/maths/notions/p1-contour-surface.json",
+ "data/maths/notions/p1-cube-pave-cylindre-boule.json",
  "data/maths/notions/p1-decomposer-recomposer-nombres-20.json",
  "data/maths/notions/p1-dizaines-unites-20.json",
  "data/maths/notions/p1-durees.json",
+ "data/maths/notions/p1-enigmes-logiques.json",
  "data/maths/notions/p1-euro.json",
+ "data/maths/notions/p1-faces-solides.json",
  "data/maths/notions/p1-lire-ecrire-nombres-20.json",
  "data/maths/notions/p1-mesurer-etalon.json",
  "data/maths/notions/p1-moitie-quart.json",
@@ -305,7 +310,9 @@ const FICHIERS = [
  "data/maths/notions/p1-problemes-addition-soustraction.json",
  "data/maths/notions/p1-quantites-coup-oeil.json",
  "data/maths/notions/p1-ranger-placer-bande-numerique.json",
+ "data/maths/notions/p1-situer.json",
  "data/maths/notions/p1-soustractions-10.json",
+ "data/maths/notions/p1-trier-classer.json",
  "data/maths/notions/p4-calcul-ecrit.json",
  "data/maths/notions/p4-calcul-mental.json",
  "data/maths/notions/p4-comparer-ranger.json",

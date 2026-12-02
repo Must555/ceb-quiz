@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P1, Géométrie, notion 4. Rédigé le 02/12/2026 (lot P1 Géométrie). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "cube-pave-cylindre-boule",
+ "titre": "Cube, pavé, cylindre, boule",
+ "emoji": "1f4e6",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Cube, pavé, cylindre, boule : les solides – Maths 1re",
+  "description": "Reconnaitre le cube, le pavé, le cylindre et la boule (la sphère), et les objets de tous les jours qui leur ressemblent. Manipulation et exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre un cube, un pavé, un cylindre, une boule ;",
+  "trouver un objet de tous les jours qui leur ressemble ;",
+  "dire quels solides roulent et lesquels glissent ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Touche un solide pour voir son nom et des objets qui lui ressemblent. Touche « Rouler » : lequel roule ?",
+  "manip": "solides",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le <b>cube</b> : toutes ses faces sont des carrés pareils (un dé).",
+   "Le <b>pavé</b> : ses faces sont des rectangles (une boite à chaussures, une brique).",
+   "Le <b>cylindre</b> : deux disques et un tour arrondi (une boite de conserve, un rouleau).",
+   "La <b>boule</b> (on dit aussi la <b>sphère</b>) : toute ronde, sans face plate (un ballon). Elle roule dans tous les sens."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le dé",
+   "etapes": [
+    "Toutes ses faces sont des carrés pareils."
+   ],
+   "resultat": "Le dé est un cube."
+  },
+  {
+   "titre": "La boite de conserve",
+   "etapes": [
+    "Dessus et dessous : deux disques. Autour : arrondi."
+   ],
+   "resultat": "C'est un cylindre."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Cube ou pavé ?",
+   "texte": "Si toutes les faces sont des <b>carrés pareils</b>, c'est un <u>cube</u> ✓. S'il y a des rectangles allongés, c'est un pavé."
+  },
+  {
+   "titre": "Disque ou boule ?",
+   "texte": "Le disque est une figure plate (dessinée). La <u>boule</u> ✓ est un solide qu'on peut prendre dans la main."
+  }
+ ],
+ "parents": "Désigner cube, parallélépipède rectangle (pavé), cylindre, sphère ; désigner un objet courant de forme semblable ; reproduire des solides (bloc 1.2, p. 27)."
+}

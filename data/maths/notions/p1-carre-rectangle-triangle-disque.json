@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P1, Géométrie, notion 3. Rédigé le 02/12/2026 (lot P1 Géométrie). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "carre-rectangle-triangle-disque",
+ "titre": "Carré, rectangle, triangle, disque",
+ "emoji": "1f537",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Carré, rectangle, triangle, disque – Maths 1re primaire",
+  "description": "Reconnaitre le carré, le rectangle, le triangle et le disque, dans tous les sens et dans les objets de tous les jours, et les assembler. Exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre un carré, un rectangle, un triangle, un disque ;",
+  "les reconnaitre même s'ils sont tournés, grands ou petits ;",
+  "trouver ces figures dans les objets de tous les jours ;",
+  "faire un carré ou un rectangle avec deux figures ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Touche une figure : elle te dit son nom. Puis assemble deux triangles ou deux carrés : que fabriques-tu ?",
+  "manip": "figures",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le <b>triangle</b> a 3 côtés. Le <b>carré</b> a 4 côtés tous pareils. Le <b>rectangle</b> a 4 côtés : 2 longs et 2 courts, pareils deux à deux.",
+   "Le <b>disque</b> est tout rond : il n'a pas de côté droit.",
+   "Une figure tournée garde son nom : un carré posé sur la pointe reste un carré.",
+   "Deux triangles pareils peuvent faire un carré ; deux carrés pareils font un rectangle."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "La fenêtre",
+   "etapes": [
+    "Elle a 4 côtés, 2 longs et 2 courts."
+   ],
+   "resultat": "C'est un rectangle."
+  },
+  {
+   "titre": "Deux carrés côte à côte",
+   "etapes": [
+    "Je colle deux carrés pareils.",
+    "J'obtiens 4 côtés : 2 longs et 2 courts."
+   ],
+   "resultat": "J'ai fait un rectangle."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le carré tourné",
+   "texte": "Posé sur la pointe, un carré ressemble à un « losange », mais c'est toujours <u>un carré</u> ✓ : 4 côtés pareils."
+  },
+  {
+   "titre": "Rond n'est pas disque si ce n'est pas plein",
+   "texte": "Le <b>disque</b>, c'est toute la surface ronde. Le bord seul, c'est un cercle (on le verra plus tard)."
+  }
+ ],
+ "parents": "Identifier carré, rectangle, triangle, disque ; reproduire des figures par pliage et découpage ; construire un carré ou un rectangle en assemblant deux figures données (bloc 1.2, p. 27)."
+}
