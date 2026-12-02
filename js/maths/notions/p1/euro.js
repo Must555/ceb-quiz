@@ -40,7 +40,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const bon = payer(p, rnd, true);
       const faux = [payer(p + choisir(rnd, [1, 2]), rnd), payer(Math.max(1, p - choisir(rnd, [1, 2])), rnd)].filter((x) => somme(x) !== p && somme(x) <= 20);
       if (faux.length < 2 || somme(faux[0]) === somme(faux[1])) return null;
-      return { type, p, id: `p-${p}-${o}`, enonce: `${nom[0].toUpperCase() + nom.slice(1)} coûte ${p} €. Avec quel argent paies-tu juste ?${dessin(etiquette(o, p))}`, choix: melanger([bon, ...faux].map((v) => choixDessin(somme(v), argent(v))), rnd), bonne: String(p), bonneTexte: `l'argent qui fait ${p} €` };
+      return { type, p, id: `p-${p}-${o}`, enonce: `${nom[0].toUpperCase() + nom.slice(1)} coute ${p} €. Avec quel argent paies-tu juste ?${dessin(etiquette(o, p))}`, choix: melanger([bon, ...faux].map((v) => choixDessin(somme(v), argent(v))), rnd), bonne: String(p), bonneTexte: `l'argent qui fait ${p} €` };
     }
     if (type === 'reste') {
       const qui = prenom(rnd), [o, nom] = choisir(rnd, ARTICLES), a = choisir(rnd, niveau === 1 ? [5, 10] : [10, 20]), p = entre(rnd, 2, a - 1);
@@ -55,13 +55,13 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'assez') {
       const qui = prenom(rnd), [o, nom] = choisir(rnd, ARTICLES), a = entre(rnd, 5, 15), p = a + choisir(rnd, [-3, -2, -1, 0, 1, 2, 3]);
       if (p < 2 || p > 20) return null;
-      return situation({ id: `as-${a}-${p}-${o}`, histoire: `${qui} a ${a} €. ${nom[0].toUpperCase() + nom.slice(1)} coûte ${p} €.${dessin(etiquette(o, p))}`, question: `${qui} a-t-${il(qui)} assez d'argent pour l'acheter ?`, choix: ['Oui', 'Non'], bonne: a >= p ? 'Oui' : 'Non', pourquoi: a >= p ? `${a} €, ${a === p ? 'c\'est juste le prix' : `c'est plus que ${p} €`} : oui, ${qui} peut l'acheter.` : `${a} €, c'est moins que ${p} € : non, il manque ${p - a} €.` });
+      return situation({ id: `as-${a}-${p}-${o}`, histoire: `${qui} a ${a} €. ${nom[0].toUpperCase() + nom.slice(1)} coute ${p} €.${dessin(etiquette(o, p))}`, question: `${qui} a-t-${il(qui)} assez d'argent pour l'acheter ?`, choix: ['Oui', 'Non'], bonne: a >= p ? 'Oui' : 'Non', pourquoi: a >= p ? `${a} €, ${a === p ? 'c\'est juste le prix' : `c'est plus que ${p} €`} : oui, ${qui} peut l'acheter.` : `${a} €, c'est moins que ${p} € : non, il manque ${p - a} €.` });
     }
     if (type === 'pour') {
       const u = niveau === 0 ? choisir(rnd, [1, 2]) : choisir(rnd, [2, 5]), k = entre(rnd, 2, Math.min(niveau === 0 ? 5 : 10, Math.floor(20 / u)));
       const [chose, choses] = choisir(rnd, [['sucette', 'sucettes'], ['carte postale', 'cartes postales'], ['balle', 'balles'], ['crayon', 'crayons']]);
       const une = chose === 'crayon' ? 'Un' : 'Une';
-      return probleme({ id: `po-${u}-${k}-${chose}`, histoire: `${une} ${chose} coûte ${u} €.`, question: `Combien coûtent ${k} ${choses} ?`, calcul: Array(k).fill(u).join(' + '), bonne: String(u * k), cherche: `le prix de ${k} ${choses}, ${u} € pour chaque ${chose}.`, etapes: [`Je compte${u > 1 ? ` par ${u}` : ''}, une fois par ${chose} : ${Array.from({ length: k }, (_, i) => u * (i + 1)).join(', ')}.`], phrase: `${k} ${choses} coûtent ${u * k} €.`, u, k });
+      return probleme({ id: `po-${u}-${k}-${chose}`, histoire: `${une} ${chose} coute ${u} €.`, question: `Combien coutent ${k} ${choses} ?`, calcul: Array(k).fill(u).join(' + '), bonne: String(u * k), cherche: `le prix de ${k} ${choses}, ${u} € pour chaque ${chose}.`, etapes: [`Je compte${u > 1 ? ` par ${u}` : ''}, une fois par ${chose} : ${Array.from({ length: k }, (_, i) => u * (i + 1)).join(', ')}.`], phrase: `${k} ${choses} coutent ${u * k} €.`, u, k });
     }
     // Problèmes : un achat avec un billet (Découverte : 5 € ou 10 €), économies.
     const qui = prenom(rnd);

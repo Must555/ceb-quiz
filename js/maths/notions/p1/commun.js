@@ -5,7 +5,7 @@ import { OBJETS } from '../../dessins.js';
 import { elider } from '../../contextes.js';
 
 export const LIMITE = 20; // champ des nombres et des calculs en P1 (référentiel, p. 31-33)
-export const COMPTINE = 39; // chaîne orale
+export const COMPTINE = 39; // chaine orale
 
 export function estJuste(q, reponse) {
   if (q.choix) return String(reponse) === String(q.bonne);

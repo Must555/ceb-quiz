@@ -113,7 +113,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (sorte === 'mul') {
         const x = multiplication(niveau === 0 ? 0 : 1, rnd);
         if (!x) return null;
-        return probleme({ id: `pb-m-${x.a}-${x.m}`, histoire: `Une boîte contient ${x.a} perles. ${qui} achète ${x.m} boîtes.`, question: 'Combien de perles y a-t-il en tout ?', calcul: `${x.a} × ${x.m}`, bonne: String(x.a * x.m),
+        return probleme({ id: `pb-m-${x.a}-${x.m}`, histoire: `Une boite contient ${x.a} perles. ${qui} achète ${x.m} boites.`, question: 'Combien de perles y a-t-il en tout ?', calcul: `${x.a} × ${x.m}`, bonne: String(x.a * x.m),
           cherche: `${x.m} fois ${x.a} perles (une multiplication).`, etapes: [`Je pose ${x.a} × ${x.m} et je multiplie chaque chiffre par ${x.m}, de droite à gauche :${colonnes('×', [x.a, x.m], x.a * x.m, 0)}`], phrase: `${x.a * x.m} perles.` });
       }
       // trois étapes d'une randonnée, au dixième de km

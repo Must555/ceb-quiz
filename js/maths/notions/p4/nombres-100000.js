@@ -44,7 +44,7 @@ const LIEUX = [
   ['Une ville compte', 'habitants', (p) => `Cette année, ${p} nouveaux habitants s'installent.`, 'Combien d\'habitants la ville compte-t-elle maintenant ?'],
   ['Le stade peut accueillir', 'spectateurs', (p) => `On construit ${p} places de plus.`, 'Combien de spectateurs le stade peut-il accueillir maintenant ?'],
   ['La bibliothèque de la ville possède', 'livres', (p) => `Elle achète ${p} nouveaux livres.`, 'Combien de livres possède-t-elle maintenant ?'],
-  ['Une voiture coûte', 'euros', (p) => `Avec les options, elle coûte ${p} euros de plus.`, 'Quel est son nouveau prix, en euros ?'],
+  ['Une voiture coute', 'euros', (p) => `Avec les options, elle coute ${p} euros de plus.`, 'Quel est son nouveau prix, en euros ?'],
   ['Un camion a déjà roulé', 'kilomètres', (p) => `Ce mois-ci, il roule encore ${p} kilomètres.`, 'Combien de kilomètres a-t-il roulé en tout ?'],
 ];
 // Problème : un grand nombre dans la vie de tous les jours.

@@ -26,7 +26,7 @@
   "points": [
    "Même dénominateur : j'additionne les <b>numérateurs</b> et je garde le dénominateur : 2/8 + 3/8 = <b>5/8</b>.",
    "Multiplier par un nombre, c'est additionner plusieurs fois la même fraction : 3 × 1/4 = 1/4 + 1/4 + 1/4 = <b>3/4</b>.",
-   "Simplifier, c'est écrire la même grandeur avec des parts plus grandes : 4/8 = 2/4 = <b>1/2</b> ; 6/6 = <b>1</b>.",
+   "Simplifier, c'est écrire la même grandeur avec des parts plus grandes : 4/8 = 2/4 = <b>1/2</b> ; 6/8 = <b>3/4</b>. Et quand toutes les parts sont prises, on retrouve l'unité : 6/6 = <b>1</b>.",
    "Je ne touche jamais au dénominateur quand j'additionne : il dit seulement la taille des parts."
   ]
  },
@@ -42,10 +42,10 @@
   {
    "titre": "Multiplier puis simplifier",
    "etapes": [
-    "4 × 1/4 = 4/4.",
-    "4/4, c'est l'unité entière."
+    "6 × 1/8 = 6/8.",
+    "6/8 = 3/4 : 2 huitièmes font 1 quart."
    ],
-   "resultat": "4 × 1/4 = 1"
+   "resultat": "6 × 1/8 = 6/8 = 3/4"
   }
  ],
  "pieges": [

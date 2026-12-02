@@ -33,10 +33,10 @@
   {
    "titre": "Le 2e à moitié prix",
    "etapes": [
-    "Un livre coûte 8 €. La moitié de 8 €, c'est 4 €.",
+    "Un livre coute 8 €. La moitié de 8 €, c'est 4 €.",
     "8 + 4 = 12."
    ],
-   "resultat": "Les 2 livres coûtent 12 €."
+   "resultat": "Les 2 livres coutent 12 €."
   },
   {
    "titre": "Le bénéfice",
@@ -50,7 +50,7 @@
  "pieges": [
   {
    "titre": "1 + 1 gratuit pour 3 articles",
-   "texte": "3 articles à 2 € avec « 1 + 1 gratuit » : je paie 2 articles (un pour la paire, un seul) = <u>4 €</u> ✓, pas <s>2 €</s> ✗."
+   "texte": "3 articles à 2 € avec « 1 + 1 gratuit » : le 1er et le 2e font une offre (2 €), et le 3e coute 2 €, soit <u>4 € au total</u> ✓, pas <s>2 €</s> ✗."
   },
   {
    "titre": "Les centimes",
