@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = '0bd1d4192ebe';
+const VERSION = '97a02e6e7f1f';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -288,6 +288,18 @@ const FICHIERS = [
  "data/fiches-ma.json",
  "data/fiches-sc.json",
  "data/fiches.json",
+ "data/maths/notions/p1-additionner-soustraire-20.json",
+ "data/maths/notions/p1-additions-10.json",
+ "data/maths/notions/p1-comparer.json",
+ "data/maths/notions/p1-compter-2-5.json",
+ "data/maths/notions/p1-compter-20.json",
+ "data/maths/notions/p1-decomposer-recomposer-nombres-20.json",
+ "data/maths/notions/p1-dizaines-unites-20.json",
+ "data/maths/notions/p1-lire-ecrire-nombres-20.json",
+ "data/maths/notions/p1-problemes-addition-soustraction.json",
+ "data/maths/notions/p1-quantites-coup-oeil.json",
+ "data/maths/notions/p1-ranger-placer-bande-numerique.json",
+ "data/maths/notions/p1-soustractions-10.json",
  "data/maths/notions/p4-calcul-ecrit.json",
  "data/maths/notions/p4-calcul-mental.json",
  "data/maths/notions/p4-comparer-ranger.json",

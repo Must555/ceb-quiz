@@ -1,0 +1,62 @@
+{
+ "_doc": "Mission Maths, P1, Nombres et calculs, notion 5. Rédigé le 02/12/2026 (lot P1 Nombres). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "compter-2-5",
+ "titre": "Compter par 2 et par 5",
+ "emoji": "1f438",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Compter par 2 et par 5 jusqu'à 20 – Maths 1re primaire",
+  "description": "Compter de 2 en 2 et de 5 en 5 jusqu'à 20 pour compter plus vite des paires, des mains ou des pièces. Sauts sur la bande et exercices corrigés."
+ },
+ "objectifs": [
+  "compter de 2 en 2 jusqu'à 20 ;",
+  "compter de 5 en 5 jusqu'à 20 ;",
+  "compter plus vite des paires (chaussettes, yeux) et des mains ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis la taille du saut (2 ou 5) et fais sauter la grenouille sur la bande. Sur quels nombres tombe-t-elle ?",
+  "manip": "sauts",
+  "options": {
+   "pas": 2,
+   "max": 20
+  }
+ },
+ "retiens": {
+  "points": [
+   "Par 2 : 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. À chaque saut, je passe un nombre.",
+   "Par 5 : 0, 5, 10, 15, 20.",
+   "Pour compter des <b>paires</b> (2 chaussettes, 2 yeux), je compte par 2. Pour compter des <b>mains</b>, je compte par 5."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Combien de chaussettes ?",
+   "etapes": [
+    "Il y a 4 paires.",
+    "Je compte par 2 : 2, 4, 6, 8."
+   ],
+   "resultat": "Il y a 8 chaussettes."
+  },
+  {
+   "titre": "Combien de doigts ?",
+   "etapes": [
+    "Il y a 3 mains.",
+    "Je compte par 5 : 5, 10, 15."
+   ],
+   "resultat": "Il y a 15 doigts."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Oublier de sauter",
+   "texte": "Par 2, après 12 vient <u>14</u> ✓, pas <s>13</s> ✗ : je passe un nombre."
+  },
+  {
+   "titre": "Donner le nombre de paquets",
+   "texte": "3 mains, c'est 5, 10, <u>15</u> doigts ✓. <s>3</s> ✗, c'est le nombre de mains, pas de doigts."
+  }
+ ],
+ "parents": "Compter par 2 et par 5 jusqu'à 20 ; dénombrer des collections en comptant par 2 ou par 5 (bloc 3.1, p. 31-32)."
+}

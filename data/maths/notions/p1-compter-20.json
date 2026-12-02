@@ -1,0 +1,63 @@
+{
+ "_doc": "Mission Maths, P1, Nombres et calculs, notion 1. Rédigé le 02/12/2026 (lot P1 Nombres). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "compter-20",
+ "titre": "Compter jusqu'à 20 (et la comptine jusqu'à 39)",
+ "emoji": "1f449",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Compter jusqu'à 20 – Maths 1re primaire",
+  "description": "Compter des objets jusqu'à 20 et réciter la comptine des nombres jusqu'à 39. Leçon à écouter, manipulation et exercices corrigés qui changent à chaque fois."
+ },
+ "objectifs": [
+  "réciter les nombres dans l'ordre jusqu'à 39 ;",
+  "compter des objets jusqu'à 20, sans en oublier et sans en compter deux fois ;",
+  "dire le nombre juste avant et juste après ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Touche + pour ajouter un jeton et − pour en enlever un. Écoute le nombre. Combien de jetons faut-il pour arriver à 20 ?",
+  "manip": "jetons",
+  "options": {
+   "max": 20,
+   "depart": 3
+  }
+ },
+ "retiens": {
+  "points": [
+   "Pour compter, je touche chaque objet <b>une seule fois</b> en disant un nombre : 1, 2, 3…",
+   "Le <b>dernier nombre</b> que je dis, c'est le nombre d'objets : 1, 2, 3, 4, 5 → il y a <b>5</b> pommes.",
+   "La comptine : 1, 2, 3… 9, <b>10</b>, 11… 19, <b>20</b>, 21… 29, <b>30</b>, 31… 39.",
+   "Après 19 vient 20 (vingt). Après 29 vient 30 (trente)."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Compter des étoiles",
+   "etapes": [
+    "Je pose le doigt sur chaque étoile : 1, 2, 3, 4, 5, 6, 7.",
+    "Le dernier nombre que j'ai dit est 7."
+   ],
+   "resultat": "Il y a 7 étoiles."
+  },
+  {
+   "titre": "Le nombre juste après 29",
+   "etapes": [
+    "Je dis la comptine : 27, 28, 29…",
+    "Après 29 vient 30."
+   ],
+   "resultat": "Juste après 29, c'est 30."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Compter deux fois le même objet",
+   "texte": "Si je compte un objet deux fois, je trouve trop : <s>8</s> ✗ au lieu de <u>7</u> ✓. Astuce : je pousse ou je barre chaque objet compté."
+  },
+  {
+   "titre": "Dire « vingt-dix »",
+   "texte": "… 28, 29, <u>30</u> ✓ (trente). <s>vingt-dix</s> ✗ n'existe pas."
+  }
+ ],
+ "parents": "Chaîne numérique orale jusqu'à 39 au minimum ; dénombrer des collections jusqu'à 20 et exprimer le cardinal ; juste avant, juste après (bloc 3.1, p. 31-32)."
+}

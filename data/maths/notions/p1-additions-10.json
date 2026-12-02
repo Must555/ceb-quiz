@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P1, Nombres et calculs, notion 9. Rédigé le 02/12/2026 (lot P1 Nombres). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "additions-10",
+ "titre": "Les additions jusqu'à 10 (les « maisons » du 10)",
+ "emoji": "1f3e0",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Additions jusqu'à 10 et maisons du 10 – Maths 1re primaire",
+  "description": "Connaitre par cœur les additions jusqu'à 10 et les maisons du 10 (7 + 3 = 10). Leçon à écouter, manipulation et exercices corrigés qui changent à chaque fois."
+ },
+ "objectifs": [
+  "connaitre par cœur les additions qui font 10 ;",
+  "connaitre par cœur les additions dont le résultat ne dépasse pas 10 ;",
+  "trouver le nombre qui manque (… + 4 = 10) ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis combien de jetons rouges tu mets dans la maison du 10. Les cases vides se remplissent en bleu. Rouges et bleus, ça fait toujours 10 !",
+  "manip": "maison10",
+  "options": {
+   "n": 7
+  }
+ },
+ "retiens": {
+  "points": [
+   "Les maisons du 10 : 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5. Je les connais par cœur !",
+   "L'ordre ne change rien : 3 + 7 = 7 + 3 = 10.",
+   "Pour 2 + 6, je pars du plus grand : 6… 7, <b>8</b>.",
+   "<b>+</b> veut dire « ajouter » ; <b>=</b> veut dire « est égal à »."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "… + 4 = 10",
+   "etapes": [
+    "Je cherche le partenaire de 4 dans la maison du 10.",
+    "4 + 6 = 10."
+   ],
+   "resultat": "6 + 4 = 10"
+  },
+  {
+   "titre": "2 + 5",
+   "etapes": [
+    "Je pars de 5 : 6, 7."
+   ],
+   "resultat": "2 + 5 = 7"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Recompter le nombre de départ",
+   "texte": "5 + 3 : je dis « 6, 7, 8 » → <u>8</u> ✓. Si je dis « 5, 6, 7 », je trouve <s>7</s> ✗."
+  },
+  {
+   "titre": "Se tromper de partenaire",
+   "texte": "Le partenaire de 3 pour faire 10, c'est <u>7</u> ✓, pas <s>6</s> ✗ (3 + 6 = 9)."
+  }
+ ],
+ "parents": "Associer + à l'addition et = à « est égal à » ; mémoriser les additions dont le résultat vaut 10 et celles dont le résultat vaut au maximum 10 ; commutativité (bloc 3.2, p. 33)."
+}

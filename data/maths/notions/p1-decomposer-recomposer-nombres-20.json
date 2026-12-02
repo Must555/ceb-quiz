@@ -1,0 +1,62 @@
+{
+ "_doc": "Mission Maths, P1, Nombres et calculs, notion 6. Rédigé le 02/12/2026 (lot P1 Nombres). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "decomposer-recomposer-nombres-20",
+ "titre": "Décomposer et recomposer les nombres jusqu'à 20",
+ "emoji": "2702",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Décomposer et recomposer jusqu'à 20 – Maths 1re primaire",
+  "description": "Couper un nombre en deux, en plusieurs morceaux ou en paquets : 8 = 5 + 3 = 4 + 4 = 2 + 2 + 2 + 2. Manipulation et exercices corrigés."
+ },
+ "objectifs": [
+  "couper un nombre en deux morceaux, de plusieurs façons ;",
+  "couper un nombre en plusieurs morceaux ;",
+  "dire un nombre en « paquets de » (6, c'est 3 paquets de 2) ;",
+  "retrouver le nombre à partir de ses morceaux ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Touche la barre de jetons pour la couper en deux tas. Essaie tous les endroits : combien de façons trouves-tu pour faire 8 ?",
+  "manip": "casser",
+  "options": {
+   "n": 8
+  }
+ },
+ "retiens": {
+  "points": [
+   "Un nombre peut se couper de plusieurs façons : 8 = 7 + 1 = 6 + 2 = 5 + 3 = 4 + 4.",
+   "L'ordre ne change rien : 5 + 3 = 3 + 5 = 8.",
+   "En plusieurs morceaux : 8 = 2 + 2 + 2 + 2, c'est <b>4 paquets de 2</b>.",
+   "Jusqu'à 20, je pense à la dizaine : 16 = <b>10 + 6</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Compléter 9 = 4 + …",
+   "etapes": [
+    "J'ai 4 et il me faut 9.",
+    "Je compte à partir de 4 : 5, 6, 7, 8, 9. J'ai dit 5 nombres."
+   ],
+   "resultat": "9 = 4 + 5"
+  },
+  {
+   "titre": "15 en paquets de 5",
+   "etapes": [
+    "5, 10, 15 : je fais 3 sauts de 5."
+   ],
+   "resultat": "15 = 3 paquets de 5"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Ajouter au lieu de compléter",
+   "texte": "9 = 4 + … : la réponse est <u>5</u> ✓, pas <s>13</s> ✗. Le total, c'est 9."
+  },
+  {
+   "titre": "Confondre les paquets",
+   "texte": "12 = <u>6</u> paquets de 2 ✓. <s>2</s> ✗, c'est la taille d'un paquet."
+  }
+ ],
+ "parents": "Décomposer et recomposer les nombres de 1 à 20 : en deux termes non ordonnés, en plusieurs termes (addition réitérée), en « nombre de paquets de… », en lien avec la numération décimale (bloc 3.1, p. 32)."
+}

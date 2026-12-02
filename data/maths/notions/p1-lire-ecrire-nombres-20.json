@@ -1,0 +1,63 @@
+{
+ "_doc": "Mission Maths, P1, Nombres et calculs, notion 3. Rédigé le 02/12/2026 (lot P1 Nombres). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "lire-ecrire-nombres-20",
+ "titre": "Lire et écrire les nombres jusqu'à 20 (le zéro de 10 et 20)",
+ "emoji": "1f4dd",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Lire et écrire les nombres jusqu'à 20 – Maths 1re primaire",
+  "description": "Lire, dire et écrire les nombres de 0 à 20 en chiffres, les relier à leur nom et comprendre le zéro de 10 et de 20. Leçon à écouter et exercices corrigés."
+ },
+ "objectifs": [
+  "lire et écrire les nombres jusqu'à 20 en chiffres ;",
+  "relier un nombre à son nom (douze → 12) ;",
+  "comprendre pourquoi il y a un zéro dans 10 et dans 20 ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis un nombre avec les flèches. Tu vois comment il s'écrit en chiffres, son nom et ses jetons. Touche 🔊 pour l'écouter.",
+  "manip": "nombre-mot",
+  "options": {
+   "max": 20,
+   "depart": 12
+  }
+ },
+ "retiens": {
+  "points": [
+   "Avec <b>10 chiffres</b> (0, 1, 2, 3, 4, 5, 6, 7, 8, 9), j'écris tous les nombres.",
+   "10, c'est <b>1 dizaine et 0 unité</b> : le 0 dit qu'il n'y a rien en plus. 20, c'est <b>2 dizaines et 0 unité</b>.",
+   "11 onze, 12 douze, 13 treize, 14 quatorze, 15 quinze, 16 seize, puis 17 dix-sept, 18 dix-huit, 19 dix-neuf.",
+   "Je lis de gauche à droite : 1 puis 4, c'est <b>14</b> (quatorze)."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Écrire « dix-sept » en chiffres",
+   "etapes": [
+    "Dix-sept, c'est dix et sept.",
+    "1 dizaine et 7 unités : j'écris 1, puis 7."
+   ],
+   "resultat": "dix-sept = 17"
+  },
+  {
+   "titre": "Lire 20",
+   "etapes": [
+    "2 dizaines et 0 unité.",
+    "C'est vingt."
+   ],
+   "resultat": "20 = vingt"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Écrire les chiffres à l'envers",
+   "texte": "Douze s'écrit <u>12</u> ✓, pas <s>21</s> ✗ : la dizaine (1) s'écrit d'abord, à gauche."
+  },
+  {
+   "titre": "Oublier le zéro",
+   "texte": "Dix s'écrit <u>10</u> ✓. <s>1</s> ✗, c'est un, pas dix : sans le 0, la dizaine devient une unité."
+  }
+ ],
+ "parents": "Dire, lire et écrire en chiffres les nombres jusqu'à 20 ; associer le nom d'un nombre à son écriture chiffrée ; expliquer le zéro de 10 et de 20 (bloc 3.1, p. 31-32)."
+}

@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P1, Nombres et calculs, notion 12. Rédigé le 02/12/2026 (lot P1 Nombres). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "problemes-addition-soustraction",
+ "titre": "Problèmes d'addition et de soustraction",
+ "emoji": "1f575",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Problèmes d'addition et de soustraction – Maths 1re primaire",
+  "description": "Résoudre de petits problèmes de tous les jours jusqu'à 20 : je dessine, j'écris le calcul et je réponds par une phrase. Histoires en images, exercices corrigés."
+ },
+ "objectifs": [
+  "comprendre une petite histoire et ce qu'on me demande ;",
+  "dessiner la situation ;",
+  "choisir entre + et − et écrire le calcul ;",
+  "répondre par une phrase."
+ ],
+ "decouvrir": {
+  "consigne": "Écoute l'histoire. Déplace les objets pour la jouer, puis choisis le bon calcul.",
+  "manip": "histoire",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "1. J'écoute ou je lis l'histoire. 2. Je dessine. 3. J'écris le calcul. 4. Je réponds par une phrase.",
+   "On <b>ajoute</b>, on <b>reçoit</b> ou on <b>réunit</b> → +. On <b>enlève</b>, on <b>perd</b> ou on <b>donne</b> → −.",
+   "Je me demande toujours : <b>qu'est-ce qu'on cherche ?</b>"
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Les billes de Léa",
+   "etapes": [
+    "Léa a 9 billes. Elle en perd 4. Combien de billes a-t-elle encore ?",
+    "Elle perd des billes : j'enlève. 9 − 4 = 5."
+   ],
+   "resultat": "Léa a encore 5 billes."
+  },
+  {
+   "titre": "Le panier de fruits",
+   "etapes": [
+    "Il y a 6 pommes et 7 poires dans le panier. Combien de fruits y a-t-il ?",
+    "Je réunis : 6 + 7 = 13."
+   ],
+   "resultat": "Il y a 13 fruits dans le panier."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Répondre seulement par un nombre",
+   "texte": "« 5 » ne suffit pas. Je réponds par une phrase : <u>Léa a encore 5 billes.</u> ✓"
+  },
+  {
+   "titre": "Oublier ce qu'on cherche",
+   "texte": "Emma a 8 bonbons et elle en mange 3. On demande combien il en <b>reste</b> : 8 − 3 = <u>5</u> ✓, pas <s>11</s> ✗."
+  }
+ ],
+ "parents": "Compétence : résoudre un problème avec des additions ou des soustractions (dessin, verbalisation, écriture opératoire, calcul, réponse précise) ; champ opératoire jusqu'à 20 (bloc 3.2, p. 33)."
+}
