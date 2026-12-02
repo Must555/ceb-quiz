@@ -1,0 +1,64 @@
+{
+ "_doc": "Mission Maths, P4, Données et logique, notion 2. Rédigé le 02/12/2026 (lot P4 Géométrie et Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "trier-trois-criteres",
+ "titre": "Trier avec trois critères ; arbres, tableaux, diagrammes",
+ "emoji": "1f5c2",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Trier avec trois critères, arbres, diagrammes – Maths 4e",
+  "description": "Trier selon trois critères ; lire ensembles, arbres, tableaux à double entrée et diagrammes à bandes. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "trier des objets selon un, deux puis trois critères ;",
+  "lire et compléter deux ensembles qui se croisent, un arbre, un tableau à double entrée et un diagramme à bandes ;",
+  "trouver le critère qui a servi à un tri ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Range chaque forme dans l'arbre : à chaque embranchement, réponds à la question (rouge ? grande ? ronde ?).",
+  "manip": "arbre",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Trier</b>, c'est séparer ce qui <b>a</b> une propriété et ce qui <b>ne l'a pas</b> (rouge / pas rouge).",
+   "<b>Classer</b>, c'est faire des groupes selon les valeurs d'un critère (la couleur : les rouges, les bleus, les verts).",
+   "<b>Deux ensembles qui se croisent</b> : au milieu, les objets qui ont les deux propriétés ; dans chaque ensemble, ceux qui n'en ont qu'une ; dehors, ceux qui n'en ont aucune.",
+   "<b>Un arbre à 3 critères</b> : à chaque embranchement, je réponds oui ou non. Au bout, il y a 8 cases : une pour chaque résultat possible (2 × 2 × 2 = 8).",
+   "<b>Un tableau à double entrée</b> : je lis la case qui est au croisement de la ligne et de la colonne.",
+   "<b>Un diagramme à bandes</b> : la longueur de chaque bande donne le nombre. Je lis d'abord l'échelle (combien vaut un trait)."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Deux ensembles",
+   "etapes": [
+    "L'ensemble A : « porte des lunettes ».",
+    "L'ensemble B : « a les cheveux bruns ».",
+    "Léa porte des lunettes et a les cheveux bruns."
+   ],
+   "resultat": "Léa est au milieu, dans les deux ensembles"
+  },
+  {
+   "titre": "Lire un diagramme",
+   "etapes": [
+    "Chaque trait vaut 2 élèves.",
+    "La bande « vélo » s'arrête au 3e trait.",
+    "3 × 2 = 6."
+   ],
+   "resultat": "6 élèves viennent à vélo"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Oublier le milieu",
+   "texte": "Un objet qui a les deux propriétés <u>va au milieu</u> ✓, pas <s>dans un seul des deux ensembles</s> ✗."
+  },
+  {
+   "titre": "L'échelle",
+   "texte": "Si un trait vaut 2, la bande qui s'arrête au 3e trait vaut <u>6</u> ✓, pas <s>3</s> ✗."
+  }
+ ],
+ "parents": "Trier selon trois critères considérés successivement ; classer selon les caractéristiques d'un critère ; déterminer le critère d'une organisation. Supports : deux ensembles avec intersection, arbre dichotomique à trois critères, tableau à double entrée, diagramme à bandes. Prélever des informations et résoudre des problèmes (bloc 4.1, p. 77)."
+}

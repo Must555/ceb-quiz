@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P4, Géométrie, notion 9. Rédigé le 02/12/2026 (lot P4 Géométrie et Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "frises-pavages",
+ "titre": "Frises et pavages",
+ "emoji": "1f3a8",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Frises et pavages – Maths 4e primaire",
+  "description": "Continuer une frise par glissement ou retournement, reconnaitre les figures qui pavent une surface. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "continuer une frise en répétant un motif ;",
+  "reconnaitre si le motif d'une frise est glissé ou retourné ;",
+  "reconnaitre les figures qui permettent de paver une surface ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis un motif et un mouvement (glisser ou retourner) : la frise se construit dans le quadrillage.",
+  "manip": "frises",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Une <b>frise</b>, c'est un motif qui se répète sur une bande, toujours de la même façon.",
+   "Pour passer d'un motif au suivant, on le fait <b>glisser</b> ou on le <b>retourne</b> par rapport à un axe.",
+   "Un <b>pavage</b> recouvre toute une surface avec un ou plusieurs motifs, <b>sans trou et sans chevauchement</b> (comme un carrelage).",
+   "Les carrés, les rectangles, les triangles et les hexagones (comme les cases d'une ruche) permettent de paver. Les disques ne le permettent pas : il reste des trous entre eux."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Continuer une frise",
+   "etapes": [
+    "La frise est : drapeau qui flotte vers la droite, drapeau qui flotte vers la gauche, vers la droite, vers la gauche… Le drapeau reste en haut du mât, mais il est vu comme dans un miroir : il est retourné à chaque fois."
+   ],
+   "resultat": "Le motif suivant est un drapeau qui flotte vers la droite"
+  },
+  {
+   "titre": "Paver avec des disques",
+   "etapes": [
+    "Je pose des disques les uns contre les autres.",
+    "Entre eux, il reste des petits trous."
+   ],
+   "resultat": "Les disques ne permettent pas de paver"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Changer de règle",
+   "texte": "Je continue la frise <u>avec le même mouvement que depuis le début</u> ✓, pas <s>avec un autre mouvement</s> ✗."
+  },
+  {
+   "titre": "Les trous",
+   "texte": "Une surface couverte de disques <s>est pavée</s> ✗ : il reste des trous, et <u>un pavage n'a aucun trou</u> ✓."
+  }
+ ],
+ "parents": "Réaliser dans un quadrillage des frises et des pavages par la répétition d'un motif figuratif, en appliquant glissements et retournements (le pivotement n'est pas visé dans cette compétence) (bloc 1.3, p. 66)."
+}

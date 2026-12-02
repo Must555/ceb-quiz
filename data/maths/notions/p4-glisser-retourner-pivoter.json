@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P4, Géométrie, notion 7. Rédigé le 02/12/2026 (lot P4 Géométrie et Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "glisser-retourner-pivoter",
+ "titre": "Glisser, retourner, pivoter",
+ "emoji": "1f500",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Glisser, retourner, pivoter – Maths 4e primaire",
+  "description": "Reconnaitre si un motif a glissé, s'est retourné ou a pivoté ; image d'une figure par rapport à un axe. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre si un motif a glissé, s'est retourné ou a pivoté ;",
+  "trouver dans un quadrillage l'image d'une figure retournée par rapport à un axe ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Touche « Glisser », « Retourner » ou « Pivoter » et regarde ce que devient le motif dans le quadrillage.",
+  "manip": "mouvements",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Glisser</b> : le motif se déplace sans tourner ni se retourner (comme un livre que je pousse sur la table).",
+   "<b>Retourner</b> : le motif est vu comme dans un miroir ; sa gauche devient sa droite. La ligne du miroir s'appelle l'<b>axe</b>.",
+   "<b>Pivoter</b> : le motif tourne autour d'un point (comme l'aiguille d'une horloge).",
+   "Dans les trois cas, le motif garde <b>sa forme et sa taille</b>.",
+   "Pour retourner un motif dans un quadrillage, chaque point va de l'autre côté de l'axe, <b>à la même distance</b> : je compte les carreaux jusqu'à l'axe."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le drapeau",
+   "etapes": [
+    "Le drapeau flottait vers la droite ; son image flotte vers la gauche, comme dans un miroir."
+   ],
+   "resultat": "Il a été retourné"
+  },
+  {
+   "titre": "Un point près de l'axe",
+   "etapes": [
+    "Le point est à 2 carreaux à gauche de l'axe.",
+    "Son image est de l'autre côté, à la même distance."
+   ],
+   "resultat": "L'image est à 2 carreaux à droite de l'axe"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Pivoter ou retourner",
+   "texte": "Un motif qui a pivoté <u>revient à sa place en tournant</u> ✓. Un motif retourné, lui, <s>revient à sa place en tournant</s> ✗ : il faut le retourner encore."
+  },
+  {
+   "titre": "Compter depuis le bord",
+   "texte": "Je compte les carreaux <u>depuis l'axe</u> ✓, pas <s>depuis le bord du quadrillage</s> ✗."
+  }
+ ],
+ "parents": "Glisser, retourner, pivoter : identifier le mouvement qui fait passer d'un motif figuratif à son image ; tracer dans un quadrillage l'image d'une figure selon un axe de symétrie donné (bloc 1.3, p. 66)."
+}
