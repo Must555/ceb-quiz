@@ -404,3 +404,24 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .m-case { width:44px; height:40px; border:0; background:none; font:800 24px/1 var(--titre); cursor:pointer; color:var(--txt); }
 .tab2 td:has(.m-case) { padding:0; }
 .fig-trait { fill:none; }
+/* Grandeurs (4e primaire) */
+.quad, .rect-q, .poly-s, .cubes, .barre-f { max-width:100%; height:auto; }
+.q-l { stroke:var(--ligne); stroke-width:1; } .q-plein { fill:#7fb8f0; stroke:#2f6fe0; stroke-width:1.5; } .q-demi { fill:#b8d6f6; }
+.quad .q-l { stroke:color-mix(in srgb, var(--txt) 25%, transparent); }
+.r-fond { fill:#b8d6f6; stroke:var(--txt); stroke-width:2; }
+.cote { font:700 15px/1 'Atkinson Hyperlegible',sans-serif; fill:var(--txt); }
+.poly { fill:#f6e3b0; stroke:var(--txt); stroke-width:2.5; }
+.cu-f { fill:#7fb8f0; stroke:#173d86; stroke-width:1; } .cu-h { fill:#b8d6f6; stroke:#173d86; stroke-width:1; } .cu-c { fill:#4d8fd6; stroke:#173d86; stroke-width:1; }
+.h-cadran { fill:var(--panel); stroke:var(--txt); stroke-width:3; } .h-n { font:700 14px/1 var(--titre); fill:var(--txt); } .h-t { stroke:var(--mute); stroke-width:1.5; }
+.h-h { stroke:var(--txt); stroke-width:6; stroke-linecap:round; } .h-m { stroke:#2f6fe0; stroke-width:4; stroke-linecap:round; } .h-s { stroke:#e0533f; stroke-width:1.5; } .h-c { fill:var(--txt); }
+.ecran { display:inline-block; font:800 30px/1 ui-monospace,monospace; background:#1d2333; color:#7fd6a3; padding:6px 12px; border-radius:8px; letter-spacing:.05em; }
+.fr-p { fill:var(--panel); stroke:var(--txt); stroke-width:2; } .fr-p.on { fill:#f6c445; }
+.fig-ab { display:grid; justify-items:center; gap:2px; } .fig-ab .quad { width:160px; }
+.abaque { border-collapse:collapse; margin:6px auto; }
+.abaque th, .abaque td { border:2px solid var(--ligne); min-width:40px; height:40px; text-align:center; font:800 22px/1 var(--titre); position:relative; }
+.abaque th { font-size:16px; background:var(--panel2); } .abaque th.grise { color:var(--mute); font-weight:400; }
+.abaque .vise { background:color-mix(in srgb, var(--soleil) 45%, var(--panel)); }
+.abaque .virgule { position:absolute; right:-6px; bottom:2px; color:#e0533f; font-size:26px; }
+.mini .t.vise { color:var(--bleu-v); }
+.m-quad svg { width:100%; max-width:300px; }
+.ab-unites { display:flex; flex-wrap:wrap; align-items:center; gap:6px; } .ab-unites .btn-l { padding:8px 10px; }

@@ -32,14 +32,14 @@ export function complexe(v, u1, u2) {
 }
 
 // Euros en centimes : 150 → « 1,50 € ».
-export const euros = (c) => `${espacer(Math.floor(c / 100))}${c % 100 ? `,${String(c % 100).padStart(2, '0')}` : ''} €`;
+export const euros = (c) => `${espacer(Math.floor(c / 100))}${c % 100 ? `,${String(c % 100).padStart(2, '0')}` : ''}\u00a0€`;
 export const egalEuros = (reponse, c) => { const r = lireNombre(reponse, 2); return r !== null && !Number.isNaN(r) && r === c; };
 
 // Fractions : pgcd, simplification, lecture « 3/4 ».
 export const pgcd = (a, b) => (b ? pgcd(b, a % b) : a);
 export const simplifier = (n, d) => { const g = pgcd(n, d); return [n / g, d / g]; };
 export function lireFraction(reponse) {
-  const m = String(reponse ?? '').replace(/\s/g, '').match(/^(\d+)\/(\d+)$/);
+  const m = String(reponse ?? '').replace(/\s/g, '').match(/^(\d+)\/(\d+)(?:[^\d/].*)?$/); // « 3/4 », « 3/4 m », « 3/4 de mètre »
   if (!m || Number(m[2]) === 0) return null;
   return [Number(m[1]), Number(m[2])];
 }
