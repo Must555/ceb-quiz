@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P5, Nombres et calculs, notion 8. Rédigé le 02/12/2026 (lot P5 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "division-ecrite",
+ "titre": "Division écrite (diviseur d'un chiffre)",
+ "emoji": "2797",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "La division écrite – Maths 5e primaire",
+  "description": "Poser une division par un nombre d'un chiffre : quotient, reste, vérification. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "poser et calculer une division dont le diviseur a un chiffre ;",
+  "trouver le quotient et le reste ;",
+  "vérifier une division ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Suis la division posée étape par étape : combien de fois le diviseur ? Je multiplie, je soustrais, j'abaisse le chiffre suivant.",
+  "manip": "division-posee",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Les mots : dans 857 : 6, 857 est le <b>dividende</b>, 6 le <b>diviseur</b> ; le résultat est le <b>quotient</b>, et ce qui reste est le <b>reste</b>.",
+   "Je commence par la gauche : je prends assez de chiffres pour que le diviseur y aille au moins une fois.",
+   "À chaque étape : <b>combien de fois</b> ? je <b>multiplie</b>, je <b>soustrais</b>, j'<b>abaisse</b> le chiffre suivant.",
+   "Le <b>reste</b> est toujours <b>plus petit que le diviseur</b>.",
+   "Je vérifie : quotient × diviseur + reste = dividende."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Poser 857 : 6",
+   "etapes": [
+    "8 : 6 → 1, reste 2.",
+    "J'abaisse 5 : 25 : 6 → 4, reste 1.",
+    "J'abaisse 7 : 17 : 6 → 2, reste 5."
+   ],
+   "resultat": "quotient 142, reste 5"
+  },
+  {
+   "titre": "Vérifier",
+   "etapes": [
+    "142 × 6 + 5 = 852 + 5 = 857."
+   ],
+   "resultat": "C'est juste"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le zéro au quotient",
+   "texte": "624 : 3 : 6 : 3 → 2 ; 2 : 3 → <u>0</u> ✓ (je l'écris !) ; 24 : 3 → 8. Quotient 208 ✓, pas <s>28</s> ✗."
+  },
+  {
+   "titre": "Un reste trop grand",
+   "texte": "Si mon reste est plus grand que le diviseur, <u>le diviseur y allait encore une fois</u> ✓ : je recommence l'étape."
+  }
+ ],
+ "parents": "Algorithme écrit de la division de nombres naturels dont le diviseur a un seul chiffre ; vocabulaire dividende, diviseur, quotient, reste ; vérification par l'opération réciproque (bloc 3.2, p. 89-90)."
+}

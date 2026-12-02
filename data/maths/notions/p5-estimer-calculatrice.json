@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P5, Nombres et calculs, notion 9. Rédigé le 02/12/2026 (lot P5 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "estimer-calculatrice",
+ "titre": "Estimer et utiliser la calculatrice",
+ "emoji": "1f3af",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Estimer et utiliser la calculatrice – Maths 5e",
+  "description": "Estimer l'ordre de grandeur, dire si un résultat est plausible, bien utiliser la calculatrice. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "estimer l'ordre de grandeur d'un résultat avant de calculer ;",
+  "dire si un résultat est plausible ;",
+  "choisir entre le calcul mental et la calculatrice ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Arrondis les nombres pour estimer le résultat, puis compare avec la calculatrice. Repère le résultat qui ne peut pas être juste.",
+  "manip": "estimer",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Pour <b>estimer</b>, j'arrondis les nombres à des nombres « ronds » faciles à calculer : 398 + 205 ≈ 400 + 200 = 600.",
+   "Un résultat est <b>plausible</b> s'il est proche de mon estimation. S'il en est très loin, je me suis sans doute trompé (une touche, une virgule, une retenue).",
+   "La <b>calculatrice</b> est utile pour les grands calculs (4 528 × 37). Pour 300 × 2 ou 50 : 10, le <b>calcul mental</b> est plus rapide.",
+   "Je <b>vérifie</b> avec l'opération réciproque : si 1 200 : 4 = 300, alors 300 × 4 doit faire 1 200."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Estimer",
+   "etapes": [
+    "49 × 21 ≈ 50 × 20 = 1 000."
+   ],
+   "resultat": "Le résultat est proche de 1 000 (il fait 1 029)"
+  },
+  {
+   "titre": "Un résultat impossible",
+   "etapes": [
+    "La calculatrice affiche 12,5 + 7,8 = 90,5.",
+    "J'estime : 13 + 8 = 21."
+   ],
+   "resultat": "90,5 est impossible : j'ai oublié la virgule (78 au lieu de 7,8) ; je recommence"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Croire la machine sans réfléchir",
+   "texte": "Même avec une calculatrice, <u>j'estime d'abord</u> ✓ : si je tape mal une touche, la machine <s>donne quand même le bon résultat</s> ✗ : elle calcule ce que j'ai tapé."
+  },
+  {
+   "titre": "Arrondir trop loin",
+   "texte": "Pour 38 × 6, j'arrondis à <u>40 × 6 = 240</u> ✓, pas à <s>100 × 6</s> ✗ : l'estimation doit rester proche."
+  }
+ ],
+ "parents": "Estimer l'ordre de grandeur avant de calculer ; vérifier la plausibilité d'un résultat ; vérifier avec la calculatrice ou par l'opération réciproque ; utiliser la calculatrice en fonction de l'opération et des nombres (bloc 3.2, p. 90)."
+}

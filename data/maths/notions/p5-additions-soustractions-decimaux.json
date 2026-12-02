@@ -1,0 +1,64 @@
+{
+ "_doc": "Mission Maths, P5, Nombres et calculs, notion 6. Rédigé le 02/12/2026 (lot P5 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "additions-soustractions-decimaux",
+ "titre": "Additions et soustractions de décimaux",
+ "emoji": "1f4dd",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Additions et soustractions de décimaux – Maths 5e",
+  "description": "Poser et calculer des additions et des soustractions de nombres décimaux jusqu'au millième. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "poser et calculer des additions de 2 ou 3 nombres décimaux, jusqu'au millième ;",
+  "poser et calculer des soustractions de nombres décimaux ;",
+  "compléter un nombre décimal jusqu'à l'unité ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Pose l'opération : aligne les virgules, ajoute les zéros qui manquent, puis calcule colonne par colonne, en commençant par la droite.",
+  "manip": "posee-decimaux",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Je place les nombres <b>virgule sous virgule</b> : les millièmes sous les millièmes, les dixièmes sous les dixièmes, les unités sous les unités.",
+   "J'ajoute des <b>zéros</b> à la fin pour que tous les nombres aient autant de chiffres après la virgule.",
+   "Je calcule comme avec les nombres entiers, de droite à gauche, avec les reports (ou les emprunts), puis je <b>remets la virgule</b> à sa place.",
+   "Pour vérifier une soustraction, j'additionne la différence et le 2e terme : je dois retrouver le 1er terme.",
+   "Pour compléter à 1 : 0,75 + 0,25 = 1 ; 0,4 + 0,6 = 1."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Additionner",
+   "etapes": [
+    "12,5 + 3,075 + 0,46.",
+    "J'écris 12,500 + 3,075 + 0,460.",
+    "Je calcule colonne par colonne."
+   ],
+   "resultat": "16,035"
+  },
+  {
+   "titre": "Soustraire",
+   "etapes": [
+    "8 − 2,35.",
+    "J'écris 8,00 − 2,35.",
+    "8,00 − 2,35 = 5,65.",
+    "Je vérifie : 5,65 + 2,35 = 8."
+   ],
+   "resultat": "5,65"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Aligner à droite",
+   "texte": "Pour 4,5 + 1,25, j'aligne <u>les virgules</u> ✓, pas <s>les derniers chiffres</s> ✗ (sinon j'ajoute des dixièmes à des centièmes)."
+  },
+  {
+   "titre": "Le nombre entier",
+   "texte": "Pour 8 − 2,35, j'écris <u>8,00</u> ✓, pas <s>0,08</s> ✗ (le 8 est sous les unités, pas sous les centièmes)."
+  }
+ ],
+ "parents": "Algorithmes écrits : additions de trois termes maximum, limitées au millième ; soustractions limitées au millième, par compensation et/ou emprunt ; vérification par l'opération réciproque (bloc 3.2, p. 89-90)."
+}

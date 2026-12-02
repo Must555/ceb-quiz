@@ -1,0 +1,63 @@
+{
+ "_doc": "Mission Maths, P5, Nombres et calculs, notion 10. Rédigé le 02/12/2026 (lot P5 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "resoudre-problemes",
+ "titre": "Résoudre des problèmes (deux calculs) ; les égalités",
+ "emoji": "1f9e9",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Problèmes en deux étapes, égalités – Maths 5e",
+  "description": "Résoudre des problèmes en deux calculs, écrire des égalités justes, corriger les fausses. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "trouver la suite d'opérations qui résout un problème en deux étapes ;",
+  "écrire des égalités justes, et corriger les fausses égalités ;",
+  "utiliser les parenthèses ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Lis le problème : le schéma en barres se construit étape par étape. Que faut-il chercher d'abord ? Et ensuite ?",
+  "manip": "probleme-barres",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Je lis le problème et je cherche <b>ce qu'on me demande</b>. Souvent, il faut d'abord trouver un <b>nombre intermédiaire</b>.",
+   "Je fais un <b>schéma</b> (des barres) ou un petit dessin pour voir les étapes.",
+   "Le signe <b>=</b> veut dire « vaut autant que » : 12 × 3 = 72 : 2, car les deux côtés valent 36. Le signe <b>≠</b> veut dire « ne vaut pas ».",
+   "Je n'enchaine pas des calculs avec = s'ils ne valent pas la même chose : 64 + 56 = 120 × 3 est <b>faux</b> (120 ≠ 360). J'écris : 64 + 56 = 120, puis 120 × 3 = 360, ou (64 + 56) × 3 = 360.",
+   "Les <b>parenthèses</b> disent ce qu'on calcule en premier.",
+   "J'écris toujours une <b>phrase réponse</b> et je vérifie que le résultat est plausible."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Un problème en deux étapes",
+   "etapes": [
+    "L'école a 124 élèves.",
+    "38 vont à la piscine, les autres font du sport dans la cour, en équipes de 6.",
+    "124 − 38 = 86 élèves dans la cour.",
+    "86 : 6 = 14, reste 2."
+   ],
+   "resultat": "14 équipes complètes, et 2 élèves de plus"
+  },
+  {
+   "titre": "Corriger une fausse égalité",
+   "etapes": [
+    "25 × 4 = 100 + 50 = 150 est faux : 25 × 4 ne vaut pas 150."
+   ],
+   "resultat": "25 × 4 = 100, puis 100 + 50 = 150 ; ou (25 × 4) + 50 = 150"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Répondre trop vite",
+   "texte": "Je réponds <u>à la question posée</u> ✓, pas <s>au résultat du premier calcul</s> ✗."
+  },
+  {
+   "titre": "L'égalité-flèche",
+   "texte": "Le signe = n'est pas une flèche « et ensuite » : <s>10 + 5 = 15 − 3 = 12</s> ✗ (15 ≠ 12). <u>J'écris deux égalités</u> ✓ : 10 + 5 = 15, puis 15 − 3 = 12."
+  }
+ ],
+ "parents": "Identifier une opération ou une suite d'opérations à partir d'une situation ; utiliser l'égalité en termes de résultat et d'équivalence ; enchainer correctement des égalités et corriger les fausses égalités ; parenthèses ; problèmes de deux calculs consécutifs maximum (bloc 3.2, p. 89-91)."
+}

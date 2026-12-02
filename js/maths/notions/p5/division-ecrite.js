@@ -1,0 +1,80 @@
+// P5 · Nombres et calculs · « Division écrite (diviseur d'un chiffre) »
+// (référentiel FWB, 5e primaire, bloc 3.2, p. 89-90 : algorithme écrit de la division de nombres naturels dont le
+// diviseur a un seul chiffre ; dividende, diviseur, quotient, reste ; vérification par l'opération réciproque).
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { espacer } from '../../lettres.js';
+import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
+
+export const NIVEAUX = [
+  { nom: 'Découverte', detail: '3 chiffres, divisions exactes', emoji: '1f331' },
+  { nom: 'Entrainement', detail: 'Quotient et reste, vérifier', emoji: '1f680' },
+  { nom: 'Défi', detail: '4 chiffres, zéros au quotient, le reste', emoji: '1f3c6' },
+];
+// Étapes de la division posée : combien de fois ? je multiplie, je soustrais, j'abaisse.
+export function etapesDivision(n, d) {
+  const s = String(n), etapes = [];
+  let i = 0, cur = Number(s[0]);
+  while (cur < d && i < s.length - 1) { i++; cur = cur * 10 + Number(s[i]); }
+  for (;;) {
+    const q = Math.floor(cur / d), r = cur - q * d;
+    etapes.push({ cur, q, r, abaisse: s[i + 1] ?? null });
+    if (i === s.length - 1) break;
+    i++; cur = r * 10 + Number(s[i]);
+  }
+  return etapes;
+}
+const texteEtapes = (n, d) => etapesDivision(n, d).map((e, k) => `${k ? `J'abaisse le ${String(e.cur).slice(-1)} → ${espacer(e.cur)}. ` : ''}${espacer(e.cur)} : ${d} → ${e.q} (${e.q} × ${d} = ${e.q * d}, reste ${e.r})`);
+function tirer(niveau, rnd) {
+  const d = entre(rnd, 2, 9);
+  if (niveau === 0) { const q = entre(rnd, Math.ceil(100 / d), Math.floor(999 / d)); return [q * d, d]; } // exacte, 3 chiffres
+  if (niveau === 1) return [entre(rnd, 100, 999), d];
+  let n = entre(rnd, 1000, 9999);
+  if (rnd() < 0.5) { const q = entre(rnd, 1, 9) * 100 + entre(rnd, 1, 9); n = q * d + entre(rnd, 0, d - 1); } // un zéro au quotient : 624 : 3 = 208
+  return n >= 100 ? [n, d] : null;
+}
+// « 142 reste 5 », « 142 r 5 », « 142, reste 5 », « 3.230 reste 1 » ; pas « 142,5 » (ce serait un nombre décimal).
+const lireQR = (t) => { const m = String(t ?? '').trim().replace(/[.!]+$/, '').replace(/(\d)[\s  .](?=\d{3}\b)/g, '$1').match(/^(\d+)\s*,?\s*(?:reste|r|et\s+reste)\s*:?\s*(\d+)$/i); return m ? [Number(m[1]), Number(m[2])] : null; };
+
+export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
+  const types = [['quotient', 'quotient', 'reste-possible', 'probleme'], ['qr', 'qr', 'verifier', 'reste-possible', 'probleme', 'partage'], ['qr', 'quotient', 'verifier', 'partage', 'probleme', 'qr']][niveau];
+  return sansDoublon(deja, () => {
+    const type = choisir(rnd, types), nd = tirer(niveau, rnd);
+    if (!nd) return null;
+    let [n, d] = nd;
+    if (type === 'quotient') { if (niveau > 0) n -= n % d; return { type, n, d, id: `q-${n}-${d}`, enonce: `Pose et calcule (la division tombe juste) :${grand(`${espacer(n)} : ${d}`)}`, saisie: true, bonne: espacer(n / d) }; }
+    if (type === 'qr') return { type, n, d, id: `r-${n}-${d}`, enonce: `Pose et calcule :${grand(`${espacer(n)} : ${d}`)}Écris le quotient et le reste, par exemple : <b>142 reste 5</b>.`, saisie: true, texte: true, bonne: `${espacer(Math.floor(n / d))} reste ${n % d}` };
+    if (type === 'verifier') {
+      const q = Math.floor(n / d), r = n % d || 1, nn = q * d + r, bon = `${espacer(q)} × ${d} + ${r}`;
+      return { type, n: nn, d, q, r, id: `v-${nn}-${d}`, enonce: `${grand(`${espacer(nn)} : ${d} = ${espacer(q)} reste ${r}`)}Quel calcul permet de vérifier ?`, choix: melanger([bon, `${espacer(q)} × ${r} + ${d}`, `${espacer(q)} + ${d} × ${r}`], rnd), bonne: bon };
+    }
+    if (type === 'reste-possible') {
+      const restes = melanger([entre(rnd, 0, d - 1), d, d + entre(rnd, 1, 3)], rnd), bon = restes.find((x) => x < d);
+      return { type, d, id: `p-${d}-${restes.join('')}`, enonce: `On divise un nombre par <b>${d}</b>. Quel reste est possible ?`, choix: restes.map(String), bonne: String(bon) };
+    }
+    if (type === 'partage') { // que faire du reste ? (situation)
+      const qui = prenom(rnd), p = entre(rnd, 3, 6), eleves = entre(rnd, 4, 9) * p + entre(rnd, 1, p - 1), q = Math.floor(eleves / p);
+      const choix = melanger([String(q), String(q + 1), String(q - 1)], rnd);
+      return { type: 'situation', id: `s-${eleves}-${p}`, enonce: `<span class="histoire">${eleves} élèves partent en excursion. Chaque voiture emmène ${p} élèves. ${qui} se demande combien de voitures il faut.</span> <b>Combien de voitures faut-il pour emmener tout le monde ?</b>`, choix, bonne: String(q + 1), pourquoi: `${eleves} : ${p} = ${q} reste ${eleves - q * p}. ${q} voitures sont pleines, mais il reste ${eleves - q * p} élève${eleves - q * p > 1 ? 's' : ''} : il faut une voiture de plus, donc ${q + 1} voitures.` };
+    }
+    // Problème : partage exact.
+    const qui = prenom(rnd), q = entre(rnd, 12, niveau === 0 ? 99 : 250), n2 = q * d;
+    return probleme({ id: `pb-${n2}-${d}`, histoire: `${qui} range ${espacer(n2)} photos dans un album. ${maj(il(qui))} en met ${d} par page.`, question: 'Combien de pages remplit-' + il(qui) + ' ?', calcul: `${n2} : ${d}`, bonne: espacer(q), cherche: `combien de fois ${d} dans ${espacer(n2)} : une division.`, etapes: texteEtapes(n2, d), phrase: `${maj(il(qui))} remplit ${espacer(q)} pages.` });
+  });
+}
+const maj = (s) => s[0].toUpperCase() + s.slice(1);
+
+export function estJuste(q, r) {
+  if (q.choix) return String(r) === q.bonne;
+  if (q.type === 'qr') { const x = lireQR(r); if (!x && q.n % q.d === 0) return lireNombre(r) === q.n / q.d; return !!x && x[0] === Math.floor(q.n / q.d) && x[1] === q.n % q.d; }
+  return lireNombre(r) === lireNombre(q.bonne);
+}
+
+export function explication(q) {
+  if (q.type === 'probleme') return explicationProbleme(q);
+  if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
+  if (q.type === 'reste-possible') return `<p>Le reste est toujours <b>plus petit que le diviseur</b> (${q.d}) : sinon, le diviseur y allait encore une fois. Réponse : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'verifier') return `<p>Quotient × diviseur + reste = dividende : ${espacer(q.q)} × ${q.d} + ${q.r} = ${espacer(q.q * q.d)} + ${q.r} = ${espacer(q.n)}. Réponse : <b>${q.bonne}</b>.</p>`;
+  const qq = Math.floor(q.n / q.d), r = q.n % q.d;
+  return `<p>À chaque étape : combien de fois ? je multiplie, je soustrais, j'abaisse.</p><ol class="etapes-calc">${texteEtapes(q.n, q.d).map((x) => `<li>${x}</li>`).join('')}</ol><p>Quotient <b>${espacer(qq)}</b>${q.type === 'qr' ? `, reste <b>${r}</b>` : ''}. Je vérifie : ${espacer(qq)} × ${q.d}${r ? ` + ${r}` : ''} = ${espacer(q.n)}.</p>`;
+}
+export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

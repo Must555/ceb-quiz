@@ -1,0 +1,63 @@
+{
+ "_doc": "Mission Maths, P5, Nombres et calculs, notion 1. Rédigé le 02/12/2026 (lot P5 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "nombres-million",
+ "titre": "Les nombres jusqu'au million",
+ "emoji": "1f522",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Les nombres jusqu'au million – Maths 5e primaire",
+  "description": "Lire et écrire les nombres jusqu'au million en chiffres et en lettres, classes, rangs, rôle du zéro. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "lire et écrire les nombres jusqu'au million, en chiffres et en lettres ;",
+  "trouver la valeur d'un chiffre selon sa place, et expliquer le rôle du zéro ;",
+  "décomposer et recomposer les grands nombres ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Fais tourner les chiffres du tableau. Le nombre s'écrit en chiffres et en lettres. Regarde ce qui change quand tu passes d'une classe à l'autre.",
+  "manip": "numeration",
+  "options": {
+   "max": 999999,
+   "rangs": 6
+  }
+ },
+ "retiens": {
+  "points": [
+   "Les chiffres sont groupés par <b>classes</b> de trois : la classe des <b>mille</b> et la classe des <b>unités</b>. Un million (1 000 000), c'est mille fois mille.",
+   "Dans chaque classe, il y a les <b>centaines</b>, les <b>dizaines</b> et les <b>unités</b>.",
+   "Pour lire un grand nombre, je lis chaque classe, puis son nom : 245 318 se lit « deux-cent-quarante-cinq-mille-trois-cent-dix-huit ».",
+   "J'écris en laissant un petit espace entre les classes : 245 318, pas 245318.",
+   "Le <b>zéro</b> garde la place d'un rang vide : dans 304 050, il n'y a ni dizaine de mille, ni centaine, ni unité.",
+   "<b>Mille</b> ne prend jamais de « s ». <b>Cent</b> et <b>vingt</b> prennent un « s » quand ils sont multipliés et à la fin du nombre, sans autre nombre après : deux-cents, quatre-vingts ; mais deux-cent-mille, quatre-vingt-trois. On relie tous les mots par des traits d'union."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Lire un nombre",
+   "etapes": [
+    "607 040 : la classe des mille contient 607, la classe des unités contient 040."
+   ],
+   "resultat": "six-cent-sept-mille-quarante"
+  },
+  {
+   "titre": "Décomposer",
+   "etapes": [
+    "352 406 = 300 000 + 50 000 + 2 000 + 400 + 6."
+   ],
+   "resultat": "3 centaines de mille, 5 dizaines de mille, 2 unités de mille, 4 centaines et 6 unités"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Oublier les zéros",
+   "texte": "« Quatre-cent-mille-cinq » s'écrit <u>400 005</u> ✓, pas <s>4 005</s> ✗ : la classe des unités a toujours trois chiffres."
+  },
+  {
+   "titre": "Mille au pluriel",
+   "texte": "On écrit <u>trois-mille</u> ✓, pas <s>trois-milles</s> ✗."
+  }
+ ],
+ "parents": "Dire, lire, écrire et représenter les nombres jusqu'au million ; noms des rangs et des classes ; rôle du zéro ; décomposer et recomposer des nombres de trois à six chiffres (bloc 3.1, p. 88-89). Orthographe rectifiée : traits d'union entre tous les mots."
+}

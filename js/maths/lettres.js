@@ -24,8 +24,9 @@ function moins1000(n, final) {
   return morceaux.join('-');
 }
 
-// Nombres entiers de 0 à 999 999.
+// Nombres entiers de 0 à 1 000 000 (« un million » : un nom, sans trait d'union).
 export function enLettres(n) {
+  if (n === 1000000) return 'un million';
   if (!Number.isInteger(n) || n < 0 || n > 999999) throw new RangeError(`enLettres : ${n} hors limites`);
   if (n === 0) return 'zéro';
   const m = Math.floor(n / 1000), r = n % 1000;
