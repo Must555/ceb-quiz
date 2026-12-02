@@ -2,6 +2,7 @@
 // Réponses : un nombre tapé sur le pavé, ou une proposition touchée (texte ou dessin { v, html }).
 import { lireNombre, melanger } from '../../outils.js';
 import { OBJETS } from '../../dessins.js';
+import { elider } from '../../contextes.js';
 
 export const LIMITE = 20; // champ des nombres et des calculs en P1 (référentiel, p. 31-33)
 export const COMPTINE = 39; // chaîne orale
@@ -41,3 +42,9 @@ export const qte = (n, o) => `${n} ${pl(o, n)}`;
 // Article indéfini pluriel ou « de » + nom : « Combien de pommes ? »
 export const dePl = (o) => `${/^[aeiouyhœé]/i.test(OBJETS[o].p) ? "d'" : 'de '}${OBJETS[o].p}`;
 export const combienDe = (o) => `Combien ${dePl(o)}`;
+
+// Situation sans calcul (comparer, reconnaitre) : histoire + question, réponse choisie parmi des propositions.
+export function situation({ id, histoire = '', question, choix, bonne, pourquoi, ...autres }) {
+  [histoire, question, pourquoi] = [histoire, question, pourquoi].map(elider);
+  return { type: 'situation', id, enonce: `${histoire ? `<span class="histoire">${histoire}</span> ` : ''}<b>${question}</b>`, choix, bonne, pourquoi, ...autres };
+}
