@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = '73f918f0dc7f';
+const VERSION = 'b74e843ef982';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -313,14 +313,27 @@ const FICHIERS = [
  "data/maths/notions/p1-situer.json",
  "data/maths/notions/p1-soustractions-10.json",
  "data/maths/notions/p1-trier-classer.json",
+ "data/maths/notions/p4-achats.json",
+ "data/maths/notions/p4-additionner-fractions-multiplier-nombre.json",
+ "data/maths/notions/p4-aire-rectangle-carre.json",
+ "data/maths/notions/p4-aire.json",
+ "data/maths/notions/p4-annees-decennies-siecles.json",
  "data/maths/notions/p4-calcul-ecrit.json",
  "data/maths/notions/p4-calcul-mental.json",
+ "data/maths/notions/p4-capacites-masses.json",
  "data/maths/notions/p4-comparer-ranger.json",
  "data/maths/notions/p4-decimaux.json",
  "data/maths/notions/p4-decomposer.json",
  "data/maths/notions/p4-egalites.json",
+ "data/maths/notions/p4-fractions.json",
+ "data/maths/notions/p4-heure-seconde.json",
+ "data/maths/notions/p4-longueurs-mm-km.json",
+ "data/maths/notions/p4-mesures-decimaux.json",
  "data/maths/notions/p4-nombres-100000.json",
+ "data/maths/notions/p4-perimetre-polygone.json",
+ "data/maths/notions/p4-tableaux-proportionnalite.json",
  "data/maths/notions/p4-tables-7-8-9.json",
+ "data/maths/notions/p4-volume.json",
  "data/maths/plan.json",
  "data/modeles/familles-fr.json",
  "data/modeles/familles-hg.json",
@@ -444,10 +457,13 @@ const FICHIERS = [
  "js/maths/notions/p1/trier-classer.js",
  "js/maths/notions/p4/calcul-ecrit.js",
  "js/maths/notions/p4/calcul-mental.js",
+ "js/maths/notions/p4/capacites-masses.js",
  "js/maths/notions/p4/comparer-ranger.js",
  "js/maths/notions/p4/decimaux.js",
  "js/maths/notions/p4/decomposer.js",
  "js/maths/notions/p4/egalites.js",
+ "js/maths/notions/p4/grandeurs.js",
+ "js/maths/notions/p4/longueurs-mm-km.js",
  "js/maths/notions/p4/nombres-100000.js",
  "js/maths/notions/p4/tables-7-8-9.js",
  "js/maths/outils.js",

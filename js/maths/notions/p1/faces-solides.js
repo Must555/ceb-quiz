@@ -16,11 +16,11 @@ export const NIVEAUX = [
 const maj = (s) => s[0].toUpperCase() + s.slice(1);
 const EMP = { cube: 'carre', pave: 'rectangle', cylindre: 'disque', boule: 'point' };
 const NOMS_EMP = { carre: 'des carrés', rectangle: 'des rectangles', disque: 'des disques', point: 'juste un petit point' };
-const OBJETS_E = [['le cube', 'cube'], ['un dé', 'cube'], ['un glaçon', 'cube'], ['le pavé', 'pave'], ['une brique', 'pave'], ['une boite à chaussures', 'pave'], ['le cylindre', 'cylindre'], ['une boite de conserve', 'cylindre'], ['un bâton de colle', 'cylindre'], ['un rouleau de papier', 'cylindre']];
+const OBJETS_E = [['le cube', 'cube'], ['un dé', 'cube'], ['un glaçon', 'cube'], ['le pavé', 'pave'], ['une brique', 'pave'], ['une boite à chaussures', 'pave'], ['le cylindre', 'cylindre'], ['une boite de conserve', 'cylindre'], ['un bâton de colle', 'cylindre'], ['une bougie', 'cylindre']];
 const FACES = [['un cube', 6, 'des carrés'], ['une boite à chaussures', 6, 'des rectangles'], ['un dé', 6, 'des carrés'], ['une brique', 6, 'des rectangles'], ['une boite de conserve', 2, 'des disques (les faces plates)'], ['une boule', 0, 'aucune face plate']];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['empreinte', 'empreinte', 'empreinte'], ['solide', 'empreinte', 'solide'], ['faces', 'faces', 'solide', 'empreinte']][niveau];
+  const types = [['empreinte', 'empreinte', 'solide'], ['solide', 'empreinte', 'solide'], ['faces', 'faces', 'solide', 'empreinte']][niveau];
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
     const s = choisir(rnd, niveau === 0 ? ['cube', 'pave', 'cylindre'] : ['cube', 'pave', 'cylindre', 'boule']);
@@ -34,12 +34,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, s, id: `s-${s}`, enonce: `Quel solide a laissé ces empreintes ?${dessin(empreintes(EMP[s], n))}`, choix: ['cube', 'pave', 'cylindre', 'boule'].map((x) => choixDessin(x, solide(x))), bonne: s, bonneTexte: NOMS_SOLIDES[s] };
     }
     const [o, n, quoi] = choisir(rnd, FACES);
-    return situation({ id: `f-${o}`, question: `Combien de faces plates a ${o} ?`, choix: ['0', '2', '4', '6'], bonne: String(n), pourquoi: `${maj(o)} a ${n === 0 ? 'aucune face plate : elle roule partout' : `${n} faces plates : ${quoi}`}.` });
+    return situation({ id: `f-${o}`, question: `Combien de faces plates a ${o} ?`, choix: ['0', '2', '4', '6'], bonne: String(n), pourquoi: `${maj(o)} ${n === 0 ? "n'a aucune face plate : elle roule partout" : `a ${n} faces plates : ${quoi}`}.` });
   });
 }
 
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
-  return `<p>${q.o ? `${maj(q.o)}, c'est comme ${NOMS_SOLIDES[q.s]}. ` : ''}${maj(NOMS_SOLIDES[q.s])} laisse ${NOMS_EMP[EMP[q.s]]}.${q.s === 'pave' ? ' Le pavé a des faces rectangles.' : q.s === 'cylindre' ? ' Les deux bouts du cylindre sont des disques.' : q.s === 'boule' ? ' La boule n\'a pas de face plate.' : ' Toutes les faces du cube sont des carrés.'}</p>${dessin(empreintes(EMP[q.s]))}`;
+  return `<p>${q.o && !/^(le|la) /.test(q.o) ? `${maj(q.o)}, c'est comme ${NOMS_SOLIDES[q.s]}. ` : ''}${maj(NOMS_SOLIDES[q.s])} laisse ${NOMS_EMP[EMP[q.s]]}.${q.s === 'pave' ? ' Le pavé a des faces rectangles.' : q.s === 'cylindre' ? ' Les deux bouts du cylindre sont des disques.' : q.s === 'boule' ? ' La boule n\'a pas de face plate.' : ' Toutes les faces du cube sont des carrés.'}</p>${dessin(empreintes(EMP[q.s]))}`;
 }
 export const bravo = (q) => (q.type === 'situation' ? q.pourquoi : '');

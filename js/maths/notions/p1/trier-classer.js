@@ -55,12 +55,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const T = COUL.map(() => FORMES.map(() => entre(rnd, 0, niveau === 2 ? 6 : 5)));
     if (type === 'tableau') {
       const i = entre(rnd, 0, 2), j = entre(rnd, 0, 2);
-      return { type, T, i, j, id: `t-${T.flat().join('')}-${i}${j}`, enonce: `Combien de <b>${NF[FORMES[j]]} ${NC[COUL[i]]}</b> ?${dessin(tableau2(COUL.map((c) => jeton({ forme: 'disque', couleur: c }) + c), FORMES.map((f) => jeton({ forme: f, couleur: 'jaune' }).replace(/#f6c445/g, 'var(--panel)') + NF1[f]), T))}`, consigneVoix: `Combien de ${NF[FORMES[j]]} ${NC[COUL[i]]} ? Regarde le tableau.`, saisie: true, bonne: String(T[i][j]) };
+      return { type, T, i, j, id: `t-${T.flat().join('')}-${i}${j}`, enonce: `Combien de <b>${NF[FORMES[j]]} ${NC[COUL[i]]}</b> ?${dessin(tableau2(COUL, FORMES.map((f) => jeton({ forme: f, couleur: 'jaune' }).replace(/#f6c445/g, 'var(--panel)') + NF1[f]), T))}`, consigneVoix: `Combien de ${NF[FORMES[j]]} ${NC[COUL[i]]} ? Regarde le tableau.`, saisie: true, bonne: String(T[i][j]) };
     }
     if (type === 'total') {
       const i = entre(rnd, 0, 2), tot = T[i].reduce((s, x) => s + x, 0);
       if (tot > 20) return null;
-      return { type, T, i, id: `to-${T.flat().join('')}-${i}`, enonce: `Combien d'objets <b>${NC[COUL[i]]}</b> en tout ?${dessin(tableau2(COUL.map((c) => jeton({ forme: 'disque', couleur: c }) + c), FORMES.map((f) => NF1[f]), T))}`, consigneVoix: `Combien d'objets ${NC[COUL[i]]} en tout ? Regarde le tableau.`, saisie: true, bonne: String(tot) };
+      return { type, T, i, id: `to-${T.flat().join('')}-${i}`, enonce: `Combien d'objets <b>${NC[COUL[i]]}</b> en tout ?${dessin(tableau2(COUL, FORMES.map((f) => NF1[f]), T))}`, consigneVoix: `Combien d'objets ${NC[COUL[i]]} en tout ? Regarde le tableau.`, saisie: true, bonne: String(tot) };
     }
     // Question oui / non posée à la classe.
     const q = choisir(rnd, ['As-tu un chat ?', 'Aimes-tu les épinards ?', 'Viens-tu à l\'école à pied ?', 'As-tu un frère ?', 'Sais-tu nager ?']);

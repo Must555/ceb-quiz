@@ -1,0 +1,62 @@
+{
+ "_doc": "Mission Maths, P4, Grandeurs et mesures, notion 4. Rédigé le 02/12/2026 (lot P4 Grandeurs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "aire",
+ "titre": "L'aire : cm² et m²",
+ "emoji": "1f7e9",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "L'aire : cm² et m², mesurer une surface – Maths 4e primaire",
+  "description": "Comprendre l'aire d'une surface, la mesurer en comptant des carrés de 1 cm (cm²) ou de 1 m (m²), comparer des surfaces. Exercices corrigés."
+ },
+ "objectifs": [
+  "comprendre que l'aire est l'étendue d'une surface ;",
+  "mesurer une aire en comptant des carrés (cm²) ;",
+  "comparer et classer des surfaces selon leur aire ;",
+  "choisir entre cm² et m² et estimer une aire ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Colorie des carreaux du quadrillage pour dessiner une figure. Chaque carreau mesure 1 cm² : l'aire s'affiche.",
+  "manip": "quadrillage",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "L'<b>aire</b>, c'est l'étendue d'une surface : la place qu'elle occupe sur la feuille.",
+   "<b>1 cm²</b> (un centimètre carré) est l'aire d'un carré de 1 cm de côté. <b>1 m²</b> est l'aire d'un carré de 1 m de côté.",
+   "Pour mesurer une aire, je compte les carrés de 1 cm² qui la recouvrent. Deux demi-carreaux font 1 cm².",
+   "Deux figures de formes différentes peuvent avoir la <b>même aire</b>.",
+   "On mesure une feuille, un timbre en cm² ; une chambre, un jardin en m²."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Compter les carreaux",
+   "etapes": [
+    "La figure recouvre 9 carreaux entiers et 2 demi-carreaux.",
+    "2 demi-carreaux = 1 carreau."
+   ],
+   "resultat": "Aire : 10 cm²"
+  },
+  {
+   "titre": "Quelle unité ?",
+   "etapes": [
+    "Le sol de la classe est grand : je choisis le m².",
+    "Une carte à jouer est petite : le cm²."
+   ],
+   "resultat": "Classe : environ 60 m² ; carte : environ 50 cm²."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Confondre aire et périmètre",
+   "texte": "Le <b>périmètre</b> est la longueur du tour (en cm) ; l'<b>aire</b> est la surface (en cm²). Ce sont deux mesures différentes."
+  },
+  {
+   "titre": "Croire que la plus longue figure a la plus grande aire",
+   "texte": "Une bande très longue et fine peut avoir <u>moins d'aire</u> ✓ qu'un carré plus court : je compte les carreaux."
+  }
+ ],
+ "parents": "Aire : étendue d'une surface ; comparer et classer des surfaces (regarder, superposer, découper) ; mesurer une aire avec un étalon ou en cm² par recouvrement ; cm² et m² ; estimer une aire (blocs 2.1 et 2.2, p. 67-69)."
+}

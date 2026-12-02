@@ -30,7 +30,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const n = entre(rnd, 2, MAX[e] - 1), plus = rnd() < 0.5;
       const l = plus ? n * t + Math.round(t * 0.4) : n * t - Math.round(t * 0.4);
       const choix = [`Un peu plus de ${n} ${nom(e, n)}`, `Un peu moins de ${n} ${nom(e, n)}`, `Exactement ${n} ${nom(e, n)}`];
-      return { type, e, n, plus, id: `e-${e}-${n}-${plus}`, enonce: `Combien mesure ce ruban ?${dessin(mesure(e, l, plus ? n : n))}`, choix, bonne: choix[plus ? 0 : 1] };
+      return { type, e, n, plus, id: `e-${e}-${n}-${plus}`, enonce: `Combien mesure ce ruban ?${dessin(mesure(e, l, n))}`, choix, bonne: choix[plus ? 0 : 1] };
     }
     if (type === 'comparer') {
       const a = entre(rnd, 2, 9), b = a + choisir(rnd, [-3, -2, -1, 1, 2, 3]), [ca, cb] = choisir(rnd, [[0, 1], [1, 0], [2, 3]]);
@@ -47,7 +47,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'bien-mesure') {
       const n = entre(rnd, 3, Math.min(6, MAX[e])), bien = rnd() < 0.5;
       const qui = prenom(rnd);
-      return situation({ id: `bm-${e}-${n}-${bien}`, histoire: `${qui} mesure ce ruban avec des ${ETALONS[e].p}.${dessin(mesure(e, n * t + (bien ? 0 : 3 * (n - 1) + 4), n, { trou: bien ? 0 : Math.round(t * 0.3) }))}`, question: `${qui} a-t-${il(qui)} bien mesuré ?`, choix: ['Oui', 'Non'], bonne: bien ? 'Oui' : 'Non', pourquoi: bien ? `Les ${ETALONS[e].p} sont posés bout à bout, sans trou, du début à la fin : c'est bien mesuré.` : `Il y a des trous entre les ${ETALONS[e].p} : la mesure est fausse. Il faut les poser <b>bout à bout</b>.` });
+      return situation({ id: `bm-${e}-${n}-${bien}`, histoire: `${qui} mesure ce ruban avec des ${ETALONS[e].p}.${dessin(mesure(e, bien ? n * t : n * t + (n - 1) * Math.round(t * 0.3) + 6, n, { trou: bien ? 0 : Math.round(t * 0.3) }))}`, question: `${qui} a-t-${il(qui)} bien mesuré ?`, choix: ['Oui', 'Non'], bonne: bien ? 'Oui' : 'Non', pourquoi: bien ? `Les ${ETALONS[e].p} sont posé${ETALONS[e].f ? 'e' : ''}s bout à bout, sans trou, du début à la fin : c'est bien mesuré.` : `Il y a des trous entre les ${ETALONS[e].p} : la mesure est fausse. Il faut les poser <b>bout à bout</b>.` });
     }
     // Problème : il manque combien d'étalons (≤ 10).
     const qui = prenom(rnd), b = entre(rnd, 4, 10), a = entre(rnd, 2, b - 1);
@@ -59,7 +59,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'combien') return `<p>Je compte les ${ETALONS[q.e].p} posé${ETALONS[q.e].f ? 'e' : ''}s bout à bout : ${Array.from({ length: q.n }, (_, i) => i + 1).join(', ')}. Le ruban mesure <b>${q.n} ${nom(q.e, q.n)}</b>.</p>`;
-  return `<p>Je compte ${q.n} ${nom(q.e, q.n)}. ${q.plus ? 'Le ruban dépasse encore un peu' : 'Le ruban s\'arrête un peu avant la fin du dernier'} : <b>${q.bonne.toLowerCase()}</b>.</p>`;
+  return `<p>Je compte ${q.n} ${nom(q.e, q.n)}. ${q.plus ? 'Le ruban dépasse encore un peu' : `Le ruban s'arrête un peu avant la fin ${ETALONS[q.e].f ? 'de la dernière' : 'du dernier'}`} : <b>${q.bonne.toLowerCase()}</b>.</p>`;
 }
 
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : q.type === 'combien' ? `Le ruban mesure ${q.n} ${nom(q.e, q.n)}.` : '');

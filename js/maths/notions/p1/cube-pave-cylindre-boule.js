@@ -25,7 +25,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'trouve') { const s = choisir(rnd, S); return { type, s, id: `t-${s}`, enonce: `Touche <b>${NOMS_SOLIDES[s]}</b>.`, choix: melanger(S.map((x) => choixDessin(x, solide(x))), rnd), bonne: s, bonneTexte: NOMS_SOLIDES[s] }; }
     if (type === 'objet') {
       const [o, s] = choisir(rnd, OBJ);
-      return situation({ id: `o-${o}`, question: `${maj(o)} ressemble à quel solide ?`, choix: S.map((x) => maj(NOMS_SOLIDES[x])), bonne: maj(NOMS_SOLIDES[s]), pourquoi: `${maj(o)} ressemble à ${NOMS_SOLIDES[s]}.` });
+      return situation({ id: `o-${o}`, question: `${maj(o)} ressemble à quel solide ?`, choix: S.map((x) => maj(NOMS_SOLIDES[x])), bonne: maj(NOMS_SOLIDES[s]), pourquoi: `${maj(o)} ressemble ${NOMS_SOLIDES[s].replace(/^le /, 'au ').replace(/^la /, 'à la ')}.` });
     }
     const sorte = choisir(rnd, ['tous', 'pas', 'un-sens']);
     if (sorte === 'tous') return situation({ id: 'r-tous', question: 'Quel solide peut rouler dans tous les sens ?', choix: S.map((x) => maj(NOMS_SOLIDES[x])), bonne: 'La boule', pourquoi: 'La boule est toute ronde : elle roule dans tous les sens.' });

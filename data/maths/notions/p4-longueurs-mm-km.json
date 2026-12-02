@@ -1,0 +1,63 @@
+{
+ "_doc": "Mission Maths, P4, Grandeurs et mesures, notion 1. Rédigé le 02/12/2026 (lot P4 Grandeurs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "longueurs-mm-km",
+ "titre": "Les longueurs de mm à km ; convertir avec l'abaque",
+ "emoji": "1f4cf",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Les longueurs de mm à km, l'abaque – Maths 4e primaire",
+  "description": "km, hm, dam, m, dm, cm, mm : choisir la bonne unité, convertir avec l'abaque et estimer une longueur. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "connaitre les unités de longueur : km, hm, dam, m, dm, cm, mm ;",
+  "convertir une longueur avec ou sans l'abaque ;",
+  "choisir l'unité qui convient et estimer une longueur ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Écris une longueur dans l'abaque : un chiffre par colonne. Change l'unité : le nombre change, mais la longueur reste la même.",
+  "manip": "abaque",
+  "options": {
+   "grandeur": "longueur"
+  }
+ },
+ "retiens": {
+  "points": [
+   "Les unités de longueur, de la plus grande à la plus petite : <b>km, hm, dam, m, dm, cm, mm</b>.",
+   "Chaque unité vaut <b>10 fois</b> la suivante : 1 m = 10 dm = 100 cm = 1 000 mm ; 1 km = 1 000 m.",
+   "<b>kilo</b> veut dire 1 000 ; <b>déci</b> veut dire un dixième ; <b>centi</b> veut dire un centième ; <b>milli</b> veut dire un millième.",
+   "Dans l'abaque, je mets le chiffre des unités dans la colonne de l'unité donnée, puis je lis le nombre jusqu'à la colonne de l'unité demandée (j'ajoute des 0 si besoin).",
+   "Pour se faire une idée : un ongle mesure environ 1 cm ; une porte, environ 2 m ; 1 km, c'est environ 12 minutes à pied."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Convertir 3 m en cm",
+   "etapes": [
+    "Je place le 3 dans la colonne m.",
+    "Je complète avec des 0 jusqu'à la colonne cm : 3 0 0."
+   ],
+   "resultat": "3 m = 300 cm"
+  },
+  {
+   "titre": "Convertir 2 500 m en km",
+   "etapes": [
+    "1 km = 1 000 m.",
+    "2 500 m, c'est 2 km et 500 m."
+   ],
+   "resultat": "2 500 m = 2 km 500 m = 2,5 km"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Ajouter un seul 0",
+   "texte": "1 m = <u>100 cm</u> ✓, pas <s>10 cm</s> ✗ : entre m et cm, il y a deux colonnes (dm et cm)."
+  },
+  {
+   "titre": "Mélanger les unités pour comparer",
+   "texte": "Pour comparer 80 cm et 1 m, je mets tout dans la même unité : 1 m = 100 cm, donc <u>80 cm &lt; 1 m</u> ✓."
+  }
+ ],
+ "parents": "Unités de longueur de mm à km ; préfixes déci, centi, kilo ; conversions avec ou sans abaque ; estimer des longues distances (plus de 10 m) avec des étalons (bloc 2.2, p. 68-69)."
+}

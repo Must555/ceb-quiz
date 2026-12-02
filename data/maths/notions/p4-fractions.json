@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P4, Grandeurs et mesures, notion 11. Rédigé le 02/12/2026 (lot P4 Grandeurs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "fractions",
+ "titre": "Les fractions : cinquièmes, dixièmes, centièmes…",
+ "emoji": "1f355",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Les fractions : cinquièmes, dixièmes, centièmes – Maths 4e",
+  "description": "Numérateur, dénominateur ; représenter 1/2, 1/4, 1/8, 1/3, 1/6, 1/12, 1/5, 1/10, 1/20, 1/100 ; refaire l'unité, comparer. Exercices corrigés."
+ },
+ "objectifs": [
+  "dire ce que veulent dire le numérateur et le dénominateur ;",
+  "représenter et reconnaitre une fraction d'une grandeur (3/4 d'une tarte) ;",
+  "refaire l'unité avec des cinquièmes ou des dixièmes ;",
+  "trouver des fractions égales et ranger des fractions ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Coupe la barre en parts égales, puis colorie des parts. La fraction s'écrit en dessous.",
+  "manip": "fractions",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Dans <b>3/4</b>, le <b>dénominateur</b> 4 dit en combien de parts égales on coupe l'unité ; le <b>numérateur</b> 3 dit combien de parts on prend.",
+   "Pour refaire l'unité : <b>5/5 = 1</b>, <b>10/10 = 1</b>, 100/100 = 1.",
+   "Des fractions peuvent être égales : 1/2 = 2/4 = 5/10 ; 1/5 = 2/10.",
+   "Même dénominateur : la plus grande fraction a le plus grand numérateur (3/8 &lt; 5/8). Même numérateur : plus les parts sont petites, plus la fraction est petite (1/10 &lt; 1/4)."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Lire une fraction",
+   "etapes": [
+    "La tarte est coupée en 6 parts égales ; 5 parts sont mangées."
+   ],
+   "resultat": "On a mangé 5/6 de la tarte."
+  },
+  {
+   "titre": "Refaire l'unité",
+   "etapes": [
+    "J'ai 3/5 d'une barre.",
+    "Il me faut 5/5 pour la barre entière."
+   ],
+   "resultat": "Il manque 2/5."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Un plus grand dénominateur, une plus grande fraction ?",
+   "texte": "1/10 est <u>plus petit</u> ✓ que 1/4 : en coupant en 10, les parts sont plus petites qu'en coupant en 4."
+  },
+  {
+   "titre": "Des parts pas égales",
+   "texte": "Une fraction suppose des <b>parts égales</b> : une pizza coupée en 3 parts inégales n'est pas en tiers."
+  }
+ ],
+ "parents": "Fractions 1/2, 1/4, 1/8, 1/3, 1/6, 1/12, 1/5, 1/10, 1/20, 1/100, 1/1000 ; numérateur et dénominateur ; recomposer l'unité avec des cinquièmes et des dixièmes ; équivalences ; ordonner à même dénominateur ou même numérateur (bloc 2.4, p. 71)."
+}

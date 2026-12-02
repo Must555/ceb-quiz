@@ -105,6 +105,13 @@ function poser() {
     if (serie.i > 0) $('input', f).focus();
   }
 }
+// Grilles de brouillon dans un énoncé (énigmes) : une case touchée passe à ✓, puis ✗, puis vide.
+exo.addEventListener('click', (e) => {
+  const c = e.target.closest('.enonce .m-case');
+  if (!c) return;
+  const v = c.textContent.trim();
+  c.textContent = v === '✓' ? '✗' : v === '✗' ? '\u00a0' : '✓';
+});
 // Pavé de chiffres : on peut aussi taper au clavier (actif seulement pendant une question).
 let clavier = null;
 addEventListener('keydown', (e) => { if (clavier && !e.target.closest?.('input, textarea, dialog')) clavier(e); });

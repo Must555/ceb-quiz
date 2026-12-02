@@ -46,13 +46,13 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     // Ce qui reste quand on a mangé un ou plusieurs quarts (ou une moitié).
     const qui = prenom(rnd), o = choisir(rnd, OBJ.disque), mange = entre(rnd, 1, 3);
-    return probleme({ id: `r-${o}-${mange}`, histoire: `${o[0].toUpperCase() + o.slice(1)} est coupé${o.startsWith('la') ? 'e' : ''} en 4 quarts. ${qui} en mange ${mange === 1 ? 'un quart' : `${mange} quarts`}.${dessin(partage('disque', 4, Array.from({ length: 4 - mange }, (_, i) => i + mange)))}`, question: 'Combien de quarts reste-t-il ?', calcul: `4 − ${mange}`, bonne: String(4 - mange), cherche: `ce qui reste des 4 quarts quand on en enlève ${mange}.`, etapes: [`4 − ${mange} = ${4 - mange}`], phrase: `Il reste ${4 - mange === 1 ? 'un quart' : `${4 - mange} quarts`}.`, mange, implicites: [mange] });
+    return probleme({ id: `r-${o}-${mange}`, histoire: `${o[0].toUpperCase() + o.slice(1)} est coupé${o.startsWith('la') ? 'e' : ''} en 4 parts égales. ${qui} en mange ${mange === 1 ? 'un quart' : `${mange} quarts`}.${dessin(partage('disque', 4, Array.from({ length: 4 - mange }, (_, i) => i + mange)))}`, question: 'Combien de quarts reste-t-il ?', calcul: `4 − ${mange}`, bonne: String(4 - mange), cherche: `ce qui reste des 4 quarts quand on en enlève ${mange}.`, etapes: [`4 − ${mange} = ${4 - mange}`], phrase: `Il reste ${4 - mange === 1 ? 'un quart' : `${4 - mange} quarts`}.`, mange, implicites: [mange] });
   });
 }
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'egales') return `<p>${q.egales ? `Oui : les ${q.k} parts sont pareilles.` : `Non : une part est plus grande que l'autre. Avec des parts pas égales, ce ne sont pas des ${q.k === 2 ? 'moitiés' : 'quarts'}.`}</p>${q.egales ? '' : `<p>Des parts égales :</p>${dessin(partage(q.f, q.k))}`}`;
+  if (q.type === 'egales') return `<p>${q.egales ? `Oui : les ${q.k} parts sont pareilles.` : `Non : ${q.k === 2 ? 'une part est plus grande que l\'autre' : 'les 4 parts ne sont pas toutes pareilles'}. Avec des parts pas égales, ce ne sont pas des ${q.k === 2 ? 'moitiés' : 'quarts'}.`}</p>${q.egales ? '' : `<p>Des parts égales :</p>${dessin(partage(q.f, q.k))}`}`;
   if (q.type === 'ou-moitie') return `<p>Une moitié : la forme est coupée en <b>2 parts égales</b> et une part est coloriée.</p>${dessin(partage(q.f, 2, [0]))}`;
   if (q.type === 'ou-quart') return `<p>Un quart : la forme est coupée en <b>4 parts égales</b> et une part est coloriée.</p>${dessin(partage(q.f, 4, [0]))}`;
   if (q.type === 'nom') return `<p>La forme est coupée en ${q.k} parts égales : une part, c'est <b>${q.bonne}</b>.</p>`;

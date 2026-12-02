@@ -18,16 +18,16 @@ function clics(el, f) {
 // ------------------------------------------------------------ rubans (+ balance)
 export function rubans(el) {
   let a = 6, b = 9, xb = 3, aligne = false;
-  const OBJ = ['pomme', 'livre', 'ballon', 'cadeau', 'carotte', 'oeuf'];
-  let g = 'livre', d = 'ballon', penche = 'g';
+  const OBJ = ['rouge', 'bleu', 'vert', 'orange'];
+  let g = 'rouge', d = 'bleu', penche = 'g';
   const afficher = () => {
     const dif = a === b ? 'Les deux rubans sont aussi longs.' : `Le ruban ${a > b ? 'A (rouge)' : 'B (bleu)'} est le plus long.`;
     el.innerHTML = `${dessinRubans([{ l: a, x: 0 }, { l: b, x: aligne ? 0 : xb }])}
 <div class="actions"><span>A : ${reglage('a', 'Ruban A')}</span><span>B : ${reglage('b', 'Ruban B')}</span><button type="button" class="btn-p" data-a="aligner">${aligne ? 'Décaler B' : 'Aligner'}</button></div>
 <p class="bulle" aria-live="polite">${aligne ? dif : 'Les rubans ne partent pas du même endroit : touche « Aligner » pour bien comparer.'}</p>
 <hr class="m-sep"><div class="m-centre">${balance(g, d, penche)}</div>
-<p class="bulle">Le plateau qui descend porte l'objet le plus lourd.</p>
-<div class="actions"><button type="button" class="btn-l" data-a="peser">🎲 Deux autres objets</button></div>`;
+<p class="bulle">${penche === '=' ? 'La balance est droite : les deux paquets pèsent autant.' : `Le plateau qui descend porte le paquet le plus lourd : le paquet ${penche === 'g' ? g : d}.`}</p>
+<div class="actions"><button type="button" class="btn-l" data-a="peser">🎲 Deux autres paquets</button></div>`;
   };
   clics(el, (x) => {
     if (x.c === 'a') a = borne(a + Number(x.d), 1, 14);
@@ -49,7 +49,7 @@ export function etalon(el) {
 <div class="m-defile">${mesure(e, longueur, n)}</div>
 <p class="m-nb" aria-live="polite">${n} ${n > 1 ? ETALONS[e].p : ETALONS[e].s}</p>
 <div class="actions"><button type="button" class="btn-p" data-a="poser"${fin ? ' disabled' : ''}>+ Poser</button><button type="button" class="btn-l" data-a="zero">Recommencer</button><button type="button" class="btn-l" data-a="ruban">🎲 Un autre ruban</button></div>
-<p class="bulle">${fin ? `Le ruban mesure ${longueur - rentre * t > 4 ? 'un peu plus de ' : ''}${rentre} ${rentre > 1 ? ETALONS[e].p : ETALONS[e].s}. Essaie avec un autre étalon !` : ''}</p>`;
+<p class="bulle">${fin ? `Le ruban mesure ${(() => { const r = (longueur - rentre * t) / t, nom = (k) => `${k} ${k > 1 ? ETALONS[e].p : ETALONS[e].s}`; return r < 0.1 ? nom(rentre) : r < 0.4 ? `un peu plus de ${nom(rentre)}` : r > 0.6 ? `presque ${nom(rentre + 1)}` : `entre ${rentre} et ${rentre + 1} ${ETALONS[e].p}`; })()}. Essaie avec un autre étalon !` : ''}</p>`;
   };
   clics(el, (x) => {
     if (x.e) { e = x.e; n = 0; }
@@ -72,7 +72,7 @@ export function sablier(el, { secondes = 10 } = {}) {
     if (minuterie) el.querySelector('.m-sablier').classList.add('coule');
   };
   clics(el, (x) => {
-    if (x.a === 'go') { debut = Date.now(); minuterie = setInterval(() => { const k = Math.floor((Date.now() - debut) / 1000 / secondes); const m = el.querySelector('.m-nb'); if (m) m.textContent = `${k} sablier${k > 1 ? 's' : ''} déjà`; const s = el.querySelector('.m-sablier'); if (s && (Date.now() - debut) / 1000 % secondes < 0.6) { s.classList.remove('coule'); void s.getBoundingClientRect(); s.classList.add('coule'); } }, 500); afficher('C\'est parti !'); }
+    if (x.a === 'go') { debut = Date.now(); minuterie = setInterval(() => { if (!el.isConnected) { clearInterval(minuterie); return; } const k = Math.floor((Date.now() - debut) / 1000 / secondes); const m = el.querySelector('.m-nb'); if (m) m.textContent = k ? `${k} sablier${k > 1 ? 's' : ''} déjà` : 'Le sablier coule…'; const s = el.querySelector('.m-sablier'); if (s && (Date.now() - debut) / 1000 % secondes < 0.6) { s.classList.remove('coule'); void s.getBoundingClientRect(); s.classList.add('coule'); } }, 500); afficher('C\'est parti !'); }
     if (x.a === 'fini') {
       clearInterval(minuterie); minuterie = null;
       const d = (Date.now() - debut) / 1000 / secondes, k = Math.floor(d), reste = d - k;

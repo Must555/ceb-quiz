@@ -11,7 +11,7 @@ const SOL = '<line x1="0" y1="140" x2="260" y2="140" class="sol"/>';
 // Positions de l'objet (code d'image) selon le décor.
 const POS = {
   'sur la table': [TABLE, 110, 32], 'sous la table': [TABLE, 110, 98], 'à côté de la table': [TABLE, 205, 98],
-  'dans la boite': [BOITE, 108, 96], 'hors de la boite': [BOITE, 196, 98],
+  'dans la boite': [BOITE, 108, 70], 'hors de la boite': [BOITE, 196, 98],
   'contre le mur': [MUR, 192, 98], 'loin du mur': [MUR, 20, 98],
   'entre les deux arbres': [`${img('1f333', 30, 60, 80)}${img('1f333', 150, 60, 80)}`, 110, 98], 'à côté des deux arbres': [`${img('1f333', 30, 60, 80)}${img('1f333', 100, 60, 80)}`, 196, 98],
 };
@@ -19,7 +19,9 @@ export const POSITIONS = Object.keys(POS);
 export const GROUPES = [['sur la table', 'sous la table', 'à côté de la table'], ['dans la boite', 'hors de la boite'], ['contre le mur', 'loin du mur'], ['entre les deux arbres', 'à côté des deux arbres']];
 export function scene(position, code = '1f381') {
   const [decor, x, y] = POS[position];
-  return `<svg class="scene" viewBox="0 0 260 150" width="260" height="150" role="img" aria-label="Une scène">${SOL}${decor}${img(code, x, y, 40)}</svg>`;
+  // Dans la boite : le cadeau est dessiné avant la boite (on n'en voit que le haut).
+  const obj = img(code, x, y, 40);
+  return `<svg class="scene" viewBox="0 0 260 150" width="260" height="150" role="img" aria-label="Une scène">${SOL}${position === 'dans la boite' ? obj + decor : decor + obj}</svg>`;
 }
 // Autour : des fleurs autour d'un gâteau (ou toutes d'un seul côté).
 export function autour(vrai) {
@@ -32,7 +34,7 @@ export const ANIMAUX = { lion: ['1f981', 'le lion'], panda: ['1f43c', 'le panda'
 export function file(liste) {
   const s = liste.map((a, i) => img(ANIMAUX[a][0], 60 + i * 50, 20, 44)).join('');
   const w = 70 + liste.length * 50;
-  return `<svg class="file" viewBox="0 0 ${w} 76" width="${w}" role="img" aria-label="Une file d'animaux">${img('1f3c1', 4, 18, 44)}<path d="M50 70 H${w - 6}" class="sol"/><text x="${w - 8}" y="16" class="et-file">→ la file avance vers le drapeau</text>${s}</svg>`.replace('<text x', '<text text-anchor="end" x');
+  return `<svg class="file" viewBox="0 0 ${w} 76" width="${w}" role="img" aria-label="Une file d'animaux">${img('1f3c1', 4, 18, 44)}<path d="M50 70 H${w - 6}" class="sol"/><text x="52" y="14" class="et-file">← la file avance vers le drapeau</text>${s}</svg>`;
 }
 
 // ------------------------------------------------------------ figures
@@ -42,7 +44,7 @@ export function figure(type, { angle = 0, taille = 1, couleur = '#2f6fe0' } = {}
   const forme = {
     carre: `<rect x="${60 - 32 * t}" y="${60 - 32 * t}" width="${64 * t}" height="${64 * t}"/>`,
     rectangle: `<rect x="${60 - 46 * t}" y="${60 - 24 * t}" width="${92 * t}" height="${48 * t}"/>`,
-    triangle: `<path d="M60 ${60 - 40 * t} L${60 + 44 * t} ${60 + 30 * t} L${60 - 40 * t} ${60 + 34 * t} Z"/>`,
+    triangle: `<path d="M60 ${60 - 40 * Math.min(t, 1)} L${60 + 44 * Math.min(t, 1)} ${60 + 30 * Math.min(t, 1)} L${60 - 40 * Math.min(t, 1)} ${60 + 34 * Math.min(t, 1)} Z"/>`,
     disque: `<circle cx="60" cy="60" r="${38 * t}"/>`,
   }[type];
   return `<svg class="figure-g" viewBox="0 0 120 120" width="100" height="100" role="img" aria-label="Une figure"><g transform="rotate(${angle} 60 60)" fill="${couleur}" stroke="var(--txt)" stroke-width="2">${forme}</g></svg>`;
@@ -71,6 +73,8 @@ export function solide(type) {
 }
 // Empreintes : 'carre', 'rectangle', 'disque', 'point' ; n empreintes côte à côte.
 export function empreintes(sorte, n = 1) {
+  // Le pavé : des rectangles de deux tailles (faces longues et faces plus courtes).
+  if (sorte === 'rectangle') return `<span class="empreintes" role="img" aria-label="Des empreintes">${Array.from({ length: n }, (_, i) => `<svg viewBox="0 0 60 60" width="54" height="54">${i % 2 ? '<rect x="10" y="16" width="40" height="28" class="emp"/>' : '<rect x="2" y="18" width="56" height="24" class="emp"/>'}</svg>`).join('')}</span>`;
   const e = { carre: '<rect x="8" y="8" width="44" height="44" class="emp"/>', rectangle: '<rect x="2" y="16" width="56" height="28" class="emp"/>', disque: '<circle cx="30" cy="30" r="22" class="emp"/>', point: '<circle cx="30" cy="30" r="4" class="emp"/>' }[sorte];
   return `<span class="empreintes" role="img" aria-label="Des empreintes">${Array.from({ length: n }, () => `<svg viewBox="0 0 60 60" width="54" height="54">${e}</svg>`).join('')}</span>`;
 }

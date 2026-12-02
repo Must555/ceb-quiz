@@ -41,7 +41,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (!libres.length) return null;
     const c = choisir(rnd, libres), qui = enfants[sol.indexOf(c)]; // jamais la chose déjà donnée par un indice « oui »
     const lignes = indices.map(([e, ch, oui]) => (oui ? th.a : th.na)(enfants[e], th.choses[ch]));
-    const grille = tableau2(enfants, th.titres, enfants.map(() => th.titres.map(() => '')));
+    // Grille à remplir : chaque case se touche (✓, puis ✗, puis vide) — brouillon, non corrigé.
+    const grille = tableau2(enfants, th.titres, enfants.map(() => th.titres.map(() => '<button type="button" class="m-case" aria-label="Case à remplir">&nbsp;</button>')));
     return { type: 'enigme', th: THEMES.indexOf(th), enfants, sol, indices, c, id: `e-${THEMES.indexOf(th)}-${sol.join('')}-${indices.map((x) => x.join('')).sort().join('.')}-${c}`, enonce: `Lis les indices. Chaque enfant a une seule chose, et toutes les choses sont différentes.<ul class="indices">${lignes.map((l) => `<li>${l}</li>`).join('')}</ul><b>${th.q(th.choses[c])}</b>${dessin(grille)}`, consigneVoix: `${lignes.join(' ')} ${th.q(th.choses[c])}`, choix: [...enfants], bonne: qui };
   });
 }
