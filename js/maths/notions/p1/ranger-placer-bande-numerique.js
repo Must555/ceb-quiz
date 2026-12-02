@@ -58,7 +58,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     // Problèmes : la file (juste derrière), les dossards (entre).
     if (rnd() < 0.5) {
       const [x, y] = deuxPrenoms(rnd), n = entre(rnd, 2, max - 1), derriere = rnd() < 0.5;
-      return probleme({ id: `pb-f-${n}-${derriere}`, histoire: `Dans la file, les enfants ont des numéros qui se suivent. ${x} a le numéro ${n}. ${y} est juste ${derriere ? 'derrière' : 'devant'} ${il(x) === 'elle' ? 'elle' : 'lui'}.`, question: `Quel numéro a ${y} ?`, calcul: `${n} ${derriere ? '+' : '−'} 1`, bonne: String(derriere ? n + 1 : n - 1), cherche: `le nombre juste ${derriere ? 'après' : 'avant'} ${n}.`, etapes: [`Juste ${derriere ? 'après' : 'avant'} ${n}, c'est ${derriere ? n + 1 : n - 1}.`], phrase: `${y} a le numéro ${derriere ? n + 1 : n - 1}.`, n, implicites: [1] });
+      return probleme({ id: `pb-f-${n}-${derriere}`, histoire: `Dans la file, les enfants ont des numéros qui se suivent : le numéro 1 est le premier de la file. ${x} a le numéro ${n}. ${y} est juste ${derriere ? 'derrière' : 'devant'} ${il(x) === 'elle' ? 'elle' : 'lui'}.`, question: `Quel numéro a ${y} ?`, calcul: `${n} ${derriere ? '+' : '−'} 1`, bonne: String(derriere ? n + 1 : n - 1), cherche: `le nombre juste ${derriere ? 'après' : 'avant'} ${n}.`, etapes: [`Juste ${derriere ? 'après' : 'avant'} ${n}, c'est ${derriere ? n + 1 : n - 1}.`], phrase: `${y} a le numéro ${derriere ? n + 1 : n - 1}.`, n, implicites: [1] });
     }
     const qui = prenom(rnd), n = entre(rnd, 2, max - 1);
     return probleme({ id: `pb-d-${n}`, histoire: `Au cross de l'école, les dossards se suivent. Le dossard de ${qui} est entre ${n - 1} et ${n + 1}.`, question: `Quel est le numéro du dossard de ${qui} ?`, calcul: `${n - 1} + 1`, bonne: String(n), cherche: `le nombre entre ${n - 1} et ${n + 1}.`, etapes: [`Je dis la comptine : ${n - 1}, ${n}, ${n + 1}.`], phrase: `Le dossard de ${qui} porte le numéro ${n}.`, n, implicites: [1] });
@@ -72,7 +72,7 @@ export function explication(q) {
     const n = q.n;
     return `<p>Je dis la comptine : ${n - 1}, <b>${n}</b>, ${n + 1}.</p>${dessin(bande(Math.max(0, n - 2), Math.min(20, n + 2), { marque: [n] }))}`;
   }
-  if (q.type === 'ranger') return `<p>Je cherche d'abord le plus ${q.desc ? 'grand' : 'petit'}, puis le suivant… Un nombre avec une dizaine est plus grand qu'un nombre sans dizaine. Bon ordre : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'ranger') return `<p>Je cherche d'abord le plus ${q.desc ? 'grand' : 'petit'}, puis le suivant…${q.v.some((x) => x >= 10) && q.v.some((x) => x < 10) ? ' Un nombre avec des dizaines est plus grand qu\'un nombre sans dizaine.' : ''} Bon ordre : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'placer') return `<p>Je compte les cases à partir de ${q.n < 15 ? 10 : 15} : ${Array.from({ length: q.n - (q.n < 15 ? 10 : 15) + 1 }, (_, i) => (q.n < 15 ? 10 : 15) + i).join(', ')}. La case jaune est <b>${q.n}</b>.</p>${dessin(bande(10, 20, { marque: [q.n] }))}`;
   return `<p>De 10 à ${q.n}, il y a ${q.n - 10} pas ; de ${q.n} à 20, il y a ${20 - q.n} pas. ${q.n} est plus près de <b>${q.bonne}</b>.</p>${dessin(bande(10, 20, { marque: [q.n, Number(q.bonne)] }))}`;
 }

@@ -29,8 +29,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'simple') {
       const plus = rnd() < 0.5, a = entre(rnd, 11, plus ? 18 : 19), u = a % 10;
-      const b = plus ? entre(rnd, 1, 9 - u) : entre(rnd, 1, u);
-      if (b < 1) return null;
+      if (plus ? u > 8 : u < 2) return null;
+      const b = plus ? entre(rnd, 1, 9 - u) : entre(rnd, 1, u - 1); // 12 − 2 : type « dizaine »
       return { type, a, op: plus ? '+' : '−', b, id: `s-${a}${plus ? '+' : '-'}${b}`, enonce: `Calcule :${grand(`${a} ${plus ? '+' : '−'} ${b} = …`)}`, saisie: true, bonne: String(plus ? a + b : a - b) };
     }
     if (type === 'plus') {
@@ -97,10 +97,10 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'dizaine' || q.type === 'simple') {
     const r = q.op === '+' ? q.a + q.b : q.a - q.b;
-    const aide = q.type === 'dizaine' ? (q.op === '+' ? `1 dizaine et ${r - 10} unités, c'est ${r}.` : q.b === 10 ? `J'enlève la dizaine : il reste les ${r} unités.` : `J'enlève les ${q.b} unités : il reste la dizaine, 10.`) : `Je change seulement les unités : ${q.a % 10} ${q.op} ${q.b} = ${r % 10}.`;
+    const aide = q.type === 'dizaine' ? (q.op === '+' ? `1 dizaine et ${r - 10} unité${r - 10 > 1 ? 's' : ''}, c'est ${r}.` : q.b === 10 ? `J'enlève la dizaine : il reste les ${r} unités.` : `J'enlève les ${q.b} unités : il reste la dizaine, 10.`) : `Je change seulement les unités : ${q.a % 10} ${q.op} ${q.b} = ${r % 10}.`;
     return `<p>${aide} <b>${q.a} ${q.op} ${q.b} = ${r}</b>.</p>`;
   }
-  if (q.type === 'plus') return `<p>${parDix(q.a, '+', q.b)}</p>${dessin(cadres(q.a, q.b, { nb: 2 }))}`;
+  if (q.type === 'plus') return `<p>${parDix(q.a, '+', q.b)}</p>${dessin(cadres(Math.max(q.a, q.b), Math.min(q.a, q.b), { nb: 2 }))}`;
   if (q.type === 'moins') return `<p>${parDix(q.a, '−', q.b)}</p>`;
   if (q.type === 'egal') { const r = q.op === '+' ? q.a + q.b : q.a - q.b; return `<p>${parDix(q.a, q.op, q.b)} ${r === q.montre ? `C'est bien ${q.montre} : <b>=</b>.` : `Ce n'est pas ${q.montre} : <b>≠</b> (n'est pas égal à).`}</p>`; }
   if (q.type === 'commut') return `<p>L'ordre de l'addition ne change rien : ${q.a} + ${q.b} = ${q.b} + <b>${q.a}</b>. Je pars du plus grand, ${q.b}, c'est plus facile.</p>`;

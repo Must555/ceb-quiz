@@ -7,7 +7,7 @@
  "miseAJour": "2026-12-02",
  "seo": {
   "titre": "Dizaines et unités jusqu'à 20 – Maths 1re primaire",
-  "description": "Faire des paquets de 10 pour comprendre les dizaines et les unités : 17, c'est 1 dizaine et 7 unités. Manipulation de jetons et exercices corrigés."
+  "description": "Faire des paquets de 10 pour comprendre les dizaines et les unités : 17, c'est 1 dizaine et 7 unités. Manipulation de cubes et exercices corrigés."
  },
  "objectifs": [
   "faire des paquets de 10 ;",
@@ -16,7 +16,7 @@
   "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
  ],
  "decouvrir": {
-  "consigne": "Ajoute des jetons. Quand tu en as 10, touche « Grouper » : ils deviennent une barre de 10. Combien de barres et de jetons faut-il pour 15 ?",
+  "consigne": "Ajoute des cubes. Quand tu en as 10, touche « Grouper 10 cubes » : ils deviennent une barre de 10. Combien de barres et de cubes faut-il pour 15 ?",
   "manip": "barres",
   "options": {
    "max": 20,
@@ -32,12 +32,12 @@
  },
  "exemples": [
   {
-   "titre": "Combien de jetons ?",
+   "titre": "Combien de cubes ?",
    "etapes": [
-    "Je vois 1 barre de 10 et 4 jetons.",
+    "Je vois 1 barre de 10 et 4 cubes.",
     "1 dizaine et 4 unités, c'est 14."
    ],
-   "resultat": "Il y a 14 jetons."
+   "resultat": "Il y a 14 cubes."
   },
   {
    "titre": "Décomposer 19",
@@ -54,8 +54,8 @@
    "texte": "1 D et 6 U = <u>16</u> ✓, pas <s>61</s> ✗ : les dizaines s'écrivent à gauche."
   },
   {
-   "titre": "Compter la barre comme un seul jeton",
-   "texte": "1 barre et 3 jetons = <u>13</u> ✓, pas <s>4</s> ✗ : la barre vaut 10."
+   "titre": "Compter la barre comme un seul cube",
+   "texte": "1 barre et 3 cubes = <u>13</u> ✓, pas <s>4</s> ✗ : la barre vaut 10."
   }
  ],
  "parents": "Représenter les nombres jusqu'à 20 avec du matériel, en dizaines et unités ; décomposer en lien avec la numération décimale (17 = 1 D et 7 U) (bloc 3.1, p. 32)."

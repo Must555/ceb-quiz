@@ -25,12 +25,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'barres') return { type, n, id: `b-${n}`, enonce: `Combien de cubes ?${dessin(barres(d, u))}`, consigneVoix: 'Combien de cubes ? Une barre vaut 10.', saisie: true, bonne: String(n) };
     if (type === 'du') {
       const quoi = choisir(rnd, ['dizaines', 'unites']);
-      return { type, n, quoi, id: `du-${n}-${quoi}`, enonce: `Dans ${grand(String(n))}combien ${quoi === 'dizaines' ? 'de dizaines' : "d'unités"} ?`, consigneVoix: `Dans ${n}, combien ${quoi === 'dizaines' ? 'de dizaines' : "d'unités"} ?`, saisie: true, bonne: String(quoi === 'dizaines' ? d : u) };
+      return { type, n, quoi, id: `du-${n}-${quoi}`, enonce: `Quel nombre manque ?${grand(quoi === 'dizaines' ? `${n} = … D et ${u} U` : `${n} = ${d} D et … U`)}`, saisie: true, bonne: String(quoi === 'dizaines' ? d : u) };
     }
     if (type === 'composer') return { type, n, id: `c-${n}`, enonce: `Écris le nombre :${grand(`${DU(d, u)} = …`)}`, saisie: true, bonne: String(n) };
     if (type === 'composer-choix') {
       if (!u || u === d) return null;
-      return { type, n, id: `cc-${n}`, enonce: `Quel nombre fait ${grand(`${DU(d, u)} ?`)}`, choix: propositions(rnd, n, [Number(`${u}${d}`), d + u, n + 1, n - 1], { max: 99 }), bonne: String(n) };
+      return { type, n, id: `cc-${n}`, enonce: `Quel nombre fait ${grand(`${DU(d, u)} ?`)}`, choix: propositions(rnd, n, [Number(`${u}${d}`), d + u, n + 1, n - 1, u], { max: 20 }), bonne: String(n) };
     }
     if (type === 'inverse') {
       if (!u) return null;
@@ -42,7 +42,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'dessin') {
       if (!u || u === d || n > 19) return null;
-      const autres = [[u, d], [d, u + 1 <= 9 ? u + 1 : u - 1], [0, n - 10 + (u < 9 ? 1 : -1)]].filter(([x, y]) => x * 10 + y !== n && y >= 0);
+      // Leurres : un cube de plus ou de moins ; les cubes seuls, sans la barre (16 → 6).
+      const autres = [[d, u + 1 <= 9 ? u + 1 : u - 1], [0, u]].filter(([x, y]) => x * 10 + y !== n && y >= 0);
       const choix = [choixDessin(n, barres(d, u)), ...autres.slice(0, 2).map(([x, y]) => choixDessin(10 * x + y, barres(x, y)))];
       return { type, n, id: `ds-${n}`, enonce: `Où vois-tu <b>${n}</b> ?`, choix: melanger(choix, rnd), bonne: String(n), bonneTexte: `le dessin avec ${d} barre et ${u} cube${u > 1 ? 's' : ''}` };
     }
@@ -51,7 +52,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const sorte = niveau === 0 ? choisir(rnd, ['oeufs', 'euros']) : choisir(rnd, ['oeufs', 'euros', 'crayons']);
     if (n === 20 || !u) return null;
     if (sorte === 'oeufs') return probleme({ id: `pb-o-${n}`, histoire: `Les œufs sont rangés par boites de 10. Il y a 1 boite pleine et ${u} œuf${u > 1 ? 's' : ''} à côté.${niveau === 0 ? dessin(objets(10, 'oeuf', { disposition: 'rangs' }), objets(u, 'oeuf')) : ''}`, question: "Combien d'œufs y a-t-il ?", calcul: `10 + ${u}`, bonne: String(n), cherche: "le nombre d'œufs en tout.", etapes: [`1 boite de 10 et ${u} œuf${u > 1 ? 's' : ''} : ${DU(1, u)}.`, `${DU(1, u)} = ${n}`], phrase: `Il y a ${n} œufs.`, n });
-    if (sorte === 'euros') return probleme({ id: `pb-e-${n}`, histoire: `${qui} a un billet de 10 € et ${u} pièce${u > 1 ? 's' : ''} de 1 €.${dessin(pictogramme('1f4b6'))}`, question: `Combien d'euros ${qui} a-t-${il(qui)} ?`, calcul: `10 + ${u}`, bonne: String(n), cherche: `l'argent de ${qui} en tout.`, etapes: [`Le billet vaut 10 € : c'est 1 dizaine. Les ${u} pièce${u > 1 ? 's' : ''} : ${u} unité${u > 1 ? 's' : ''}.`, `${DU(1, u)} = ${n}`], phrase: `${qui} a ${n} €.`, n });
+    if (sorte === 'euros') return probleme({ id: `pb-e-${n}`, histoire: `${qui} a un billet de 10 € et ${u} pièce${u > 1 ? 's' : ''} de 1 €.${dessin(pictogramme('1f4b6'))}`, question: `Combien d'euros ${qui} a-t-${il(qui)} ?`, calcul: `10 + ${u}`, bonne: String(n), cherche: `l'argent de ${qui} en tout.`, etapes: [`Le billet vaut 10 € : c'est 1 dizaine. ${u > 1 ? `Les ${u} pièces : ${u} unités.` : 'La pièce : 1 unité.'}`, `${DU(1, u)} = ${n}`], phrase: `${qui} a ${n} €.`, n });
     return probleme({ id: `pb-c-${n}`, histoire: `${qui} a ${n} crayons. ${il(qui) === 'elle' ? 'Elle' : 'Il'} fait un paquet de 10 crayons avec un élastique.`, question: 'Combien de crayons restent à côté du paquet ?', calcul: `${n} − 10`, bonne: String(u), cherche: 'les crayons qui ne sont pas dans le paquet.', etapes: [`${n} = ${DU(1, u)}`, `Le paquet, c'est la dizaine. Il reste les ${u} unité${u > 1 ? 's' : ''}.`], phrase: `${u} crayon${u > 1 ? 's restent' : ' reste'} à côté du paquet.`, n });
   });
 }

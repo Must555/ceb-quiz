@@ -27,6 +27,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'tas') {
       const o = choisir(rnd, COLLECTION), a = entre(rnd, 2, niveau === 0 ? 10 : 15);
       const b = rnd() < 0.2 ? a : Math.max(1, a + choisir(rnd, niveau === 0 ? [-3, -2, 2, 3] : [-2, -1, 1, 2]));
+      if (b > (niveau === 0 ? 10 : 15)) return null;
       const bonne = a > b ? 'À gauche' : a < b ? 'À droite' : 'Autant des deux côtés';
       return { type, o, a, b, id: `t-${a}-${b}-${o}`, enonce: `Où y a-t-il le plus ${dePl(o)} ?<span class="dessin deux-tas"><span>${objets(a, o)}</span><span>${objets(b, o)}</span></span>`, choix: ['À gauche', 'À droite', 'Autant des deux côtés'], bonne };
     }
@@ -58,7 +59,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 const regle = (a, b) => {
   const s = signe(a, b);
   if (s === '=') return `${a} et ${b}, c'est le même nombre : <b>${a} = ${b}</b>.`;
-  const raison = (a >= 10) !== (b >= 10) ? `${Math.max(a, b)} a une dizaine, ${Math.min(a, b)} n'en a pas.` : `Sur la bande, ${Math.max(a, b)} est après ${Math.min(a, b)}.`;
+  const raison = (a >= 10) !== (b >= 10) ? `${Math.max(a, b)} a ${Math.max(a, b) >= 20 ? '2 dizaines' : 'une dizaine'}, ${Math.min(a, b)} n'en a pas.` : `Sur la bande, ${Math.max(a, b)} est après ${Math.min(a, b)}.`;
   return `${raison} La bouche du crocodile s'ouvre vers ${Math.max(a, b)} : <b>${SIGNES(`${a} ${s} ${b}`)}</b> (${a} ${lu[s]} ${b}).`;
 };
 

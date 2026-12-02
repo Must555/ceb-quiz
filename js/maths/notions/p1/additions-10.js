@@ -4,7 +4,7 @@
 import { entre, choisir, sansDoublon, grand } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { cadres, objets } from '../../dessins.js';
-import { estJuste, propositions, dessin, qte, combienDe } from './commun.js';
+import { estJuste, propositions, dessin, qte, combienDe, completerTexte } from './commun.js';
 
 export { estJuste };
 
@@ -31,7 +31,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, a, id: `p-${a}`, enonce: `Quel nombre va avec ${grand(`${a}`)}pour faire 10 ?`, consigneVoix: `Quel nombre va avec ${a} pour faire 10 ?`, choix: propositions(rnd, 10 - a, [9 - a, 11 - a, a, 8 - a], { min: 1, max: 10 }), bonne: String(10 - a) };
     }
     if (type === 'trou') {
-      const s = entre(rnd, 3, 10), a = entre(rnd, 1, s - 1), gauche = rnd() < 0.5;
+      const s = entre(rnd, 3, 9), a = entre(rnd, 1, s - 1), gauche = rnd() < 0.5; // 10 : type « maison »
       return { type, s, a, gauche, id: `t-${a}-${s}-${gauche ? 'g' : 'd'}`, enonce: `Quel nombre manque ?${grand(gauche ? `… + ${a} = ${s}` : `${a} + … = ${s}`)}`, saisie: true, bonne: String(s - a) };
     }
     if (type === 'vrai-faux') {
@@ -48,7 +48,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const qui = prenom(rnd), o = choisir(rnd, ['pomme', 'fleur', 'ballon', 'livre', 'oeuf']);
     if (niveau === 2 && rnd() < 0.6) {
       const a = entre(rnd, 2, 8);
-      const h = { pomme: 'Pour faire une tarte, il faut 10 pommes.', fleur: 'Pour faire un bouquet, il faut 10 fleurs.', ballon: 'Pour la fête, il faut 10 ballons.', livre: "Dans la caisse de la classe, il faut 10 livres.", oeuf: 'Pour la recette, il faut 10 œufs.' }[o];
+      const h = { pomme: 'Pour faire une tarte, il faut 10 pommes.', fleur: 'Pour faire un bouquet, il faut 10 fleurs.', ballon: 'Pour la fête, il faut 10 ballons.', oeuf: 'Pour la recette, il faut 10 œufs.' }[o];
+      if (o === 'livre') return probleme({ id: `pb-m-${o}-${a}`, histoire: `${qui} doit ranger 10 livres dans la caisse de la classe. ${il(qui) === 'elle' ? 'Elle' : 'Il'} en a déjà rangé ${a}.`, question: `Combien de livres doit-${il(qui)} encore ranger ?`, calcul: `10 − ${a}`, bonne: String(10 - a), cherche: `ce qu'il faut ajouter à ${a} pour faire 10 : ${a} + … = 10.`, etapes: [`Dans la maison du 10 : ${a} + ${10 - a} = 10.`], phrase: `${qui} doit encore ranger ${qte(10 - a, o)}.`, a });
       return probleme({ id: `pb-m-${o}-${a}`, histoire: `${h} ${qui} en a déjà ${a}.`, question: `${combienDe(o)} manque-t-il ?`, calcul: `10 − ${a}`, bonne: String(10 - a), cherche: `ce qu'il faut ajouter à ${a} pour faire 10 : ${a} + … = 10.`, etapes: [`Dans la maison du 10 : ${a} + ${10 - a} = 10.`], phrase: `Il manque ${qte(10 - a, o)}.`, a });
     }
     const a = entre(rnd, 2, 7), b = entre(rnd, 1, 10 - a);
@@ -62,7 +63,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'calcul') return `<p>${surComptage(q.a, q.b)} <b>${q.a} + ${q.b} = ${q.a + q.b}</b>.</p>${dessin(cadres(q.a, q.b, { nb: 1 }))}`;
   if (q.type === 'maison' || q.type === 'partenaire') return `<p>Dans la maison du 10, ${q.a} va avec <b>${10 - q.a}</b> : ${q.a} + ${10 - q.a} = 10.</p>${dessin(cadres(q.a, 10 - q.a, { nb: 1 }))}<p>Les maisons du 10 : 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5.</p>`;
-  if (q.type === 'trou') return `<p>J'ai ${q.a}, il me faut ${q.s}. Je compte à partir de ${q.a} : ${Array.from({ length: q.s - q.a }, (_, i) => q.a + 1 + i).join(', ')}. J'ai dit <b>${q.s - q.a}</b> nombre${q.s - q.a > 1 ? 's' : ''} : ${q.a} + ${q.s - q.a} = ${q.s}.</p>`;
+  if (q.type === 'trou') return `<p>${completerTexte(q.a, q.s)} ${q.a} + ${q.s - q.a} = ${q.s}.</p>`;
   if (q.type === 'vrai-faux') return `<p>${q.a} + ${q.b} = ${q.a + q.b}. ${q.a + q.b === q.r ? '<b>Vrai</b>.' : `Ce n'est pas ${q.r} : <b>faux</b>.`}</p>`;
   return `<p>L'ordre ne change rien : ${q.a} + ${q.b} = ${q.b} + <b>${q.a}</b> = ${q.a + q.b}.</p>`;
 }

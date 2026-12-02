@@ -19,7 +19,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
     if (type === 'calcul') {
-      const a = entre(rnd, niveau === 0 ? 3 : 2, 10), b = entre(rnd, niveau === 2 ? 0 : 1, a);
+      const a = entre(rnd, niveau === 0 ? 3 : 2, niveau === 1 ? 9 : 10), b = entre(rnd, niveau === 2 ? 0 : 1, a); // en Entrainement, 10 − … est le type « dix »
       if (niveau === 0 && b === a) return null;
       return { type, a, b, id: `c-${a}-${b}`, enonce: `Calcule :${grand(`${a} − ${b} = …`)}${niveau === 0 ? dessin(objets(a, 'ballon', { barres: b })) : ''}`, saisie: true, bonne: String(a - b) };
     }
@@ -44,12 +44,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const qui = prenom(rnd), a = entre(rnd, 3, 10), b = entre(rnd, 1, a - 1);
     const sorte = choisir(rnd, ['ballon', 'pomme', 'livre', 'carotte']);
     const h = {
-      ballon: [`${qui} a ${qte(a, 'ballon')}. ${b === 1 ? 'Un ballon s\'envole' : `${b} ballons s'envolent`}.`, 'ballon'],
-      pomme: [`Dans le panier, il y a ${qte(a, 'pomme')}. La famille de ${qui} en mange ${b}.`, 'pomme'],
-      livre: [`${qui} a ${qte(a, 'livre')}. ${il(qui) === 'elle' ? 'Elle' : 'Il'} en prête ${b} à son amie.`, 'livre'],
-      carotte: [`Le lapin de ${qui} a ${qte(a, 'carotte')}. Il en mange ${b}.`, 'carotte'],
+      ballon: [`${qui} a ${qte(a, 'ballon')}. ${b === 1 ? 'Un ballon s\'envole' : `${b} ballons s'envolent`}.`, 'ballon', `à ${qui}`],
+      pomme: [`Dans le panier, il y a ${qte(a, 'pomme')}. La famille de ${qui} en mange ${b}.`, 'pomme', 'dans le panier'],
+      livre: [`${qui} a ${qte(a, 'livre')}. ${il(qui) === 'elle' ? 'Elle' : 'Il'} en prête ${b} à son amie.`, 'livre', `à ${qui}`],
+      carotte: [`Le lapin de ${qui} a ${qte(a, 'carotte')}. Il en mange ${b}.`, 'carotte', 'au lapin'],
     }[sorte];
-    return probleme({ id: `pb-${sorte}-${a}-${b}`, histoire: `${h[0]}${niveau === 0 ? dessin(objets(a, h[1], { barres: b })) : ''}`, question: `${combienDe(h[1])} reste-t-il ?`, calcul: `${a} − ${b}`, bonne: String(a - b), cherche: `ce qui reste quand on enlève ${b} à ${a}.`, etapes: [`J'enlève : ${a} − ${b} = ${a - b}.`], phrase: `Il reste ${qte(a - b, h[1])}.`, a, b });
+    return probleme({ id: `pb-${sorte}-${a}-${b}`, histoire: `${h[0]}${niveau === 0 ? dessin(objets(a, h[1], { barres: b })) : ''}`, question: `${combienDe(h[1])} reste-t-il ${h[2]} ?`, calcul: `${a} − ${b}`, bonne: String(a - b), cherche: `ce qui reste quand on enlève ${b} à ${a}.`, etapes: [`J'enlève : ${a} − ${b} = ${a - b}.`], phrase: `Il reste ${qte(a - b, h[1])} ${h[2]}.`, a, b });
   });
 }
 

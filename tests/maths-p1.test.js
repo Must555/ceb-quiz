@@ -86,7 +86,7 @@ test('dizaines et unités : la réponse recalculée', () => {
   for (const q of questions('dizaines-unites-20')) {
     const t = txt(q.enonce);
     if (q.type === 'barres') assert.equal(Number(q.bonne), nbCubes(q.enonce), t);
-    else if (q.type === 'du') { const n = Number(t.match(/Dans (\d+)/)[1]); assert.equal(Number(q.bonne), t.includes('dizaines') ? Math.floor(n / 10) : n % 10, t); }
+    else if (q.type === 'du') { const n = Number(t.match(/(\d+) =/)[1]); assert.equal(Number(q.bonne), t.includes('… D') ? Math.floor(n / 10) : n % 10, t); }
     else if (q.type === 'composer' || q.type === 'inverse' || q.type === 'composer-choix') { const d = Number(t.match(/(\d+) D/)[1]), u = Number(t.match(/(\d+) U/)[1]); assert.equal(Number(q.bonne), 10 * d + u, t); }
     else if (q.type === 'grouper') assert.equal(Number(q.bonne), nbObjets(q.enonce) - 10, t);
     else if (q.type === 'dessin') for (const c of q.choix) assert.equal(nbCubes(c.html) === q.n, c.v === q.bonne, `${q.n} : ${c.v}`);
@@ -164,5 +164,16 @@ test('problèmes : la bonne opération, le bon nombre, une seule phrase juste', 
     // L'opération va avec l'histoire.
     const plus = /donne|cueille|trouve|reçoit|en tout/.test(t) && !/manque|de plus que/.test(t);
     assert.equal(q.calcul.includes('+'), plus, `${t} → ${q.calcul}`);
+  }
+});
+
+test('P1 : jamais deux fois le même énoncé dans une série (même sous deux types différents)', () => {
+  for (const id of P1) {
+    const mod = modules[id], rnd = graine(id.length * 4243);
+    for (let niveau = 0; niveau < 3; niveau++) for (let k = 0; k < 300; k++) {
+      const deja = new Set(); deja.serie = new Set();
+      const e = Array.from({ length: 10 }, () => { const q = mod.creerQuestion(niveau, deja, rnd); return `${q.enonce}|${(q.choix ?? []).map(val).join('/')}`; });
+      assert.equal(new Set(e).size, 10, `${id} niveau ${niveau} : ${e.map(txt).find((x, i, t) => t.indexOf(x) !== i)}`);
+    }
   }
 });

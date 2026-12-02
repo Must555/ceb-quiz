@@ -19,7 +19,13 @@ export function deuxPrenoms(rnd) {
 
 // Problème : énoncé (texte) + question ; calcul (texte évaluable, ex. « 8 × 7 ») ; réponse (texte) ; phrase réponse.
 //   cherche : ce que l'on cherche ; etapes : lignes de calcul ; phrase : réponse rédigée.
+// Élision devant un prénom : « de Alice » → « d'Alice », « que Emma » → « qu'Emma », « de Hugo » → « d'Hugo ».
+export const elider = (s) => (typeof s === 'string' ? s.replace(/\b([Dd]e|[Qq]ue) (?=[AEIOUÉH][a-zéèëï])/g, (m, mot) => `${mot.slice(0, -1)}'`) : s);
+
 export function probleme({ id, histoire, question, calcul, bonne, k = 0, cherche, etapes, phrase, choix, ...autres }) {
+  [histoire, question, cherche, phrase] = [histoire, question, cherche, phrase].map(elider);
+  etapes = etapes?.map(elider);
+  if (choix && typeof bonne === 'string' && choix.includes(bonne)) { choix = choix.map(elider); bonne = elider(bonne); }
   return {
     type: 'probleme', id, calcul, k, cherche, etapes, phrase, ...autres,
     enonce: `<span class="histoire">${histoire}</span> <b>${question}</b>`,

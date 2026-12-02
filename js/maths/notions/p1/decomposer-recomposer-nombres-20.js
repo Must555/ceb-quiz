@@ -4,7 +4,7 @@
 import { entre, choisir, melanger, sansDoublon, grand } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { cadres, objets } from '../../dessins.js';
-import { estJuste, dessin, qte, combienDe } from './commun.js';
+import { estJuste, dessin, qte, combienDe, completerTexte } from './commun.js';
 
 export { estJuste };
 
@@ -20,6 +20,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const type = choisir(rnd, types);
     if (type === 'completer') {
       const n = niveau === 0 ? entre(rnd, 3, 10) : entre(rnd, 8, 20), a = entre(rnd, 1, n - 1);
+      if (niveau === 1 && (a === 10 || n - a === 10)) return null; // 16 = 10 + … : type « dizaine »
       const gauche = rnd() < 0.5;
       const aide = niveau === 0 ? dessin(cadres(a, n - a, { nb: 1, bVides: true })) : '';
       return { type, n, a, id: `c-${n}-${a}-${gauche ? 'g' : 'd'}`, enonce: `Quel nombre manque ?${grand(gauche ? `${n} = ${a} + …` : `${n} = … + ${a}`)}${aide}`, saisie: true, bonne: String(n - a) };
@@ -30,7 +31,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const fausses = [];
       for (let e = 0; e < 30 && fausses.length < 2; e++) { const x = entre(rnd, 1, n - 1), y = n - x + choisir(rnd, [-2, -1, 1, 2]); const t = `${x} + ${y}`; if (y > 0 && !fausses.includes(t) && x + y !== n) fausses.push(t); }
       if (fausses.length < 2) return null;
-      return { type, n, id: `q-${n}-${a}`, enonce: `Quelle addition fait ${grand(`${n} ?`)}`, choix: melanger([bonne, ...fausses], rnd), bonne };
+      return { type, n, id: `q-${n}`, enonce: `Quelle addition fait ${grand(`${n} ?`)}`, choix: melanger([bonne, ...fausses], rnd), bonne };
     }
     if (type === 'dizaine') {
       const n = entre(rnd, 11, 19), sens = choisir(rnd, ['u', 'd', 'n']);
@@ -53,21 +54,21 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       while (bonnes.size < 3) { const a = entre(rnd, 1, n - 1); bonnes.add(rnd() < 0.3 && n - a > 2 ? `${a} + ${n - a - 2} + 2` : `${a} + ${n - a}`); }
       const x = entre(rnd, 1, n - 2), faux = `${x} + ${n - x + choisir(rnd, [-1, 1])}`;
       if ([...bonnes].includes(faux)) return null;
-      return { type, n, id: `in-${n}-${faux}`, enonce: `Quel calcul ne fait pas ${grand(`${n} ?`)}`, choix: melanger([...bonnes, faux], rnd), bonne: faux };
+      return { type, n, id: `in-${n}`, enonce: `Quel calcul ne fait pas ${grand(`${n} ?`)}`, choix: melanger([...bonnes, faux], rnd), bonne: faux };
     }
     // Problème : deux vases, deux boites (« combien dans l'autre ? »).
     const qui = prenom(rnd), n = niveau === 0 ? entre(rnd, 4, 10) : entre(rnd, 11, 20), a = entre(rnd, 1, n - 1);
     const o = choisir(rnd, ['fleur', 'oeuf', 'livre']);
-    const lieux = { fleur: ['deux vases', 'le premier vase', "l'autre vase"], oeuf: ['deux paniers', 'le premier panier', "l'autre panier"], livre: ['deux étagères', 'la première étagère', "l'autre étagère"] }[o];
-        return probleme({ id: `pb-${o}-${n}-${a}`, histoire: `${qui} a ${qte(n, o)} dans ${lieux[0]}. Il y en a ${a} dans ${lieux[1]}.${niveau === 0 ? dessin(objets(a, o), objets(n - a, o)) : ''}`, question: `${combienDe(o)} y a-t-il dans ${lieux[2]} ?`, calcul: `${n} − ${a}`, bonne: String(n - a), cherche: `le morceau qui manque : ${n} = ${a} + …`, etapes: [`Je compte à partir de ${a} jusqu'à ${n} : ${Array.from({ length: n - a }, (_, i) => a + 1 + i).join(', ')}.`, `${n} = ${a} + ${n - a}`], phrase: `Il y a ${qte(n - a, o)} dans ${lieux[2]}.`, n, a });
+    const lieux = { fleur: ['dans deux vases', 'dans le premier vase', "dans l'autre vase"], oeuf: ['dans deux paniers', 'dans le premier panier', "dans l'autre panier"], livre: ['sur deux étagères', 'sur la première étagère', "sur l'autre étagère"] }[o];
+    return probleme({ id: `pb-${o}-${n}-${a}`, histoire: `${qui} a ${qte(n, o)} ${lieux[0]}. Il y en a ${a} ${lieux[1]}.${niveau === 0 ? dessin(objets(a, o), objets(n - a, o)) : ''}`, question: `${combienDe(o)} y a-t-il ${lieux[2]} ?`, calcul: `${n} − ${a}`, bonne: String(n - a), cherche: `le morceau qui manque : ${n} = ${a} + …`, etapes: [completerTexte(a, n).replace(/<\/?b>/g, ''), `${n} = ${a} + ${n - a}`], phrase: `Il y a ${qte(n - a, o)} ${lieux[2]}.`, n, a });
   });
 }
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'completer') return `<p>J'ai ${q.a}, il me faut ${q.n}. Je compte à partir de ${q.a} : ${Array.from({ length: q.n - q.a }, (_, i) => q.a + 1 + i).join(', ')}. J'ai dit <b>${q.n - q.a}</b> nombre${q.n - q.a > 1 ? 's' : ''}.</p><p>${q.n} = ${q.a} + ${q.n - q.a}</p>${q.n <= 10 ? dessin(cadres(q.a, q.n - q.a, { nb: 1 })) : ''}`;
+  if (q.type === 'completer') return `<p>${completerTexte(q.a, q.n)}</p><p>${q.n} = ${q.a} + ${q.n - q.a}</p>${q.n <= 10 ? dessin(cadres(q.a, q.n - q.a, { nb: 1 })) : ''}`;
   if (q.type === 'quelle') return `<p>Je calcule chaque addition : seule <b>${q.bonne}</b> fait ${q.n}.</p>`;
-  if (q.type === 'dizaine') return `<p>${q.n}, c'est 1 dizaine et ${q.n - 10} unités : <b>${q.n} = 10 + ${q.n - 10}</b>.</p>`;
+  if (q.type === 'dizaine') return `<p>${q.n}, c'est 1 dizaine et ${q.n - 10} unité${q.n - 10 > 1 ? 's' : ''} : <b>${q.n} = 10 + ${q.n - 10}</b>.</p>`;
   if (q.type === 'paquets') return `<p>Je compte par ${q.t} : ${Array.from({ length: q.k }, (_, i) => q.t * (i + 1)).join(', ')}. J'ai fait <b>${q.k}</b> paquets de ${q.t}.</p>`;
   if (q.type === 'plusieurs') return `<p>${q.a} + ${q.b} = ${q.a + q.b}. Pour aller jusqu'à ${q.n}, il manque <b>${q.n - q.a - q.b}</b> : ${q.n} = ${q.a} + ${q.b} + ${q.n - q.a - q.b}.</p>`;
   return `<p>${q.bonne} = ${q.bonne.split(' + ').reduce((s, x) => s + Number(x), 0)}, pas ${q.n}. Les autres calculs font bien ${q.n}.</p>`;

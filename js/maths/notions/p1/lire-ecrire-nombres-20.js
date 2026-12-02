@@ -21,7 +21,7 @@ const voisins = (n) => [n + 1, n - 1, n >= 10 && n % 10 ? Number(String(n).split
 const LIEUX = [
   { id: 'bus', histoire: (q, m) => `${q} attend le bus numéro <b>${m}</b>.`, question: 'Quel bus doit-il prendre ?', fille: 'Quel bus doit-elle prendre ?', phrase: (q, n) => `${q} prend le bus ${n}.`, code: '1f686' },
   { id: 'page', histoire: (q, m) => `La maitresse dit : « Ouvrez votre livre à la page <b>${m}</b>. »`, question: 'Quelle page faut-il ouvrir ?', phrase: (q, n) => `Il faut ouvrir le livre à la page ${n}.`, code: '1f4d6' },
-  { id: 'maison', histoire: (q, m) => `${q} habite au numéro <b>${m}</b> de la rue.`, question: 'Sur quelle porte faut-il sonner ?', phrase: (q, n) => `Il faut sonner au numéro ${n}.`, code: '1f3e0' },
+  { id: 'maison', histoire: (q, m) => `${q} habite au numéro <b>${m}</b> de la rue. Tu vas jouer chez ${q}.`, question: 'À quel numéro sonnes-tu ?', phrase: (q, n) => `Je sonne au numéro ${n}.`, code: '1f3e0' },
 ];
 const FILLE = /^(Léa|Emma|Chloé|Camille|Manon|Zoé|Juliette|Clara|Alice|Margaux|Lucie)$/;
 
@@ -45,7 +45,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'zero') {
       const sorte = choisir(rnd, ['unites', 'ecrire', 'dizaines']);
       const d = choisir(rnd, [1, 2]);
-      if (sorte === 'unites') return { type, sorte, n: 10 * d, id: `z-u-${d}`, enonce: `Combien d'unités en plus des dizaines dans ${grand(`${10 * d} ?`)}`, consigneVoix: `Combien d'unités en plus des dizaines dans ${10 * d} ?`, choix: ['0', '1', '2', '10'], bonne: '0' };
+      if (sorte === 'unites') return { type, sorte, n: 10 * d, id: `z-u-${d}`, enonce: `Quel est le chiffre des unités dans ${grand(`${10 * d} ?`)}`, consigneVoix: `Quel est le chiffre des unités dans ${10 * d} ?`, choix: ['0', '1', '2', '10'], bonne: '0' };
       if (sorte === 'dizaines') return { type, sorte, n: 10 * d, id: `z-d-${d}`, enonce: `Combien de dizaines dans ${grand(`${10 * d} ?`)}`, consigneVoix: `Combien de dizaines dans ${10 * d} ?`, choix: ['0', '1', '2', '10'], bonne: String(d) };
       return { type, sorte, n: 10 * d, id: `z-e-${d}`, enonce: `Écris en chiffres le nombre qui a <b>${d} dizaine${d > 1 ? 's' : ''} et 0 unité</b>.`, saisie: true, bonne: String(10 * d) };
     }

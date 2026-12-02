@@ -59,7 +59,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (sorte === 'mains') {
       const k = entre(rnd, 2, 4);
-      return probleme({ id: `pb-m-${k}`, histoire: `En classe, ${qui} et ses amis lèvent ${k} mains, tous les doigts ouverts.`, question: 'Combien de doigts sont levés ?', calcul: Array(k).fill(5).join(' + '), bonne: String(5 * k), cherche: `les doigts de ${k} mains, 5 par main.`, etapes: [`Je compte par 5 : ${Array.from({ length: k }, (_, i) => 5 * (i + 1)).join(', ')}.`], phrase: `${5 * k} doigts sont levés.`, k, implicites: [5] });
+      return probleme({ id: `pb-m-${k}`, histoire: `Au tableau, la maitresse a dessiné ${k} mains, tous les doigts ouverts.`, question: 'Combien de doigts sont levés ?', calcul: Array(k).fill(5).join(' + '), bonne: String(5 * k), cherche: `les doigts de ${k} mains, 5 par main.`, etapes: [`Je compte par 5 : ${Array.from({ length: k }, (_, i) => 5 * (i + 1)).join(', ')}.`], phrase: `${5 * k} doigts sont levés.`, k, implicites: [5] });
     }
     const k = entre(rnd, 3, 10);
     return probleme({ id: `pb-ch-${k}`, histoire: `${qui} range ${2 * k} chaussettes par paires.`, question: 'Combien de paires fait-on ?', calcul: `${2 * k} : 2`, bonne: String(k), cherche: `combien de fois 2 chaussettes dans ${2 * k}.`, etapes: [`Je compte par 2 jusqu'à ${2 * k} : ${Array.from({ length: k }, (_, i) => 2 * (i + 1)).join(', ')}.`, `J'ai dit ${k} nombres : ${k} paires.`], phrase: `On fait ${k} paires.`, k, implicites: [2] });

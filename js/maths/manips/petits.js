@@ -51,7 +51,9 @@ export function flash(el, { max = 10 } = {}) {
     if (d.a === 'encore') { nouveau(); return; }
     if (d.v) {
       const ok = Number(d.v) === n;
-      el.querySelector('.flash').replaceWith(Object.assign(document.createElement('span'), { innerHTML: forme === 'de' ? de(n) : forme === 'doigts' ? mains(n) : cadres(n, 0, { nb: 1 }) }));
+      // On remontre le dessin ; une seule réponse par dessin (puis « Encore »).
+      el.querySelector('.m-flash').innerHTML = forme === 'de' ? de(n) : forme === 'doigts' ? mains(n) : cadres(n, 0, { nb: 1 });
+      el.querySelectorAll('.m-choix button').forEach((x) => { x.disabled = true; if (Number(x.dataset.v) === n) x.classList.add('bon'); });
       el.querySelector('.bulle').textContent = ok ? `Bravo ! C'était bien ${n}.` : `C'était ${n}. ${forme === 'doigts' && n > 5 ? 'Une main entière, c\'est 5.' : forme === 'cadre' && n > 5 ? 'Une ligne pleine, c\'est 5.' : ''}`;
       parler(ok ? `Bravo, ${n}` : `C'était ${n}`);
     }
