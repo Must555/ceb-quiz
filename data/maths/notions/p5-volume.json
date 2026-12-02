@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P5, Grandeurs et mesures, notion 3. Rédigé le 02/12/2026 (lot P5 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "volume",
+ "titre": "Le volume ; le cm³",
+ "emoji": "1f9ca",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Le volume et le cm³ – Maths 5e primaire",
+  "description": "Le volume, la place qu'occupe un objet : comparer des volumes, compter des cm³. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "dire ce qu'est le volume d'un objet ;",
+  "comparer des volumes ;",
+  "mesurer un volume en cm³ en comptant des petits cubes ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Construis avec des petits cubes de 1 cm³. Ajoute ou retire des cubes : le volume s'affiche. Fais deux constructions différentes qui ont le même volume.",
+  "manip": "construction",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le <b>volume</b> d'un objet, c'est la <b>place qu'il occupe</b>.",
+   "Pour comparer deux volumes, je peux regarder, poser côte à côte, emboiter, ou verser le contenu de l'un dans l'autre.",
+   "Le <b>cm³</b> (centimètre cube) est un petit cube de 1 cm de côté. Un volume de 12 cm³, c'est la place de 12 petits cubes.",
+   "Deux objets de <b>formes différentes</b> peuvent avoir le <b>même volume</b>.",
+   "Je choisis l'estimation la plus plausible : un dé à jouer fait environ 4 cm³ ; une gomme, environ 10 cm³."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Compter",
+   "etapes": [
+    "une construction de 2 étages de 6 cubes."
+   ],
+   "resultat": "12 cm³"
+  },
+  {
+   "titre": "Même volume",
+   "etapes": [
+    "une tour de 8 cubes et un bloc de 2 × 2 × 2 cubes."
+   ],
+   "resultat": "Les deux font 8 cm³"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "La plus haute",
+   "texte": "la construction la plus haute n'est <u>pas toujours</u> la plus volumineuse ✓ : je compte les cubes, je ne regarde <s>pas seulement la hauteur</s> ✗."
+  },
+  {
+   "titre": "cm² ou cm³",
+   "texte": "une surface se mesure en <u>cm²</u> (des carrés), un volume en <u>cm³</u> (des cubes) ✓."
+  }
+ ],
+ "parents": "Volume : place qu'un objet occupe ; comparer des volumes (regarder, juxtaposer, transvaser, emboiter) ; classer des solides selon leur volume ; unité conventionnelle cm³ (bloc 2.1, p. 82 ; bloc 2.2, p. 83-84)."
+}

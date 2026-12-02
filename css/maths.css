@@ -492,3 +492,18 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .pb-tout { fill:#cfe3fb; stroke:var(--txt); } .pb-a { fill:#f6c445; stroke:var(--txt); } .pb-b { fill:#7fd6a3; stroke:var(--txt); } .pb-eq { fill:#7fd6a3; stroke:var(--txt); } .pb-reste { fill:#f2a3a3; stroke:var(--txt); }
 .pb-t { font:800 13px/1 var(--titre); fill:#1d2333; }
 .suite-l { font-weight:700; }
+
+/* ---------- P5 Grandeurs et mesures ---------- */
+.pa-h { stroke:#e0533f; stroke-width:2; stroke-dasharray:5 4; } .pa-d { fill:none; stroke:#e0533f; stroke-width:1.5; } .pa-glisse { fill:#f6c445; stroke:var(--txt); stroke-width:1.5; opacity:.85; }
+.carre100 { max-width:100%; height:auto; } .c100 { fill:var(--panel); stroke:color-mix(in srgb, var(--txt) 35%, transparent); stroke-width:1; } .c100.on { fill:#7fb8f0; stroke:#2f6fe0; }
+.m-c100 .c100 { cursor:pointer; }
+.graphe-f { display:inline-grid; gap:6px; margin:6px auto; font:800 20px/1.2 var(--titre); }
+.gf-l { display:grid; grid-template-columns:minmax(52px, auto) auto minmax(52px, auto); align-items:center; gap:10px; }
+.gf-c { border:2px solid var(--ligne); border-radius:10px; padding:4px 10px; text-align:center; background:var(--panel); }
+.gf-f { color:#2f6fe0; font-size:16px; white-space:nowrap; } .gf-t { font:700 13px/1 var(--titre); color:var(--mute); text-align:center; }
+.el-n { fill:var(--txt); } .el-b { fill:var(--panel); stroke:var(--txt); stroke-width:1.5; } .el-t { font-size:13px; }
+.chrono small { font-size:16px; }
+.eau-c { fill:none; stroke:var(--txt); stroke-width:1.5; } .eau-e { fill:#7fb8f0; } .eau-b { fill:var(--mute); }
+.m-deux { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:flex-end; }
+.m-col { display:inline-flex; flex-direction:column; gap:2px; } .m-col .btn-l { padding:2px 8px; min-width:0; }
+.ech-ch { fill:none; stroke:var(--txt); stroke-width:3; } .ech-m { fill:#cfe3fb; stroke:var(--txt); stroke-width:1.5; } .ech-m.on { fill:#f6c445; } .ech-l { stroke:#e0533f; stroke-width:4; } .ech-latte { fill:#f6e3b0; stroke:var(--txt); stroke-width:1; } .ech-g { stroke:#1d2333; stroke-width:1.5; } .ech-n { font:700 11px/1 var(--titre); fill:#1d2333; }

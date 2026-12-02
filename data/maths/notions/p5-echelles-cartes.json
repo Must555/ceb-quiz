@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P5, Grandeurs et mesures, notion 14. Rédigé le 02/12/2026 (lot P5 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "echelles-cartes",
+ "titre": "Les échelles et les cartes",
+ "emoji": "1f5fa",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Les échelles et les cartes – Maths 5e primaire",
+  "description": "Comprendre une échelle 1/20, 1/50, 1/100 et calculer une vraie distance sur une carte. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "comprendre une échelle : 1/1, 1/20, 1/50, 1/100 ;",
+  "trouver la vraie longueur à partir d'un plan ou d'une carte ;",
+  "associer un dessin à un objet réel selon une échelle ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Mesure un meuble sur le plan de la chambre avec la latte. Le plan est à l'échelle 1/50 : la vraie longueur s'affiche.",
+  "manip": "echelle",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Une <b>échelle</b> est un rapport écrit en fraction : à l'échelle <b>1/50</b>, 1 cm sur le plan représente <b>50 cm</b> dans la réalité.",
+   "À l'échelle <b>1/1</b>, le dessin a la taille réelle. À <b>1/20</b>, la réalité est 20 fois plus grande ; à <b>1/100</b>, 100 fois plus grande.",
+   "Pour trouver la <b>vraie longueur</b>, je <b>multiplie</b> la longueur sur le plan par le nombre de l'échelle : 4 cm à 1/50 → 4 × 50 cm = 200 cm = <b>2 m</b>.",
+   "Sur une carte, l'<b>échelle linéaire</b> est une petite barre : par exemple « 1 cm ↔ 5 km ». Je compte combien de fois elle entre dans la distance."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Plan",
+   "etapes": [
+    "une table mesure 3 cm sur un plan à l'échelle 1/50.",
+    "3 × 50 cm = 150 cm."
+   ],
+   "resultat": "La table mesure 1,5 m"
+  },
+  {
+   "titre": "Carte",
+   "etapes": [
+    "sur la carte, 1 cm ↔ 5 km.",
+    "Deux villages sont à 7 cm.",
+    "7 × 5 km."
+   ],
+   "resultat": "35 km"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Diviser au lieu de multiplier",
+   "texte": "à l'échelle 1/100, 3 cm sur le plan valent <u>300 cm = 3 m</u> ✓ dans la réalité, pas <s>0,03 cm</s> ✗."
+  },
+  {
+   "titre": "Oublier l'unité",
+   "texte": "1/50 veut dire 1 cm → <u>50 cm</u> ✓, pas <s>50 m</s> ✗."
+  }
+ ],
+ "parents": "Énoncer les rôles du numérateur et du dénominateur d'une fraction utilisée comme rapport ; associer une représentation 2D à un objet réel selon une échelle 1/100, 1/50, 1/20, 1/1 ; calculer une distance réelle à partir d'une carte et de son échelle linéaire (bloc 2.5, p. 87)."
+}
