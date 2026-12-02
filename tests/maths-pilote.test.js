@@ -23,8 +23,11 @@ function evaluer(expr) {
 }
 
 test('pilote : les 8 notions « Nombres et calculs » de P4 sont prêtes', () => {
-  assert.deepEqual(pretes, ['p4/nombres-100000', 'p4/decomposer', 'p4/comparer-ranger', 'p4/decimaux', 'p4/tables-7-8-9', 'p4/calcul-mental', 'p4/egalites', 'p4/calcul-ecrit']);
+  assert.deepEqual(pretes.filter((c) => c.startsWith('p4/')), ['p4/nombres-100000', 'p4/decomposer', 'p4/comparer-ranger', 'p4/decimaux', 'p4/tables-7-8-9', 'p4/calcul-mental', 'p4/egalites', 'p4/calcul-ecrit']);
 });
+
+// Une proposition est un texte ou un dessin { v, html } : v est la valeur comparée à q.bonne.
+const val = (c) => (typeof c === 'object' ? c.v : c);
 
 for (const cle of pretes) {
   const mod = modules[cle];
@@ -38,12 +41,12 @@ for (const cle of pretes) {
       for (const q of qs) {
         const t = `${cle} niveau ${niveau} : ${txt(q.enonce)}`;
         assert.ok(typeof q.enonce === 'string' && q.enonce.length > 5, t);
-        assert.doesNotMatch(q.enonce + (q.choix ?? []).join('|') + String(q.bonne), /undefined|NaN|null|\[object/, t);
+        assert.doesNotMatch(q.enonce + (q.choix ?? []).map((c) => (typeof c === 'object' ? `${c.v}${c.html}` : c)).join('|') + String(q.bonne), /undefined|NaN|null|\[object/, t);
         assert.ok(!!q.saisie !== !!q.choix, `${t} : saisie ou choix`);
         assert.ok(mod.estJuste(q, q.bonne), `${t} : la bonne réponse n'est pas acceptée`);
         if (q.choix) {
-          assert.ok(q.choix.length >= 2 && new Set(q.choix).size === q.choix.length, `${t} : choix ${q.choix}`);
-          assert.equal(q.choix.filter((c) => mod.estJuste(q, c)).length, 1, `${t} : ${q.choix}`);
+          assert.ok(q.choix.length >= 2 && new Set(q.choix.map(val)).size === q.choix.length, `${t} : choix ${q.choix.map(val)}`);
+          assert.equal(q.choix.filter((c) => mod.estJuste(q, val(c))).length, 1, `${t} : ${q.choix.map(val)}`);
         } else {
           assert.ok(!mod.estJuste(q, 'abc') && !mod.estJuste(q, ''), t);
         }
@@ -172,7 +175,7 @@ test('calcul écrit : la réponse recalculée depuis l\'énoncé ; 3 termes au p
   }
 });
 
-test('problèmes (8 notions) : réponse recalculée, nombres du calcul pris dans l\'énoncé, prénoms, limites', async () => {
+test('problèmes (toutes les notions prêtes) : réponse recalculée, nombres du calcul pris dans l\'énoncé, prénoms, limites', async () => {
   const { enLettres } = await import('../js/maths/lettres.js');
   const { PRENOMS } = await import('../js/maths/contextes.js');
   let total = 0;
@@ -190,12 +193,19 @@ test('problèmes (8 notions) : réponse recalculée, nombres du calcul pris dans
       if (q.lettres !== undefined) { assert.ok(t.includes(enLettres(q.lettres)), t); assert.equal(nb(q.bonne), q.lettres, t); continue; }
       if (q.villes) { const v = [...t.matchAll(/(Les [A-ZÉ]\p{L}+) : ([\d ]+)/gu)].map(([, nom, x]) => [nom, nb(x)]); const best = v.reduce((a, b) => ((q.plus ? b[1] > a[1] : b[1] < a[1]) ? b : a)); assert.equal(q.bonne, best[0], t); continue; }
       assert.ok(q.calcul, `${cle} : problème sans calcul : ${t}`);
+      if (/[<>=]/.test(q.calcul)) { // comparaison : « 10 > 7 » doit être vraie
+        const [g, s, d] = q.calcul.split(' ');
+        assert.equal(s, evaluer(g) < evaluer(d) ? '<' : evaluer(g) > evaluer(d) ? '>' : '=', `${cle} : ${q.calcul}`);
+        continue;
+      }
       const v = evaluer(q.calcul);
-      if (!q.choix) assert.equal(nb(q.bonne), v, `${cle} : ${t} → ${q.calcul}`);
+      if (!q.choix || /^\d+$/.test(q.bonne)) assert.equal(nb(q.bonne), v, `${cle} : ${t} → ${q.calcul}`);
+      else if (q.bonne !== q.calcul) assert.ok(new RegExp(`(^|\\D)${v}(\\D|$)`).test(q.bonne), `${cle} : la phrase réponse « ${q.bonne} » ne contient pas ${v}`);
       assert.ok(v > 0 && v <= 100000, `${cle} : ${q.calcul} = ${v}`);
       const dans = new Set((t.match(/\d+(?:[ \u00a0]\d{3})*(?:,\d+)?/g) ?? []).map(nb));
+      if (/\b[Uu]ne? (ballon|papillon)/.test(t)) dans.add(1); // « Un ballon s'envole »
       for (const x of q.calcul.match(/\d+(?:[ \u00a0]\d{3})*(?:,\d+)?/g)) assert.ok(dans.has(nb(x)) || (q.implicites ?? []).includes(nb(x)), `${cle} : le nombre ${x} du calcul n'est pas dans l'énoncé : ${t}`);
-      if (q.choix) { assert.equal(q.bonne, q.calcul); assert.equal(q.choix.filter((c) => c === q.bonne).length, 1); }
+      if (q.choix) assert.equal(q.choix.filter((c) => val(c) === q.bonne).length, 1);
       assert.ok(mod.estJuste(q, `${q.bonne} unités`) || q.choix, `${cle} : réponse avec unité refusée`);
     }
     assert.ok(n > 20, `${cle} : seulement ${n} problèmes`);

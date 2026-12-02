@@ -34,8 +34,8 @@ async function construire() {
   $('#exercices').innerHTML = questions.map(({ niveau, q }, i) => `<li class="ex">
 <span class="niv">${mod.NIVEAUX[niveau].nom}</span>
 <div class="enonce">${enonce(q)}</div>
-${q.choix ? `<ul class="cases">${q.choix.map((c) => `<li><span class="case"></span>${esc(c)}</li>`).join('')}</ul>` : '<p class="ligne-rep">Réponse : <span></span></p>'}</li>`).join('');
-  $('#corrige').innerHTML = questions.map(({ q }, i) => `<li><b>${i + 1}.</b> ${esc(q.bonne)}<div class="expl">${mod.explication(q)}</div></li>`).join('');
+${q.choix ? `<ul class="cases">${q.choix.map((c) => `<li><span class="case"></span>${typeof c === 'object' ? c.html : esc(c)}</li>`).join('')}</ul>` : '<p class="ligne-rep">Réponse : <span></span></p>'}</li>`).join('');
+  $('#corrige').innerHTML = questions.map(({ q }, i) => `<li><b>${i + 1}.</b> ${esc(q.bonneTexte ?? q.bonne)}<div class="expl">${mod.explication(q)}</div></li>`).join('');
 }
 
 construire().catch(() => { $('#exercices').innerHTML = '<li>Cette fiche n\'existe pas. Reviens à la notion et clique sur « Imprimer une fiche ».</li>'; });

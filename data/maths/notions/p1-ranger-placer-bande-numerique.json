@@ -1,0 +1,62 @@
+{
+ "_doc": "Mission Maths, P1, Nombres et calculs, notion 8. Rédigé le 02/12/2026 (lot P1 Nombres). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "ranger-placer-bande-numerique",
+ "titre": "Ranger et placer sur la bande numérique ; avant, après, entre",
+ "emoji": "1f686",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Ranger les nombres sur la bande numérique – Maths 1re",
+  "description": "Ranger les nombres jusqu'à 20, les placer sur la bande numérique et trouver le nombre juste avant, juste après ou entre deux nombres. Exercices corrigés."
+ },
+ "objectifs": [
+  "ranger des nombres du plus petit au plus grand, et dans l'autre sens ;",
+  "placer un nombre sur la bande numérique ;",
+  "trouver le nombre juste avant, juste après et entre deux nombres ;",
+  "dire si un nombre est plus près de 10 ou de 20 ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Touche une case de la bande numérique : le nombre apparait avec ses voisins, juste avant et juste après. Ensuite, trouve le nombre caché !",
+  "manip": "bande",
+  "options": {
+   "max": 20
+  }
+ },
+ "retiens": {
+  "points": [
+   "Sur la bande, les nombres sont rangés <b>du plus petit au plus grand</b>, de gauche à droite.",
+   "<b>Juste avant</b> 13, c'est 12. <b>Juste après</b> 13, c'est 14. 13 est <b>entre</b> 12 et 14.",
+   "Du plus petit au plus grand : 3, 8, 11, 17. Du plus grand au plus petit : 17, 11, 8, 3.",
+   "18 est plus près de 20 que de 10."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Ranger 14, 6, 19 et 10",
+   "etapes": [
+    "Le plus petit est 6 : il n'a pas de dizaine.",
+    "Puis 10, 14 et 19."
+   ],
+   "resultat": "6, 10, 14, 19"
+  },
+  {
+   "titre": "Le nombre entre 15 et 17",
+   "etapes": [
+    "Je dis la comptine : 15, 16, 17."
+   ],
+   "resultat": "16"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Confondre avant et après",
+   "texte": "Juste <b>avant</b> 10, c'est <u>9</u> ✓, pas <s>11</s> ✗."
+  },
+  {
+   "titre": "Oublier un nombre en rangeant",
+   "texte": "Je barre chaque nombre rangé et je vérifie que j'ai autant de nombres au début et à la fin."
+  }
+ ],
+ "parents": "Comparer, ordonner et situer les nombres de 1 à 20 : ranger, placer sur une bande numérique, préciser la position par encadrement ou approximation ; avant, après, entre, juste avant, juste après (bloc 3.1, p. 31-32)."
+}

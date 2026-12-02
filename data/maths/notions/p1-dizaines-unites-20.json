@@ -1,0 +1,62 @@
+{
+ "_doc": "Mission Maths, P1, Nombres et calculs, notion 4. Rédigé le 02/12/2026 (lot P1 Nombres). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "dizaines-unites-20",
+ "titre": "Dizaines et unités jusqu'à 20",
+ "emoji": "1f9f1",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Dizaines et unités jusqu'à 20 – Maths 1re primaire",
+  "description": "Faire des paquets de 10 pour comprendre les dizaines et les unités : 17, c'est 1 dizaine et 7 unités. Manipulation de cubes et exercices corrigés."
+ },
+ "objectifs": [
+  "faire des paquets de 10 ;",
+  "dire combien de dizaines et d'unités il y a dans un nombre jusqu'à 20 ;",
+  "retrouver le nombre à partir des dizaines et des unités ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Ajoute des cubes. Quand tu en as 10, touche « Grouper 10 cubes » : ils deviennent une barre de 10. Combien de barres et de cubes faut-il pour 15 ?",
+  "manip": "barres",
+  "options": {
+   "max": 20,
+   "depart": 8
+  }
+ },
+ "retiens": {
+  "points": [
+   "<b>10 unités = 1 dizaine</b>. Une dizaine, c'est un paquet de 10.",
+   "Dans <b>17</b>, le <b>1</b> compte les dizaines et le <b>7</b> compte les unités : 17 = 1 D et 7 U.",
+   "20 = 2 D et 0 U : deux paquets de 10, et rien en plus."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Combien de cubes ?",
+   "etapes": [
+    "Je vois 1 barre de 10 et 4 cubes.",
+    "1 dizaine et 4 unités, c'est 14."
+   ],
+   "resultat": "Il y a 14 cubes."
+  },
+  {
+   "titre": "Décomposer 19",
+   "etapes": [
+    "19, c'est 10 et 9.",
+    "1 paquet de 10 et 9 unités."
+   ],
+   "resultat": "19 = 1 D et 9 U"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Inverser dizaines et unités",
+   "texte": "1 D et 6 U = <u>16</u> ✓, pas <s>61</s> ✗ : les dizaines s'écrivent à gauche."
+  },
+  {
+   "titre": "Compter la barre comme un seul cube",
+   "texte": "1 barre et 3 cubes = <u>13</u> ✓, pas <s>4</s> ✗ : la barre vaut 10."
+  }
+ ],
+ "parents": "Représenter les nombres jusqu'à 20 avec du matériel, en dizaines et unités ; décomposer en lien avec la numération décimale (17 = 1 D et 7 U) (bloc 3.1, p. 32)."
+}

@@ -11,7 +11,8 @@ export const MAX_DESCRIPTION = 160;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Texte rédigé (balises <b>, <s>, <u> permises) : espace fine insécable dans les nombres (45 302), jamais de coupure.
-const T = (s) => String(s ?? '').replace(/(\d) (?=\d{3}\b)/g, '$1\u202f');
+// Espaces fines : milliers (45 302) ; insécables avant ? et ! (jamais seuls en début de ligne).
+const T = (s) => String(s ?? '').replace(/(\d) (?=\d{3}\b)/g, '$1\u202f').replace(/ ([?!])/g, '\u00a0$1');
 const emoji = (racine, code, cls = 'ic') => `<img class="${cls}" src="${racine}assets/emoji/${code}.webp" alt="" width="40" height="40">`;
 const ATTENTION = readFileSync(new URL('../assets/ui/pictos/warning.svg', import.meta.url), 'utf8').trim().replace('<svg ', '<svg class="pi" aria-hidden="true" ');
 
