@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P5, Grandeurs et mesures, notion 8. Rédigé le 02/12/2026 (lot P5 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "millenaire",
+ "titre": "Millénaires ; centièmes de seconde",
+ "emoji": "23f3",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Millénaires, centièmes de seconde – Maths 5e",
+  "description": "Le millénaire et le siècle d'une date, lire et ranger des temps au centième de seconde. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "utiliser le millénaire, le siècle, la décennie et l'année ;",
+  "lire et écrire un temps au centième de seconde ;",
+  "comparer et ranger des temps de course ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Lance le chronomètre et arrête-le. Lis ton temps : secondes, puis centièmes de seconde. Essaie de t'arrêter pile à 5 secondes.",
+  "manip": "chrono",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>1 millénaire = 10 siècles = 1 000 ans</b>. 1 siècle = 10 décennies = 100 ans.",
+   "Nous vivons au <b>3e millénaire</b> (de l'an 2001 à l'an 3000) et au <b>21e siècle</b> (de 2001 à 2100).",
+   "<b>1 seconde = 10 dixièmes = 100 centièmes de seconde.</b> Sur un chronomètre, 12,47 s se lit « 12 secondes et 47 centièmes ».",
+   "Pour ranger des temps de course, je compare d'abord les secondes, puis les centièmes. Le <b>plus petit temps</b> est le plus rapide."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Siècle et millénaire",
+   "etapes": [
+    "l'an 1492 est dans le 15e siècle (de 1401 à 1500) et dans le 2e millénaire (de 1001 à 2000)."
+   ],
+   "resultat": "15e siècle, 2e millénaire"
+  },
+  {
+   "titre": "Écart",
+   "etapes": [
+    "au 60 m, Léa court en 9,82 s, Hugo en 10,05 s.",
+    "De 9,82 à 10 : 18 centièmes ; de 10 à 10,05 : 5 centièmes."
+   ],
+   "resultat": "Léa est plus rapide de 23 centièmes"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le plus grand gagne",
+   "texte": "à la course, le plus <u>petit</u> temps gagne ✓, pas <s>le plus grand</s> ✗."
+  },
+  {
+   "titre": "Les centièmes",
+   "texte": "12,5 s = <u>12 secondes et 50 centièmes</u> ✓, pas <s>12 secondes et 5 centièmes</s> ✗."
+  }
+ ],
+ "parents": "Seconde, minute, heure, année, décennie, siècle, millénaire ; 1 seconde = 10 dixièmes de seconde = 100 centièmes de seconde ; chronomètre (bloc 2.2, p. 83-84)."
+}

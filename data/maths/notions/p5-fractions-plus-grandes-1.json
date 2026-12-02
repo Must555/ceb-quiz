@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P5, Grandeurs et mesures, notion 9. Rédigé le 02/12/2026 (lot P5 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "fractions-plus-grandes-1",
+ "titre": "Les fractions plus grandes que 1",
+ "emoji": "1f355",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Les fractions plus grandes que 1 – Maths 5e",
+  "description": "Fractions plus petites, égales ou plus grandes que 1 : additionner, multiplier, simplifier, ranger. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre une fraction plus petite, égale ou plus grande que 1 ;",
+  "écrire une fraction plus grande que 1 avec un entier : 7/4 = 1 + 3/4 ;",
+  "additionner des fractions, multiplier par un nombre entier et simplifier ;",
+  "comparer et ranger des fractions ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Coupe les barres en parts égales et colorie des parts. Quand tu dépasses une barre entière, continue sur la barre suivante.",
+  "manip": "fractions5",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le <b>dénominateur</b> (en bas) dit en combien de parts égales on coupe l'unité. Le <b>numérateur</b> (en haut) dit combien de parts on prend.",
+   "Si le numérateur est <b>plus petit</b> que le dénominateur, la fraction est plus petite que 1 (3/4). S'il est <b>égal</b>, elle vaut 1 (4/4). S'il est <b>plus grand</b>, elle est plus grande que 1 (7/4).",
+   "7/4 = 4/4 + 3/4 = <b>1 + 3/4</b> : une unité entière et 3 quarts.",
+   "<b>Additionner</b> (même dénominateur) : j'additionne les numérateurs : 3/4 + 2/4 = 5/4. <b>Multiplier par un entier</b> : 3 × 2/5 = 6/5. Puis je <b>simplifie</b> si je peux : 6/4 = 3/2.",
+   "<b>Ranger</b> : même dénominateur → le plus grand numérateur gagne (5/8 &gt; 3/8) ; même numérateur → le plus petit dénominateur gagne (3/4 &gt; 3/8, car les quarts sont plus grands que les huitièmes)."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Plus grand que 1",
+   "etapes": [
+    "9/4 = 4/4 + 4/4 + 1/4."
+   ],
+   "resultat": "9/4 = 2 + 1/4"
+  },
+  {
+   "titre": "Additionner",
+   "etapes": [
+    "3/4 + 3/4 = 6/4 = 3/2."
+   ],
+   "resultat": "3/2 = 1 + 1/2"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Additionner les dénominateurs",
+   "texte": "1/4 + 2/4 = <u>3/4</u> ✓, pas <s>3/8</s> ✗ : des quarts plus des quarts donnent des quarts."
+  },
+  {
+   "titre": "Même numérateur",
+   "texte": "3/8 est <u>plus petit</u> que 3/4 ✓ : un huitième est plus petit qu'un quart. Ne pas croire que <s>3/8 &gt; 3/4</s> ✗ parce que 8 &gt; 4."
+  }
+ ],
+ "parents": "Fractions inférieures, égales ou supérieures à l'unité ; rôles du numérateur et du dénominateur ; additionner des grandeurs fractionnées et multiplier par un entier, puis simplifier ; équivalences ; ordre de fractions de même dénominateur ou de même numérateur (bloc 2.4, p. 86)."
+}

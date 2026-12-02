@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P5, Grandeurs et mesures, notion 6. Rédigé le 02/12/2026 (lot P5 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "eau",
+ "titre": "L'eau : 1 dm³ = 1 l = 1 kg",
+ "emoji": "1f4a7",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "L'eau : 1 dm³ = 1 l = 1 kg – Maths 5e primaire",
+  "description": "Relier le volume, la capacité et la masse de l'eau : 1 dm³ = 1 l = 1 kg. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "relier le volume, la capacité et la masse de l'eau ;",
+  "trouver la masse d'une quantité d'eau ;",
+  "savoir que ce lien est vrai pour l'eau, pas pour toutes les matières ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Remplis d'eau un cube de 10 cm de côté (1 dm³). Verse-le dans une bouteille d'un litre, puis pose-la sur la balance. Que remarques-tu ?",
+  "manip": "eau",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Un cube de 1 dm de côté (10 cm) a un volume de <b>1 dm³</b>. Rempli d'eau, il contient <b>1 litre</b>.",
+   "<b>1 litre d'eau pèse 1 kg</b> (sans compter le récipient).",
+   "Pour l'eau : <b>1 dm³ = 1 l = 1 kg</b>. Donc 5 l d'eau pèsent 5 kg, et 0,5 l (une demi-bouteille) pèse 0,5 kg = 500 g.",
+   "C'est vrai pour l'<b>eau</b> : 1 litre d'huile pèse moins de 1 kg ; 1 litre de sable pèse plus de 1 kg."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Un seau",
+   "etapes": [
+    "un seau contient 8 l d'eau."
+   ],
+   "resultat": "L'eau pèse 8 kg"
+  },
+  {
+   "titre": "Des bouteilles",
+   "etapes": [
+    "6 bouteilles de 1,5 l d'eau.",
+    "6 × 1,5 = 9 l."
+   ],
+   "resultat": "L'eau pèse 9 kg"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Toutes les matières",
+   "texte": "1 l d'eau pèse 1 kg ✓ ; mais 1 l de sable ne pèse <s>pas 1 kg</s> ✗ : <u>le lien est vrai pour l'eau</u> ✓."
+  },
+  {
+   "titre": "Le récipient",
+   "texte": "un seau de 8 l d'eau pèse <u>un peu plus</u> que 8 kg ✓ : le seau lui-même a une masse."
+  }
+ ],
+ "parents": "Pour l'eau, associer les unités de volume, de capacité et de masse (dm³, litre, kg) à partir de représentations et d'expériences de comparaison (bloc 2.2, p. 84)."
+}

@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P5, Grandeurs et mesures, notion 10. Rédigé le 02/12/2026 (lot P5 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "pourcentages",
+ "titre": "Les pourcentages : 10 %, 20 %, 25 %, 50 %",
+ "emoji": "1f4af",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Les pourcentages – Maths 5e primaire",
+  "description": "Comprendre un pourcentage et calculer 10 %, 20 %, 25 % et 50 % d'une quantité. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "comprendre ce que veut dire un pourcentage ;",
+  "calculer 10 %, 20 %, 25 % et 50 % d'une quantité ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Colorie des cases dans le carré de 100 cases. Le pourcentage colorié s'affiche. Colorie la moitié, puis le quart, puis le dixième.",
+  "manip": "carre100",
+  "options": {
+   "mode": "pourcent"
+  }
+ },
+ "retiens": {
+  "points": [
+   "<b>Pour cent</b> veut dire « sur 100 » : 25 % = 25/100, c'est 25 parts sur 100.",
+   "<b>50 %</b>, c'est la <b>moitié</b> : je divise par 2. <b>25 %</b>, c'est le <b>quart</b> : je divise par 4.",
+   "<b>10 %</b>, c'est le <b>dixième</b> : je divise par 10. <b>20 %</b>, c'est 2 fois 10 % : je divise par 10, puis je multiplie par 2.",
+   "<b>100 %</b>, c'est le tout."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "25 %",
+   "etapes": [
+    "25 % de 60 élèves = 60 : 4."
+   ],
+   "resultat": "15 élèves"
+  },
+  {
+   "titre": "20 %",
+   "etapes": [
+    "20 % de 80 € : 10 % = 8 €, donc 20 % = 2 × 8 €."
+   ],
+   "resultat": "16 €"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "25 % n'est pas 25",
+   "texte": "25 % de 40 = <u>10</u> ✓ (le quart), pas <s>25</s> ✗."
+  },
+  {
+   "titre": "20 % n'est pas : 20",
+   "texte": "20 % de 50 = <u>10</u> ✓ (10 % = 5, donc 20 % = 10), pas <s>2,5</s> ✗ (50 : 20)."
+  }
+ ],
+ "parents": "Une fraction de dénominateur 100 exprime un pourcentage ; associer un fractionnement du carré de 100 au pourcentage correspondant ; calculer 10 %, 20 %, 25 % et 50 % d'une quantité ; problèmes contextualisés (bloc 2.4, p. 86)."
+}

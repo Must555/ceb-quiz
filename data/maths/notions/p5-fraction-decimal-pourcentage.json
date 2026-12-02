@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P5, Grandeurs et mesures, notion 11. Rédigé le 02/12/2026 (lot P5 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "fraction-decimal-pourcentage",
+ "titre": "Fraction, nombre décimal, pourcentage",
+ "emoji": "1f522",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Fraction, décimal, pourcentage – Maths 5e",
+  "description": "Écrire une même part en fraction, en nombre décimal et en pourcentage : 3/4 = 0,75 = 75 %. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "écrire une même part en fraction, en nombre décimal et en pourcentage ;",
+  "passer d'une écriture à l'autre avec le carré de 100 ;",
+  "comparer des parts écrites de façons différentes ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Colorie une part du carré de 100 cases. Elle s'écrit de trois façons : en fraction, en nombre décimal et en pourcentage.",
+  "manip": "carre100",
+  "options": {
+   "mode": "trois"
+  }
+ },
+ "retiens": {
+  "points": [
+   "Une même part peut s'écrire de trois façons : <b>3/4 = 75/100 = 0,75 = 75 %</b>.",
+   "Pour passer au pourcentage, je cherche la fraction <b>sur 100</b> : 1/4 = 25/100 = 25 % ; 1/5 = 20/100 = 20 %.",
+   "Les parts à connaitre : <b>1/2 = 0,5 = 50 %</b> ; <b>1/4 = 0,25 = 25 %</b> ; <b>3/4 = 0,75 = 75 %</b> ; <b>1/10 = 0,1 = 10 %</b> ; <b>1/5 = 0,2 = 20 %</b>.",
+   "Pour comparer, j'écris les parts de la même façon, par exemple toutes en pourcentage."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Trois écritures",
+   "etapes": [
+    "2/5 = 40/100."
+   ],
+   "resultat": "2/5 = 0,4 = 40 %"
+  },
+  {
+   "titre": "Comparer",
+   "etapes": [
+    "0,3 et 1/4.",
+    "0,3 = 30 % et 1/4 = 25 %."
+   ],
+   "resultat": "0,3 > 1/4"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le chiffre recopié",
+   "texte": "1/4, ce n'est <s>pas 4 %</s> ✗ ni <s>0,4</s> ✗ : c'est <u>25 %</u> et <u>0,25</u> ✓."
+  },
+  {
+   "titre": "0,5 n'est pas 5 %",
+   "texte": "0,5 = <u>50 %</u> ✓, pas <s>5 %</s> ✗."
+  }
+ ],
+ "parents": "Écrire la mesure d'une grandeur fractionnée sous forme de pourcentage et de nombre décimal ; une fraction de dénominateur 100 exprime un pourcentage, et inversement ; carré de 100 (bloc 2.4, p. 86)."
+}
