@@ -21,8 +21,8 @@ export const LIEUX = {
   marche: ['le marché', '1f34e'], stade: ['le stade', '1f3c6'], usine: ["l'usine", '1f3ed'], port: ['le port', '26f5'],
 };
 // lieux : { 'C4': 'piscine', … } ; robot : 'B1' (facultatif) ; chemin : liste de cases à relier ; W × H cases.
-export function plan(lieux, { robot = null, chemin = null, W = 6, H = 6, axe = null, colorie = [] } = {}) {
-  const C = 40, ox = 26, oy = 6, X = (c) => ox + c * C, Y = (l) => oy + (H - l) * C;
+export function plan(lieux, { robot = null, chemin = null, W = 6, H = 6, axe = null, colorie = [], legende = true } = {}) {
+  const C = 44, ox = 26, oy = 6, X = (c) => ox + c * C, Y = (l) => oy + (H - l) * C;
   let s = '';
   for (const k of colorie) { const [c, l] = lireCase(k); s += `<rect x="${X(c)}" y="${Y(l)}" width="${C}" height="${C}" class="pl-col"/>`; }
   for (let i = 0; i <= W; i++) s += `<line x1="${X(i)}" y1="${oy}" x2="${X(i)}" y2="${oy + H * C}" class="pl-l"/>`;
@@ -34,7 +34,10 @@ export function plan(lieux, { robot = null, chemin = null, W = 6, H = 6, axe = n
   if (chemin) s += `<polyline points="${chemin.map((k) => { const [c, l] = lireCase(k); return `${X(c) + C / 2},${Y(l) + C / 2}`; }).join(' ')}" class="pl-chemin"/>`;
   if (robot) { const [c, l] = lireCase(robot); s += img('1f916', X(c) + 6, Y(l) + 6, C - 12); }
   const w = ox + W * C + 6, h = oy + H * C + 26;
-  return `<svg class="plan" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="Un plan quadrillé, colonnes ${LETTRES.slice(0, W).split('').join(', ')}, lignes 1 à ${H}">${s}</svg>`;
+  const svg = `<svg class="plan" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="Un plan quadrillé, colonnes ${LETTRES.slice(0, W).split('').join(', ')}, lignes 1 à ${H}">${s}</svg>`;
+  const noms = [...new Set(Object.values(lieux))];
+  // Légende : chaque image avec son nom (l'enfant ne doit pas deviner ce que représente une image).
+  return legende && noms.length ? `<span class="plan-l">${svg}<span class="legende">${noms.map((n) => `<span><img src="${BASE}${LIEUX[n][1]}.webp" alt="" width="22" height="22"> ${LIEUX[n][0]}</span>`).join('')}</span></span>` : svg;
 }
 
 // ------------------------------------------------------------ enfant vu de face, de dos, de profil

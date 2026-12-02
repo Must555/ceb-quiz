@@ -55,7 +55,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const glisse = deplacer(M, 2 * d + w, 0), decale = deplacer(image, choisir(rnd, [1, 2]), 0), pivote = deplacer(tourner(tourner(m)), axe + d, y);
       const faux = melanger([glisse, decale, pivote], rnd).slice(0, 2), k = entre(rnd, 0, 2), cands = [...faux]; cands.splice(k, 0, image);
       if (cands.some((c) => c.some(([a]) => a > 11) || c.some(([, b]) => b > 5))) return null;
-      const choix = cands.map((c, i) => choixDessin('ABC'[i], `<b>${'ABC'[i]}</b>${grilleMotifs([[M, 'm-bleu'], [c, 'm-orange']], { W: 12, H: 6, c: 13, axe })}`));
+      const choix = cands.map((c, i) => choixDessin('ABC'[i], `<b>${'ABC'[i]}</b>${grilleMotifs([[M, 'm-bleu'], [c, 'm-orange']], { W: 12, H: 6, c: 17, axe })}`));
       return { type, d, id: `i-${cle(M)}-${cands.map(cle).join('|')}`, enonce: `On retourne le motif bleu par rapport à l'axe rouge. Quelle est la bonne image (en orange) ?${dessin(grilleMotifs([[M, 'm-bleu']], { W: 12, H: 6, c: 20, axe }))}`, choix, bonne: 'ABC'[k] };
     }
     // Retourner une case dans un quadrillage codé : axe vertical entre deux colonnes.

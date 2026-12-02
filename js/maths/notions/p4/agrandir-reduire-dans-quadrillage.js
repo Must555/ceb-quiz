@@ -33,12 +33,13 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const type = choisir(rnd, types), f = base(rnd), [w, h] = taille(f);
     if (type === 'cote') {
       const reduire = niveau > 0 && rnd() < 0.4, k = reduire ? 2 : niveau === 0 ? 2 : entre(rnd, 2, 3), fig = reduire ? agrandir(f, 2) : f, [W] = taille(fig);
+      if (W < 2 || (reduire && W < 4)) return null;
       return { type, k, reduire, n: W, id: `c-${cle(fig)}-${k}-${reduire}`, enonce: `Cette figure mesure <b>${W} carreaux de large</b>. On ${reduire ? 'la réduit : 2 (2 fois plus petite)' : `l'agrandit × ${k} (${k} fois plus grande)`}. Combien de carreaux de large mesurera-t-elle ?${dessin(seule(fig))}`, saisie: true, bonne: String(reduire ? W / 2 : W * k) };
     }
     if (type === 'facteur') {
       const k = entre(rnd, 2, 3), reduire = rnd() < 0.3, [a, b] = reduire ? [agrandir(f, 2), f] : [f, agrandir(f, k)];
       if (taille(a)[0] + taille(b)[0] > 14) return null;
-      return { type, k: reduire ? 2 : k, reduire, id: `f-${cle(f)}-${reduire ? 'r' : k}`, enonce: `La figure bleue a été ${reduire ? 'réduite' : 'agrandie'} : c'est la figure orange. ${reduire ? 'Par combien a-t-on divisé' : 'Par combien a-t-on multiplié'} les longueurs ?${dessin(duo(a, b))}`, saisie: true, bonne: String(reduire ? 2 : k), w: taille(a)[0], w2: taille(b)[0] };
+      return { type, k: reduire ? 2 : k, reduire, id: `f-${cle(f)}-${reduire ? 'r' : k}`, enonce: `La figure bleue a été ${reduire ? 'réduite' : 'agrandie'} : c'est la figure orange. ${reduire ? 'Par combien a-t-on divisé' : 'Par combien a-t-on multiplié'} les longueurs ?${dessin(duo(a, b))}`, saisie: true, bonne: String(reduire ? 2 : k), ...(() => { const i = taille(a)[0] >= 2 ? 0 : 1; return { dim: i ? 'la hauteur' : 'la largeur', w: taille(a)[i], w2: taille(b)[i] }; })() };
     }
     if (type === 'nature') {
       const s = choisir(rnd, ['agr', 'red', 'def']), k = 2;
@@ -50,7 +51,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const k = niveau === 2 ? entre(rnd, 2, 3) : 2, bon = agrandir(f, k), faux = [agrandir(f, k, 1), agrandir(f, 1, k), agrandir(f, k, k === 2 ? 3 : 2)];
       const cands = melanger([bon, ...melanger(faux, rnd).slice(0, 2)], rnd);
       if (new Set(cands.map(cle)).size < 3 || cands.some((c) => taille(c)[0] > 9 || taille(c)[1] > 9)) return null;
-      const choix = cands.map((c, i) => choixDessin('ABC'[i], `<b>${'ABC'[i]}</b>${seule(c, 11)}`));
+      const choix = cands.map((c, i) => choixDessin('ABC'[i], `<b>${'ABC'[i]}</b>${seule(c, 13)}`));
       return { type, k, id: `b-${cle(f)}-${k}-${cands.map(cle).join('|')}`, enonce: `Quelle figure est l'agrandissement <b>× ${k}</b> de la figure bleue ?${dessin(seule(f))}`, choix, bonne: 'ABC'[cands.indexOf(bon)], w, h };
     }
     // Problèmes : photo agrandie, dessin réduit.
@@ -69,7 +70,7 @@ export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(r) 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'cote') return `<p>${q.reduire ? `Réduire : 2, c'est diviser toutes les longueurs par 2 : ${q.n} : 2 = <b>${q.n / 2}</b> carreaux de large.` : `Agrandir × ${q.k}, c'est multiplier toutes les longueurs par ${q.k} : ${q.n} × ${q.k} = <b>${q.n * q.k}</b> carreaux de large.`}</p>`;
-  if (q.type === 'facteur') return `<p>Je compare la largeur : ${q.w} carreaux pour la bleue, ${q.w2} pour l'orange. ${q.reduire ? `${q.w} : ${q.w2} = <b>2</b>` : `${q.w} × ${q.k} = ${q.w2} : <b>× ${q.k}</b>`}. Tous les autres côtés ont changé de la même façon.</p>`;
+  if (q.type === 'facteur') return `<p>Je compare ${q.dim} : ${q.w} carreaux pour la bleue, ${q.w2} pour l'orange. ${q.reduire ? `${q.w} : ${q.w2} = <b>2</b>` : `${q.w} × ${q.k} = ${q.w2} : <b>× ${q.k}</b>`}. Tous les autres côtés ont changé de la même façon.</p>`;
   if (q.type === 'nature') return `<p>${q.s === 'agr' ? 'Tous les côtés sont 2 fois plus longs, la forme est la même : c\'est <b>un agrandissement</b>.' : q.s === 'red' ? 'Tous les côtés sont 2 fois plus courts, la forme est la même : c\'est <b>une réduction</b>.' : 'Un seul sens a été allongé : la figure est déformée. <b>Ni l\'un ni l\'autre</b> : dans un agrandissement, tous les côtés changent de la même façon.'}</p>`;
   return `<p>Dans l'agrandissement × ${q.k}, <b>tous</b> les côtés sont multipliés par ${q.k} : la largeur (${q.w} → ${q.w * q.k}) et la hauteur (${q.h} → ${q.h * q.k}). C'est la figure <b>${q.bonne}</b> ; les autres sont déformées.</p>`;
 }

@@ -29,11 +29,11 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const type = choisir(rnd, types);
     if (type === 'ouinon') {
       const bon = choisir(rnd, OUI_NON), faux = [choisir(rnd, OUVERTES), choisir(rnd, SONDAGES)[0]];
-      return situation({ id: `on-${bon}-${faux.join('')}`, question: 'Quelle question se répond par oui ou par non ?', choix: melanger([bon, ...faux], rnd), bonne: bon, pourquoi: `« ${bon} » n'a que deux réponses possibles : oui ou non. Les autres questions ont beaucoup de réponses possibles.` });
+      return situation({ id: `on-${bon}-${[...faux].sort().join('')}`, question: 'Quelle question se répond par oui ou par non ?', choix: melanger([bon, ...faux], rnd), bonne: bon, pourquoi: `« ${bon} » n'a que deux réponses possibles : oui ou non. Les autres questions ont beaucoup de réponses possibles.` });
     }
     if (type === 'classer') {
       const bon = choisir(rnd, CLASSER), faux = melanger([...OUVERTES], rnd).slice(0, 2);
-      return situation({ id: `cl-${bon}-${faux.join('')}`, question: 'On veut ranger les réponses de la classe en quelques groupes. Quelle question faut-il poser ?', choix: melanger([bon, ...faux], rnd), bonne: bon, pourquoi: `« ${bon} » propose quelques réponses possibles : on peut compter combien d'élèves ont donné chaque réponse. Aux autres questions, chacun répond quelque chose de différent.` });
+      return situation({ id: `cl-${bon}`, question: 'On veut ranger les réponses de la classe en quelques groupes. Quelle question faut-il poser ?', choix: melanger([bon, ...faux], rnd), bonne: bon, pourquoi: `« ${bon} » propose quelques réponses possibles : on peut compter combien d'élèves ont donné chaque réponse. Aux autres questions, chacun répond quelque chose de différent.` });
     }
     const [qu, opts] = choisir(rnd, SONDAGES);
     if (type === 'batonnets') {

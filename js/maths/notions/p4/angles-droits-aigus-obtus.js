@@ -36,7 +36,9 @@ const OBJETS = [
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['type', 'type', 'horloge', 'objet'], ['type', 'compter', 'horloge', 'objet'], ['compter', 'type', 'triangle', 'compter']][niveau];
-  return sansDoublon(deja, () => {
+  // Deux figures de même forme se dessinent pareil (le dessin est mis à l'échelle) : l'identifiant est l'énoncé.
+  const memeDessin = (q) => (q && q.type !== 'situation' ? { ...q, id: `${q.type}-${q.enonce}` } : q);
+  return sansDoublon(deja, () => memeDessin((() => {
     const type = choisir(rnd, types);
     if (type === 'type') {
       const s = choisir(rnd, ['aigu', 'droit', 'obtus']), deg = s === 'droit' ? 90 : s === 'aigu' ? 5 * entre(rnd, 5, 13) : 5 * entre(rnd, 23, 31);
@@ -68,7 +70,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const as = degres.map(sorte), s = choisir(rnd, ['aigu', 'droit', 'obtus']), n = as.filter((x) => x === s).length;
     const rot = 15 * entre(rnd, 0, 23);
     return { type: 'compter', f, s, n, as, id: `c-${f}-${a}-${b}-${ang}-${s}`, enonce: `Combien d'angles <b>${PL[s]}</b> a ${NOM[f]} ? (Un petit carré marque un angle droit.)${dessin(polygone4(fig.pts, { ticks: fig.ticks, droits: fig.droits, rot }))}`, saisie: true, bonne: String(n) };
-  });
+  })()));
 }
 
 export function explication(q) {

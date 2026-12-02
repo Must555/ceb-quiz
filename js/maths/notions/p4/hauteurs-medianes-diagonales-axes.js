@@ -28,7 +28,9 @@ const PROPS = [
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['quel', 'quel', 'axes', 'estaxe'], ['quel', 'axes', 'estaxe', 'prop'], ['axes', 'prop', 'quel', 'estaxe']][niveau];
-  return sansDoublon(deja, () => {
+  // Deux figures de même forme se dessinent pareil (le dessin est mis à l'échelle) : l'identifiant est l'énoncé.
+  const memeDessin = (q) => (q && q.type !== 'situation' ? { ...q, id: `${q.type}-${q.enonce}` } : q);
+  return sansDoublon(deja, () => memeDessin((() => {
     const type = choisir(rnd, types), rot = niveau === 0 ? 0 : 15 * entre(rnd, 0, 11);
     if (type === 'quel') {
       const k = choisir(rnd, ['diagonale', 'mediane', 'hauteur']), d = dims(rnd);
@@ -57,7 +59,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     const [qu, bon, pq] = choisir(rnd, PROPS);
     return situation({ id: `p-${qu}`, question: qu, choix: ['le carré', 'le rectangle', 'le losange', 'le parallélogramme'], bonne: bon, pourquoi: pq });
-  });
+  })()));
 }
 
 export function explication(q) {

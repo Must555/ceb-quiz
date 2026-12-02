@@ -32,7 +32,7 @@ function tuile(n) {
   let f;
   if (n === 0) f = '<circle cx="40" cy="40" r="30" class="g4-fig"/>';
   else if (n === 'r') f = '<rect x="8" y="22" width="64" height="36" class="g4-fig"/>';
-  else f = `<path d="M${Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + (2 * Math.PI * i) / n; return `${(40 + 32 * Math.cos(a)).toFixed(1)} ${(44 + 32 * Math.sin(a)).toFixed(1)}`; }).join(' L')} Z" class="g4-fig"/>`;
+  else f = `<path d="M${Array.from({ length: n }, (_, i) => { const a = (n === 4 ? -Math.PI / 4 : -Math.PI / 2) + (2 * Math.PI * i) / n; return `${(40 + 32 * Math.cos(a)).toFixed(1)} ${(44 + 32 * Math.sin(a)).toFixed(1)}`; }).join(' L')} Z" class="g4-fig"/>`;
   return `<svg class="g4" viewBox="0 0 80 82" width="70" aria-hidden="true">${f}</svg>`;
 }
 

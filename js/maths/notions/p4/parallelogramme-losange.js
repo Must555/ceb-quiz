@@ -46,8 +46,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
     if (type === 'nom') {
-      const f = choisir(rnd, Object.keys(NOMS)), d = dims(f, rnd), rot = niveau === 0 ? 0 : entre(rnd, 1, 11) * 15;
-      return { type, f, id: `n-${f}-${d.a}-${d.b}-${d.ang}-${rot}`, enonce: `Quel est le nom le plus précis de ce quadrilatère ? (Les petits traits montrent les côtés de même longueur.)${dessin(dessinForme(f, d, { rot }))}`, choix: Object.values(NOMS).map((x) => x.replace(/^un /, '')), bonne: NOMS[f].replace(/^un /, '') };
+      const f = choisir(rnd, Object.keys(NOMS)), d = dims(f, rnd), rot = niveau === 0 ? 10 * entre(rnd, 0, 4) : entre(rnd, 1, 11) * 15;
+      const svg = dessinForme(f, d, { rot }); // deux figures de même forme se dessinent pareil : l'identifiant est le dessin
+      return { type, f, id: `n-${svg}`, enonce: `Quel est le nom le plus précis de ce quadrilatère ? (Les petits traits montrent les côtés de même longueur.)${dessin(svg)}`, choix: Object.values(NOMS).map((x) => x.replace(/^un /, '')), bonne: NOMS[f].replace(/^un /, '') };
     }
     if (type === 'vf') {
       const [phrase, vrai, pq] = choisir(rnd, VF);
