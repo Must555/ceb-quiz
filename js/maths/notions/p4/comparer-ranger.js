@@ -51,7 +51,7 @@ function probleme3(niveau, rnd) {
     const v = [...vals];
     const plus = rnd() < 0.5;
     const k = v.indexOf(plus ? Math.max(...v) : Math.min(...v));
-    return probleme({ id: `pb-v-${v.join('-')}-${plus}`, histoire: `Voici le nombre d'habitants de quatre villages. ${villes.map((x, i) => `${x} : ${espacer(v[i])}`).join(' ; ')}.`, question: `Quel village a le ${plus ? 'plus' : 'moins'} d'habitants ?`, choix: [...villes], bonne: villes[k], villes, valeurs: v, plus,
+    return probleme({ id: `pb-v-${v.join('-')}-${plus}`, histoire: `Voici le nombre d'habitants de quatre communes. ${villes.map((x, i) => `${x} : ${espacer(v[i])}`).join(' ; ')}.`, question: `Quelle commune a le ${plus ? 'plus' : 'moins'} d'habitants ?`, choix: [...villes], bonne: villes[k], villes, valeurs: v, plus,
       cherche: `le ${plus ? 'plus grand' : 'plus petit'} des quatre nombres.`, etapes: ['Même nombre de chiffres : je compare rang par rang, de gauche à droite.', `Du plus petit au plus grand : ${[...v].sort((x, y) => x - y).map((x) => espacer(x)).join(' &lt; ')}.`], phrase: `${villes[k]} (${espacer(v[k])} habitants).` });
   }
   // Points d'un jeu qui augmentent toujours du même nombre.

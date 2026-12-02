@@ -54,20 +54,27 @@ function droiteSvg(a, k) {
 <path d="M${x(k)} 26 l-9 -16 h18 z" fill="#e0a40f"/></svg>`;
 }
 
-const MESURES = [['a couru', 'km', 'kilomètre'], ['a acheté un ruban de', 'm', 'mètre'], ['a versé', 'l', 'litre'], ['a cueilli', 'kg', 'kilo'], ['a marché', 'km', 'kilomètre']];
+// Mesures de la vie courante : (prénom, mesure écrite) → phrase.
+const MESURES = [
+  [(q, m) => `${q} a couru ${m} de kilomètre.`, 'km'],
+  [(q, m) => `${q} a acheté un ruban de ${m} de mètre.`, 'm'],
+  [(q, m) => `${q} a versé ${m} de litre d'eau dans l'arrosoir.`, 'l'],
+  [(q, m) => `Le cartable de ${q} pèse ${m} de kilogramme.`, 'kg'],
+];
 function probleme4(niveau, rnd) {
   const qui = prenom(rnd);
   if (rnd() < 0.5) {
     // « 2 km et 7 dixièmes de km » → 2,7 ; au Défi : des centièmes, parfois sans dixièmes (1,05).
-    const [verbe, u, mot] = MESURES[Math.floor(rnd() * MESURES.length)];
+    const [phrase, u] = MESURES[Math.floor(rnd() * MESURES.length)];
     const e = entre(rnd, 1, 9);
     const cent = niveau === 2;
     const d = cent ? (rnd() < 0.5 ? 0 : entre(rnd, 1, 9)) : entre(rnd, 1, 9);
     const c = cent ? entre(rnd, 1, 9) : 0;
     const m = e * 1000 + d * 100 + c * 10;
-    const parts = [d ? `${d} dixième${d > 1 ? 's' : ''}` : null, c ? `${c} centième${c > 1 ? 's' : ''}` : null].filter(Boolean).join(' et ');
-    return probleme({ id: `pb-m-${m}-${u}`, histoire: `${qui} ${verbe} ${e} ${u} et ${parts} de ${mot}.`, question: `Écris cette mesure avec une virgule, en ${u}.`, calcul: `${e} + (${d} : 10) + (${c} : 100)`, implicites: [0, 10, 100], k: 3, bonne: ecrire(m),
-      cherche: `la mesure écrite avec une virgule, en ${u}.`, etapes: [`${e} unités, puis la virgule.`, `${d} au rang des dixièmes${cent ? `, ${c} au rang des centièmes` : ''}.`], phrase: `${ecrire(m)} ${u}.` });
+    const parts = [d ? `${d} dixième${d > 1 ? 's' : ''}` : null, c ? `${c} centième${c > 1 ? 's' : ''}` : null].filter(Boolean);
+    const mesure = `${e} ${u}${parts.length === 2 ? `, ${parts[0]} et ${parts[1]}` : ` et ${parts[0]}`}`;
+    return probleme({ id: `pb-m-${m}-${u}`, histoire: phrase(qui, mesure), question: `Écris cette mesure avec une virgule, en ${u}.`, calcul: `${e} + (${d} : 10) + (${c} : 100)`, implicites: [0, 10, 100], k: 3, bonne: ecrire(m),
+      cherche: `la mesure écrite avec une virgule, en ${u}.`, etapes: [`${e} unité${e > 1 ? 's' : ''}, puis la virgule.`, `${d} au rang des dixièmes${cent ? `, ${c} au rang des centièmes` : ''}${d === 0 ? ' (aucun dixième : j\'écris 0)' : ''}.`], phrase: `${ecrire(m)} ${u}.` });
   }
   // Un gâteau partagé en 10 parts égales (au Défi : une tablette de 100 carrés).
   const den = niveau === 2 ? 100 : 10;
@@ -75,7 +82,7 @@ function probleme4(niveau, rnd) {
   if (num % 10 === 0 && den === 100) return null;
   const quoi = den === 10 ? ['Un gâteau est partagé en 10 parts égales.', 'parts'] : ['Une grande tablette de chocolat a 100 carrés égaux.', 'carrés'];
   return probleme({ id: `pb-f-${num}-${den}`, histoire: `${quoi[0]} ${qui} en mange ${num}.`, question: `Quelle partie ${den === 10 ? 'du gâteau' : 'de la tablette'} a été mangée ? Écris-la avec une virgule.`, calcul: `${num} : ${den}`, k: 3, bonne: ecrire((num * 1000) / den),
-    cherche: `${num} ${quoi[1]} sur ${den}, écrit avec une virgule.`, etapes: [`${num} sur ${den}, c'est ${num}/${den}.`, `${num}/${den} = ${ecrire((num * 1000) / den)}`], phrase: `${ecrire((num * 1000) / den)} (${num}/${den}).` });
+    cherche: `la partie mangée (${num} ${num > 1 ? quoi[1] : quoi[1].replace(/s$/, '')} sur ${den}), écrite avec une virgule.`, etapes: [`${num} sur ${den}, c'est ${num}/${den} : ${num} ${den === 10 ? 'dixième' : 'centième'}${num > 1 ? 's' : ''}.`, den === 100 && num < 10 ? `${num} centième${num > 1 ? 's' : ''} : le ${num} va au rang des centièmes ; il n'y a aucun dixième, j'écris 0 au rang des dixièmes → ${ecrire(num * 10)}.` : `${num}/${den} = ${ecrire((num * 1000) / den)}`], phrase: `${ecrire((num * 1000) / den)} (${num}/${den}).` });
 }
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {

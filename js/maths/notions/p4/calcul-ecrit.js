@@ -100,27 +100,27 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
         if (t.length !== 2) return null;
         const r = t[0] + t[1];
         const u = k ? 'kg' : 'livres';
-        const histoire = k ? `Un camion transporte ${aff(t[0], k)} kg de sable et ${aff(t[1], k)} kg de gravier.` : `Une bibliothèque a ${aff(t[0], 0)} livres pour les grands et ${aff(t[1], 0)} livres pour les petits.`;
-        return probleme({ id: `pb-a-${t.join('-')}`, histoire, question: k ? 'Quelle masse transporte-t-il en tout, en kg ?' : 'Combien de livres a-t-elle en tout ?', calcul: `${aff(t[0], k)} + ${aff(t[1], k)}`, k, bonne: aff(r, k),
-          cherche: 'le total : une addition.', etapes: [`Je pose ${aff(t[0], k)} + ${aff(t[1], k)}${k ? ' (virgule sous virgule)' : ''}.`, `${aff(t[0], k)} + ${aff(t[1], k)} = ${aff(r, k)}`], phrase: `${aff(r, k)} ${u}.` });
+        const histoire = k ? `Cette semaine, un marchand a vendu ${aff(t[0], k)} kg de pommes et ${aff(t[1], k)} kg de poires.` : `Une bibliothèque a ${aff(t[0], 0)} livres pour les grands et ${aff(t[1], 0)} livres pour les petits.`;
+        return probleme({ id: `pb-a-${t.join('-')}`, histoire, question: k ? 'Combien de kilos de fruits a-t-il vendus en tout ?' : 'Combien de livres a-t-elle en tout ?', calcul: `${aff(t[0], k)} + ${aff(t[1], k)}`, k, bonne: aff(r, k),
+          cherche: 'le total (une addition).', etapes: [`Je pose ${aff(t[0], k)} + ${aff(t[1], k)}${k ? ' (virgule sous virgule)' : ''} :${colonnes('+', t, r, k)}`], phrase: `${aff(r, k)} ${u}.` });
       }
       if (sorte === 'sous') {
         const a = entre(rnd, 2, 9) * 100, b = entre(rnd, 100, a * 10 - 100); // a en litres, b en dixièmes de litre
         const r = a * 10 - b;
         return probleme({ id: `pb-s-${a}-${b}`, histoire: `Une citerne contient ${a} l d'eau. ${qui} en utilise ${aff(b, 1)} l pour arroser le jardin.`, question: 'Combien de litres reste-t-il dans la citerne ?', calcul: `${a} − ${aff(b, 1)}`, k: 1, bonne: aff(r, 1),
-          cherche: 'ce qui reste : une soustraction.', etapes: [`Je pose ${a},0 − ${aff(b, 1)} (${a} = ${a},0).`, `${a} − ${aff(b, 1)} = ${aff(r, 1)}`, `Vérification : ${aff(r, 1)} + ${aff(b, 1)} = ${a}`], phrase: `il reste ${aff(r, 1)} l.` });
+          cherche: 'ce qui reste (une soustraction).', etapes: [`Je pose ${a},0 − ${aff(b, 1)} (${a} = ${a},0) :${colonnes('−', [a * 10, b], r, 1)}`, ...etapesSoustraction(a * 10, b, 1), `Vérification : ${aff(r, 1)} + ${aff(b, 1)} = ${a}`], phrase: `il reste ${aff(r, 1)} l.` });
       }
       if (sorte === 'mul') {
         const x = multiplication(niveau === 0 ? 0 : 1, rnd);
         if (!x) return null;
-        return probleme({ id: `pb-m-${x.a}-${x.m}`, histoire: `Une boîte contient ${x.a} perles. ${qui} achète ${x.m} boîtes.`, question: 'Combien de perles a-t-on en tout ?', calcul: `${x.a} × ${x.m}`, bonne: String(x.a * x.m),
-          cherche: `${x.m} fois ${x.a} perles : une multiplication.`, etapes: [`Je pose ${x.a} × ${x.m}.`, `${x.a} × ${x.m} = ${x.a * x.m}`], phrase: `${x.a * x.m} perles.` });
+        return probleme({ id: `pb-m-${x.a}-${x.m}`, histoire: `Une boîte contient ${x.a} perles. ${qui} achète ${x.m} boîtes.`, question: 'Combien de perles y a-t-il en tout ?', calcul: `${x.a} × ${x.m}`, bonne: String(x.a * x.m),
+          cherche: `${x.m} fois ${x.a} perles (une multiplication).`, etapes: [`Je pose ${x.a} × ${x.m} et je multiplie chaque chiffre par ${x.m}, de droite à gauche :${colonnes('×', [x.a, x.m], x.a * x.m, 0)}`], phrase: `${x.a * x.m} perles.` });
       }
       // trois étapes d'une randonnée, au dixième de km
       const t = [entre(rnd, 51, 189), entre(rnd, 51, 189), entre(rnd, 51, 189)];
       const r = t[0] + t[1] + t[2];
       return probleme({ id: `pb-t-${t.join('-')}`, histoire: `Pendant trois jours de randonnée, ${qui} marche ${aff(t[0], 1)} km, puis ${aff(t[1], 1)} km, puis ${aff(t[2], 1)} km.`, question: 'Combien de kilomètres en tout ?', calcul: t.map((x) => aff(x, 1)).join(' + '), k: 1, bonne: aff(r, 1),
-        cherche: 'le total des trois jours : une addition de trois nombres.', etapes: [`Je pose les trois nombres, virgule sous virgule.`, `${t.map((x) => aff(x, 1)).join(' + ')} = ${aff(r, 1)}`], phrase: `${aff(r, 1)} km.` });
+        cherche: 'le total des trois jours (une addition de trois nombres).', etapes: [`Je pose les trois nombres, virgule sous virgule :${colonnes('+', t, r, 1)}`], phrase: `${aff(r, 1)} km.` });
     }
     if (type === 'trou') {
       // … + 1 278 = 4 005 ou 4 005 − … = 2 727 : on trouve le nombre manquant par l'opération inverse.

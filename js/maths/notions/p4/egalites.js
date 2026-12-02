@@ -39,8 +39,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
         // Autant des deux côtés : (a + b) = c + … ; tout reste ≤ 200.
         const a = entre(rnd, 20, 99), b = entre(rnd, 10, 99), c = entre(rnd, 10, a + b - 5);
         if (a + b > 200) return null;
-        return probleme({ id: `pb-e-${a}-${b}-${c}`, histoire: `${x} a ${a} billes et en gagne ${b}. ${y} a ${c} billes.`, question: `Combien de billes faut-il donner à ${y} pour que les deux enfants en aient autant ?`, calcul: `(${a} + ${b}) − ${c}`, bonne: String(a + b - c),
-          cherche: `le nombre qui manque dans ${a} + ${b} = ${c} + …`, etapes: [`${x} : ${a} + ${b} = ${a + b} billes.`, `${y} : ${c} + … = ${a + b}, donc … = ${a + b} − ${c} = ${a + b - c}.`], phrase: `il faut lui donner ${a + b - c} billes.` });
+        return probleme({ id: `pb-e-${a}-${b}-${c}`, histoire: `${x} a ${a} billes et en gagne ${b}. ${y} a ${c} billes.`, question: `Combien de billes manque-t-il à ${y} pour en avoir autant que ${x} ?`, calcul: `(${a} + ${b}) − ${c}`, bonne: String(a + b - c),
+          cherche: `le nombre qui manque dans ${a} + ${b} = ${c} + …`, etapes: [`${x} : ${a} + ${b} = ${a + b} billes.`, `${y} : ${c} + … = ${a + b}, donc … = ${a + b} − ${c} = ${a + b - c}.`], phrase: `il manque ${a + b - c} billes à ${y}.` });
       }
       // Quel calcul convient ? Paquets de a + b autocollants, c paquets (toujours avec des parenthèses).
       const a = entre(rnd, 4, 15), b = entre(rnd, 2, 10), c = entre(rnd, 2, 6);
@@ -66,7 +66,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (op === '−' && v >= 199) return null;
       const c = op === '+' ? entre(rnd, 1, v - 1) : entre(rnd, v + 1, Math.min(v + 99, 200));
       const x = op === '+' ? v - c : c - v;
-      if (x <= 0) return null;
+      if (x <= 0 || c < 5 || nombres(g.txt).includes(c)) return null; // pas d'exercice trop évident
       return { type, id: `tr-${g.txt}-${c}${op}`, g, c, op, x, enonce: `Quel nombre manque ?${grand(`${g.txt} = ${c} ${op} …`)}`, saisie: true, bonne: String(x) };
     }
     if (type === 'corriger') {
@@ -107,7 +107,7 @@ export function estJuste(q, reponse) {
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'vraifaux') return `<p>Je calcule chaque côté : ${q.g.txt} = ${q.g.v} et ${q.d.txt} = ${q.d.v}.</p><p>${q.g.v === q.d.v ? `Les deux côtés valent ${q.g.v} : l'égalité est <b>vraie</b>.` : `${q.g.v} ≠ ${q.d.v} : l'égalité est <b>fausse</b>.`}</p>`;
-  if (q.type === 'trou') return `<p>Le côté gauche vaut ${q.g.txt} = <b>${q.g.v}</b>. Le côté droit doit valoir ${q.g.v} aussi.</p><p>${q.c} ${q.op} <b>${q.x}</b> = ${q.g.v}.</p>`;
+  if (q.type === 'trou') return `<p>Le côté gauche vaut ${q.g.txt} = <b>${q.g.v}</b>. Le côté droit doit valoir ${q.g.v} aussi.</p><p>${q.op === '+' ? `${q.c} + … = ${q.g.v}, donc … = ${q.g.v} − ${q.c} = <b>${q.x}</b>.` : `${q.c} − … = ${q.g.v}, donc … = ${q.c} − ${q.g.v} = <b>${q.x}</b>.`}</p>`;
   if (q.type === 'corriger') return `<p>${q.g.txt} = ${q.v}, pas ${q.faux}.</p><p>L'égalité vraie est : ${q.g.txt} = <b>${q.v}</b>.</p>`;
   if (q.type === 'corriger2') return `<p>Le côté gauche vaut ${q.g.txt} = ${q.v}. À droite, ${q.c} + ${q.mauvais} = ${q.c + q.mauvais} : ce n'est pas ${q.v}.</p><p>Il faut ${q.c} + <b>${q.v - q.c}</b> = ${q.v}.</p>`;
   if (q.type === 'parentheses') return `<p>On calcule d'abord ce qui est <b>entre parenthèses</b> : ${q.etape}.</p><p>Puis : ${q.fin} = <b>${q.r}</b>.</p>`;

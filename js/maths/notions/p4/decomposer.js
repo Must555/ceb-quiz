@@ -30,9 +30,9 @@ function probleme2(niveau, rnd) {
   const qui = prenom(rnd);
   if (rnd() < 0.5) {
     // Billets et pièces : a × 100 € + b × 10 € + c × 1 € (au Défi, plus de 9 billets de 10 €).
-    const a = entre(rnd, 1, 9), b = niveau === 2 ? entre(rnd, 10, 19) : entre(rnd, 0, 9), c = entre(rnd, 1, 9);
+    const a = entre(rnd, 1, 9), b = niveau === 2 ? entre(rnd, 10, 19) : entre(rnd, 1, 9), c = entre(rnd, 1, 9);
     const t = a * 100 + b * 10 + c;
-    return probleme({ id: `pb-b-${a}-${b}-${c}`, histoire: `Pour acheter un vélo, ${qui} donne ${a} billet${a > 1 ? 's' : ''} de 100 €, ${b} billet${b > 1 ? 's' : ''} de 10 € et ${c} pièce${c > 1 ? 's' : ''} de 1 €.`, question: 'Combien coûte le vélo, en euros ?', calcul: `(${a} × 100) + (${b} × 10) + ${c}`, bonne: espacer(t),
+    return probleme({ id: `pb-b-${a}-${b}-${c}`, histoire: `${qui} paie un vélo au prix exact avec ${a} billet${a > 1 ? 's' : ''} de 100 €, ${b} billet${b > 1 ? 's' : ''} de 10 € et ${c} pièce${c > 1 ? 's' : ''} de 1 €.`, question: 'Combien coûte le vélo, en euros ?', calcul: `(${a} × 100) + (${b} × 10) + ${c}`, bonne: espacer(t),
       cherche: 'la somme de tous les billets et de toutes les pièces.', etapes: [`${a} × 100 = ${a * 100} ; ${b} × 10 = ${b * 10}`, `${a * 100} + ${b * 10} + ${c} = ${espacer(t)}`], phrase: `le vélo coûte ${espacer(t)} €.` });
   }
   // Boîtes de 100 : combien de boîtes pleines ? (le nombre de centaines « en tout »)
@@ -40,7 +40,7 @@ function probleme2(niveau, rnd) {
   if (n % 100 === 0) return null;
   const boites = Math.floor(n / 100);
   return probleme({ id: `pb-c-${n}`, histoire: `Une usine a fabriqué ${espacer(n)} crayons. Elle les range par boîtes de 100 crayons.`, question: 'Combien de boîtes pleines peut-elle remplir ?', calcul: `(${n} − ${n % 100}) : 100`, implicites: [n % 100], bonne: String(boites),
-    cherche: `combien de centaines il y a en tout dans ${espacer(n)}.`, etapes: [`Dans ${espacer(n)}, il y a ${boites} centaines en tout (et il reste ${n % 100} crayons).`], phrase: `${boites} boîtes pleines (il reste ${n % 100} crayons).` });
+    cherche: `combien de centaines il y a en tout dans ${espacer(n)}.`, etapes: [`1 millier = 10 centaines. Pour compter les centaines en tout, je cache les deux derniers chiffres : ${espacer(n).replace(/\d\d$/, '')}|${String(n % 100).padStart(2, '0')}.`, `Il y a ${boites} centaines en tout dans ${espacer(n)} : ${boites} boîtes de 100 et il reste ${n % 100} crayons.`], phrase: `${boites} boîtes pleines (il reste ${n % 100} crayons).` });
 }
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {

@@ -41,11 +41,11 @@ const grand = (t) => `<span class="grand">${t}</span>`;
 
 // [début, unité, ajout (p = nombre ajouté), question]
 const LIEUX = [
-  ['Un village compte', 'habitants', (p) => `Cette année, ${p} nouveaux habitants s'installent.`, 'Combien d\'habitants le village compte-t-il maintenant ?'],
+  ['Une ville compte', 'habitants', (p) => `Cette année, ${p} nouveaux habitants s'installent.`, 'Combien d\'habitants la ville compte-t-elle maintenant ?'],
   ['Le stade peut accueillir', 'spectateurs', (p) => `On construit ${p} places de plus.`, 'Combien de spectateurs le stade peut-il accueillir maintenant ?'],
   ['La bibliothèque de la ville possède', 'livres', (p) => `Elle achète ${p} nouveaux livres.`, 'Combien de livres possède-t-elle maintenant ?'],
   ['Une voiture coûte', 'euros', (p) => `Avec les options, elle coûte ${p} euros de plus.`, 'Quel est son nouveau prix, en euros ?'],
-  ['Un camion a déjà roulé', 'kilomètres', (p) => `Aujourd'hui, il roule encore ${p} kilomètres.`, 'Combien de kilomètres a-t-il roulé en tout ?'],
+  ['Un camion a déjà roulé', 'kilomètres', (p) => `Ce mois-ci, il roule encore ${p} kilomètres.`, 'Combien de kilomètres a-t-il roulé en tout ?'],
 ];
 // Problème : un grand nombre dans la vie de tous les jours.
 function probleme1(niveau, rnd) {
@@ -56,9 +56,9 @@ function probleme1(niveau, rnd) {
       cherche: 'le nombre écrit en chiffres.', etapes: [`Avant « mille » : ${Math.floor(n / 1000)} ; après « mille » : ${String(n % 1000).padStart(3, '0')}.`], phrase: `${espacer(n)} ${unite}.` });
   }
   const p = [10, 100, 1000][Math.floor(rnd() * 3)];
-  if (n + p > 100000) return null;
+  if (n + p > 100000 || (unite === 'euros' && p === 10)) return null;
   return probleme({ id: `pb-p-${n}-${p}`, histoire: `${debut} ${espacer(n)} ${unite}. ${ajout(espacer(p))}`, question, calcul: `${n} + ${p}`, bonne: espacer(n + p),
-    cherche: `le nombre de ${unite} après en avoir ajouté ${espacer(p)}.`, etapes: [`Ajouter ${espacer(p)}, c'est ajouter 1 au rang des ${RANGS[String(p).length - 1]} (attention aux échanges si ce rang vaut 9).`, `${espacer(n)} + ${espacer(p)} = ${espacer(n + p)}`], phrase: `${espacer(n + p)} ${unite}.` });
+    cherche: `le nombre ${/^[aeiouéh]/.test(unite) ? 'd\'' : 'de '}${unite} après en avoir ajouté ${espacer(p)}.`, etapes: [`Ajouter ${espacer(p)}, c'est ajouter 1 au rang des ${RANGS[String(p).length - 1]} (attention aux échanges si ce rang vaut 9).`, `${espacer(n)} + ${espacer(p)} = ${espacer(n + p)}`], phrase: `${espacer(n + p)} ${unite}.` });
 }
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {

@@ -18,11 +18,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const type = choisir(rnd, types);
     const t = choisir(rnd, TABLES), f = entre(rnd, niveau === 0 ? 1 : 2, 10);
     if (type === 'probleme') {
+      if (f < 2) return null;
       const qui = prenom(rnd);
       const sorte = niveau === 0 ? 'paquets' : choisir(rnd, ['paquets', 'partage', 'boites']);
       if (sorte === 'paquets') return probleme({ id: `pb-p-${t}-${f}`, histoire: `Un paquet contient ${t} biscuits. ${qui} achète ${f} paquets.`, question: 'Combien de biscuits y a-t-il en tout ?', calcul: `${t} × ${f}`, bonne: String(t * f), cherche: `${f} fois ${t} biscuits.`, etapes: [`${t} × ${f} = ${t * f}`], phrase: `${t * f} biscuits.` });
-      if (sorte === 'partage') return probleme({ id: `pb-d-${t * f}-${t}`, histoire: `${qui} partage ${t * f} billes entre ${t} amis : chacun en reçoit autant.`, question: 'Combien de billes chaque ami reçoit-il ?', calcul: `${t * f} : ${t}`, bonne: String(f), cherche: `${t * f} partagé en ${t} parts égales.`, etapes: [`${t} × … = ${t * f}`, `${t} × ${f} = ${t * f}, donc ${t * f} : ${t} = ${f}`], phrase: `${f} billes chacun.` });
-      return probleme({ id: `pb-b-${t * f}-${t}`, histoire: `${qui} range ${t * f} œufs dans des boîtes de ${t} œufs.`, question: 'Combien de boîtes faut-il ?', calcul: `${t * f} : ${t}`, bonne: String(f), cherche: `combien de fois ${t} dans ${t * f}.`, etapes: [`${t} × ${f} = ${t * f}, donc ${t * f} : ${t} = ${f}`], phrase: `${f} boîtes.` });
+      if (sorte === 'partage') return probleme({ id: `pb-d-${t * f}-${t}`, histoire: `${qui} partage ${t * f} billes entre ${t} amis : chacun en reçoit le même nombre.`, question: 'Combien de billes chaque ami reçoit-il ?', calcul: `${t * f} : ${t}`, bonne: String(f), cherche: `${t * f} partagé en ${t} parts égales.`, etapes: [`${t} × … = ${t * f}`, `${t} × ${f} = ${t * f}, donc ${t * f} : ${t} = ${f}`], phrase: `${f} billes chacun.` });
+      return probleme({ id: `pb-b-${t * f}-${t}`, histoire: `Pour la fête de l'école, ${qui} installe ${t * f} chaises en rangées de ${t} chaises.`, question: 'Combien de rangées y a-t-il ?', calcul: `${t * f} : ${t}`, bonne: String(f), cherche: `combien de fois ${t} dans ${t * f}.`, etapes: [`${t} × ${f} = ${t * f}, donc ${t * f} : ${t} = ${f}`], phrase: `${f} rangées.` });
     }
     if (type === 'trou') {
       // Divisions à trou : … : 8 = 7 (le dividende) ou 63 : … = 7 (le diviseur).
