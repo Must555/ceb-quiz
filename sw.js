@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = '04c797d00bd9';
+const VERSION = '6781c207acf8';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -293,9 +293,15 @@ const FICHIERS = [
  "data/maths/notions/p1-comparer.json",
  "data/maths/notions/p1-compter-2-5.json",
  "data/maths/notions/p1-compter-20.json",
+ "data/maths/notions/p1-contour-surface.json",
  "data/maths/notions/p1-decomposer-recomposer-nombres-20.json",
  "data/maths/notions/p1-dizaines-unites-20.json",
+ "data/maths/notions/p1-durees.json",
+ "data/maths/notions/p1-euro.json",
  "data/maths/notions/p1-lire-ecrire-nombres-20.json",
+ "data/maths/notions/p1-mesurer-etalon.json",
+ "data/maths/notions/p1-moitie-quart.json",
+ "data/maths/notions/p1-plus-long-plus-lourd.json",
  "data/maths/notions/p1-problemes-addition-soustraction.json",
  "data/maths/notions/p1-quantites-coup-oeil.json",
  "data/maths/notions/p1-ranger-placer-bande-numerique.json",
