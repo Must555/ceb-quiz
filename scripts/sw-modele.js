@@ -61,6 +61,8 @@ self.addEventListener('fetch', (e) => {
   // Textes d'écoute enregistrés (plusieurs Mo, lus par morceaux) : laissés au navigateur.
   if (chemin.startsWith('assets/audio/')) return;
   // Page d'accueil (vitrine) : toujours la version en ligne, la copie ne sert que hors ligne.
+  // Mission Maths (pages, code, styles) : réseau d'abord, pour que page et code restent assortis après chaque publication.
+  if (chemin.startsWith('maths/') || chemin.startsWith('js/maths/') || chemin === 'css/maths.css' || chemin === 'css/fiches.css') return e.respondWith(reseauDabord(req, COEUR));
   if (req.mode === 'navigate' && (chemin === '' || chemin === 'index.html')) {
     return e.respondWith(fetch(req).catch(() => caches.match('index.html', { cacheName: COEUR }).then((r) => r ?? Response.error())));
   }

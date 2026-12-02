@@ -48,6 +48,10 @@ export function typesExercices(mod, noms) {
   return { menu: menu.length > 1 ? menu : [], sansNom: [...compte.keys()].filter((k) => !(k in (noms ?? {}))) };
 }
 
+// Copie hors ligne de Mission CEB (service worker) : une version ancienne servirait d'anciens codes à une page nouvelle.
+// La page demande donc une mise à jour, et se recharge une fois quand la nouvelle version a pris la main.
+const MAJ_SW = "if('serviceWorker'in navigator&&navigator.serviceWorker.controller){var r=0;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!r++)location.reload()});navigator.serviceWorker.getRegistration().then(function(g){if(g)g.update()})}";
+
 const notionsDe = (annee) => annee.domaines.flatMap((d) => d.notions.map((n) => ({ ...n, domaine: d })));
 const lienNotion = (annee, n) => `${SITE}maths/${annee.id}/${n.id}.html`;
 
@@ -74,7 +78,8 @@ ${publie ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical"
 <link rel="stylesheet" href="${racine}css/polices.css">
 <link rel="stylesheet" href="${racine}css/fiches.css">
 <link rel="stylesheet" href="${racine}css/maths.css">
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}<script>${MAJ_SW}</script>
+</head>
 <body${data}>
 <header class="haut"><div class="barre-haut"><a class="marque" href="${racine}maths/"><img src="${racine}assets/icones/logo-96.webp" width="44" height="44" alt=""><span>Mission Maths<small>par Mission CEB</small></span></a>
 <nav class="menu annees-menu" aria-label="Années">${['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].map((a) => `<a href="${racine}maths/${a}/"${a === annee ? ' class="actif" aria-current="page"' : ''}>${a.toUpperCase()}</a>`).join('')}</nav>
