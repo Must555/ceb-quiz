@@ -3,11 +3,23 @@
 import * as store from '../app/store.js';
 import { brancherProfil } from './profil.js';
 import { cleNotion, enregistrerSerie, etoilesDe, nbEtoiles, memoriserVus, vusDe, MAX_VUS, NB_QUESTIONS, NIVEAUX, SEUIL } from './progression.js';
+import { aDire, boutonVoix, dire, taire, voixDisponible } from './voix.js';
 
 const { annee, notion, manip, options } = document.body.dataset;
 const cle = cleNotion(annee, notion);
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Petites classes (P1, P2) : réponses à toucher (pavé de chiffres) et questions lues à voix haute.
+const PETITS = annee === 'p1' || annee === 'p2';
+if (voixDisponible()) document.body.classList.add('voix-ok');
+// Une proposition est un texte, ou { v, html } (dessin) : v est la valeur comparée à q.bonne.
+const valeur = (c) => (typeof c === 'object' ? c.v : c);
+const affiche = (c) => (typeof c === 'object' ? c.html : esc(c));
+// Lecture automatique des questions (petites classes) : réglage gardé sur l'appareil.
+const CLE_AUTO = 'missionmaths.voixAuto';
+let voixAuto = PETITS;
+try { const v = localStorage.getItem(CLE_AUTO); if (v !== null) voixAuto = v === '1'; } catch { /* stockage indisponible */ }
+const texteQuestion = (q) => (q.ecoute ? `${aDire(q.consigneVoix ?? q.enonce)} ${q.ecoute}` : aDire(q.consigneVoix ?? q.enonce));
 
 // Joueur : celui choisi dans l'application (même appareil, même navigateur). Sans joueur, les étoiles restent le temps de la visite.
 let joueur = store.joueurActif();
@@ -53,36 +65,71 @@ function demarrer(niveau) {
 
 function poser() {
   const q = serie.questions[serie.i];
+  taire();
   const entree = q.choix
-    ? `<div class="choix-q">${q.choix.map((c) => `<button type="button">${esc(c)}</button>`).join('')}</div>`
-    : '<form class="saisie" autocomplete="off"><input inputmode="numeric" aria-label="Ta réponse" placeholder="Ta réponse"><button class="btn-p">Vérifier</button></form>';
+    ? `<div class="choix-q${q.choix.some((c) => typeof c === 'object') ? ' dessins' : q.choix.every((c) => String(c).length <= 3) ? ' gros' : ''}">${q.choix.map((c) => `<button type="button" data-v="${esc(valeur(c))}">${affiche(c)}</button>`).join('')}</div>`
+    : PETITS
+      ? `<div class="pave" role="group" aria-label="Pavé de chiffres"><output class="pave-aff" aria-live="polite"></output>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((c) => `<button type="button" data-c="${c}">${c}</button>`).join('')}<button type="button" data-c="eff" aria-label="Effacer">⌫</button><button type="button" data-c="0">0</button><button type="button" data-c="ok" class="ok">OK</button></div>`
+      : '<form class="saisie" autocomplete="off"><input inputmode="numeric" aria-label="Ta réponse" placeholder="Ta réponse"><button class="btn-p">Vérifier</button></form>';
   exo.innerHTML = `<div class="exo-haut"><span>Question ${serie.i + 1} sur ${NB_QUESTIONS}</span><span>${serie.bons} bonne${serie.bons > 1 ? 's' : ''} réponse${serie.bons > 1 ? 's' : ''}</span></div>
-<div class="barre"><i style="width:${(serie.i / NB_QUESTIONS) * 100}%"></i></div><p class="enonce">${q.enonce}</p>${entree}<div class="retour"></div>`;
-  if (q.choix) exo.querySelectorAll('.choix-q button').forEach((b) => b.addEventListener('click', () => corriger(b.textContent, b)));
-  else {
+<div class="barre"><i style="width:${(serie.i / NB_QUESTIONS) * 100}%"></i></div><div class="enonce-l"><p class="enonce">${q.enonce}</p></div>${entree}<div class="retour"></div>`;
+  const bv = boutonVoix(() => texteQuestion(q), { etiquette: 'Écouter la question' });
+  if (bv) {
+    $('.enonce-l', exo).prepend(bv);
+    if (PETITS) {
+      const auto = document.createElement('button');
+      auto.type = 'button'; auto.className = 'voix-auto'; auto.setAttribute('aria-pressed', String(voixAuto));
+      auto.textContent = 'Lire chaque question';
+      auto.addEventListener('click', () => { voixAuto = !voixAuto; auto.setAttribute('aria-pressed', String(voixAuto)); try { localStorage.setItem(CLE_AUTO, voixAuto ? '1' : '0'); } catch { /* */ } });
+      $('.exo-haut', exo).append(auto);
+    }
+    if ((PETITS && voixAuto) || q.ecoute) dire(texteQuestion(q), bv);
+  }
+  if (q.choix) exo.querySelectorAll('.choix-q button').forEach((b) => b.addEventListener('click', () => corriger(b.dataset.v, b)));
+  else if (PETITS) {
+    const aff = $('.pave-aff', exo);
+    const touche = (c) => {
+      if (c === 'ok') { if (aff.textContent) corriger(aff.textContent); return; }
+      if (c === 'eff') aff.textContent = aff.textContent.slice(0, -1);
+      else if (aff.textContent.length < 3) aff.textContent = (aff.textContent === '0' ? '' : aff.textContent) + c;
+    };
+    exo.querySelectorAll('.pave button').forEach((b) => b.addEventListener('click', () => touche(b.dataset.c)));
+    clavier = (e) => {
+      if (/^[0-9]$/.test(e.key)) touche(e.key);
+      else if (e.key === 'Backspace') touche('eff');
+      else if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); touche('ok'); }
+    };
+  } else {
     const f = $('form', exo);
     f.addEventListener('submit', (e) => { e.preventDefault(); const v = $('input', f).value; if (v.trim()) corriger(v); });
     if (serie.i > 0) $('input', f).focus();
   }
 }
+// Pavé de chiffres : on peut aussi taper au clavier (actif seulement pendant une question).
+let clavier = null;
+addEventListener('keydown', (e) => { if (clavier && !e.target.closest?.('input, textarea, dialog')) clavier(e); });
 
 function corriger(reponse, bouton) {
   const q = serie.questions[serie.i];
   const ok = mod.estJuste(q, reponse);
   if (ok) serie.bons++;
-  if (q.choix) exo.querySelectorAll('.choix-q button').forEach((b) => { b.disabled = true; if (b.textContent === q.bonne) b.classList.add('bon'); else if (b === bouton) b.classList.add('faux'); });
-  else exo.querySelectorAll('form input, form button').forEach((x) => { x.disabled = true; });
+  clavier = null;
+  if (q.choix) exo.querySelectorAll('.choix-q button').forEach((b) => { b.disabled = true; if (b.dataset.v === String(q.bonne)) b.classList.add('bon'); else if (b === bouton) b.classList.add('faux'); });
+  else exo.querySelectorAll('form input, form button, .pave button').forEach((x) => { x.disabled = true; });
   const retour = $('.retour', exo);
   retour.className = `retour vu ${ok ? 'bravo' : 'oups'}`;
-  retour.innerHTML = (ok ? `<p><b>Bravo !</b> ${mod.bravo(q)}</p>` : `<p><b>Pas encore.</b> La bonne réponse est <b>${esc(q.bonne)}</b>.</p>${mod.explication(q)}`)
+  retour.innerHTML = (ok ? `<p><b>Bravo !</b> ${mod.bravo(q)}</p>` : `<p><b>Pas encore.</b> La bonne réponse est <b>${esc(q.bonneTexte ?? q.bonne)}</b>.</p>${mod.explication(q)}`)
     + `<button type="button" class="btn-p suite">${serie.i < NB_QUESTIONS - 1 ? 'Question suivante' : 'Voir mon résultat'}</button>`;
   const suite = $('.suite', retour);
+  const bv = boutonVoix(() => aDire([...retour.querySelectorAll(':scope > :not(.suite, .btn-voix)')].map((x) => x.innerHTML).join('. ')), { etiquette: 'Écouter la correction' });
+  if (bv) { retour.prepend(bv); if (PETITS && voixAuto) dire(aDire([...retour.querySelectorAll(':scope > :not(.suite, .btn-voix)')].map((x) => x.innerHTML).join('. ')), bv); else taire(); }
   suite.addEventListener('click', () => { serie.i++; if (serie.i < NB_QUESTIONS) poser(); else bilan(); });
   suite.focus();
 }
 
 function bilan() {
   let gagnee = false;
+  taire();
   const ids = serie.questions.map((q) => q.id ?? q.n);
   if (joueur) {
     store.recharger(); // relu : l'enfant a pu jouer ou changer de joueur dans un autre onglet
@@ -111,6 +158,18 @@ document.querySelectorAll('.niveau').forEach((b) => b.addEventListener('click', 
 if (manip) {
   const { monter } = await import(`./manips/${manip}.js`);
   monter($('#manip'), JSON.parse(options || '{}'));
+}
+// 🔊 sur chaque partie du cours (consigne, Je retiens, exemples, pièges) : le texte de la partie, phrase par phrase.
+function texteBloc(bloc) {
+  const c = bloc.cloneNode(true);
+  c.querySelectorAll('h2, .manip, .btn-voix, svg, noscript').forEach((x) => x.remove());
+  c.querySelectorAll('li, p, .res, .pas > li > b, .pieges li > b').forEach((x) => x.append('. '));
+  return aDire(c.innerHTML).replace(/([.:;!?])\s*\./g, '$1').replace(/\.\s*\./g, '.');
+}
+for (const h of document.querySelectorAll('.bloc > h2')) {
+  if (!['t1', 't2', 't3', 't4'].includes(h.id)) continue;
+  const b = boutonVoix(() => texteBloc(h.closest('.bloc')), { etiquette: `Écouter : ${h.textContent.replace(/^\d+/, '')}` });
+  if (b) h.append(b);
 }
 bandeauJoueur();
 majEtoiles();

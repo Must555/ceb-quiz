@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = '97a02e6e7f1f';
+const VERSION = '480f22e55358';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -364,14 +364,41 @@ const FICHIERS = [
  "js/engine/session.js",
  "js/engine/traces.js",
  "js/maths/contextes.js",
+ "js/maths/dessins.js",
  "js/maths/lettres.js",
  "js/maths/manips/balance.js",
+ "js/maths/manips/bande.js",
+ "js/maths/manips/barres.js",
+ "js/maths/manips/casser.js",
  "js/maths/manips/comparateur.js",
+ "js/maths/manips/deux-tas.js",
+ "js/maths/manips/dix-plus.js",
  "js/maths/manips/droite.js",
+ "js/maths/manips/flash.js",
+ "js/maths/manips/histoire.js",
+ "js/maths/manips/jetons.js",
+ "js/maths/manips/maison10.js",
+ "js/maths/manips/nombre-mot.js",
  "js/maths/manips/numeration.js",
+ "js/maths/manips/petits.js",
  "js/maths/manips/posee.js",
  "js/maths/manips/rectangle.js",
+ "js/maths/manips/retirer.js",
+ "js/maths/manips/sauts.js",
  "js/maths/manips/strategies.js",
+ "js/maths/notions/p1/additionner-soustraire-20.js",
+ "js/maths/notions/p1/additions-10.js",
+ "js/maths/notions/p1/commun.js",
+ "js/maths/notions/p1/comparer.js",
+ "js/maths/notions/p1/compter-2-5.js",
+ "js/maths/notions/p1/compter-20.js",
+ "js/maths/notions/p1/decomposer-recomposer-nombres-20.js",
+ "js/maths/notions/p1/dizaines-unites-20.js",
+ "js/maths/notions/p1/lire-ecrire-nombres-20.js",
+ "js/maths/notions/p1/problemes-addition-soustraction.js",
+ "js/maths/notions/p1/quantites-coup-oeil.js",
+ "js/maths/notions/p1/ranger-placer-bande-numerique.js",
+ "js/maths/notions/p1/soustractions-10.js",
  "js/maths/notions/p4/calcul-ecrit.js",
  "js/maths/notions/p4/calcul-mental.js",
  "js/maths/notions/p4/comparer-ranger.js",
@@ -386,6 +413,7 @@ const FICHIERS = [
  "js/maths/page-notion.js",
  "js/maths/profil.js",
  "js/maths/progression.js",
+ "js/maths/voix.js",
  "manifest.webmanifest"
 ];
 

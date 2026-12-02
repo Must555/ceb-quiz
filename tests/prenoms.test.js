@@ -17,7 +17,7 @@ const fichiers = [
   'js/engine/traces.js',
   // Mission Maths
   ...readdirSync('data/maths/notions').map((f) => `data/maths/notions/${f}`),
-  ...readdirSync('js/maths/notions/p4').map((f) => `js/maths/notions/p4/${f}`),
+  ...readdirSync('js/maths/notions').flatMap((a) => readdirSync(`js/maths/notions/${a}`).map((f) => `js/maths/notions/${a}/${f}`)),
   ...readdirSync('js/maths/manips').map((f) => `js/maths/manips/${f}`),
   'js/maths/contextes.js',
 ];

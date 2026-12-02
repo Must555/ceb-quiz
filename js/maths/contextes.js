@@ -5,6 +5,10 @@ import { choisir } from './outils.js';
 export const PRENOMS = ['Léa', 'Lucas', 'Emma', 'Hugo', 'Chloé', 'Louis', 'Camille', 'Jules', 'Manon', 'Arthur',
   'Zoé', 'Gabriel', 'Juliette', 'Nathan', 'Clara', 'Théo', 'Alice', 'Victor', 'Margaux', 'Paul', 'Lucie', 'Maxime'];
 
+const FILLES = new Set(['Léa', 'Emma', 'Chloé', 'Camille', 'Manon', 'Zoé', 'Juliette', 'Clara', 'Alice', 'Margaux', 'Lucie']);
+// Pronom sujet d'un prénom de la liste : « Léa a-t-elle… », « Hugo a-t-il… ».
+export const il = (p) => (FILLES.has(p) ? 'elle' : 'il');
+
 export const prenom = (rnd) => choisir(rnd, PRENOMS);
 export function deuxPrenoms(rnd) {
   const a = prenom(rnd);
