@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P4, Données et logique, notion 3. Rédigé le 02/12/2026 (lot P4 Géométrie et Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "enigmes-logiques",
+ "titre": "Énigmes logiques (16 cases)",
+ "emoji": "1f9e9",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Énigmes logiques à 16 cases – Maths 4e primaire",
+  "description": "Résoudre une énigme avec un tableau de 16 cases : mettre ✓ et ✗, éliminer les possibilités. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "traduire des indices dans un tableau à double entrée de 16 cases ;",
+  "mettre ✓ quand c'est sûr et ✗ quand c'est impossible ;",
+  "trouver la solution en éliminant les possibilités ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Lis les indices et remplis le tableau : touche une case pour mettre ✓, touche encore pour ✗, encore pour vider.",
+  "manip": "enigme4",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le tableau a 4 lignes (4 enfants) et 4 colonnes (4 choses). Chaque enfant a <b>une seule</b> chose, et chaque chose appartient à <b>un seul</b> enfant.",
+   "Un indice « … <b>n'a pas</b> … » donne un ✗. Un indice « … <b>a</b> … » donne un ✓.",
+   "Quand je mets un ✓, je mets un ✗ dans <b>toutes les autres cases de sa ligne et de sa colonne</b>.",
+   "Quand une ligne (ou une colonne) a trois ✗, la dernière case est ✓.",
+   "À la fin, je relis chaque indice pour vérifier ma solution."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Un ✓ et ses ✗",
+   "etapes": [
+    "Indice : « Hugo fait du judo. » Je mets ✓ dans la case Hugo-judo.",
+    "Je mets ✗ dans les autres cases de la ligne Hugo et de la colonne judo."
+   ],
+   "resultat": "Hugo : judo ; personne d'autre ne fait du judo"
+  },
+  {
+   "titre": "La dernière case",
+   "etapes": [
+    "Dans la ligne d'Alice, il y a ✗ pour judo, tennis et danse.",
+    "Il ne reste que natation."
+   ],
+   "resultat": "Alice fait de la natation"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Deux ✓ dans la même ligne",
+   "texte": "Deux ✓ dans la même ligne <s>sont possibles</s> ✗ : c'est impossible. Chaque enfant a <u>une seule</u> chose ✓."
+  },
+  {
+   "titre": "Oublier les ✗",
+   "texte": "Après un ✓, <u>je complète toute la ligne et toute la colonne avec des ✗</u> ✓. Sinon, je ne vois pas les cases qui restent."
+  }
+ ],
+ "parents": "Résoudre des problèmes de logique déductive en complétant un tableau à double entrée limité à seize cases (bloc 4.1, p. 77)."
+}

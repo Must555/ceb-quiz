@@ -1,0 +1,62 @@
+{
+ "_doc": "Mission Maths, P4, Géométrie, notion 2. Rédigé le 02/12/2026 (lot P4 Géométrie et Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "parallelogramme-losange",
+ "titre": "Parallélogramme et losange",
+ "emoji": "1f537",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Parallélogramme et losange – Maths 4e primaire",
+  "description": "Reconnaitre le parallélogramme et le losange, les comparer au rectangle et au carré (côtés, angles). Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre un parallélogramme et un losange ;",
+  "comparer le parallélogramme au rectangle, et le losange au carré (côtés et angles) ;",
+  "ranger le carré, le rectangle, le losange et le parallélogramme dans la famille des quadrilatères ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Pousse le haut du rectangle : il devient un parallélogramme. Pousse le haut du carré : il devient un losange. Regarde ce qui change (les angles) et ce qui ne change pas (les côtés).",
+  "manip": "deformer",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Un <b>parallélogramme</b> est un quadrilatère dont les côtés opposés sont <b>parallèles</b> deux à deux. Ses côtés opposés ont aussi la même longueur.",
+   "Un <b>losange</b> est un quadrilatère qui a <b>4 côtés de même longueur</b>. Ses côtés opposés sont parallèles : c'est un parallélogramme particulier.",
+   "Un <b>rectangle</b> a 4 angles droits. Un <b>carré</b> a 4 angles droits et 4 côtés de même longueur.",
+   "Rectangle et parallélogramme ont tous les deux des côtés opposés parallèles et de même longueur. Mais seul le rectangle a 4 angles droits.",
+   "Carré et losange ont tous les deux 4 côtés de même longueur. Mais seul le carré a 4 angles droits.",
+   "Donc le carré est à la fois un rectangle et un losange. Et les quatre figures sont des parallélogrammes."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Nommer la figure",
+   "etapes": [
+    "Elle a 4 côtés de 5 cm.",
+    "Elle n'a pas d'angle droit."
+   ],
+   "resultat": "C'est un losange"
+  },
+  {
+   "titre": "Nommer la figure",
+   "etapes": [
+    "Ses côtés opposés mesurent 6 cm et 3 cm et sont parallèles.",
+    "Elle n'a pas d'angle droit."
+   ],
+   "resultat": "C'est un parallélogramme (ce n'est pas un rectangle)"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Losange et carré",
+   "texte": "Un losange sans angle droit <s>est un carré</s> ✗ : il lui manque les angles droits. Mais un carré <u>est aussi un losange</u> ✓ : il a 4 côtés de même longueur."
+  },
+  {
+   "titre": "Juger à l'œil",
+   "texte": "Pour savoir si un angle est droit, <u>je le vérifie avec l'équerre</u> ✓. « Il a l'air droit » ne suffit pas ✗."
+  }
+ ],
+ "parents": "Identifier carré, rectangle, losange, parallélogramme. Comparer, selon les côtés et les angles, parallélogramme et rectangle, losange et carré. Caractéristiques : côtés isométriques, côtés parallèles ou perpendiculaires, angles (bloc 1.2, p. 65-66)."
+}
