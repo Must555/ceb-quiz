@@ -10,7 +10,7 @@ export { estJuste };
 export const SANS_PROBLEME = true;
 
 export const NIVEAUX = [
-  { nom: 'Découverte', detail: 'Sur, sous, dans, à côté de', emoji: '1f331' },
+  { nom: 'Découverte', detail: 'Sur, sous, dans, hors de, à côté de, contre', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'Entre, contre, hors de ; le premier, le dernier', emoji: '1f680' },
   { nom: 'Défi', detail: 'Autour de ; juste avant, juste après', emoji: '1f3c6' },
 ];
@@ -21,7 +21,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['ou', 'ou', 'touche'], ['ou', 'touche', 'rang', 'ou'], ['autour', 'voisin', 'rang', 'ou', 'touche']][niveau];
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
-    const groupes = niveau === 0 ? GROUPES.slice(0, 2) : GROUPES;
+    const groupes = niveau === 0 ? GROUPES.slice(0, 3) : GROUPES;
     if (type === 'ou') {
       const g = choisir(rnd, groupes), p = choisir(rnd, g);
       return { type, p, id: `o-${p}`, enonce: `Où est le cadeau ?${dessin(scene(p))}`, choix: g.map(maj), bonne: maj(p) };

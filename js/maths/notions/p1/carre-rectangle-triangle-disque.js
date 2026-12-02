@@ -17,7 +17,7 @@ const NOMS = { carre: 'un carré', rectangle: 'un rectangle', triangle: 'un tria
 const TYPES = Object.keys(NOMS);
 const COUL = ['#2f6fe0', '#e0533f', '#2e8b57', '#c77d0a'];
 const maj = (s) => s[0].toUpperCase() + s.slice(1);
-const OBJETS = [['une fenêtre', 'rectangle'], ['une porte', 'rectangle'], ['une feuille de cahier', 'rectangle'], ['une assiette', 'disque'], ['une pièce de 1 €', 'disque'], ['le dessus d\'une boite de camembert', 'disque'], ['un panneau « attention »', 'triangle'], ['l\'équerre de la classe', 'triangle'], ['une case du damier', 'carre'], ['un carreau du sol', 'carre'], ['une serviette pliée en carré', 'carre']];
+const OBJETS = [['une porte d\'armoire', 'rectangle'], ['un tableau de classe', 'rectangle'], ['une porte', 'rectangle'], ['une feuille de cahier', 'rectangle'], ['une assiette', 'disque'], ['une pièce de 1 €', 'disque'], ['le dessus d\'une boite de camembert', 'disque'], ['un panneau « attention »', 'triangle'], ['l\'équerre de la classe', 'triangle'], ['une case du damier', 'carre'], ['un carreau du sol', 'carre'], ['un post-it', 'carre']];
 const COTES = { carre: 4, rectangle: 4, triangle: 3, disque: 0 };
 const ASSEMBLAGES = { 'carre-2triangles': ['un carré', '2 triangles'], 'carre-2rectangles': ['un carré', '2 rectangles'], 'rectangle-2carres': ['un rectangle', '2 carrés'], 'rectangle-2rectangles': ['un rectangle', '2 rectangles'] };
 
@@ -29,6 +29,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'nom') {
       const f = choisir(rnd, TYPES), o = opts();
       if (f === 'disque' && o.angle) return null;
+      if (f === 'triangle') o.taille = Math.min(o.taille, 1);
       return { type, f, o, id: `n-${f}-${o.angle}-${o.taille}`, enonce: `Comment s'appelle cette figure ?${dessin(figure(f, o))}`, choix: TYPES.map((t) => maj(NOMS[t])), bonne: maj(NOMS[f]) };
     }
     if (type === 'trouve') {

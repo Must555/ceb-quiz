@@ -32,7 +32,7 @@ export function piste(el, { max = 20 } = {}) {
   };
   clics(el, (d) => {
     const avant = pos;
-    if (d.a === 'de') { const n = hasard(1, 6); pos = Math.min(max, pos + n); msg = `Le dé montre ${n} : j'avance de ${n}, de la case ${avant} à la case ${pos}.`; }
+    if (d.a === 'de') { const n = hasard(1, 6); pos = Math.min(max, pos + n); msg = pos - avant < n ? `Le dé montre ${n}, mais je ne peux avancer que de ${pos - avant} : arrivée sur la case ${max} !` : `Le dé montre ${n} : j'avance de ${n}, de la case ${avant} à la case ${pos}.`; }
     if (d.a === 'recule') { pos = Math.max(0, pos - 2); msg = `Je recule de 2 : de la case ${avant} à la case ${pos}.`; }
     if (d.a === 'zero') { pos = 0; msg = 'Lance le dé !'; }
     const pas = Array.from({ length: Math.abs(pos - avant) }, (_, i) => (pos > avant ? [avant + i, avant + i + 1] : [avant - i - 1, avant - i]));
@@ -94,7 +94,7 @@ export function trier(el) {
     const vals = regle === 'couleur' ? C : F;
     el.innerHTML = `<div class="actions" role="group" aria-label="Règle">${['couleur', 'forme'].map((r) => `<button type="button" class="btn-l" data-r="${r}" aria-pressed="${r === regle}">Par ${r}</button>`).join('')}</div>
 <p class="m-q">Touche un objet, puis touche son paquet.</p>
-<div class="actions">${objets.map((o, i) => (ranges[i] === undefined ? `<button type="button" class="btn-l m-fig-b" data-o="${i}">${jeton(o)}</button>` : '')).join('')}</div>
+<div class="actions">${objets.map((o, i) => (ranges[i] === undefined ? `<button type="button" class="btn-l m-fig-b" data-o="${i}" aria-pressed="${i === choisi}">${jeton(o)}</button>` : '')).join('')}</div>
 <div class="ensembles">${vals.map((v) => `<button type="button" class="ensemble" data-v="${v}"><b>${{ rouge: 'Rouges', bleu: 'Bleus', jaune: 'Jaunes', carre: 'Carrés', disque: 'Disques', triangle: 'Triangles' }[v]}</b><span>${objets.filter((o, i) => ranges[i] === v).map(jeton).join('')}</span></button>`).join('')}</div>
 <p class="bulle" aria-live="polite">${msg}</p><div class="actions"><button type="button" class="btn-l" data-a="neuf">🎲 D'autres objets</button></div>`;
   };
@@ -103,6 +103,7 @@ export function trier(el) {
     if (d.r) { regle = d.r; ranges = {}; choisi = null; return afficher(); }
     if (d.a) { nouveaux(); choisi = null; return afficher(); }
     if (d.o !== undefined) { choisi = Number(d.o); return afficher('Où va-t-il ?'); }
+    if (d.v && choisi === null) return afficher('Touche d\'abord un objet.');
     if (d.v && choisi !== null) {
       const bon = objets[choisi][regle] === d.v;
       if (bon) ranges[choisi] = d.v;

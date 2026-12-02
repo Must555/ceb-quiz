@@ -4,7 +4,6 @@
 import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
 import { deuxPrenoms, prenom, il } from '../../contextes.js';
 import { rubans, balance, verres, NOMS_COULEURS } from '../../dessins-mesures.js';
-import { OBJETS } from '../../dessins.js';
 import { estJuste, dessin, situation } from './commun.js';
 
 export { estJuste };
@@ -16,7 +15,6 @@ export const NIVEAUX = [
 ];
 
 const LETTRES = ['A', 'B', 'C'];
-const le = (o) => `${OBJETS[o].f ? 'la' : /^[aeiouœé]/.test(OBJETS[o].s) ? "l'" : 'le'}${/^[aeiouœé]/.test(OBJETS[o].s) ? '' : ' '}${OBJETS[o].s}`;
 // Paires d'objets dont la masse ne fait pas de doute.
 const LOURDS = [['une plume', 'un livre'], ['une feuille de papier', 'un cartable rempli'], ['une souris', 'un éléphant'], ['une cerise', 'une pastèque'], ['un vélo', 'une voiture'], ['un crayon', 'une chaise'], ['une fourmi', 'un chat'], ['un ballon de baudruche', 'une boule de bowling']];
 
@@ -25,7 +23,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
     if (type === 'long' || type === 'decale') {
-      const k = niveau === 0 ? 2 : 3, ecart = niveau === 0 ? 3 : 1;
+      const k = niveau === 0 ? 2 : 3, ecart = niveau === 0 || type === 'decale' ? 3 : 2; // décalés : écart visible sans mesurer
       const l = new Set(); while (l.size < k) l.add(entre(rnd, 3, 11));
       const t = [...l];
       if (Math.max(...t) - Math.min(...t) < ecart || t.some((x, i) => t.some((y, j) => i !== j && Math.abs(x - y) < ecart))) return null;
@@ -48,12 +46,13 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, t, id: `r-${t.join('.')}`, enonce: `Range les rubans du plus court au plus long.${dessin(rubans(t.map((v) => ({ l: v }))))}`, choix: melanger([ordre, ...autres], rnd), bonne: ordre };
     }
     if (type === 'balance') {
-      const [g, d] = melanger(['pomme', 'livre', 'ballon', 'cadeau', 'carotte', 'oeuf', 'champignon'], rnd).slice(0, 2);
+      // Des paquets de couleur (pas d'objets réels : la balance ne doit pas contredire ce qu'on sait).
+      const [g, d] = melanger(['rouge', 'bleu', 'vert', 'orange'], rnd).slice(0, 2);
       const p = niveau === 2 ? choisir(rnd, ['g', 'd', '=']) : choisir(rnd, ['g', 'd']);
       const leger = niveau > 0 && rnd() < 0.4;
-      const choix = [le(g), le(d), ...(niveau === 2 ? ['Les deux pèsent autant'] : [])].map((x) => x[0].toUpperCase() + x.slice(1));
+      const choix = [`Le paquet ${g}`, `Le paquet ${d}`, ...(niveau === 2 ? ['Les deux pèsent autant'] : [])];
       const bonne = p === '=' ? 'Les deux pèsent autant' : choix[(p === 'g') !== leger ? 0 : 1];
-      return { type, g, d, p, leger, id: `b-${g}-${d}-${p}-${leger}`, enonce: `Quel objet est le plus ${leger ? 'léger' : 'lourd'} ?${dessin(balance(g, d, p))}`, choix, bonne };
+      return { type, g, d, p, leger, id: `b-${g}-${d}-${p}-${leger}`, enonce: `Quel paquet est le plus ${leger ? 'léger' : 'lourd'} ?${dessin(balance(g, d, p))}`, choix, bonne };
     }
     if (type === 'verres') {
       const k = niveau === 1 ? 2 : 3;
@@ -65,7 +64,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'reel') {
       const [a, b] = choisir(rnd, LOURDS), leger = rnd() < 0.4;
       const choix = melanger([a, b], rnd).map((x) => x[0].toUpperCase() + x.slice(1));
-      return situation({ id: `re-${a}-${leger}`, question: `Qu'est-ce qui est le plus ${leger ? 'léger' : 'lourd'} : ${a} ou ${b} ?`, choix, bonne: (leger ? a : b)[0].toUpperCase() + (leger ? a : b).slice(1), pourquoi: `${b[0].toUpperCase() + b.slice(1)} est bien plus lourd que ${a} : ${leger ? `${a} est le plus léger` : `${b} est le plus lourd`}.` });
+      return situation({ id: `re-${a}-${leger}`, question: `Qu'est-ce qui est le plus ${leger ? 'léger' : 'lourd'} : ${a} ou ${b} ?`, choix, bonne: (leger ? a : b)[0].toUpperCase() + (leger ? a : b).slice(1), pourquoi: `${b[0].toUpperCase() + b.slice(1)} pèse bien plus que ${a}.` });
     }
     // Problèmes : classer des personnes selon leur taille.
     if (niveau === 0) {
@@ -74,8 +73,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     const [x, y] = deuxPrenoms(rnd);
     let z; do { z = prenom(rnd); } while (z === x || z === y);
-    const petit = niveau === 2 && rnd() < 0.5;
-    return situation({ id: `pb-3-${x}-${y}-${z}-${petit}`, histoire: `${x} est plus ${il(x) === 'elle' ? 'grande' : 'grand'} que ${y}. ${y} est plus ${il(y) === 'elle' ? 'grande' : 'grand'} que ${z}.`, question: `Qui est le plus ${petit ? 'petit' : 'grand'} des trois ?`, choix: melanger([x, y, z], rnd), bonne: petit ? z : x, pourquoi: `Je range du plus grand au plus petit : ${x}, ${y}, ${z}. Le plus ${petit ? 'petit' : 'grand'}, c'est ${petit ? z : x}.` });
+    const petit = rnd() < 0.5;
+    // Deux phrases, dans un ordre et avec des mots variés (« plus grand que », « plus petit que »).
+    const ad = (p, mot) => `${mot}${il(p) === 'elle' ? 'e' : ''}`;
+    const f1 = rnd() < 0.5 ? `${x} est plus ${ad(x, 'grand')} que ${y}.` : `${y} est plus ${ad(y, 'petit')} que ${x}.`;
+    const f2 = rnd() < 0.5 ? `${y} est plus ${ad(y, 'grand')} que ${z}.` : `${z} est plus ${ad(z, 'petit')} que ${y}.`;
+    return situation({ id: `pb-3-${x}-${y}-${z}-${petit}-${f1.length}-${f2.length}`, histoire: (rnd() < 0.5 ? [f1, f2] : [f2, f1]).join(' '), question: `Qui est le plus ${petit ? 'petit' : 'grand'} des trois ?`, choix: melanger([x, y, z], rnd), bonne: petit ? z : x, pourquoi: `Je range du plus grand au plus petit : ${x}, ${y}, ${z}. Le plus ${petit ? 'petit' : 'grand'}, c'est ${petit ? z : x}.` });
   });
 }
 
@@ -86,7 +89,7 @@ export function explication(q) {
     return `<p>${q.type === 'long' ? 'Les rubans partent du même endroit : je regarde celui qui dépasse.' : 'Je remets les rubans au même départ, puis je compare.'} ${q.type === 'aussi' ? `Bonne réponse : <b>${q.bonne}</b>.` : `Le ruban le plus ${q.court ? 'court' : 'long'} est <b>${q.bonne}</b> (${NOMS_COULEURS[LETTRES.indexOf(q.bonne)]}).`}</p>${dessin(align)}`;
   }
   if (q.type === 'ranger') return `<p>Le plus court d'abord, puis le suivant, puis le plus long : <b>${q.bonne}</b>.</p>`;
-  if (q.type === 'balance') return `<p>${q.p === '=' ? 'La balance est droite : les deux objets <b>pèsent autant</b>.' : `Le plateau qui descend porte l'objet le plus lourd : ${q.p === 'g' ? le(q.g) : le(q.d)}. Le plateau qui monte porte le plus léger : ${q.p === 'g' ? le(q.d) : le(q.g)}.`}</p>`;
+  if (q.type === 'balance') return `<p>${q.p === '=' ? 'La balance est droite : les deux objets <b>pèsent autant</b>.' : `Le plateau qui descend porte le paquet le plus lourd : le paquet ${q.p === 'g' ? q.g : q.d}. Le plateau qui monte porte le plus léger : le paquet ${q.p === 'g' ? q.d : q.g}.`}</p>`;
   return `<p>Les verres sont pareils : je regarde où l'eau monte. Le verre <b>${q.bonne}</b> contient le ${q.moins ? 'moins' : 'plus'} d'eau.</p>`;
 }
 

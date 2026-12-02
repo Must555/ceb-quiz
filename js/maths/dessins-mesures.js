@@ -1,9 +1,7 @@
 // Dessins des grandeurs (1re primaire) : rubans, balance, verres, étalons, sabliers, pièces et billets,
 // figures (contour, surface), formes partagées (moitiés, quarts). SVG ou images du site, rien de téléchargé ailleurs.
-import { OBJETS } from './dessins.js';
 
 const BASE = new URL('../../assets/emoji/', import.meta.url).href;
-const img = (code, x, y, t) => `<image href="${BASE}${code}.webp" x="${x}" y="${y}" width="${t}" height="${t}"/>`;
 export const COULEURS = ['#e0533f', '#2f6fe0', '#2e8b57', '#c77d0a'];
 export const NOMS_COULEURS = ['rouge', 'bleu', 'vert', 'orange'];
 
@@ -20,11 +18,12 @@ export function rubans(liste, { U = 24, etiquettes = true } = {}) {
 }
 
 // Balance : objet g à gauche, d à droite ; penche : 'g' (gauche plus lourd), 'd', '=' (équilibre).
+// g, d : couleurs des paquets (rouge, bleu, vert, orange).
 export function balance(g, d, penche) {
   const a = penche === 'g' ? -12 : penche === 'd' ? 12 : 0;
   const rad = (a * Math.PI) / 180, L = 90, cx = 130, cy = 40;
   const gx = cx - L * Math.cos(rad), gy = cy - L * Math.sin(rad), dx = cx + L * Math.cos(rad), dy = cy + L * Math.sin(rad);
-  const plateau = (x, y, o) => `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 30}" class="bal-f"/><path d="M${x - 34} ${y + 30} h68 l-8 10 h-52 z" class="bal-p"/>${img(OBJETS[o].code, x - 20, y - 12, 40)}`;
+  const plateau = (x, y, o) => `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 30}" class="bal-f"/><path d="M${x - 34} ${y + 30} h68 l-8 10 h-52 z" class="bal-p"/><rect x="${x - 18}" y="${y - 4}" width="36" height="34" rx="4" fill="${COULEURS[NOMS_COULEURS.indexOf(o)]}" stroke="var(--txt)" stroke-width="1.5"/>`;
   return `<svg class="balance" viewBox="0 0 260 150" width="260" height="150" role="img" aria-label="Une balance"><path d="M${cx - 30} 145 h60 l-20 -16 h-20 z" class="bal-p"/><line x1="${cx}" y1="129" x2="${cx}" y2="${cy}" class="bal-f"/><line x1="${gx}" y1="${gy}" x2="${dx}" y2="${dy}" class="bal-b"/><circle cx="${cx}" cy="${cy}" r="5" class="bal-p"/>${plateau(gx, gy, g)}${plateau(dx, dy, d)}</svg>`;
 }
 
@@ -80,9 +79,9 @@ const FORMES = {
 };
 export const NOMS_FORMES = { carre: 'le carré', rectangle: 'le rectangle', triangle: 'le triangle', disque: 'le disque', maison: 'la maison' };
 export function figure(forme, mode) {
-  const c = { contour: 'class="fig fig-contour"', surface: 'class="fig fig-surface"', rien: 'class="fig"', 'bord-partiel': 'class="fig fig-contour" pathLength="100" stroke-dasharray="55 45"', 'interieur-partiel': 'class="fig fig-partiel"' }[mode];
+  const c = { contour: 'class="fig fig-contour"', surface: 'class="fig fig-surface"', rien: 'class="fig"', 'bord-partiel': 'class="fig fig-contour fig-trait" pathLength="100" stroke-dasharray="55 45"', 'interieur-partiel': 'class="fig fig-partiel"' }[mode];
   const w = forme === 'rectangle' ? 140 : 120;
-  return `<svg class="figure" viewBox="0 0 ${w} 120" width="${w}" height="120" role="img" aria-label="${NOMS_FORMES[forme]}">${mode === 'interieur-partiel' ? `<defs><clipPath id="moitie-${forme}"><rect x="0" y="0" width="${w / 2}" height="120"/></clipPath></defs>${FORMES[forme]('class="fig"')}<g clip-path="url(#moitie-${forme})">${FORMES[forme]('class="fig fig-surface"')}</g>` : FORMES[forme](c)}</svg>`;
+  return `<svg class="figure" viewBox="0 0 ${w} 120" width="${w}" height="120" role="img" aria-label="${NOMS_FORMES[forme]}">${mode === 'bord-partiel' ? FORMES[forme]('class="fig"') : ''}${mode === 'interieur-partiel' ? `<defs><clipPath id="moitie-${forme}"><rect x="0" y="0" width="${w / 2}" height="120"/></clipPath></defs>${FORMES[forme]('class="fig"')}<g clip-path="url(#moitie-${forme})">${FORMES[forme]('class="fig fig-surface"')}</g>` : FORMES[forme](c)}</svg>`;
 }
 
 // Formes partagées : 'disque' (parts en secteurs), 'rectangle' (bandes), 'carre' (2 : bandes ; 4 : petits carrés).

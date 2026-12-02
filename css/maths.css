@@ -403,3 +403,4 @@ body:not(.voix-ok) .avec-voix { display:none; }
 button.ensemble { background:var(--panel); color:var(--txt); font:inherit; cursor:pointer; }
 .m-case { width:44px; height:40px; border:0; background:none; font:800 24px/1 var(--titre); cursor:pointer; color:var(--txt); }
 .tab2 td:has(.m-case) { padding:0; }
+.fig-trait { fill:none; }

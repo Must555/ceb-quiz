@@ -22,7 +22,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
     if (type === 'avancer' || type === 'reculer') {
-      const d = entre(rnd, 1, 6), x = type === 'avancer' ? entre(rnd, 0, max - d) : entre(rnd, d, max);
+      const d = entre(rnd, 1, 6), x = type === 'avancer' ? entre(rnd, 1, max - d) : entre(rnd, d + 1, max); // jamais la case 0
       const arr = type === 'avancer' ? x + d : x - d;
       return { type, x, d, arr, id: `${type}-${x}-${d}`, enonce: `Le pion est sur la case ${x}. Il ${type === 'avancer' ? 'avance' : 'recule'} de ${d}. Sur quelle case arrive-t-il ?${niveau === 0 ? dessin(bande(0, max, { marque: [x] })) : ''}`, saisie: true, bonne: String(arr) };
     }
@@ -47,7 +47,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'avancer' || q.type === 'reculer') return `<p>Je pars de ${q.x} sans le compter, et ${q.type === 'avancer' ? "j'avance" : 'je recule'} de ${q.d} : ${pas(q.x, q.arr).join(', ')}. Le pion arrive sur la case <b>${q.arr}</b>.</p>${dessin(bande(Math.max(0, Math.min(q.x, q.arr) - 1), Math.min(20, Math.max(q.x, q.arr) + 1), { marque: [q.x, q.arr], sauts: pas(q.x, q.arr).map((v, i, t) => [i ? t[i - 1] : q.x, v].sort((a, b) => a - b)) }))}`;
   if (q.type === 'deux') return `<p>1<sup>re</sup> consigne : ${q.x} → ${q.m} (${pas(q.x, q.m).join(', ')}).</p><p>2<sup>e</sup> consigne : ${q.m} → ${q.arr} (${pas(q.m, q.arr).join(', ')}). Le pion arrive sur la case <b>${q.arr}</b>.</p>`;
-  return `<p>Je fais le chemin à l'envers : le pion ${q.avance ? 'a avancé' : 'a reculé'} de ${q.d}, donc je ${q.avance ? 'recule' : 'avance'} de ${q.d} à partir de ${q.arr} : ${pas(q.arr, q.x).join(', ')}. Il est parti de la case <b>${q.x}</b>.</p>`;
+  return `<p>Je fais le chemin à l'envers : le pion ${q.avance ? 'a avancé' : 'a reculé'} de ${q.d}, donc ${q.avance ? 'je recule' : "j'avance"} de ${q.d} à partir de ${q.arr} : ${pas(q.arr, q.x).join(', ')}. Il est parti de la case <b>${q.x}</b>.</p>`;
 }
 
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'depart' ? `Le pion est parti de la case ${q.x}.` : `Le pion arrive sur la case ${q.arr}.`);
