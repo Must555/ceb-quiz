@@ -23,7 +23,7 @@ export function etapesDivision(n, d) {
   }
   return etapes;
 }
-const texteEtapes = (n, d) => etapesDivision(n, d).map((e, k) => `${k ? `J'abaisse ${String(e.cur).slice(-1)} : ` : ''}${espacer(e.cur)} : ${d} → ${e.q} (${e.q} × ${d} = ${e.q * d}, reste ${e.r})`);
+const texteEtapes = (n, d) => etapesDivision(n, d).map((e, k) => `${k ? `J'abaisse le ${String(e.cur).slice(-1)} → ${espacer(e.cur)}. ` : ''}${espacer(e.cur)} : ${d} → ${e.q} (${e.q} × ${d} = ${e.q * d}, reste ${e.r})`);
 function tirer(niveau, rnd) {
   const d = entre(rnd, 2, 9);
   if (niveau === 0) { const q = entre(rnd, Math.ceil(100 / d), Math.floor(999 / d)); return [q * d, d]; } // exacte, 3 chiffres
@@ -32,8 +32,8 @@ function tirer(niveau, rnd) {
   if (rnd() < 0.5) { const q = entre(rnd, 1, 9) * 100 + entre(rnd, 1, 9); n = q * d + entre(rnd, 0, d - 1); } // un zéro au quotient : 624 : 3 = 208
   return n >= 100 ? [n, d] : null;
 }
-// « 142 reste 5 », « 142 r 5 », « 142, reste 5 »
-const lireQR = (t) => { const m = String(t ?? '').replace(/[\s  ](?=\d{3}\b)/g, '').match(/^\s*(\d+)\D+?(\d+)\s*$/); return m ? [Number(m[1]), Number(m[2])] : null; };
+// « 142 reste 5 », « 142 r 5 », « 142, reste 5 », « 3.230 reste 1 » ; pas « 142,5 » (ce serait un nombre décimal).
+const lireQR = (t) => { const m = String(t ?? '').trim().replace(/[.!]+$/, '').replace(/(\d)[\s  .](?=\d{3}\b)/g, '$1').match(/^(\d+)\s*,?\s*(?:reste|r|et\s+reste)\s*:?\s*(\d+)$/i); return m ? [Number(m[1]), Number(m[2])] : null; };
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['quotient', 'quotient', 'reste-possible', 'probleme'], ['qr', 'qr', 'verifier', 'reste-possible', 'probleme', 'partage'], ['qr', 'quotient', 'verifier', 'partage', 'probleme', 'qr']][niveau];
@@ -42,7 +42,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (!nd) return null;
     let [n, d] = nd;
     if (type === 'quotient') { if (niveau > 0) n -= n % d; return { type, n, d, id: `q-${n}-${d}`, enonce: `Pose et calcule (la division tombe juste) :${grand(`${espacer(n)} : ${d}`)}`, saisie: true, bonne: espacer(n / d) }; }
-    if (type === 'qr') return { type, n, d, id: `r-${n}-${d}`, enonce: `Pose et calcule :${grand(`${espacer(n)} : ${d}`)}Écris le quotient et le reste, par exemple : <b>142 reste 5</b>.`, saisie: true, bonne: `${espacer(Math.floor(n / d))} reste ${n % d}` };
+    if (type === 'qr') return { type, n, d, id: `r-${n}-${d}`, enonce: `Pose et calcule :${grand(`${espacer(n)} : ${d}`)}Écris le quotient et le reste, par exemple : <b>142 reste 5</b>.`, saisie: true, texte: true, bonne: `${espacer(Math.floor(n / d))} reste ${n % d}` };
     if (type === 'verifier') {
       const q = Math.floor(n / d), r = n % d || 1, nn = q * d + r, bon = `${espacer(q)} × ${d} + ${r}`;
       return { type, n: nn, d, q, r, id: `v-${nn}-${d}`, enonce: `${grand(`${espacer(nn)} : ${d} = ${espacer(q)} reste ${r}`)}Quel calcul permet de vérifier ?`, choix: melanger([bon, `${espacer(q)} × ${r} + ${d}`, `${espacer(q)} + ${d} × ${r}`], rnd), bonne: bon };
@@ -65,7 +65,7 @@ const maj = (s) => s[0].toUpperCase() + s.slice(1);
 
 export function estJuste(q, r) {
   if (q.choix) return String(r) === q.bonne;
-  if (q.type === 'qr') { const x = lireQR(r); return !!x && x[0] === Math.floor(q.n / q.d) && x[1] === q.n % q.d; }
+  if (q.type === 'qr') { const x = lireQR(r); if (!x && q.n % q.d === 0) return lireNombre(r) === q.n / q.d; return !!x && x[0] === Math.floor(q.n / q.d) && x[1] === q.n % q.d; }
   return lireNombre(r) === lireNombre(q.bonne);
 }
 

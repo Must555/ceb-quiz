@@ -79,7 +79,9 @@ function fauxCalculs(c) {
   if ((m = c.match(/^(\d+) × (\d+) \+ (\d+)$/))) { out.add(`${m[1]} + ${m[2]} + ${m[3]}`); out.add(`${m[1]} × (${m[2]} + ${m[3]})`); out.add(`${m[1]} × ${m[2]}`); }
   if ((m = c.match(/^(\d+) − (\d+) × (\d+)$/))) { out.add(`${m[1]} − ${m[2]} − ${m[3]}`); out.add(`(${m[1]} − ${m[2]}) × ${m[3]}`); out.add(`${m[2]} × ${m[3]}`); }
   out.delete(c);
-  return [...out];
+  // Seulement des calculs faisables en 5e (pas de résultat négatif) et qui ne donnent pas, par hasard, la bonne réponse.
+  const val = (x) => Function(`return ${x.replace(/×/g, '*').replace(/:/g, '/').replace(/−/g, '-')}`)();
+  return [...out].filter((x) => val(x) >= 0 && val(x) !== val(c));
 }
 
 export function estJuste(q, r) { return q.choix ? String(r) === String(q.bonne) : lireNombre(r) === lireNombre(q.bonne); }

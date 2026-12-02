@@ -43,18 +43,18 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       // Calcul mal aligné : les derniers chiffres alignés au lieu des virgules.
       const a = entre(rnd, 2, 9) * 1000 + entre(rnd, 1, 9) * 100, b = entre(rnd, 1, 9) * 1000 + entre(rnd, 11, 99) * 10, faux = a / 10 + b, qui = prenom(rnd);
       const choix = ['Il faut aligner les virgules, pas les derniers chiffres.', 'Il a oublié une retenue.', 'Il n\'y a pas d\'erreur.'];
-      return { type, a, b, faux, qui, id: `e-${a}-${b}`, enonce: `${qui} a calculé ${grand(`${dec(a)} + ${dec(b)} = ${dec(faux)}`)}Où est l'erreur ?`, choix: choix.map((c) => (il(qui) === 'elle' ? c.replace('Il a oublié', 'Elle a oublié') : c)), bonne: choix[0] };
+      return { type, a, b, faux, qui, id: `e-${a}-${b}`, enonce: `${qui} a calculé ${grand(`${dec(a)} + ${dec(b)} = ${dec(faux)}`)}Où est l'erreur ?`, choix: melanger(choix.map((c) => (il(qui) === 'elle' ? c.replace('Il a oublié', 'Elle a oublié') : c)), rnd), bonne: choix[0] };
     }
     if (type === 'verifier') {
       const a = nombre(rnd, 50, 2), b = nombre(rnd, Math.floor(a / 1000) - 1 < 0 ? 0 : Math.floor(a / 1000) - 1, 2), r = a - b;
       if (r <= 0) return null;
       const bon = `${dec(r)} + ${dec(b)}`;
-      return { type, a, b, r, id: `v-${a}-${b}`, enonce: `Pour vérifier ${grand(`${dec(a)} − ${dec(b)} = ${dec(r)}`)}quel calcul faut-il faire ?`, choix: melanger([bon, `${dec(r)} − ${dec(b)}`, `${dec(a)} + ${dec(b)}`], rnd), bonne: bon };
+      return { type, a, b, r, id: `v-${a}-${b}`, enonce: `Pour vérifier ${grand(`${dec(a)} − ${dec(b)} = ${dec(r)},`)}quel calcul faut-il faire ?`, choix: melanger([bon, `${dec(r)} − ${dec(b)}`, `${dec(a)} + ${dec(b)}`], rnd), bonne: bon };
     }
     // Problèmes : courses, monnaie, longueurs.
     const qui = prenom(rnd), sorte = choisir(rnd, ['courses', 'monnaie', 'ficelle']);
     if (sorte === 'courses') {
-      const p = [entre(rnd, 150, 2500), entre(rnd, 50, 1500)].map((x) => x * 10), r = p[0] + p[1];
+      const p = [entre(rnd, 600, 2500), entre(rnd, 80, 450)].map((x) => x * 10), r = p[0] + p[1]; // livre 6 à 25 €, cahier 0,80 à 4,50 €
       return probleme({ id: `pb-c-${p.join('-')}`, histoire: `${qui} achète un livre à ${eur(p[0])} € et un cahier à ${eur(p[1])} €.`, question: 'Combien paie-t-' + il(qui) + ' en tout, en euros ?', calcul: `${dec(p[0])} + ${dec(p[1])}`, k: 3, bonne: eur(r), cherche: 'le total (une addition, virgule sous virgule).', etapes: [`Je pose :${poseEur('+', p, r)}`], phrase: `${maj(il(qui))} paie ${eur(r)} €.` });
     }
     if (sorte === 'monnaie') {

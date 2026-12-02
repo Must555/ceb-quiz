@@ -26,8 +26,9 @@ function paire(niveau, rnd) {
 }
 // Écriture d'un nombre : 12,6 peut s'écrire 12,600 quand on le veut (paire « égal »).
 const ecrire = (v, sorte, i) => (sorte === 'naturel' ? espacer(v / 1000) : sorte === 'egal' && i === 1 ? `${dec(v)}00` : dec(v));
-const SAUTS = [['saut en longueur', 'm', 'a sauté le plus loin'], ['lancer de balle', 'm', 'a lancé le plus loin']];
-const CHRONO = ['course de 60 m', 'course de natation'];
+// Performances vraisemblables d'enfants de 10-11 ans : [épreuve, unité, phrase, partie entière de… à…].
+const SAUTS = [['saut en longueur', 'm', 'a sauté le plus loin', 2, 3], ['lancer de balle', 'm', 'a lancé le plus loin', 12, 34]];
+const CHRONO = [['course de 60 m', 9, 13], ['course de natation (25 m)', 18, 29]];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['comparer', 'comparer', 'un', 'encadrer'], ['comparer', 'ranger', 'encadrer', 'un', 'probleme'], ['comparer', 'ranger', 'arrondir', 'un', 'probleme', 'encadrer']][niveau];
@@ -67,12 +68,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     // Problème : comparer des résultats sportifs.
     const [a, b] = deuxPrenoms(rnd);
     if (rnd() < 0.5) {
-      const [epreuve, u, gagne] = choisir(rnd, SAUTS), e = entre(rnd, 2, 4), x = e * 1000 + entre(rnd, 1, 9) * 100, y = e * 1000 + entre(rnd, 10, 99) * 10;
+      const [epreuve, u, gagne, e1, e2] = choisir(rnd, SAUTS), e = entre(rnd, e1, e2), x = e * 1000 + entre(rnd, 1, 9) * 100, y = e * 1000 + entre(rnd, 10, 99) * 10;
       if (x === y) return null;
       const g = x > y ? a : b;
-      return probleme({ id: `pb-s-${x}-${y}`, histoire: `Au ${epreuve}, ${a} a fait ${dec(x)} ${u} et ${b} ${dec(y)} ${u}.`, question: `Qui ${gagne} ?`, calcul: `${dec(Math.max(x, y))} > ${dec(Math.min(x, y))}`, choix: [a, b], bonne: g, cherche: 'le plus grand nombre : je compare les parties entières, puis les dixièmes.', etapes: [`Mêmes unités (${e}) ; dixièmes : ${dec(x).split(',')[1][0]} et ${dec(y).split(',')[1][0]}.`, `${dec(Math.max(x, y))} > ${dec(Math.min(x, y))}`], phrase: `${g} ${gagne}.` });
+      return probleme({ id: `pb-s-${x}-${y}`, histoire: `Au ${epreuve}, ${a} a fait ${dec(x)} ${u} et ${b} ${dec(y)} ${u}.`, question: `Qui ${gagne} ?`, calcul: `${dec(Math.max(x, y))} > ${dec(Math.min(x, y))}`, choix: [a, b], bonne: g, cherche: 'le plus grand nombre : je compare les parties entières, puis les dixièmes.', etapes: [`Mêmes unités (${e}) ; dixièmes : ${dec(x).split(',')[1][0]} et ${dec(y).split(',')[1][0]}.`, ...(dec(x).split(',')[1][0] === dec(y).split(',')[1][0] ? [`Dixièmes égaux : je compare les centièmes, ${dec(x).split(',')[1].padEnd(2, '0')[1]} et ${dec(y).split(',')[1].padEnd(2, '0')[1]} (${dec(x).split(',')[1].length === 1 ? `${dec(x)} = ${dec(x)}0` : `${dec(y)} = ${dec(y)}0`}).`] : []), `${dec(Math.max(x, y))} > ${dec(Math.min(x, y))}`], phrase: `${g} ${gagne}.` });
     }
-    const epreuve = choisir(rnd, CHRONO), e = entre(rnd, 9, 14), x = e * 1000 + entre(rnd, 1, 9) * 10, y = e * 1000 + entre(rnd, 1, 9) * 100;
+    const [epreuve, c1, c2] = choisir(rnd, CHRONO), e = entre(rnd, c1, c2), x = e * 1000 + entre(rnd, 1, 9) * 10, y = e * 1000 + entre(rnd, 1, 9) * 100;
     const g = x < y ? a : b;
     return probleme({ id: `pb-c-${x}-${y}`, histoire: `À la ${epreuve}, ${a} a mis ${dec(x)} secondes et ${b} ${dec(y)} secondes.`, question: 'Qui a été le plus rapide ?', calcul: `${dec(Math.min(x, y))} < ${dec(Math.max(x, y))}`, choix: [a, b], bonne: g, cherche: 'le plus petit temps (le plus rapide met le moins de temps).', etapes: [`${dec(x)} = ${dec(x)}${dec(x).split(',')[1].length === 1 ? '0' : ''} ; ${dec(y)} = ${dec(y)}${dec(y).split(',')[1].length === 1 ? '0' : ''}`, `${dec(Math.min(x, y))} < ${dec(Math.max(x, y))}`], phrase: `${g} a été le plus rapide.` });
   });

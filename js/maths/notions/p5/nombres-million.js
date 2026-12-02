@@ -28,9 +28,10 @@ function voisins(n, rnd) {
   return melanger([...out].filter((x) => x > 0 && x <= 999999 && x !== n && String(x)[0] !== '0'), rnd);
 }
 const LIEUX = [
-  ['Au grand festival d\'été, il y a eu', 'visiteurs le samedi et', 'le dimanche', 'Combien de visiteurs en tout ?', 'visiteurs en tout'],
-  ['Une ville comptait', 'habitants en 2020 ; depuis,', 'nouveaux habitants sont arrivés', 'Combien d\'habitants compte-t-elle maintenant ?', 'habitants'],
-  ['Le musée a reçu', 'visiteurs l\'an dernier, et', 'visiteurs cette année', 'Combien de visiteurs en deux ans ?', 'visiteurs en deux ans'],
+  // [début, milieu, fin, question, unité, a de… à…, b de… à… (en milliers)] : des nombres vraisemblables.
+  ['Pendant l\'été, le parc d\'attractions a reçu', 'visiteurs en juillet et', 'en août', 'Combien de visiteurs en tout ?', 'visiteurs en tout', 120, 300, 100, 300],
+  ['Une ville comptait', 'habitants en 2020 ; depuis,', 'nouveaux habitants sont arrivés', 'Combien d\'habitants compte-t-elle maintenant ?', 'habitants', 120, 480, 1, 25],
+  ['Le grand musée a reçu', 'visiteurs l\'an dernier, et', 'visiteurs cette année', 'Combien de visiteurs en deux ans ?', 'visiteurs en deux ans', 200, 480, 200, 480],
 ];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
@@ -51,7 +52,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'zero') {
       const s = String(n), r = entre(rnd, 0, 5);
       if (s.length < 6) return null;
-      return { type, n, r, id: `z-${n}-${r}`, enonce: `Dans ${grand(espacer(n))}quel est le chiffre des <b>${RANGS[r]}</b> ?`, saisie: true, bonne: String(chiffre(n, r)) };
+      return { type, n, r, id: `z-${n}-${r}`, enonce: `Dans ${grand(`${espacer(n)},`)}quel est le chiffre des <b>${RANGS[r]}</b> ?`, saisie: true, bonne: String(chiffre(n, r)) };
     }
     if (type === 'decomposer') {
       const parts = String(n).split('').map((c, i, a) => Number(c) * 10 ** (a.length - 1 - i)).filter((x) => x);
@@ -71,7 +72,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, m, pas, plus, id: `a-${m}-${pas}-${plus}`, enonce: `Quel nombre ${quoi} ${grand(`${espacer(m)} ?`)}`, saisie: true, bonne: espacer(r) };
     }
     // Problème : additionner de grands nombres.
-    const [debut, milieu, fin, question, unite] = choisir(rnd, LIEUX), a = entre(rnd, 120, 480) * 1000 + entre(rnd, 0, 999), b = entre(rnd, 10, 300) * 1000 + entre(rnd, 0, 999);
+    const [debut, milieu, fin, question, unite, a1, a2, b1, b2] = choisir(rnd, LIEUX), a = entre(rnd, a1, a2) * 1000 + entre(rnd, 0, 999), b = entre(rnd, b1, b2) * 1000 + entre(rnd, 0, 999);
     return probleme({ id: `pb-${a}-${b}`, histoire: `${debut} ${espacer(a)} ${milieu} ${espacer(b)} ${fin}.`, question, calcul: `${a} + ${b}`, bonne: espacer(a + b), cherche: 'le total : j\'additionne les deux nombres, classe par classe.', etapes: [`${espacer(a)} + ${espacer(b)} = ${espacer(a + b)}`], phrase: `${espacer(a + b)} ${unite}.` });
   });
 }

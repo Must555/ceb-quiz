@@ -14,20 +14,21 @@ const choixBtns = (cle, liste, actuel) => liste.map(([v, t]) => btn(`data-${cle}
 
 // ------------------------------------------------------------ 1. droite graduée à la loupe
 export function loupe(el) {
-  let a = 0, u = 1000, t = 3; // départ, valeur d'un petit trait (millièmes), position de la flèche
+  // v : la valeur montrée (millièmes), u : la valeur d'un petit trait. La droite va de a = v arrondi vers le bas à 10 u.
+  let v = 3000, u = 1000;
   const NOM = { 1000: '1 unité', 100: '1 dixième (0,1)', 10: '1 centième (0,01)', 1: '1 millième (0,001)' };
   const afficher = () => {
-    const v = a + t * u;
+    const a = Math.floor(v / (10 * u)) * 10 * u, t = (v - a) / u; // la flèche tombe toujours sur un trait
     el.innerHTML = `<div class="m-centre">${droite(a, u, t)}</div>
-<p class="m-nb" aria-live="polite">${dec(v)}</p>
-<div class="actions">${btn('data-d="-1"', '◀', 'reculer d\'un trait')}${btn('data-d="1"', '▶', 'avancer d\'un trait')}${btn(`data-z="in" ${u === 1 ? 'disabled' : ''}`, '🔍 Agrandir')}${btn(`data-z="out" ${u === 1000 ? 'disabled' : ''}`, 'Réduire')}</div>
-<p class="bulle">Ici, un petit trait vaut <b>${NOM[u]}</b>. ${u > 1 ? 'Agrandis : entre deux traits, tu verras 10 nouveaux traits.' : 'C\'est le plus petit : le millième.'}</p>`;
+<p class="m-nb" aria-live="polite">${dec(v) || '0'}</p>
+<div class="actions">${btn(`data-d="-1" ${v - u < 0 ? 'disabled' : ''}`, '◀', 'reculer d\'un trait')}${btn('data-d="1"', '▶', 'avancer d\'un trait')}${btn(`data-z="in" ${u === 1 ? 'disabled' : ''}`, '🔍 Agrandir')}${btn(`data-z="out" ${u === 1000 || v % (u * 10) ? 'disabled' : ''}`, 'Réduire')}</div>
+<p class="bulle">Ici, un petit trait vaut <b>${NOM[u]}</b>. ${u > 1 ? 'Agrandis : entre deux traits, tu verras 10 petits intervalles.' : 'C\'est le plus petit : le millième.'}${u < 1000 && v % (u * 10) ? ' Pour réduire, place d\'abord la flèche sur un grand trait.' : ''}</p>`;
   };
   clics(el, (d) => {
-    if (d.d) { t += Number(d.d); if (t > 10) { a += u * 10; t = 0; } if (t < 0) { if (a >= u * 10) { a -= u * 10; t = 10; } else t = 0; } }
-    if (d.z === 'in' && u > 1) { a = a + t * u; u /= 10; t = 5; }
-    if (d.z === 'out' && u < 1000) { const v = a + t * u; u *= 10; a = Math.floor(v / (u * 10)) * u * 10; t = Math.round((v - a) / u); }
-    a = Math.max(0, a); afficher();
+    if (d.d) v = Math.max(0, Math.min(9999000, v + Number(d.d) * u));
+    if (d.z === 'in' && u > 1) u /= 10; // même nombre, vu de plus près
+    if (d.z === 'out' && u < 1000 && v % (u * 10) === 0) u *= 10; // le nombre ne change pas
+    afficher();
   });
   afficher();
 }
@@ -144,7 +145,7 @@ export function multiplicationPosee(el) {
 export function divisionPosee(el) {
   let n = 857, d = 6, etape = 0;
   const afficher = () => {
-    const E = etapesDivision(n, d), vues = E.slice(0, etape).map((e, k) => `<li>${k ? `J'abaisse ${String(e.cur).slice(-1)} : ` : ''}${e.cur} : ${d} → <b>${e.q}</b> ; ${e.q} × ${d} = ${e.q * d} ; ${e.cur} − ${e.q * d} = ${e.r}</li>`).join('');
+    const E = etapesDivision(n, d), vues = E.slice(0, etape).map((e, k) => `<li>${k ? `J'abaisse le ${String(e.cur).slice(-1)} → ${e.cur}. ` : ''}${e.cur} : ${d} → <b>${e.q}</b> ; ${e.q} × ${d} = ${e.q * d} ; ${e.cur} − ${e.q * d} = ${e.r}</li>`).join('');
     const q = E.slice(0, etape).map((e) => e.q).join('').replace(/^0+(?=\d)/, ''), fini = etape === E.length;
     el.innerHTML = `<p class="m-nb">${espacer(n)} : ${d}</p><ol class="etapes-calc">${vues}</ol>
 <p class="bulle" aria-live="polite">${etape === 0 ? 'Combien de fois ? Je multiplie, je soustrais, j\'abaisse.' : fini ? `Quotient <b>${espacer(Math.floor(n / d))}</b>, reste <b>${n % d}</b>. Vérification : ${espacer(Math.floor(n / d))} × ${d} + ${n % d} = ${espacer(n)}.` : `Quotient pour l'instant : ${q}…`}</p>

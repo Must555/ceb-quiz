@@ -25,8 +25,8 @@ const ASTUCES = {
   x101: [(n) => `${n} × 101`, (rnd) => entre(rnd, 12, 99), (n) => n * 101000, (n) => [`${n} × 100 = ${e(n * 100)}`, `${e(n * 100)} + ${n} = ${e(n * 101)}`], 'je multiplie par 100, puis j\'ajoute le nombre'],
   x110: [(n) => `${n} × 110`, (rnd) => entre(rnd, 12, 99), (n) => n * 110000, (n) => [`${n} × 100 = ${e(n * 100)}`, `${n} × 10 = ${e(n * 10)}`, `${e(n * 100)} + ${e(n * 10)} = ${e(n * 110)}`], 'je multiplie par 100, puis j\'ajoute le nombre multiplié par 10'],
   x25: [(n) => `${n} × 25`, (rnd, niv) => (niv < 2 ? 4 * entre(rnd, 3, 30) : entre(rnd, 12, 99)), (n) => n * 25000, (n) => [`${n} × 100 = ${e(n * 100)}`, `${e(n * 100)} : 4 = ${e(n * 25)}`], 'je multiplie par 100, puis je divise par 4'],
-  d25: [(n) => `${e(n)} : 25`, (rnd, niv) => (niv < 2 ? 100 * entre(rnd, 2, 30) : 25 * entre(rnd, 5, 80)), (n) => (n / 25) * 1000, (n) => [`${e(n)} : 100 = ${dec(n * 10)}`, `${dec(n * 10)} × 4 = ${e(n / 25)}`], 'je divise par 100, puis je multiplie par 4'],
-  d50: [(n) => `${e(n)} : 50`, (rnd, niv) => (niv < 2 ? 100 * entre(rnd, 2, 40) : 50 * entre(rnd, 5, 80)), (n) => (n / 50) * 1000, (n) => [`${e(n)} : 100 = ${dec(n * 10)}`, `${dec(n * 10)} × 2 = ${e(n / 50)}`], 'je divise par 100, puis je multiplie par 2'],
+  d25: [(n) => `${e(n)} : 25`, (rnd) => 100 * entre(rnd, 2, 30), (n) => (n / 25) * 1000, (n) => [`${e(n)} : 100 = ${dec(n * 10)}`, `${dec(n * 10)} × 4 = ${e(n / 25)}`], 'je divise par 100, puis je multiplie par 4'],
+  d50: [(n) => `${e(n)} : 50`, (rnd) => 100 * entre(rnd, 2, 40), (n) => (n / 50) * 1000, (n) => [`${e(n)} : 100 = ${dec(n * 10)}`, `${dec(n * 10)} × 2 = ${e(n / 50)}`], 'je divise par 100, puis je multiplie par 2'],
 };
 const PAR_NIVEAU = [['x9', 'x11', 'x0,5', 'x0,1', 'x9', 'x11'], ['x99', 'x101', 'x25', 'd25', 'd50', 'x0,25', 'x110'], Object.keys(ASTUCES)];
 const NOM = { 'x0,1': '× 0,1', 'x0,5': '× 0,5', 'x0,25': '× 0,25', x9: '× 9', x99: '× 99', x11: '× 11', x101: '× 101', x110: '× 110', x25: '× 25', d25: ': 25', d50: ': 50' };
@@ -55,15 +55,16 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     // Problèmes avec une astuce.
     const qui = prenom(rnd), sorte = choisir(rnd, ['x25', 'x9', 'd25', 'x99']);
-    if (sorte === 'x25') { const n = 4 * entre(rnd, 3, 12); return probleme({ id: `pb-25-${n}`, histoire: `Le ticket d'entrée au parc coute 25 €. L'école achète ${n} tickets.`, question: 'Combien l\'école paie-t-elle, en euros ?', calcul: `${n} × 25`, bonne: e(n * 25), cherche: '25 € multiplié par le nombre de tickets : × 25, c\'est × 100, puis : 4.', etapes: [`${n} × 100 = ${e(n * 100)}`, `${e(n * 100)} : 4 = ${e(n * 25)}`], phrase: `L'école paie ${e(n * 25)} €.` }); }
-    if (sorte === 'x9') { const n = entre(rnd, 12, 48); return probleme({ id: `pb-9-${n}`, histoire: `Un pot de peinture coute 9 €. ${qui} en achète ${n} pour repeindre la classe.`, question: 'Combien paie-t-on, en euros ?', calcul: `${n} × 9`, bonne: e(n * 9), cherche: '9 € multiplié par le nombre de pots : × 9, c\'est × 10, puis on retire le nombre.', etapes: [`${n} × 10 = ${e(n * 10)}`, `${e(n * 10)} − ${n} = ${e(n * 9)}`], phrase: `On paie ${e(n * 9)} €.` }); }
-    if (sorte === 'x99') { const n = entre(rnd, 12, 40); return probleme({ id: `pb-99-${n}`, histoire: `Un vélo coute 99 €. Le club en achète ${n}.`, question: 'Combien le club paie-t-il, en euros ?', calcul: `${n} × 99`, bonne: e(n * 99), cherche: '99 € multiplié par le nombre de vélos : × 99, c\'est × 100, puis on retire le nombre.', etapes: [`${n} × 100 = ${e(n * 100)}`, `${e(n * 100)} − ${n} = ${e(n * 99)}`], phrase: `Le club paie ${e(n * 99)} €.` }); }
+    if (sorte === 'x25') { const n = 4 * entre(rnd, 3, 12); return probleme({ id: `pb-25-${n}`, histoire: `Le ticket d'entrée au parc coute 25 €. L'école achète ${n} tickets.`, question: 'Combien l\'école paie-t-elle, en euros ?', calcul: `${n} × 25`, bonne: e(n * 25), cherche: '25 € multiplié par le nombre de tickets. Multiplier par 25, c\'est multiplier par 100, puis diviser par 4.', etapes: [`${n} × 100 = ${e(n * 100)}`, `${e(n * 100)} : 4 = ${e(n * 25)}`], phrase: `L'école paie ${e(n * 25)} €.` }); }
+    if (sorte === 'x9') { const n = entre(rnd, 12, 30); return probleme({ id: `pb-9-${n}`, histoire: `Un pot de peinture coute 9 €. Pour repeindre l'école, ${qui} en achète ${n}.`, question: `Combien ${qui} paie-t-${il(qui)}, en euros ?`, calcul: `${n} × 9`, bonne: e(n * 9), cherche: '9 € multiplié par le nombre de pots. Multiplier par 9, c\'est multiplier par 10, puis retirer le nombre.', etapes: [`${n} × 10 = ${e(n * 10)}`, `${e(n * 10)} − ${n} = ${e(n * 9)}`], phrase: `${qui} paie ${e(n * 9)} €.` }); }
+    if (sorte === 'x99') { const n = entre(rnd, 12, 40); return probleme({ id: `pb-99-${n}`, histoire: `Un vélo coute 99 €. Le club en achète ${n}.`, question: 'Combien le club paie-t-il, en euros ?', calcul: `${n} × 99`, bonne: e(n * 99), cherche: '99 € multiplié par le nombre de vélos. Multiplier par 99, c\'est multiplier par 100, puis retirer le nombre.', etapes: [`${n} × 100 = ${e(n * 100)}`, `${e(n * 100)} − ${n} = ${e(n * 99)}`], phrase: `Le club paie ${e(n * 99)} €.` }); }
     const n = 100 * entre(rnd, 3, 12);
-    return probleme({ id: `pb-d25-${n}`, histoire: `${qui} range ${e(n)} billes dans des sachets de 25 billes.`, question: `Combien de sachets remplit-${il(qui)} ?`, calcul: `${n} : 25`, bonne: String(n / 25), cherche: 'combien de fois 25 dans le nombre de billes : : 25, c\'est : 100, puis × 4.', etapes: [`${e(n)} : 100 = ${n / 100}`, `${n / 100} × 4 = ${n / 25}`], phrase: `${n / 25} sachets.` });
+    return probleme({ id: `pb-d25-${n}`, histoire: `${qui} range ${e(n)} billes dans des sachets de 25 billes.`, question: `Combien de sachets remplit-${il(qui)} ?`, calcul: `${n} : 25`, bonne: String(n / 25), cherche: 'combien de fois 25 dans le nombre de billes. Diviser par 25, c\'est diviser par 100, puis multiplier par 4.', etapes: [`${e(n)} : 100 = ${n / 100}`, `${n / 100} × 4 = ${n / 25}`], phrase: `${n / 25} sachets.` });
   });
 }
 
-export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(r, 3) === lireNombre(q.bonne, 3); }
+// Réponse entière : lue comme un entier (« 1.200 » = 1 200, habitude belge) ; décimale : au millième.
+export function estJuste(q, r) { if (q.choix) return r === q.bonne; const k = q.bonne.includes(',') ? 3 : 0; return lireNombre(r, k) === lireNombre(q.bonne, k); }
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);

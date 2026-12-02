@@ -24,7 +24,8 @@ function tirer(niveau, rnd) {
   if (niveau === 2 && rnd() < 0.3) b = entre(rnd, 1, 9) * 10 + entre(rnd, 1, 9);
   return b % 10 ? [a, b] : null;
 }
-const arrondi = (x) => { const p = 10 ** (String(x).length - 1); return Math.round(x / p) * p; };
+// Arrondi comme dans la leçon : à la dizaine (346 → 350 ; 27 → 30), jamais un nombre qui finit par 5.
+const arrondi = (x) => Math.round(x / 10) * 10;
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['calcul', 'calcul', 'ligne', 'probleme'], ['calcul', 'ligne', 'erreur', 'estimer', 'probleme'], ['calcul', 'erreur', 'estimer', 'ligne', 'probleme']][niveau];
@@ -48,12 +49,15 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, a, b, e, f, id: `e-${a}-${b}-${e}`, enonce: `Cette multiplication est fausse. Où est l'erreur ?<span class="dessin">${poseMul(a, b, f)}</span>`, choix, bonne: choix[['l1', 'zero', 'add'].indexOf(e)] };
     }
     if (type === 'estimer') {
-      const est = arrondi(a) * arrondi(b), choix = [est / 10, est, est * 10].map((x) => espacer(x));
+      if (a % 10 === 5 || b % 10 === 5) return null;
+      const est = arrondi(a) * arrondi(b), choix = melanger([est / 10, est, est * 10].map((x) => espacer(x)), rnd);
       return { type, a, b, est, id: `s-${a}-${b}`, enonce: `Sans calculer exactement, quel est l'ordre de grandeur de ${grand(`${a} × ${b} ?`)}`, choix, bonne: espacer(est) };
     }
-    const qui = prenom(rnd), sorte = choisir(rnd, ['salle', 'caisses', 'bus']);
-    const [h, q, ph] = { salle: [`La salle de spectacle a ${b} rangées de ${a} sièges.`, 'Combien de sièges y a-t-il ?', 'sièges'], caisses: [`${qui} range des pommes : ${b} caisses de ${a} pommes.`, `Combien de pommes range-t-${il(qui)} ?`, 'pommes'], bus: [`Un bus fait ${b} trajets par semaine. À chaque trajet, il roule ${a} km.`, 'Combien de kilomètres roule-t-il par semaine ?', 'km'] }[sorte];
-    if (sorte !== 'bus' && a > 60) return null;
+    // Contextes vraisemblables : petits nombres (sièges, pommes, km) ou grands (crayons par carton, prix d'un vélo).
+    const qui = prenom(rnd), sorte = choisir(rnd, a <= 60 ? ['salle', 'caisses', 'bus'] : ['cartons', 'velos']);
+    if (sorte === 'bus' && (a < 12 || a > 80 || b > 40)) return null;
+    if (sorte === 'velos' && (a < 150 || a > 600 || b > 30)) return null;
+    const [h, q, ph] = { salle: [`La salle de spectacle a ${b} rangées de ${a} sièges.`, 'Combien de sièges y a-t-il ?', 'sièges'], caisses: [`${qui} range des pommes : ${b} caisses de ${a} pommes.`, `Combien de pommes range-t-${il(qui)} ?`, 'pommes'], bus: [`Un bus fait ${b} trajets par semaine. À chaque trajet, il roule ${a} km.`, 'Combien de kilomètres roule-t-il par semaine ?', 'km'], cartons: [`L'école reçoit ${b} cartons de ${a} crayons.`, 'Combien de crayons l\'école reçoit-elle ?', 'crayons'], velos: [`Le club de cyclisme achète ${b} vélos à ${a} € chacun.`, 'Combien le club paie-t-il, en euros ?', '€'] }[sorte];
     return probleme({ id: `pb-${sorte}-${a}-${b}`, histoire: h, question: q, calcul: `${a} × ${b}`, bonne: espacer(a * b), cherche: `${b} fois ${a} : une multiplication posée.`, etapes: [`${a} × ${u} = ${espacer(l1)}`, `${a} × ${dz * 10} = ${espacer(l2)}`, `${espacer(l1)} + ${espacer(l2)} = ${espacer(a * b)}`], phrase: `${espacer(a * b)} ${ph}.` });
   });
 }
@@ -65,7 +69,7 @@ export function explication(q) {
   const u = q.b % 10, dz = Math.floor(q.b / 10), l1 = q.a * u, l2 = q.a * dz * 10;
   const etapes = `<ol class="etapes-calc"><li>× les unités : ${q.a} × ${u} = ${espacer(l1)}</li><li>× les dizaines : je commence par un zéro, puis ${q.a} × ${dz} → ${espacer(l2)}</li><li>J'additionne : ${espacer(l1)} + ${espacer(l2)} = ${espacer(q.a * q.b)}</li></ol>`;
   if (q.type === 'erreur') return `<p>${q.e === 'zero' ? 'Dans la 2e ligne, on multiplie par des dizaines : il fallait commencer par un zéro.' : q.e === 'l1' ? `La 1re ligne est fausse : ${q.a} × ${u} = ${espacer(l1)}.` : `L'addition est fausse : ${espacer(l1)} + ${espacer(l2)} = ${espacer(q.a * q.b)}.`}</p>${etapes}<span class="dessin">${poseMul(q.a, q.b)}</span>`;
-  if (q.type === 'estimer') return `<p>J'arrondis : ${q.a} ≈ ${arrondi(q.a)} et ${q.b} ≈ ${arrondi(q.b)}. ${arrondi(q.a)} × ${arrondi(q.b)} = <b>${espacer(q.est)}</b>. (Le calcul exact donne ${espacer(q.a * q.b)}, c'est bien proche.)</p>`;
-  return `${etapes}<span class="dessin">${poseMul(q.a, q.b)}</span><p>Réponse : <b>${espacer(q.a * q.b)}</b>.</p>`;
+  if (q.type === 'estimer') return `<p>J'arrondis : ${q.a} ≈ ${arrondi(q.a)} et ${q.b} ≈ ${arrondi(q.b)}. ${arrondi(q.a)} × ${arrondi(q.b)} = <b>${espacer(q.est)}</b>. (Le calcul exact donne ${espacer(q.a * q.b)}${Math.abs(q.a * q.b - q.est) <= 0.2 * q.est ? ', c\'est bien proche' : ''} : l'ordre de grandeur est le bon.)</p>`;
+  return `${etapes}<span class="dessin">${poseMul(q.a, q.b)}</span><p>Réponse : <b>${q.bonne}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

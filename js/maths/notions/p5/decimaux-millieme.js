@@ -3,6 +3,7 @@
 // limitée aux millièmes ; abaque ; rôle du zéro ; placer un nombre jusqu'au millième sur une droite graduée).
 // Les nombres sont gardés en millièmes entiers (3,045 → 3045) : aucune erreur d'arrondi.
 import { entre, choisir, melanger, sansDoublon, lireNombre, fmt, grand } from '../../outils.js';
+import { espacer } from '../../lettres.js';
 
 export const SANS_PROBLEME = true; // lire et écrire les nombres : les problèmes viennent avec les opérations
 export const NIVEAUX = [
@@ -39,8 +40,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       // « 7 unités et 308 millièmes » ou « 4 unités, 0 dixième, 5 centièmes »
       const nd = d % 10 ? 3 : d % 100 ? 2 : 1, frac = d / 10 ** (3 - nd), nom = ['', 'dixième', 'centième', 'millième'][nd];
       const enMots = rnd() < 0.5
-        ? `${e} unité${e > 1 ? 's' : ''} et ${frac} ${nom}${frac > 1 ? 's' : ''}`
-        : `${e} unité${e > 1 ? 's' : ''}, ${['dixième', 'centième', 'millième'].slice(0, nd).map((m, i) => { const c = chiffreDe(v, 2 - i); return `${c} ${m}${c > 1 ? 's' : ''}`; }).join(', ')}`;
+        ? `${espacer(e)} unité${e > 1 ? 's' : ''} et ${frac} ${nom}${frac > 1 ? 's' : ''}`
+        : `${espacer(e)} unité${e > 1 ? 's' : ''}, ${['dixième', 'centième', 'millième'].slice(0, nd).map((m, i) => { const c = chiffreDe(v, 2 - i); return `${c} ${m}${c > 1 ? 's' : ''}`; }).join(', ')}`;
       return { type, v, id: `e-${v}`, enonce: `Écris ce nombre en chiffres :${grand(enMots)}`, saisie: true, bonne: dec(v) };
     }
     if (type === 'rang') {
@@ -49,15 +50,15 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'valeur') {
       const s = String(d).padStart(3, '0'), i = entre(rnd, 0, 2), c = s[i];
-      if (c === '0' || s.split('').filter((x) => x === c).length > 1) return null;
-      const noms = ['dixièmes', 'centièmes', 'millièmes'];
+      if (c === '0' || String(v).split('').filter((x) => x === c).length > 1) return null; // le chiffre n'apparait qu'une fois dans tout le nombre
+      const noms = c === '1' ? ['dixième', 'centième', 'millième'] : ['dixièmes', 'centièmes', 'millièmes'];
       return { type, v, i, id: `v-${v}-${i}`, enonce: `Dans ${grand(`${fmt(v, 3)},`)}que vaut le chiffre <b>${c}</b> ?`, choix: noms.map((m) => `${c} ${m}`), bonne: `${c} ${noms[i]}` };
     }
     if (type === 'zero') {
       // Lequel est égal ? 12,6 = 12,600 ; mais 12,06 et 12,006 sont différents.
       const a = entre(rnd, 1, 99), b = entre(rnd, 1, 9), x = a * 1000 + b * 100;
-      const choix = melanger([`${a},${b}00`, `${a},0${b}`, `${a},00${b}`], rnd);
-      return { type, x, id: `z-${x}`, enonce: `Quel nombre est égal à ${grand(`${a},${b} ?`)}`, choix, bonne: `${a},${b}00` };
+      const choix = melanger(niveau === 0 ? [`${a},${b}0`, `${a},0${b}`] : [`${a},${b}00`, `${a},0${b}`, `${a},00${b}`], rnd); // Découverte : dixièmes et centièmes
+      return { type, x, id: `z-${x}-${niveau ? 3 : 2}`, enonce: `Quel nombre est égal à ${grand(`${a},${b} ?`)}`, choix, bonne: niveau === 0 ? `${a},${b}0` : `${a},${b}00` };
     }
     if (type === 'parties') {
       const ent = rnd() < 0.5;
@@ -81,6 +82,6 @@ export function explication(q) {
   if (q.type === 'valeur') return `<p>Après la virgule, le 1<sup>er</sup> chiffre donne les dixièmes, le 2<sup>e</sup> les centièmes, le 3<sup>e</sup> les millièmes. Ce chiffre vaut <b>${q.bonne}</b>.</p>`;
   if (q.type === 'zero') return `<p>Les zéros ajoutés <b>à la fin</b> ne changent rien : ${q.bonne.replace(/0+$/, '')} = ${q.bonne}. Mais un zéro <b>juste après la virgule</b> déplace les chiffres : ${q.choix.filter((c) => c !== q.bonne).join(' et ')} sont plus petits.</p>`;
   if (q.type === 'parties') return `<p>La partie entière est avant la virgule ; la partie décimale est après. ${dec(q.v)} = ${Math.floor(q.v / 1000)} + ${dec(q.v % 1000)}. Réponse : <b>${q.bonne}</b>.</p>`;
-  return `<p>Entre ${dec(q.a)} et ${dec(q.a + 10 * q.u)}, il y a 10 petits traits : chaque trait vaut ${dec(q.u)}. La flèche est sur le ${q.t}<sup>e</sup> trait : ${dec(q.a)} + ${q.t} × ${dec(q.u)} = <b>${q.bonne}</b>.</p>`;
+  return `<p>Entre ${dec(q.a)} et ${dec(q.a + 10 * q.u)}, il y a 10 petits intervalles : chaque petit trait ajoute ${dec(q.u)}. La flèche est sur le ${q.t}<sup>${q.t === 1 ? 'er' : 'e'}</sup> trait après ${dec(q.a)} : ${dec(q.a)} + ${q.t} × ${dec(q.u)} = <b>${q.bonne}</b>.</p>`;
 }
 export const bravo = () => '';

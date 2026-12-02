@@ -13,9 +13,15 @@ export const NIVEAUX = [
   { nom: 'Défi', detail: 'Erreurs de calculatrice, décider', emoji: '1f3c6' },
 ];
 const e = espacer;
-// Arrondi à un chiffre significatif (398 → 400 ; 21 → 20 ; 4 528 → 5 000).
-const arr = (x) => { const p = 10 ** (String(x).length - 1); return Math.round(x / p) * p; };
+// Arrondi comme dans la leçon : à la dizaine sous 1 000 (38 → 40 ; 346 → 350), à la centaine au-delà (4 528 → 4 500).
+const arr = (x) => (x < 1000 ? Math.round(x / 10) * 10 : Math.round(x / 100) * 100);
+// On n'arrondit jamais un « 5 » (pas de convention à choisir) : 35, 450, 2 350 sont écartés.
+const sans5 = (x) => (x < 1000 ? x % 10 !== 5 : Math.floor((x % 100) / 10) !== 5);
 function operation(rnd, niveau) {
+  const o = operation0(rnd, niveau);
+  return o && sans5(o.a) && sans5(o.b) ? o : null;
+}
+function operation0(rnd, niveau) {
   const op = choisir(rnd, niveau === 0 ? ['+', '×'] : ['+', '−', '×']);
   if (op === '×') { const a = entre(rnd, 12, niveau === 0 ? 99 : 999), b = entre(rnd, 11, 99); return { op, a, b, exact: a * b, est: arr(a) * arr(b), calc: `${e(a)} × ${b}`, estTxt: `${e(arr(a))} × ${arr(b)}` }; }
   const a = entre(rnd, 1100, 9800), b = entre(rnd, op === '−' ? 1100 : 1100, op === '−' ? a - 600 : 9800);
@@ -30,7 +36,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'estimer') {
       const o = operation(rnd, niveau);
       if (!o || o.est <= 0) return null;
-      const choix = [o.est / 10, o.est, o.est * 10].filter(Number.isInteger).map((x) => e(x));
+      const choix = melanger([o.est / 10, o.est, o.est * 10].filter(Number.isInteger).map((x) => e(x)), rnd);
       if (choix.length < 3) return null;
       return { type, ...o, id: `e-${o.calc}`, enonce: `Sans calculer exactement, quel est l'ordre de grandeur de ${grand(`${o.calc} ?`)}`, choix, bonne: e(o.est) };
     }
@@ -57,11 +63,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return situation({ id: `r-s-${a}-${b}`, question: `Pour vérifier ${e(a)} − ${e(b)} = ${e(a - b)}, quel calcul faut-il faire ?`, choix: melanger([bon, `${e(a - b)} − ${e(b)}`, `${e(a)} + ${e(b)}`], rnd), bonne: bon, pourquoi: `L'addition est l'opération réciproque de la soustraction : ${e(a - b)} + ${e(b)} doit redonner ${e(a)}.` });
     }
     // Budget : estimer suffit pour décider.
-    const qui = prenom(rnd), prix = [entre(rnd, 8, 25), entre(rnd, 8, 25), entre(rnd, 8, 25)].map((x) => x * 100 - choisir(rnd, [1, 10, 50])), total = prix.reduce((a, b) => a + b, 0);
-    const budget = choisir(rnd, [50, 60, 70]) * 100, ok = total <= budget, marge = Math.abs(total - budget);
-    if (marge < 500) return null; // la décision doit pouvoir se faire en estimant
+    // Prix en ,99 / ,90 / ,49 (jamais ,50 : pas d'arrondi d'un « 5 ») ; budget 5 à 15 € au-dessus ou en dessous : oui une fois sur deux.
+    const qui = prenom(rnd), prix = [entre(rnd, 8, 25), entre(rnd, 8, 25), entre(rnd, 8, 25)].map((x) => x * 100 - choisir(rnd, [1, 10, 51])), total = prix.reduce((a, b) => a + b, 0);
+    const ok = rnd() < 0.5, budget = ok ? Math.ceil((total + entre(rnd, 5, 15) * 100) / 500) * 500 : Math.floor((total - entre(rnd, 5, 15) * 100) / 500) * 500;
+    if (Math.abs(total - budget) < 500) return null; // la décision doit pouvoir se faire en estimant
     const est = prix.map((p) => Math.round(p / 100)), sEst = est.reduce((a, b) => a + b, 0);
-    return situation({ id: `b-${prix.join('-')}-${budget}`, histoire: `${qui} a ${budget / 100} €. ${maj(il(qui))} voudrait acheter trois cadeaux à ${prix.map((p) => fmt(p, 2)).join(' €, ')} €.`, question: 'A-t-' + il(qui) + ' assez d\'argent ?', choix: ['Oui', 'Non'], bonne: ok ? 'Oui' : 'Non', pourquoi: `J'arrondis à l'euro : ${est.join(' + ')} = ${sEst} €. ${ok ? `C'est moins que ${budget / 100} € : oui, c'est assez` : `C'est plus que ${budget / 100} € : non, ce n'est pas assez`} (le total exact est ${fmt(total, 2)} €).` });
+    return situation({ id: `b-${prix.join('-')}-${budget}`, histoire: `${qui} a ${budget / 100} €. ${maj(il(qui))} voudrait acheter trois cadeaux à ${fmt(prix[0], 2)} €, ${fmt(prix[1], 2)} € et ${fmt(prix[2], 2)} €.`, question: 'A-t-' + il(qui) + ' assez d\'argent ?', choix: ['Oui', 'Non'], bonne: ok ? 'Oui' : 'Non', pourquoi: `J'arrondis à l'euro : ${est.join(' + ')} = ${sEst} €. ${ok ? `C'est moins que ${budget / 100} € : oui, c'est assez` : `C'est plus que ${budget / 100} € : non, ce n'est pas assez`} (le total exact est ${fmt(total, 2)} €).` });
   });
 }
 const maj = (s) => s[0].toUpperCase() + s.slice(1);
@@ -70,6 +77,6 @@ export function estJuste(q, r) { return String(r) === String(q.bonne); }
 
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
-  return `<p>J'arrondis les nombres : ${q.estTxt} = <b>${e(q.est)}</b>. (Le calcul exact donne ${e(q.exact)} : c'est bien proche.)</p>`;
+  return `<p>J'arrondis les nombres : ${q.estTxt} = <b>${e(q.est)}</b>. (Le calcul exact donne ${e(q.exact)}${Math.abs(q.exact - q.est) <= 0.2 * q.est ? ' : c\'est bien proche' : ''}.)</p>`;
 }
 export const bravo = (q) => (q.type === 'situation' ? q.pourquoi : '');
