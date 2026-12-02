@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P4, Grandeurs et mesures, notion 7. Rédigé le 02/12/2026 (lot P4 Grandeurs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "volume",
+ "titre": "Le volume : combien de cubes ?",
+ "emoji": "1f9ca",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Le volume d'une boite : combien de cubes ? – Maths 4e",
+  "description": "Le volume, c'est la place occupée : compter les cubes qui remplissent une boite, par couches, et comparer des volumes. Manipulation et exercices corrigés."
+ },
+ "objectifs": [
+  "comprendre que le volume est la place occupée par un objet ;",
+  "compter les cubes d'une construction ou d'une boite remplie ;",
+  "compter par couches : une couche × le nombre de couches ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis la longueur, la largeur et la hauteur de la boite. Les petits cubes la remplissent couche par couche.",
+  "manip": "cubes",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le <b>volume</b>, c'est la place qu'occupe un objet.",
+   "Pour mesurer le volume d'une boite, je compte combien de petits cubes pareils la remplissent.",
+   "Je compte <b>par couches</b> : une couche de 4 × 3 = 12 cubes ; 2 couches, c'est 12 + 12 = <b>24 cubes</b>.",
+   "Deux constructions de formes différentes peuvent avoir le même volume (le même nombre de cubes)."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "La boite",
+   "etapes": [
+    "Le fond : 5 cubes sur 2 rangées, soit 10 cubes.",
+    "3 couches : 10 × 3 = 30."
+   ],
+   "resultat": "La boite contient 30 cubes."
+  },
+  {
+   "titre": "La tour",
+   "etapes": [
+    "4 étages de 1 cube."
+   ],
+   "resultat": "Volume : 4 cubes."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Oublier les cubes cachés",
+   "texte": "Dans une construction, il y a des cubes <b>derrière</b> et <b>dessous</b> : je compte couche par couche, pas seulement ceux que je vois."
+  },
+  {
+   "titre": "Volume et aire",
+   "texte": "L'aire mesure une surface (en carrés) ; le volume mesure la place prise (en cubes)."
+  }
+ ],
+ "parents": "Volume : place occupée par un solide ; déterminer le volume d'une boite parallélépipédique ou cubique en nombre d'étalons non conventionnels (bloc 2.3, p. 70)."
+}

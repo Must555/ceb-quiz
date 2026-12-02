@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P4, Grandeurs et mesures, notion 8. Rédigé le 02/12/2026 (lot P4 Grandeurs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "heure-seconde",
+ "titre": "L'heure à la seconde ; durées dans une heure",
+ "emoji": "23f1",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Lire l'heure, durées dans une heure – Maths 4e primaire",
+  "description": "Lire l'heure à la seconde, sur une horloge ou un écran, et calculer une durée, une heure d'arrivée ou de départ dans la même heure. Exercices corrigés."
+ },
+ "objectifs": [
+  "lire l'heure sur une horloge à aiguilles et sur un écran (heures, minutes, secondes) ;",
+  "connaitre : 1 h = 60 min ; 1 min = 60 s ; quart d'heure, demi-heure ;",
+  "calculer une durée, une heure d'arrivée ou de départ dans la même heure ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Fais tourner les aiguilles avec les boutons. L'heure s'écrit aussi comme sur un écran.",
+  "manip": "horloge",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>1 h = 60 min</b> ; <b>1 min = 60 s</b>. Un quart d'heure = 15 min ; une demi-heure = 30 min ; trois quarts d'heure = 45 min.",
+   "Sur l'horloge, la <b>petite aiguille</b> montre les heures, la <b>grande aiguille</b> les minutes (chaque chiffre = 5 minutes), la trotteuse les secondes.",
+   "Sur un écran : <b>14:35</b> se lit « 14 heures 35 » ; 14:35:20, c'est 14 h 35 min 20 s.",
+   "Pour une durée dans la même heure, je compte les minutes de l'heure de départ à l'heure d'arrivée : de 10 h 15 à 10 h 50, il y a 50 − 15 = <b>35 min</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Heure d'arrivée",
+   "etapes": [
+    "Le film commence à 16 h 10 et dure 40 minutes.",
+    "10 + 40 = 50."
+   ],
+   "resultat": "Il finit à 16 h 50."
+  },
+  {
+   "titre": "Durée",
+   "etapes": [
+    "La récréation va de 10 h 20 à 10 h 35.",
+    "35 − 20 = 15."
+   ],
+   "resultat": "Elle dure 15 minutes (un quart d'heure)."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Croire qu'une heure a 100 minutes",
+   "texte": "1 h = <u>60 min</u> ✓ : 10 h 45 + 20 min = 11 h 05, pas <s>10 h 65</s> ✗."
+  },
+  {
+   "titre": "Confondre les aiguilles",
+   "texte": "La grande aiguille sur le 3, c'est <u>15 minutes</u> ✓ (3 × 5), pas 3 minutes."
+  }
+ ],
+ "parents": "Lire l'heure (analogique et digital) en heures, minutes, secondes ; seconde, minute, heure ; déterminer une durée, un instant de départ ou d'arrivée au sein d'une même heure ; estimer une durée (bloc 2.2, p. 68-69)."
+}

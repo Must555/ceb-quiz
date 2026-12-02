@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P4, Grandeurs et mesures, notion 10. Rédigé le 02/12/2026 (lot P4 Grandeurs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "achats",
+ "titre": "Achats : 1 + 1 gratuit, 2e à moitié prix, bénéfice et perte",
+ "emoji": "1f4b6",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Promotions : 1 + 1 gratuit, 2e à moitié prix – Maths 4e",
+  "description": "Calculer avec des euros et des centimes, comprendre « 1 + 1 gratuit » et « le 2e à moitié prix », le bénéfice et la perte. Exercices corrigés."
+ },
+ "objectifs": [
+  "calculer avec des prix en euros et en centimes (1,50 €) ;",
+  "comprendre « 1 + 1 gratuit » et « le 2e à moitié prix » ;",
+  "calculer un bénéfice et une perte ;",
+  "rendre la monnaie ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis un prix et une promotion : la caisse calcule ce que tu paies pour 1, 2, 3 ou 4 articles.",
+  "manip": "caisse",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>1 € = 100 centimes</b>. 1,50 € = 1 € et 50 centimes ; 0,75 € = 75 centimes.",
+   "<b>1 + 1 gratuit</b> : j'en prends 2 et j'en paie 1. Le prix de 2 articles est le prix d'un seul.",
+   "<b>Le 2e à moitié prix</b> : je paie le 1er en entier, et la moitié du prix pour le 2e.",
+   "<b>Bénéfice</b> : je vends plus cher que ce que j'ai payé (prix de vente − prix d'achat). <b>Perte</b> : je vends moins cher."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le 2e à moitié prix",
+   "etapes": [
+    "Un livre coûte 8 €. La moitié de 8 €, c'est 4 €.",
+    "8 + 4 = 12."
+   ],
+   "resultat": "Les 2 livres coûtent 12 €."
+  },
+  {
+   "titre": "Le bénéfice",
+   "etapes": [
+    "Paul achète une BD à 6 € et la revend 9 €.",
+    "9 − 6 = 3."
+   ],
+   "resultat": "Il fait un bénéfice de 3 €."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "1 + 1 gratuit pour 3 articles",
+   "texte": "3 articles à 2 € avec « 1 + 1 gratuit » : je paie 2 articles (un pour la paire, un seul) = <u>4 €</u> ✓, pas <s>2 €</s> ✗."
+  },
+  {
+   "titre": "Les centimes",
+   "texte": "1,50 € + 0,75 € = <u>2,25 €</u> ✓ : 50 + 75 = 125 centimes = 1,25 €, puis 1 € de plus."
+  }
+ ],
+ "parents": "Problèmes d'achats avec prix en euros et centimes, offres « 1 + 1 gratuit », « le 2e à moitié prix », bénéfice et perte (bloc 2.2, p. 69)."
+}

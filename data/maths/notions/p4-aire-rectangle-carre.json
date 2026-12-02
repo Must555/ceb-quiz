@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P4, Grandeurs et mesures, notion 6. Rédigé le 02/12/2026 (lot P4 Grandeurs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "aire-rectangle-carre",
+ "titre": "L'aire du rectangle et du carré ; même aire, autres rectangles",
+ "emoji": "1f537",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "L'aire du rectangle et du carré – Maths 4e primaire",
+  "description": "Calculer l'aire d'un rectangle (longueur × largeur) et d'un carré (côté × côté) en cm², et trouver des rectangles de même aire. Exercices corrigés."
+ },
+ "objectifs": [
+  "calculer l'aire d'un rectangle : longueur × largeur ;",
+  "calculer l'aire d'un carré : côté × côté ;",
+  "trouver plusieurs rectangles qui ont la même aire ;",
+  "ne pas confondre aire et périmètre ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis la longueur et la largeur du rectangle. Compte les rangées de carreaux : l'aire, c'est longueur × largeur.",
+  "manip": "aire-rectangle",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Un rectangle de 5 cm sur 3 cm contient <b>3 rangées de 5 carreaux</b> de 1 cm² : 5 × 3 = <b>15 cm²</b>.",
+   "Aire du rectangle = <b>longueur × largeur</b>. Aire du carré = <b>côté × côté</b>.",
+   "Les deux longueurs doivent être dans la même unité ; l'aire s'écrit alors en unité carrée (cm², m²).",
+   "Des rectangles différents peuvent avoir la même aire : 12 cm² = 12 × 1 = 6 × 2 = 4 × 3."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le rectangle",
+   "etapes": [
+    "Longueur 7 cm, largeur 4 cm.",
+    "7 × 4 = 28."
+   ],
+   "resultat": "Aire : 28 cm²"
+  },
+  {
+   "titre": "Le carré",
+   "etapes": [
+    "Côté : 6 m.",
+    "6 × 6 = 36."
+   ],
+   "resultat": "Aire : 36 m²"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Additionner au lieu de multiplier",
+   "texte": "Rectangle de 5 cm sur 3 cm : l'aire est 5 × 3 = <u>15 cm²</u> ✓. 5 + 3 + 5 + 3 = 16 cm, c'est le <s>périmètre</s>, pas l'aire."
+  },
+  {
+   "titre": "Oublier le « ² »",
+   "texte": "Une aire s'écrit en <b>cm²</b> ou en <b>m²</b> : 15 cm² ✓, pas <s>15 cm</s> ✗."
+  }
+ ],
+ "parents": "Formule de l'aire du rectangle et du carré (en cm²) ; calcul par quadrillage ou par la formule ; problèmes de variation des dimensions d'un rectangle à aire constante (bloc 2.3, p. 70)."
+}

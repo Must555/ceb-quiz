@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P4, Grandeurs et mesures, notion 13. Rédigé le 02/12/2026 (lot P4 Grandeurs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p4",
+ "id": "tableaux-proportionnalite",
+ "titre": "Tableaux de proportionnalité (prix au kg)",
+ "emoji": "1f4ca",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Tableaux de proportionnalité, prix au kg – Maths 4e primaire",
+  "description": "Compléter un tableau de proportionnalité (prix au kg, recettes) avec le lien × ou +, et reconnaitre quand ce n'est pas proportionnel. Exercices corrigés."
+ },
+ "objectifs": [
+  "trouver une quantité « tant de… pour… » (le prix de 3 kg) ;",
+  "compléter un tableau de proportionnalité ;",
+  "trouver le lien entre les deux lignes (× 4) ou entre deux colonnes ;",
+  "reconnaitre une situation qui n'est pas proportionnelle ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis le prix d'un kilo. Le tableau se complète : regarde les flèches « × » entre les lignes.",
+  "manip": "proportionnalite",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Une situation est <b>proportionnelle</b> quand doubler l'une double l'autre : 1 kg coûte 3 €, 2 kg coûtent 6 €.",
+   "Dans le tableau, on passe de la 1<sup>re</sup> ligne à la 2<sup>e</sup> en <b>multipliant toujours par le même nombre</b> (ici × 3).",
+   "On peut aussi utiliser les colonnes : le prix de 5 kg = le prix de 2 kg + le prix de 3 kg.",
+   "Ce n'est <b>pas</b> proportionnel si le lien change : l'âge et la taille d'un enfant, par exemple."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le prix des pommes",
+   "etapes": [
+    "1 kg de pommes coûte 2 €.",
+    "3 kg : 3 × 2 = 6 €. 5 kg : 5 × 2 = 10 €."
+   ],
+   "resultat": "3 kg coûtent 6 € ; 5 kg coûtent 10 €."
+  },
+  {
+   "titre": "La recette",
+   "etapes": [
+    "Pour 4 crêpes, il faut 1 œuf.",
+    "Pour 12 crêpes (3 fois plus), il faut 3 œufs."
+   ],
+   "resultat": "12 crêpes → 3 œufs."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Ajouter au lieu de multiplier",
+   "texte": "1 kg → 3 € ; 4 kg → <u>12 €</u> ✓ (× 4), pas <s>6 €</s> ✗ (3 + 3)."
+  },
+  {
+   "titre": "Croire que tout est proportionnel",
+   "texte": "À 1 an, un bébé mesure environ 75 cm ; à 10 ans, l'enfant ne mesure pas 750 cm ! Ce n'est <b>pas</b> proportionnel."
+  }
+ ],
+ "parents": "Proportionnalité directe : déterminer une quantité « nombre de… pour… », graphe fléché ou tableau, lien multiplicatif ou additif, compléter un tableau ; prix au kg (blocs 2.2 et 2.5, p. 69 et 72)."
+}
