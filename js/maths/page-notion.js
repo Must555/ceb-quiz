@@ -72,7 +72,7 @@ function poser() {
       ? `<div class="pave" role="group" aria-label="Pavé de chiffres"><output class="pave-aff" aria-live="polite"></output>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((c) => `<button type="button" data-c="${c}">${c}</button>`).join('')}<button type="button" data-c="eff" aria-label="Effacer">⌫</button><button type="button" data-c="0">0</button><button type="button" data-c="ok" class="ok">OK</button></div>`
       : '<form class="saisie" autocomplete="off"><input inputmode="numeric" aria-label="Ta réponse" placeholder="Ta réponse"><button class="btn-p">Vérifier</button></form>';
   exo.innerHTML = `<div class="exo-haut"><span>Question ${serie.i + 1} sur ${NB_QUESTIONS}</span><span>${serie.bons} bonne${serie.bons > 1 ? 's' : ''} réponse${serie.bons > 1 ? 's' : ''}</span></div>
-<div class="barre"><i style="width:${(serie.i / NB_QUESTIONS) * 100}%"></i></div><div class="enonce-l"><p class="enonce">${q.enonce}</p></div>${entree}<div class="retour"></div>`;
+<div class="barre"><i style="width:${(serie.i / NB_QUESTIONS) * 100}%"></i></div><div class="enonce-l"><div class="enonce">${q.enonce}</div></div>${entree}<div class="retour"></div>`;
   const bv = boutonVoix(() => texteQuestion(q), { etiquette: 'Écouter la question' });
   if (bv) {
     $('.enonce-l', exo).prepend(bv);

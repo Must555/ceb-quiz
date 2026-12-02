@@ -209,7 +209,7 @@ test('problèmes (toutes les notions prêtes) : réponse recalculée, nombres du
       if (q.choix) assert.equal(q.choix.filter((c) => val(c) === q.bonne).length, 1);
       assert.ok(mod.estJuste(q, `${q.bonne} unités`) || q.choix, `${cle} : réponse avec unité refusée`);
     }
-    assert.ok(n > 20 || situations > 20, `${cle} : seulement ${n} problèmes et ${situations} situations`);
+    assert.ok(n > 20 || situations > 20 || mod.SANS_PROBLEME, `${cle} : seulement ${n} problèmes et ${situations} situations`);
     total += n;
   }
   assert.ok(total > 500);

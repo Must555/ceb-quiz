@@ -36,12 +36,21 @@
     "Dans la colonne « chat », il reste la case de Zoé."
    ],
    "resultat": "Zoé a le chat."
+  },
+  {
+   "titre": "Qui a le lapin ?",
+   "etapes": [
+    "Léa a le chien : je mets ✓, et je barre le reste de sa ligne et de la colonne « chien ».",
+    "Hugo n'a pas le chat. Il n'a pas le chien (c'est Léa).",
+    "Il ne reste que le lapin pour Hugo."
+   ],
+   "resultat": "Hugo a le lapin, et Zoé a le chat."
   }
  ],
  "pieges": [
   {
    "titre": "Deux ✓ dans une ligne",
-   "texte": "Chaque enfant n'a qu'une chose : <s>deux ✓</s> ✗ dans la même ligne, c'est impossible."
+   "texte": "Chaque enfant n'a qu'une chose : deux « ✓ » dans la même ligne, c'est impossible ✗."
   },
   {
    "titre": "Oublier de barrer",

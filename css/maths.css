@@ -382,3 +382,24 @@ body:not(.voix-ok) .avec-voix { display:none; }
 .m-fig.anime .fig-contour { stroke-dasharray:600; stroke-dashoffset:600; animation:fig-tour 2s linear forwards; }
 @keyframes fig-tour { to { stroke-dashoffset:0; } }
 .m-parts .part:hover { fill:color-mix(in srgb, #f6c445 40%, var(--panel)); } .m-parts .part.coloriee:hover { fill:#f6c445; }
+/* Géométrie et données (1re primaire) */
+.scene, .file, .solide, .figure-g { max-width:100%; height:auto; }
+.meuble { fill:#b07a4a; } .boite { fill:#d9a35f; stroke:#7a5226; stroke-width:2; } .boite-b { stroke:#7a5226; stroke-width:3; }
+.mur { fill:#c9b8a6; stroke:#7a6a5a; } .sol { stroke:var(--mute); stroke-width:2; } .gateau { fill:#f2c6d0; stroke:#a0566a; stroke-width:2; }
+.et-file { font:700 13px/1 'Atkinson Hyperlegible',sans-serif; fill:var(--mute); }
+.piece { fill:#7fb8f0; stroke:var(--txt); stroke-width:2.5; } .coupe { stroke:var(--txt); stroke-width:3; stroke-dasharray:6 4; }
+.s1 { fill:#7fb8f0; stroke:var(--txt); stroke-width:2; } .s2 { fill:#b8d6f6; stroke:var(--txt); stroke-width:2; } .s3 { fill:#4d8fd6; stroke:var(--txt); stroke-width:2; } .s-reflet { fill:#fff; opacity:.6; }
+.empreintes { display:inline-flex; flex-wrap:wrap; gap:4px; }
+.emp { fill:#c9a27a; stroke:#7a5226; stroke-width:2; }
+.ensembles { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.ensemble { display:grid; justify-items:center; gap:4px; padding:8px 12px; border:3px solid var(--bleu-v); border-radius:50% / 40%; min-width:120px; }
+.ensemble > span { display:flex; flex-wrap:wrap; gap:2px; justify-content:center; max-width:160px; }
+.tab2 { border-collapse:collapse; margin:8px auto; font-size:16px; }
+.tab2 th, .tab2 td { border:2px solid var(--ligne); padding:6px 8px; text-align:center; min-width:44px; }
+.tab2 th { background:var(--panel2); font-weight:700; }
+.tab2 td.vise { background:color-mix(in srgb, var(--soleil) 50%, var(--panel)); }
+.indices { margin:6px 0; padding-left:20px; font-weight:400; } .indices li { margin:2px 0; }
+.m-fig-b { padding:4px; } .m-fig-b svg { width:64px; height:64px; display:block; } .m-fig-b[aria-pressed="true"] { box-shadow:inset 0 0 0 3px var(--bleu-v); }
+button.ensemble { background:var(--panel); color:var(--txt); font:inherit; cursor:pointer; }
+.m-case { width:44px; height:40px; border:0; background:none; font:800 24px/1 var(--titre); cursor:pointer; color:var(--txt); }
+.tab2 td:has(.m-case) { padding:0; }
