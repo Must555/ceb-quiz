@@ -4,6 +4,7 @@ import * as store from '../app/store.js';
 import { brancherProfil } from './profil.js';
 import { cleNotion, enregistrerSerie, etoilesDe, nbEtoiles, memoriserVus, vusDe, MAX_VUS, NB_QUESTIONS, NIVEAUX, SEUIL } from './progression.js';
 import { aDire, boutonVoix, dire, taire, voixDisponible } from './voix.js';
+import { serieDuType } from './outils.js';
 
 const { annee, notion, manip, options } = document.body.dataset;
 const cle = cleNotion(annee, notion);
@@ -56,10 +57,12 @@ let serie = null;
 
 // Exercices déjà vus : gardés dans le profil (séances suivantes) ou, sans joueur, le temps de la visite.
 let vusVisite = [];
-function demarrer(niveau) {
+// type : null (niveau, questions mélangées, étoile possible) ou { nom, genres, niveaux } (un seul type d'exercice, sans étoile).
+function demarrer(niveau, type = null) {
   const deja = joueur ? vusDe(joueur, cle) : new Set(vusVisite);
   deja.serie = new Set(); // jamais deux fois le même exercice dans une série, même si tout a déjà été vu
-  serie = { niveau, i: 0, bons: 0, questions: Array.from({ length: NB_QUESTIONS }, () => mod.creerQuestion(niveau, deja)) };
+  const questions = type ? serieDuType(mod, type, deja, NB_QUESTIONS) : Array.from({ length: NB_QUESTIONS }, () => mod.creerQuestion(niveau, deja));
+  serie = { niveau, type, i: 0, bons: 0, questions };
   poser();
 }
 
@@ -71,7 +74,7 @@ function poser() {
     : PETITS
       ? `<div class="pave" role="group" aria-label="Pavé de chiffres"><output class="pave-aff" aria-live="polite"></output>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((c) => `<button type="button" data-c="${c}">${c}</button>`).join('')}<button type="button" data-c="eff" aria-label="Effacer">⌫</button><button type="button" data-c="0">0</button><button type="button" data-c="ok" class="ok">OK</button></div>`
       : `<form class="saisie" autocomplete="off"><input ${q.case ? 'inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false"' : q.texte || /[^\d\s\u00a0\u202f.,−-]/.test(String(q.bonne)) ? 'inputmode="text" autocorrect="off" spellcheck="false"' : 'inputmode="decimal"'} aria-label="Ta réponse" placeholder="${q.case ? 'Ex. : B3' : 'Ta réponse'}"><button class="btn-p">Vérifier</button></form>`;
-  exo.innerHTML = `<div class="exo-haut"><span>Question ${serie.i + 1} sur ${NB_QUESTIONS}</span><span>${serie.bons} bonne${serie.bons > 1 ? 's' : ''} réponse${serie.bons > 1 ? 's' : ''}</span></div>
+  exo.innerHTML = `<div class="exo-haut"><span>Question ${serie.i + 1} sur ${NB_QUESTIONS}${serie.type ? ` · ${esc(serie.type.nom)}` : ''}</span><span>${serie.bons} bonne${serie.bons > 1 ? 's' : ''} réponse${serie.bons > 1 ? 's' : ''}</span></div>
 <div class="barre"><i style="width:${(serie.i / NB_QUESTIONS) * 100}%"></i></div><div class="enonce-l"><div class="enonce">${q.enonce}</div></div>${entree}<div class="retour"></div>`;
   const bv = boutonVoix(() => texteQuestion(q), { etiquette: 'Écouter la question' });
   if (bv) {
@@ -125,7 +128,7 @@ function corriger(reponse, bouton) {
   else exo.querySelectorAll('form input, form button, .pave button').forEach((x) => { x.disabled = true; });
   const retour = $('.retour', exo);
   retour.className = `retour vu ${ok ? 'bravo' : 'oups'}`;
-  retour.innerHTML = (ok ? `<p><b>Bravo !</b> ${mod.bravo(q)}</p>` : `<p><b>Pas encore.</b> La bonne réponse est <b>${esc(q.bonneTexte ?? q.bonne)}</b>.</p>${mod.explication(q)}`)
+  retour.innerHTML = (ok ? `<p><b>Bravo !</b> ${mod.bravo(q)}</p>` : `<p><b>Pas encore.</b> ${q.plusieurs ? 'Une bonne réponse était' : 'La bonne réponse est'} <b>${esc(q.bonneTexte ?? q.bonne)}</b>.</p>${mod.explication(q)}`)
     + `<button type="button" class="btn-p suite">${serie.i < NB_QUESTIONS - 1 ? 'Question suivante' : 'Voir mon résultat'}</button>`;
   const suite = $('.suite', retour);
   const bv = boutonVoix(() => aDire([...retour.querySelectorAll(':scope > :not(.suite, .btn-voix)')].map((x) => x.innerHTML).join('. ')), { etiquette: 'Écouter la correction' });
@@ -141,12 +144,20 @@ function bilan() {
   if (joueur) {
     store.recharger(); // relu : l'enfant a pu jouer ou changer de joueur dans un autre onglet
     joueur = store.joueurActif();
-    if (joueur) store.modifier((j) => { gagnee = enregistrerSerie(j, cle, serie.niveau, serie.bons).etoileGagnee; memoriserVus(j, cle, ids); });
+    // Un seul type d'exercice : pas d'étoile (l'étoile dit « je maitrise toute la notion »), mais les questions vues sont gardées.
+    if (joueur) store.modifier((j) => { if (!serie.type) gagnee = enregistrerSerie(j, cle, serie.niveau, serie.bons).etoileGagnee; memoriserVus(j, cle, ids); });
   }
   vusVisite = [...vusVisite, ...ids].slice(-MAX_VUS);
-  if (!joueur) { gagnee = !etoilesVisite[serie.niveau] && serie.bons >= SEUIL; if (serie.bons >= SEUIL) etoilesVisite[serie.niveau] = true; }
+  if (!joueur && !serie.type) { gagnee = !etoilesVisite[serie.niveau] && serie.bons >= SEUIL; if (serie.bons >= SEUIL) etoilesVisite[serie.niveau] = true; }
   majEtoiles();
   const reussi = serie.bons >= SEUIL;
+  if (serie.type) {
+    exo.innerHTML = `<div class="bilan"><b>${serie.bons} / ${NB_QUESTIONS}</b>
+<p>${reussi ? `Bravo ! ${serie.bons} bonnes réponses sur ${NB_QUESTIONS} pour « ${esc(serie.type.nom)} ».` : 'Encore un effort : relis « Je retiens », puis réessaie.'} Pour gagner une étoile, choisis un niveau : les questions y sont mélangées.</p>
+<div class="actions"><button type="button" class="btn-p" data-a="rejouer">Une nouvelle série</button></div></div>`;
+    $('[data-a="rejouer"]', exo).addEventListener('click', () => demarrer(serie.niveau, serie.type));
+    return;
+  }
   exo.innerHTML = `<div class="bilan"><b>${serie.bons} / ${NB_QUESTIONS}${gagnee ? ' ⭐ Une étoile de plus !' : ''}</b>
 <p>${reussi ? (serie.niveau < 2 ? 'Bravo ! Tu peux passer au niveau suivant.' : 'Bravo, tu as réussi le défi !') : `Encore un effort : il faut ${SEUIL} bonnes réponses. Relis « Je retiens », puis réessaie.`}</p>
 <div class="actions"><button type="button" class="btn-p" data-a="rejouer">Une nouvelle série</button>${reussi && serie.niveau < 2 ? '<button type="button" class="btn-l" data-a="monter">Niveau suivant</button>' : ''}</div></div>`;
@@ -156,15 +167,33 @@ function bilan() {
 
 function choisirNiveau(n) {
   document.querySelectorAll('.niveau').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.n) === n)));
+  document.querySelectorAll('.type-exo').forEach((b) => b.setAttribute('aria-pressed', 'false'));
   demarrer(n);
+}
+function choisirType(bouton) {
+  document.querySelectorAll('.niveau').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  document.querySelectorAll('.type-exo').forEach((b) => b.setAttribute('aria-pressed', String(b === bouton)));
+  const type = { nom: bouton.textContent, genres: bouton.dataset.genres.split(' '), niveaux: bouton.dataset.niveaux.split(' ').map(Number) };
+  try { demarrer(type.niveaux[0], type); } catch {
+    bouton.setAttribute('aria-pressed', 'false');
+    exo.innerHTML = '<div class="bilan"><p>Ce type d\'exercice n\'est pas disponible pour le moment. Choisis un niveau.</p></div>';
+  }
+  exo.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 document.querySelectorAll('.niveau').forEach((b) => b.addEventListener('click', () => choisirNiveau(Number(b.dataset.n))));
+document.querySelectorAll('.type-exo').forEach((b) => b.addEventListener('click', () => choisirType(b)));
 
 // ------------------------------------------------------------------ démarrage
 if (manip) {
   const { monter } = await import(`./manips/${manip}.js`);
   monter($('#manip'), JSON.parse(options || '{}'));
+}
+// 🔊 sur le menu des types d'exercices (petites classes) : la phrase, puis chaque choix.
+const menuTypes = $('.types-exo');
+if (menuTypes && PETITS) {
+  const b = boutonVoix(() => aDire([$('p', menuTypes).textContent, ...[...menuTypes.querySelectorAll('.type-exo')].map((x) => x.textContent)].join('. ')), { etiquette: 'Écouter les types d\'exercices' });
+  if (b) $('p', menuTypes).append(b);
 }
 // 🔊 sur chaque partie du cours (consigne, Je retiens, exemples, pièges) : le texte de la partie, phrase par phrase.
 function texteBloc(bloc) {

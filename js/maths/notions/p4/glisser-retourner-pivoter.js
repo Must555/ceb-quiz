@@ -2,7 +2,7 @@
 // (référentiel FWB, 4e primaire, bloc 1.3, p. 66 : identifier le glissement, le retournement ou le pivotement qui fait
 // passer d'un motif à son image ; tracer dans un quadrillage l'image d'une figure selon un axe de symétrie donné).
 // Les motifs (5 carrés) n'ont aucune symétrie : retourné, un motif ne ressemble jamais au motif glissé ou pivoté.
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { MOTIFS, tourner, retourner, deplacer, grilleMotifs, plan, nomCase, LETTRES } from '../../dessins-geo4.js';
 import { dessin, choixDessin, situation, estJuste, pl } from './geo.js';
 
@@ -35,7 +35,7 @@ const VIE = [
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['quel', 'quel', 'vie'], ['quel', 'image', 'vie', 'image'], ['case', 'image', 'quel', 'case']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'quel') {
       const m = motif(rnd), k = choisir(rnd, ['glisser', 'retourner', 'pivoter']);
       let im = m;

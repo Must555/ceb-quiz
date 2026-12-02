@@ -1,7 +1,7 @@
 // P1 · Nombres et calculs · « Les additions jusqu'à 10 (les maisons du 10) »
 // (référentiel FWB, 1re primaire, bloc 3.2, p. 33 : mémoriser les additions dont le résultat vaut 10 et celles
 // dont le résultat vaut au maximum 10 ; associer + à l'addition, = à « est égal à » ; commutativité).
-import { entre, choisir, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { cadres, objets } from '../../dessins.js';
 import { estJuste, propositions, dessin, qte, combienDe, completerTexte } from './commun.js';
@@ -17,7 +17,7 @@ export const NIVEAUX = [
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['calcul', 'calcul', 'maison', 'probleme'], ['calcul', 'maison', 'partenaire', 'trou', 'probleme'], ['trou', 'vrai-faux', 'commut', 'maison', 'calcul', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'calcul') {
       const s = entre(rnd, 2, 10), a = entre(rnd, niveau === 2 ? 0 : 1, s - (niveau === 2 ? 0 : 1)), b = s - a;
       return { type, a, b, id: `c-${a}+${b}`, enonce: `Calcule :${grand(`${a} + ${b} = …`)}${niveau === 0 ? dessin(cadres(a, b, { nb: 1 })) : ''}`, saisie: true, bonne: String(s) };

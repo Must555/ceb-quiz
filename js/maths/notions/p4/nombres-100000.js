@@ -1,7 +1,7 @@
 // P4 · Nombres et calculs · « Les nombres jusqu'à 100 000 » (référentiel FWB, 4e primaire, bloc 3.1, p. 73-74).
 // Exercices générés : 3 niveaux, 10 questions par série, jamais deux fois le même nombre dans une série.
 import { enLettres, espacer, chiffre, RANGS, SIGLES } from '../../lettres.js';
-import { lireNombre } from '../../outils.js';
+import { lireNombre, choisirType } from '../../outils.js';
 import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
@@ -62,13 +62,15 @@ function probleme1(niveau, rnd) {
 }
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  if (niveau > 0 && rnd() < 0.2) { let q; do { q = probleme1(niveau, rnd); } while (!q || deja.has(q.id)); deja.add(q.id); return q; }
+  const veut = (t) => !deja.genres || deja.genres.has(t); // un seul type d'exercice (menu)
+  if (niveau > 0 && veut('probleme') && (deja.genres || rnd() < 0.2)) { let q, essai = 0; do { q = probleme1(niveau, rnd); } while ((!q || deja.has(q.id)) && ++essai < 2000); if (!q) throw new Error('Aucune question n\'a pu être fabriquée'); deja.add(q.id); return q; }
+  const types = [['chiffres', 'rang'], ['chiffres', 'rang', 'lettres'], ['chiffres', 'zeros', 'lettres']][niveau].filter(veut);
+  if (!types.length) throw new Error('Aucune question n\'a pu être fabriquée');
   let n;
   do { n = tirerNombre(niveau, rnd); } while (deja.has(n));
   deja.add(n);
   const id = n;
-  const types = [['chiffres', 'rang'], ['chiffres', 'rang', 'lettres'], ['chiffres', 'zeros', 'lettres']][niveau];
-  const type = types[entre(rnd, 0, types.length - 1)];
+  const type = choisirType(rnd, types);
   if (type === 'chiffres') return { type, id, n, enonce: `Écris ce nombre en chiffres :${grand(enLettres(n))}`, saisie: true, bonne: espacer(n) };
   if (type === 'rang') {
     const r = entre(rnd, 0, String(n).length - 1);

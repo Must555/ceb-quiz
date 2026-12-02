@@ -1,7 +1,7 @@
 // P1 · Nombres et calculs · « Décomposer et recomposer les nombres jusqu'à 20 »
 // (référentiel FWB, 1re primaire, bloc 3.1, p. 32 : décomposer et recomposer les nombres de 1 à 20 en deux termes
 // non ordonnés, en plusieurs termes (addition réitérée), en « nombre de paquets de… », en lien avec la numération).
-import { entre, choisir, melanger, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { cadres, objets } from '../../dessins.js';
 import { estJuste, dessin, qte, combienDe, completerTexte } from './commun.js';
@@ -17,7 +17,7 @@ export const NIVEAUX = [
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['completer', 'completer', 'quelle', 'probleme'], ['completer', 'dizaine', 'paquets', 'quelle', 'probleme'], ['plusieurs', 'intrus', 'paquets', 'completer', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'completer') {
       const n = niveau === 0 ? entre(rnd, 3, 10) : entre(rnd, 8, 20), a = entre(rnd, 1, n - 1);
       if (niveau === 1 && (a === 10 || n - a === 10)) return null; // 16 = 10 + … : type « dizaine »

@@ -1,7 +1,7 @@
 // P1 · Nombres et calculs · « Ranger et placer sur la bande numérique ; avant, après, entre »
 // (référentiel FWB, 1re primaire, bloc 3.1, p. 31-32 : ordonner, ranger du plus petit au plus grand (ou l'inverse),
 // placer un nombre sur une bande numérique, encadrement, approximation ; avant, après, entre, juste avant, juste après).
-import { entre, choisir, melanger, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, deuxPrenoms, il, probleme, explicationProbleme } from '../../contextes.js';
 import { bande } from '../../dessins.js';
 import { estJuste, dessin } from './commun.js';
@@ -18,7 +18,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['cache', 'voisin', 'voisin', 'probleme'], ['cache', 'voisin', 'ranger', 'probleme'], ['ranger', 'placer', 'proche', 'voisin', 'probleme']][niveau];
   const max = niveau === 0 ? 10 : 20;
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'cache') {
       const de = niveau === 0 ? 0 : entre(rnd, 0, 12), a = niveau === 0 ? 10 : de + 8;
       const n = entre(rnd, de + 1, a - 1);

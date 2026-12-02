@@ -1,7 +1,7 @@
 // P1 · Grandeurs et mesures · « Mesurer avec un étalon (mains, crayons…) »
 // (référentiel FWB, 1re primaire, bloc 2.2, p. 29 : mesurer une longueur à l'aide d'un étalon non conventionnel
 // (corporel, familier, commun à la classe) et exprimer un résultat approximatif).
-import { entre, choisir, sansDoublon } from '../../outils.js';
+import { entre, choisir, sansDoublon, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { mesure, ETALONS, NOMS_COULEURS } from '../../dessins-mesures.js';
 import { estJuste, dessin, situation } from './commun.js';
@@ -20,7 +20,7 @@ const nom = (e, n) => (n === 1 ? ETALONS[e].s : ETALONS[e].p);
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['combien', 'combien', 'combien', 'probleme'], ['combien', 'environ', 'comparer', 'probleme'], ['changer', 'bien-mesure', 'environ', 'comparer', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const e = choisir(rnd, ['trombone', 'gomme', 'crayon']), t = ETALONS[e].t;
     if (type === 'combien') {
       const n = entre(rnd, 2, MAX[e]);

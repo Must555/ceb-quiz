@@ -1,7 +1,7 @@
 // P1 · Géométrie · « Cube, pavé, cylindre, boule »
 // (référentiel FWB, 1re primaire, bloc 1.2, p. 27 : désigner cube, parallélépipède rectangle (pavé), cylindre,
 // sphère (boule) ; désigner un objet courant de forme semblable).
-import { choisir, melanger, sansDoublon } from '../../outils.js';
+import { choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { solide, NOMS_SOLIDES } from '../../dessins-geo.js';
 import { estJuste, dessin, choixDessin, situation } from './commun.js';
 
@@ -20,7 +20,7 @@ const OBJ = [['un dé', 'cube'], ['un glaçon', 'cube'], ['un cube de constructi
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['nom', 'trouve', 'objet'], ['objet', 'objet', 'nom', 'trouve'], ['roule', 'objet', 'nom', 'roule']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'nom') { const s = choisir(rnd, S); return { type, s, id: `n-${s}`, enonce: `Comment s'appelle ce solide ?${dessin(solide(s))}`, choix: S.map((x) => maj(NOMS_SOLIDES[x])), bonne: maj(NOMS_SOLIDES[s]) }; }
     if (type === 'trouve') { const s = choisir(rnd, S); return { type, s, id: `t-${s}`, enonce: `Touche <b>${NOMS_SOLIDES[s]}</b>.`, choix: melanger(S.map((x) => choixDessin(x, solide(x))), rnd), bonne: s, bonneTexte: NOMS_SOLIDES[s] }; }
     if (type === 'objet') {

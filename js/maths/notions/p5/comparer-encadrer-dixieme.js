@@ -3,7 +3,7 @@
 // sans virgule — 12,6 = 12,600 et 12,006 < 12,6 ; encadrer un nombre décimal au dixième près ; décomposer et recomposer
 // le nombre 1 additivement et multiplicativement ; bloc 3.2 : décompositions de 1 en dixièmes).
 // Les nombres sont gardés en millièmes entiers. L'arrondi n'est jamais demandé quand le chiffre des centièmes est 5.
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
 import { deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 import { dec } from './decimaux-millieme.js';
 import { espacer } from '../../lettres.js';
@@ -31,9 +31,9 @@ const SAUTS = [['saut en longueur', 'm', 'a sauté le plus loin', 2, 3], ['lance
 const CHRONO = [['course de 60 m', 9, 13], ['course de natation (25 m)', 18, 29]];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['comparer', 'comparer', 'un', 'encadrer'], ['comparer', 'ranger', 'encadrer', 'un', 'probleme'], ['comparer', 'ranger', 'arrondir', 'un', 'probleme', 'encadrer']][niveau];
+  const types = [['comparer', 'comparer', 'un', 'encadrer', 'intercaler'], ['comparer', 'ranger', 'encadrer', 'intercaler', 'un', 'probleme'], ['comparer', 'ranger', 'arrondir', 'un', 'intercaler', 'probleme', 'encadrer']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'comparer') {
       const p = paire(niveau, rnd);
       if (!p) return null;
@@ -53,6 +53,11 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'encadrer') {
       const v = entre(rnd, 1, niveau === 0 ? 20 : 99) * 1000 + entre(rnd, 1, 9) * 100 + entre(rnd, 1, 9) * 10 + (niveau === 2 ? entre(rnd, 0, 9) : 0), bas = Math.floor(v / 100) * 100, haut = bas + 100, quoi = rnd() < 0.5 ? 'bas' : 'haut';
       return { type, v, bas, haut, quoi, id: `e-${v}-${quoi}`, enonce: `Encadre ${dec(v)} au dixième près : quel nombre faut-il écrire ?${grand(quoi === 'bas' ? `… &lt; ${dec(v)} &lt; ${dec(haut)}` : `${dec(bas)} &lt; ${dec(v)} &lt; …`)}`, saisie: true, bonne: dec(quoi === 'bas' ? bas : haut) };
+    }
+    if (type === 'intercaler') { // un nombre (au millième au plus) strictement entre bas et haut
+      const pas = niveau === 0 ? 100 : choisir(rnd, niveau === 1 ? [100, 10] : [10, 10, 100]), bas = niveau === 2 && pas === 100 ? 1000 * entre(rnd, 1, 30) + 900 : pas * entre(rnd, 11, 999), haut = bas + pas; // Défi : 2,9 et 3
+      const ex = bas + pas / 2; // un exemple de réponse
+      return { type, bas, haut, id: `i-${bas}-${haut}`, enonce: `Écris un nombre <b>compris entre</b> ${grand(`${dec(bas)} et ${dec(haut)}`)}(Il y a plusieurs bonnes réponses.)`, saisie: true, bonne: dec(ex), plusieurs: true };
     }
     if (type === 'arrondir') {
       const v = entre(rnd, 1, 99) * 1000 + entre(rnd, 0, 9) * 100 + choisir(rnd, [0, 1, 2, 3, 4, 6, 7, 8, 9]) * 10 + entre(rnd, 0, 9);
@@ -79,7 +84,11 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   });
 }
 
-export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(r, 3) === lireNombre(q.bonne, 3); }
+export function estJuste(q, r) {
+  if (q.choix) return r === q.bonne;
+  if (q.type === 'intercaler') { const v = lireNombre(r, 6); return Number.isInteger(v) && v > q.bas * 1000 && v < q.haut * 1000; } // toute réponse comprise entre les deux
+  return lireNombre(r, 3) === lireNombre(q.bonne, 3);
+}
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
@@ -89,6 +98,7 @@ export function explication(q) {
     return `<p>Je compare d'abord les parties entières, puis rang par rang après la virgule. J'écris avec 3 chiffres après la virgule : ${n(q.x)} et ${n(q.y)}. Donc ${q.ax} <b>${q.bonne}</b> ${q.ay}.</p>`;
   }
   if (q.type === 'ranger') return `<p>Je compare les parties entières, puis les dixièmes, puis les centièmes… (le nombre le plus long n'est pas toujours le plus grand). Réponse : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'intercaler') { const n = q.haut - q.bas === 1000 ? 1 : q.haut - q.bas === 100 ? 2 : 3; return `<p>J'ajoute des zéros à droite, pour avoir un chiffre de plus après la virgule : ${dec(q.bas)} = ${(dec(q.bas).includes(',') ? dec(q.bas) : `${dec(q.bas)},`).padEnd(dec(q.bas).split(',')[0].length + 1 + n, '0')} et ${dec(q.haut)} = ${(dec(q.haut).includes(',') ? dec(q.haut) : `${dec(q.haut)},`).padEnd(dec(q.haut).split(',')[0].length + 1 + n, '0')}. Entre les deux, il y a par exemple <b>${dec(q.bas + (q.haut - q.bas) / 2)}</b>, mais aussi ${dec(q.bas + (q.haut - q.bas) / 10)} ou ${dec(q.bas + (9 * (q.haut - q.bas)) / 10)}.</p>`; }
   if (q.type === 'encadrer') return `<p>Je garde le chiffre des dixièmes : ${dec(q.v)} est entre <b>${dec(q.bas)}</b> et <b>${dec(q.haut)}</b>.</p>`;
   if (q.type === 'arrondir') return `<p>${dec(q.v)} est entre ${dec(q.bas)} et ${dec(q.bas + 100)}. Il est plus près de <b>${dec(q.r)}</b> (je regarde le chiffre des centièmes : ${Math.floor((q.v % 100) / 10)}).</p>`;
   if (q.add) return `<p>1 = 10 dixièmes = 1 000 millièmes. 1 − ${dec(q.a)} = <b>${q.bonne}</b>.</p>`;

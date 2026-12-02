@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « Additionner des fractions, multiplier par un nombre »
 // (référentiel FWB, 4e primaire, bloc 2.4, p. 71 : additionner des grandeurs fractionnées de même dénominateur puis
 // simplifier ; multiplier une grandeur fractionnée par un entier puis simplifier ; équivalences).
-import { entre, choisir, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { barreFraction } from '../../dessins-p4.js';
 import { frac, lireFraction, simplifier } from './grandeurs.js';
@@ -18,7 +18,7 @@ const dessin = (h) => `<span class="dessin">${h}</span>`;
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['somme', 'somme', 'somme', 'probleme'], ['produit', 'somme', 'produit', 'probleme'], ['simplifier', 'somme', 'produit', 'probleme', 'simplifier']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const d = choisir(rnd, D);
     if (type === 'somme') {
       const a = entre(rnd, 1, d - 1), b = entre(rnd, 1, d - a);

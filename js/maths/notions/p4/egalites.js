@@ -2,7 +2,7 @@
 // (référentiel FWB, 4e primaire, bloc 3.2, p. 75 : égalité en termes d'équivalence jusqu'à 200 ; ajuster les fausses
 // égalités ; parenthèses). Les calculs avec plusieurs opérations sont toujours écrits avec des parenthèses
 // (les règles de priorité ne sont pas au programme de P4).
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
 import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
@@ -31,7 +31,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const max = niveau === 0 ? 100 : 200;
   const types = [['vraifaux', 'trou', 'trou', 'parentheses'], ['vraifaux', 'trou', 'corriger', 'parentheses', 'probleme'], ['vraifaux', 'trou', 'corriger', 'placer', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const v = entre(rnd, 20, max);
     if (type === 'probleme') {
       const [x, y] = deuxPrenoms(rnd);

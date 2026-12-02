@@ -1,7 +1,7 @@
 // P5 · Nombres et calculs · « Division écrite (diviseur d'un chiffre) »
 // (référentiel FWB, 5e primaire, bloc 3.2, p. 89-90 : algorithme écrit de la division de nombres naturels dont le
 // diviseur a un seul chiffre ; dividende, diviseur, quotient, reste ; vérification par l'opération réciproque).
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
 import { espacer } from '../../lettres.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 
@@ -36,20 +36,25 @@ function tirer(niveau, rnd) {
 const lireQR = (t) => { const m = String(t ?? '').trim().replace(/[.!]+$/, '').replace(/(\d)[\s  .](?=\d{3}\b)/g, '$1').match(/^(\d+)\s*,?\s*(?:reste|r|et\s+reste)\s*:?\s*(\d+)$/i); return m ? [Number(m[1]), Number(m[2])] : null; };
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['quotient', 'quotient', 'reste-possible', 'probleme'], ['qr', 'qr', 'verifier', 'reste-possible', 'probleme', 'partage'], ['qr', 'quotient', 'verifier', 'partage', 'probleme', 'qr']][niveau];
+  const types = [['quotient', 'quotient', 'reste-possible', 'trou', 'probleme'], ['qr', 'qr', 'verifier', 'reste-possible', 'trou', 'probleme', 'partage'], ['qr', 'quotient', 'verifier', 'partage', 'trou', 'probleme', 'qr']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types), nd = tirer(niveau, rnd);
+    const type = choisirType(rnd, types), nd = tirer(niveau, rnd);
     if (!nd) return null;
     let [n, d] = nd;
     if (type === 'quotient') { if (niveau > 0) n -= n % d; return { type, n, d, id: `q-${n}-${d}`, enonce: `Pose et calcule (la division tombe juste) :${grand(`${espacer(n)} : ${d}`)}`, saisie: true, bonne: espacer(n / d) }; }
     if (type === 'qr') return { type, n, d, id: `r-${n}-${d}`, enonce: `Pose et calcule :${grand(`${espacer(n)} : ${d}`)}Écris le quotient et le reste, par exemple : <b>142 reste 5</b>.`, saisie: true, texte: true, bonne: `${espacer(Math.floor(n / d))} reste ${n % d}` };
+    if (type === 'trou') { // division à trou : le dividende (opération inverse : ×) ou le diviseur (combien de fois ?)
+      const q = niveau === 2 ? entre(rnd, 112, 999) : entre(rnd, Math.max(12, Math.ceil(100 / d)), Math.floor(999 / d)), reste = niveau === 2 && rnd() < 0.5 ? entre(rnd, 1, d - 1) : 0, sorte = niveau > 0 && !reste && rnd() < 0.5 ? 'diviseur' : 'dividende', nn = q * d + reste;
+      const ecrit = sorte === 'dividende' ? `… : ${d} = ${espacer(q)}${reste ? ` reste ${reste}` : ''}` : `${espacer(nn)} : … = ${espacer(q)}`;
+      return { type, sorte, n: nn, d, q, reste, id: `t-${sorte}-${nn}-${d}`, enonce: `Quel nombre manque ?${grand(ecrit)}`, saisie: true, bonne: sorte === 'dividende' ? espacer(nn) : String(d) };
+    }
     if (type === 'verifier') {
       const q = Math.floor(n / d), r = n % d || 1, nn = q * d + r, bon = `${espacer(q)} × ${d} + ${r}`;
       return { type, n: nn, d, q, r, id: `v-${nn}-${d}`, enonce: `${grand(`${espacer(nn)} : ${d} = ${espacer(q)} reste ${r}`)}Quel calcul permet de vérifier ?`, choix: melanger([bon, `${espacer(q)} × ${r} + ${d}`, `${espacer(q)} + ${d} × ${r}`], rnd), bonne: bon };
     }
     if (type === 'reste-possible') {
       const restes = melanger([entre(rnd, 0, d - 1), d, d + entre(rnd, 1, 3)], rnd), bon = restes.find((x) => x < d);
-      return { type, d, id: `p-${d}-${restes.join('')}`, enonce: `On divise un nombre par <b>${d}</b>. Quel reste est possible ?`, choix: restes.map(String), bonne: String(bon) };
+      return { type, d, id: `p-${d}`, enonce: `On divise un nombre par <b>${d}</b>. Quel reste est possible ?`, choix: restes.map(String), bonne: String(bon) };
     }
     if (type === 'partage') { // que faire du reste ? (situation)
       const qui = prenom(rnd), p = entre(rnd, 3, 6), eleves = entre(rnd, 4, 9) * p + entre(rnd, 1, p - 1), q = Math.floor(eleves / p);
@@ -62,6 +67,11 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   });
 }
 const maj = (s) => s[0].toUpperCase() + s.slice(1);
+// Trouver un petit facteur caché (g × … = p) : j'arrondis g et j'essaie.
+export function essais(g, k, p) {
+  const r = g < 100 ? g : Math.round(g / 10) * 10, avant = k > 2 ? `${espacer(r)} × ${k - 1} = ${espacer(r * (k - 1))}, c'est trop petit ; ` : '';
+  return `${r !== g ? `J'arrondis ${espacer(g)} à ${espacer(r)} et j'essaie` : 'J\'essaie'} : ${avant}${espacer(r)} × ${k} = ${espacer(r * k)}, c'est ${r === g ? 'juste' : `proche de ${espacer(p)}`}.`;
+}
 
 export function estJuste(q, r) {
   if (q.choix) return String(r) === q.bonne;
@@ -73,6 +83,9 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'reste-possible') return `<p>Le reste est toujours <b>plus petit que le diviseur</b> (${q.d}) : sinon, le diviseur y allait encore une fois. Réponse : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'trou') return q.sorte === 'dividende'
+    ? `<p>Je fais l'opération inverse : quotient × diviseur${q.reste ? ' + reste' : ''} = dividende. ${espacer(q.q)} × ${q.d}${q.reste ? ` + ${q.reste}` : ''} = <b>${q.bonne}</b>.</p>`
+    : `<p>Je cherche combien de fois ${espacer(q.q)} dans ${espacer(q.n)} : ${espacer(q.q)} × … = ${espacer(q.n)}. ${essais(q.q, q.d, q.n)} Je vérifie : ${espacer(q.q)} × ${q.d} = ${espacer(q.n)}. Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'verifier') return `<p>Quotient × diviseur + reste = dividende : ${espacer(q.q)} × ${q.d} + ${q.r} = ${espacer(q.q * q.d)} + ${q.r} = ${espacer(q.n)}. Réponse : <b>${q.bonne}</b>.</p>`;
   const qq = Math.floor(q.n / q.d), r = q.n % q.d;
   return `<p>À chaque étape : combien de fois ? je multiplie, je soustrais, j'abaisse.</p><ol class="etapes-calc">${texteEtapes(q.n, q.d).map((x) => `<li>${x}</li>`).join('')}</ol><p>Quotient <b>${espacer(qq)}</b>${q.type === 'qr' ? `, reste <b>${r}</b>` : ''}. Je vérifie : ${espacer(qq)} × ${q.d}${r ? ` + ${r}` : ''} = ${espacer(q.n)}.</p>`;

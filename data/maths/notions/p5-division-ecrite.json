@@ -22,11 +22,13 @@
  },
  "retiens": {
   "points": [
+   "Le signe « : » (deux-points) se lit <b>divisé par</b> : 857 : 6, c'est « 857 divisé par 6 ». Sur la calculatrice, la même opération s'écrit <b>÷</b>.",
    "Les mots : dans 857 : 6, 857 est le <b>dividende</b>, 6 le <b>diviseur</b> ; le résultat est le <b>quotient</b>, et ce qui reste est le <b>reste</b>.",
    "Je commence par la gauche : je prends assez de chiffres pour que le diviseur y aille au moins une fois.",
    "À chaque étape : <b>combien de fois</b> ? je <b>multiplie</b>, je <b>soustrais</b>, j'<b>abaisse</b> le chiffre suivant.",
    "Le <b>reste</b> est toujours <b>plus petit que le diviseur</b>.",
-   "Je vérifie : quotient × diviseur + reste = dividende."
+   "Je vérifie : quotient × diviseur + reste = dividende. C'est aussi comme ça que je trouve un dividende caché : … : 6 = 142, donc 142 × 6 = 852.",
+   "Un <b>diviseur caché</b> (852 : … = 142) : je cherche combien de fois 142 dans 852 ; j'essaie : 142 × 6 = 852, donc c'est 6."
   ]
  },
  "exemples": [
@@ -34,8 +36,10 @@
    "titre": "Poser 857 : 6",
    "etapes": [
     "8 : 6 → 1, reste 2.",
-    "J'abaisse 5 : 25 : 6 → 4, reste 1.",
-    "J'abaisse 7 : 17 : 6 → 2, reste 5."
+    "J'abaisse le 5 → 25.",
+    "25 : 6 → 4, reste 1.",
+    "J'abaisse le 7 → 17.",
+    "17 : 6 → 2, reste 5."
    ],
    "resultat": "quotient 142, reste 5"
   },

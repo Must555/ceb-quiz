@@ -1,7 +1,7 @@
 // P4 · Géométrie · « Parallèles et perpendiculaires (//, ⊥) ; tracer à l'équerre »
 // (référentiel FWB, 4e primaire, bloc 1.2, p. 65-66 : parallélisme et perpendicularité ; symboles // et ⊥ ;
 // tracer des perpendiculaires à l'équerre, des parallèles sur papier tramé — les tracés se font sur papier).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { droites, forme, polygone4 } from '../../dessins-geo4.js';
 import { dessin, situation, estJuste } from './geo.js';
 
@@ -45,7 +45,7 @@ const TRACES = [
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['droites', 'droites', 'objet'], ['droites', 'symbole', 'objet', 'symbole'], ['droites', 'symbole', 'trace', 'droites']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'droites') {
       const k = choisir(rnd, [0, 1, 2]), a = 15 * entre(rnd, 0, 11), piege = k === 2 && niveau === 2 && rnd() < 0.6;
       let d1, d2;

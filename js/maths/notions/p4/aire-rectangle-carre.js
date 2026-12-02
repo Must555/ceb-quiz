@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « L'aire du rectangle et du carré ; même aire, autres rectangles »
 // (référentiel FWB, 4e primaire, bloc 2.3, p. 70 : formule de l'aire du rectangle et du carré en cm² ;
 // par quadrillage ou par la formule ; problèmes ; variation des dimensions d'un rectangle à aire constante).
-import { entre, choisir, melanger, sansDoublon, lireNombre } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, choisirType } from '../../outils.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 import { rectangleQuadrille } from '../../dessins-p4.js';
 import { carre } from './grandeurs.js';
@@ -16,7 +16,7 @@ const dessin = (h) => `<span class="dessin">${h}</span>`;
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['quad', 'quad', 'quad', 'probleme'], ['formule', 'carre', 'cote', 'probleme'], ['meme', 'aireperi', 'cote', 'formule', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'quad') { const L = entre(rnd, 3, 9), l = entre(rnd, 2, 6); return { type, L, l, id: `q-${L}-${l}`, enonce: `Chaque carreau mesure 1 cm². Quelle est l'aire de ce rectangle (en cm²) ?${dessin(rectangleQuadrille(L, l))}`, saisie: true, bonne: String(L * l) }; }
     if (type === 'formule' || type === 'carre') {
       const u = choisir(rnd, ['cm', 'm']), L = entre(rnd, 4, niveau === 2 ? 40 : 15), l = type === 'carre' ? L : entre(rnd, 2, L - 1);

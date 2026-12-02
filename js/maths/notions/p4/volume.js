@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « Le volume : combien de cubes ? »
 // (référentiel FWB, 4e primaire, bloc 2.3, p. 70 : le volume est la place occupée par un solide ; déterminer le volume
 // d'une boite parallélépipédique ou cubique en nombre d'étalons non conventionnels).
-import { entre, choisir, sansDoublon, lireNombre } from '../../outils.js';
+import { entre, choisir, sansDoublon, lireNombre, choisirType } from '../../outils.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 import { cubes } from '../../dessins-p4.js';
 
@@ -17,7 +17,7 @@ const total = (h) => h.flat().reduce((a, b) => a + b, 0);
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['boite', 'boite', 'tour'], ['boite', 'couches', 'boite', 'probleme'], ['escalier', 'comparer', 'couches', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'boite' || type === 'tour') {
       const L = type === 'tour' ? 1 : entre(rnd, 2, niveau === 0 ? 4 : 5), P = type === 'tour' ? 1 : entre(rnd, 1, niveau === 0 ? 2 : 3), H = type === 'tour' ? entre(rnd, 2, 5) : entre(rnd, 1, niveau === 0 ? 3 : 4);
       return { type, L, P, H, id: `b-${L}-${P}-${H}`, enonce: `Combien de petits cubes forment cette construction ? ${P > 1 && H > 1 ? '(Elle est pleine : il y a aussi des cubes cachés.)' : ''}${dessin(cubes(boite(L, P, H)))}`, saisie: true, bonne: String(L * P * H) };

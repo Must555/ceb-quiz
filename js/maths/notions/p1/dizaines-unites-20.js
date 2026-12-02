@@ -1,7 +1,7 @@
 // P1 · Nombres et calculs · « Dizaines et unités jusqu'à 20 »
 // (référentiel FWB, 1re primaire, bloc 3.1, p. 32 : représenter les nombres jusqu'à 20 en dizaines et unités ;
 // décomposer en lien avec la numération décimale : 17 = 1 D et 7 U).
-import { entre, choisir, melanger, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { barres, objets, pictogramme } from '../../dessins.js';
 import { estJuste, propositions, dessin, choixDessin } from './commun.js';
@@ -19,7 +19,7 @@ const DU = (d, u) => `${d} D et ${u} U`;
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['barres', 'barres', 'du', 'probleme'], ['composer', 'du', 'barres', 'probleme'], ['composer-choix', 'inverse', 'grouper', 'dessin', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const n = niveau === 0 ? entre(rnd, 10, 19) : entre(rnd, 10, 20);
     const d = Math.floor(n / 10), u = n % 10;
     if (type === 'barres') return { type, n, id: `b-${n}`, enonce: `Combien de cubes ?${dessin(barres(d, u))}`, consigneVoix: 'Combien de cubes ? Une barre vaut 10.', saisie: true, bonne: String(n) };

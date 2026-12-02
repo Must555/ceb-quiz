@@ -1,7 +1,7 @@
 // P1 · Nombres et calculs · « Reconnaitre les quantités d'un coup d'œil (paquets de 2, 5, 10) »
 // (référentiel FWB, 1re primaire, bloc 3.1, p. 31 : reconnaitre les nombres de 1 à 20 grâce à des schèmes
 // structurés (repères 2, 5, 10), à des collections équivalentes, sans compter un par un).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { cadres, de, mains, objets } from '../../dessins.js';
 import { estJuste, propositions, dessin, choixDessin } from './commun.js';
@@ -20,7 +20,7 @@ const dessiner = (forme, n) => (forme === 'de' ? de(n) : forme === 'doigts' ? ma
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['combien', 'combien', 'combien', 'probleme'], ['combien', 'combien', 'combien', 'probleme'], ['cadres20', 'meme', 'paires', 'combien', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'combien') {
       const forme = choisir(rnd, ['de', 'doigts', 'cadre']);
       const n = forme === 'de' ? entre(rnd, niveau === 0 ? 1 : 3, 6) : niveau === 0 ? entre(rnd, 1, 5) : entre(rnd, 6, 10);

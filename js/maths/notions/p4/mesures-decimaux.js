@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « Les mesures et les décimaux (20 cl = 0,2 l) »
 // (référentiel FWB, 4e primaire, bloc 2.2, p. 69 : relier une grandeur de la vie courante à une écriture décimale,
 // ex. berlingot de 20 cl = 0,2 l ; décimaux jusqu'au millième grâce aux grandeurs).
-import { entre, choisir, melanger, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { UNITES, nombreEn, mesure, egalEn, complexe } from './grandeurs.js';
 
@@ -25,7 +25,7 @@ const tirer = (rnd, G, p, zero = false) => {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['versdec', 'versdec', 'versdec', 'probleme'], ['decvers', 'versdec', 'decvers', 'probleme'], ['zero', 'ranger', 'decvers', 'etiquette', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const [G, p] = choisir(rnd, niveau === 0 ? PAIRES.slice(0, 3) : PAIRES);
     if (type === 'versdec' || type === 'zero') {
       const v = tirer(rnd, G, p, type === 'zero');

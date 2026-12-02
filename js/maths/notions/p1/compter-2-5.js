@@ -1,7 +1,7 @@
 // P1 · Nombres et calculs · « Compter par 2 et par 5 »
 // (référentiel FWB, 1re primaire, bloc 3.1, p. 31-32 : compter par 2 et par 5 jusqu'à 20 ;
 // dénombrer des collections en comptant par 2 ou par 5).
-import { entre, choisir, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 import { objets, mains, bande } from '../../dessins.js';
 import { estJuste, propositions, dessin } from './commun.js';
@@ -22,7 +22,7 @@ const suiteDe = (pas, desc) => {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['suite', 'suite', 'paires', 'probleme'], ['suite', 'paires', 'mains', 'probleme'], ['suite', 'intrus', 'sauts', 'mains', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'suite') {
       const pas = choisir(rnd, [2, 2, 5]), desc = niveau === 2 && rnd() < 0.6;
       const tout = suiteDe(pas, desc), l = Math.min(4, tout.length);

@@ -2,7 +2,7 @@
 // Nombres jusqu'à 100 000 : décomposition additive (40 000 + 5 000 + 300 + 2), par rangs (4 DM + 5 UM + 3 C + 2 U),
 // terme manquant, et au niveau Défi : rangs « qui débordent » (15 C = 1 UM + 5 C) et « combien de centaines en tout ».
 import { espacer, chiffre, SIGLES, RANGS } from '../../lettres.js';
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand, tableau } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, tableau, choisirType } from '../../outils.js';
 import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
@@ -46,7 +46,7 @@ function probleme2(niveau, rnd) {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['additive', 'rangs'], ['additive', 'rangs', 'qcm', 'manquant', 'probleme'], ['manquant', 'echange', 'combien', 'qcm', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'probleme') return probleme2(niveau, rnd);
     const n = tirer(niveau, rnd);
     if (type === 'additive' || type === 'rangs') {

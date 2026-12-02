@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = 'a53c36bd385d';
+const VERSION = '4d190906fea6';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -357,6 +357,7 @@ const FICHIERS = [
  "data/maths/notions/p5-nombres-million.json",
  "data/maths/notions/p5-resoudre-problemes.json",
  "data/maths/plan.json",
+ "data/maths/types-exercices.json",
  "data/modeles/familles-fr.json",
  "data/modeles/familles-hg.json",
  "data/modeles/familles-ma.json",

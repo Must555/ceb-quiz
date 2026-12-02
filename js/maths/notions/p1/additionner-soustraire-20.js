@@ -1,7 +1,7 @@
 // P1 · Nombres et calculs · « Additionner et soustraire jusqu'à 20 ; le signe = et le signe ≠ »
 // (référentiel FWB, 1re primaire, bloc 3.2, p. 33 : l'égalité comme résultat d'additions et de soustractions
 // jusqu'à 20 ; = et ≠ ; commutativité de l'addition pour remplacer un calcul par un calcul plus simple).
-import { entre, choisir, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, deuxPrenoms, il, probleme, explicationProbleme } from '../../contextes.js';
 import { cadres } from '../../dessins.js';
 import { estJuste, dessin, qte, combienDe } from './commun.js';
@@ -21,7 +21,7 @@ const sousPasse = (rnd) => { const a = entre(rnd, 11, 18), b = entre(rnd, a - 9,
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['dizaine', 'dizaine', 'simple', 'probleme'], ['plus', 'plus', 'moins', 'moins', 'probleme'], ['egal', 'commut', 'trou', 'egal-calc', 'plus', 'moins', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'dizaine') {
       const u = entre(rnd, 1, 9), sorte = choisir(rnd, ['10+u', 'u+10', 'n-u', 'n-10']);
       const [a, op, b] = { '10+u': [10, '+', u], 'u+10': [u, '+', 10], 'n-u': [10 + u, '−', u], 'n-10': [10 + u, '−', 10] }[sorte];

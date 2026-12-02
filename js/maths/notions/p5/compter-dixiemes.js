@@ -2,7 +2,7 @@
 // (référentiel FWB, 5e primaire, bloc 3.1, p. 88-89 : compter par 0,1 ; 0,2 ; 0,5 ; 0,25 ; 0,125 jusqu'à 2 ;
 // déterminer la régularité d'une suite et la compléter ; régularités des tables de multiplication jusqu'à 100).
 // Les nombres sont gardés en millièmes entiers.
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 import { dec } from './decimaux-millieme.js';
 
@@ -17,7 +17,7 @@ const suite = (debut, pas, n, sens) => Array.from({ length: n }, (_, i) => debut
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['suite', 'suite', 'sauts', 'trou', 'table'], ['suite', 'pas', 'sauts', 'table', 'probleme', 'trou'], ['trou', 'pas', 'intrus', 'sauts', 'probleme', 'table']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types), pas = choisir(rnd, PAS[niveau]), sens = rnd() < (niveau ? 0.4 : 0.3) ? -1 : 1;
+    const type = choisirType(rnd, types), pas = choisir(rnd, PAS[niveau]), sens = rnd() < (niveau ? 0.4 : 0.3) ? -1 : 1;
     if (type === 'table') { // régularités des tables : suite de 7 en 7…
       const t = entre(rnd, 3, 9), k0 = entre(rnd, 1, 5), s = suite(t * k0, t, 5, 1), trou = entre(rnd, 1, 4), dec2 = niveau > 0 && rnd() < 0.5;
       const aff = dec2 ? [...s].reverse() : s, j = dec2 ? 4 - trou : trou;

@@ -1,7 +1,7 @@
 // P4 · Géométrie · « Frises et pavages »
 // (référentiel FWB, 4e primaire, bloc 1.3, p. 66 : réaliser dans un quadrillage des frises et des pavages par la
 // répétition d'un motif figuratif, en appliquant glissements et retournements — le pivotement n'est pas visé ici).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { MOTIFS, tourner, retourner, deplacer, grilleMotifs } from '../../dessins-geo4.js';
 import { dessin, choixDessin, estJuste } from './geo.js';
 
@@ -39,7 +39,7 @@ function tuile(n) {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['suite', 'suite', 'mouvement'], ['mouvement', 'pavage', 'suite', 'pavage'], ['erreur', 'pavage', 'suite', 'erreur']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types), m = motif(rnd), k = choisir(rnd, ['glisser', 'retourner']);
+    const type = choisirType(rnd, types), m = motif(rnd), k = choisir(rnd, ['glisser', 'retourner']);
     if (type === 'suite') {
       const n = 4, liste = Array.from({ length: n }, (_, i) => regle(m, k, i)), bon = regle(m, k, n);
       const cands = melanger([m, retourner(m), tourner(tourner(m))], rnd), kb = cands.findIndex((c) => cle(c) === cle(bon));

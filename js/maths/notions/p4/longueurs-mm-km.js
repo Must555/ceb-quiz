@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « Les longueurs de mm à km ; convertir avec l'abaque »
 // (référentiel FWB, 4e primaire, bloc 2.2, p. 68-69 : m, dm, cm, mm, km, hm, dam ; préfixes ; conversions avec ou
 // sans abaque ; choisir l'estimation la plus plausible ; estimer de longues distances).
-import { entre, choisir, melanger, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { UNITES, nombreEn, mesure, egalEn, complexe } from './grandeurs.js';
 import { espacer } from '../../lettres.js';
@@ -19,7 +19,7 @@ const ESTIMATIONS = [['la hauteur d\'une porte', 2000, 'm'], ['la longueur d\'un
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['bas', 'bas', 'bas', 'probleme'], ['bas', 'haut', 'complexe', 'probleme'], ['decimal', 'comparer', 'estimer', 'haut', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'bas' || type === 'haut' || type === 'decimal') {
       // Deux unités : de u1 vers u2 (bas : u2 plus petite).
       const i = entre(rnd, 0, U.length - 2), j = entre(rnd, i + 1, Math.min(U.length - 1, i + 3));

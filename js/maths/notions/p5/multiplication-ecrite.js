@@ -1,8 +1,9 @@
 // P5 · Nombres et calculs · « Multiplication écrite (multiplicateur de 2 chiffres) »
 // (référentiel FWB, 5e primaire, bloc 3.2, p. 89-90 : algorithme écrit de la multiplication de nombres naturels dont le
 // multiplicateur a deux chiffres au maximum ; estimer l'ordre de grandeur ; vocabulaire facteurs, produit).
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
 import { espacer } from '../../lettres.js';
+import { essais } from './division-ecrite.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
@@ -28,15 +29,21 @@ function tirer(niveau, rnd) {
 const arrondi = (x) => Math.round(x / 10) * 10;
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['calcul', 'calcul', 'ligne', 'probleme'], ['calcul', 'ligne', 'erreur', 'estimer', 'probleme'], ['calcul', 'erreur', 'estimer', 'ligne', 'probleme']][niveau];
+  const types = [['calcul', 'calcul', 'ligne', 'probleme'], ['calcul', 'ligne', 'erreur', 'estimer', 'trou', 'probleme'], ['calcul', 'erreur', 'estimer', 'ligne', 'trou', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types), ab = tirer(niveau, rnd);
+    const type = choisirType(rnd, types), ab = tirer(niveau, rnd);
     if (!ab) return null;
     const [a, b] = ab, u = b % 10, dz = Math.floor(b / 10), l1 = a * u, l2 = a * dz * 10;
     if (type === 'calcul') return { type, a, b, id: `c-${a}-${b}`, enonce: `Pose et calcule :${grand(`${a} × ${b}`)}`, saisie: true, bonne: espacer(a * b) };
     if (type === 'ligne') {
       const cache = choisir(rnd, ['l1', 'l2', 'total']), val = { l1, l2, total: a * b }[cache];
       return { type, a, b, cache, id: `l-${a}-${b}-${cache}`, enonce: `Quel nombre manque dans cette multiplication posée ?<span class="dessin">${poseMul(a, b, { cache })}</span>`, saisie: true, bonne: espacer(val) };
+    }
+    if (type === 'trou') { // multiplication à trou : le grand facteur (division posée) ou le petit (estimer, vérifier)
+      const g = entre(rnd, 102, niveau === 1 ? 499 : 999), k = entre(rnd, 3, 9), p = g * k, sorte = rnd() < 0.5 ? 'grand' : 'petit';
+      if (g % 100 < 2) return null;
+      const ecrit = sorte === 'grand' ? `… × ${k} = ${espacer(p)}` : `${g} × … = ${espacer(p)}`;
+      return { type, sorte, g, k, p, id: `t-${sorte}-${g}-${k}`, enonce: `Quel nombre manque ?${grand(ecrit)}`, saisie: true, bonne: sorte === 'grand' ? String(g) : String(k) };
     }
     if (type === 'erreur') {
       const e = choisir(rnd, ['zero', 'l1', 'add']);
@@ -66,6 +73,9 @@ export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(r) 
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
+  if (q.type === 'trou') return q.sorte === 'grand'
+    ? `<p>Je cherche le nombre qui, multiplié par ${q.k}, donne ${espacer(q.p)} : je fais l'opération inverse, une division. ${espacer(q.p)} : ${q.k} = <b>${q.g}</b>. Je vérifie : ${q.g} × ${q.k} = ${espacer(q.p)}.</p>`
+    : `<p>Combien de fois ${q.g} dans ${espacer(q.p)} ? ${essais(q.g, q.k, q.p)} Je vérifie : ${q.g} × ${q.k} = ${espacer(q.p)}. Réponse : <b>${q.bonne}</b>.</p>`;
   const u = q.b % 10, dz = Math.floor(q.b / 10), l1 = q.a * u, l2 = q.a * dz * 10;
   const etapes = `<ol class="etapes-calc"><li>× les unités : ${q.a} × ${u} = ${espacer(l1)}</li><li>× les dizaines : je commence par un zéro, puis ${q.a} × ${dz} → ${espacer(l2)}</li><li>J'additionne : ${espacer(l1)} + ${espacer(l2)} = ${espacer(q.a * q.b)}</li></ol>`;
   if (q.type === 'erreur') return `<p>${q.e === 'zero' ? 'Dans la 2e ligne, on multiplie par des dizaines : il fallait commencer par un zéro.' : q.e === 'l1' ? `La 1re ligne est fausse : ${q.a} × ${u} = ${espacer(l1)}.` : `L'addition est fausse : ${espacer(l1)} + ${espacer(l2)} = ${espacer(q.a * q.b)}.`}</p>${etapes}<span class="dessin">${poseMul(q.a, q.b)}</span>`;

@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « Les fractions : cinquièmes, dixièmes, centièmes… »
 // (référentiel FWB, 4e primaire, bloc 2.4, p. 71 : 1/2, 1/4, 1/8, 1/3, 1/6, 1/12, 1/5, 1/10, 1/20, 1/100, 1/1000 ;
 // numérateur, dénominateur ; recomposer l'unité ; représenter, reconnaitre ; équivalences ; ordonner).
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { barreFraction, disqueFraction } from '../../dessins-p4.js';
 import { frac, lireFraction } from './grandeurs.js';
@@ -21,7 +21,7 @@ const EGAL = [[1, 2, [[2, 4], [4, 8], [3, 6], [6, 12], [5, 10], [10, 20], [50, 1
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['lire', 'lire', 'colorier', 'probleme'], ['unite', 'egale', 'lire', 'colorier', 'probleme'], ['comparer', 'de', 'egale', 'unite', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'lire') {
       const n = choisir(rnd, niveau === 0 ? [2, 3, 4, 5, 6, 8] : D), k = entre(rnd, 1, n - 1);
       return { type, n, k, id: `l-${n}-${k}`, enonce: `Quelle fraction est coloriée ? (Écris-la comme ceci : 3/4.)${dessin(fig(n, k, rnd))}`, saisie: true, bonne: `${k}/${n}` };

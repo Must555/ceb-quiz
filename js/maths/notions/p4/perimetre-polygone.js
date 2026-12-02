@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « Le périmètre d'un polygone »
 // (référentiel FWB, 4e primaire, bloc 2.3, p. 70 : périmètre = longueur du contour ; périmètre d'un polygone ;
 // contour déplié ; calculer à partir de longueurs données ; problèmes de périmètre).
-import { entre, choisir, sansDoublon, lireNombre } from '../../outils.js';
+import { entre, choisir, sansDoublon, lireNombre, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { polygone, rectangleQuadrille } from '../../dessins-p4.js';
 
@@ -18,7 +18,7 @@ const NOMS = { 3: 'ce triangle', 4: 'ce quadrilatère', 5: 'ce pentagone', 6: 'c
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['somme', 'somme', 'somme', 'probleme'], ['somme', 'carre', 'rectangle', 'manque', 'probleme'], ['unites', 'manque', 'rectangle', 'probleme', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'somme') {
       const n = niveau === 0 ? choisir(rnd, [3, 4]) : entre(rnd, 3, 6), c = Array.from({ length: n }, () => entre(rnd, 2, niveau === 0 ? 9 : 25));
       if (!existe(c)) return null;

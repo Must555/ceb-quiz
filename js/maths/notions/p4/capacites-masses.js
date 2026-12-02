@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « Capacités (ml à l) et masses (mg à kg) »
 // (référentiel FWB, 4e primaire, bloc 2.2, p. 68-69 : l, dl, cl, ml ; kg, g, mg ; conversions ; donner du sens aux
 // unités (« un ml, c'est… ») ; choisir l'estimation la plus plausible ; estimer capacités et masses).
-import { entre, choisir, melanger, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { UNITES, nombreEn, mesure, egalEn } from './grandeurs.js';
 import { espacer } from '../../lettres.js';
@@ -21,7 +21,7 @@ const ex = (u) => UNITES[u in UNITES.capacite ? 'capacite' : 'masse'][u];
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['bas', 'bas', 'bas', 'probleme'], ['bas', 'haut', 'comparer', 'probleme'], ['haut', 'comparer', 'estimer', 'unite', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'bas' || type === 'haut') {
       const [g, p] = choisir(rnd, PAIRES);
       const [u1, u2] = type === 'bas' ? [g, p] : [p, g];

@@ -1,7 +1,7 @@
 // P1 · Grandeurs et mesures · « Plus long, plus lourd, plus court : comparer »
 // (référentiel FWB, 1re primaire, bloc 2.1, p. 28 : comparer des longueurs, des masses, des capacités à une référence
 // (plus, moins, aussi) ; classer des personnes selon leur taille ou des objets selon leur longueur ; juxtaposer).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { deuxPrenoms, prenom, il } from '../../contextes.js';
 import { rubans, balance, verres, NOMS_COULEURS } from '../../dessins-mesures.js';
 import { estJuste, dessin, situation } from './commun.js';
@@ -21,7 +21,7 @@ const LOURDS = [['une plume', 'un livre'], ['une feuille de papier', 'un cartabl
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['long', 'long', 'balance', 'reel', 'probleme'], ['long', 'ranger', 'verres', 'balance', 'probleme'], ['decale', 'ranger', 'aussi', 'balance', 'verres', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'long' || type === 'decale') {
       const k = niveau === 0 ? 2 : 3, ecart = niveau === 0 || type === 'decale' ? 3 : 2; // décalés : écart visible sans mesurer
       const l = new Set(); while (l.size < k) l.add(entre(rnd, 3, 11));

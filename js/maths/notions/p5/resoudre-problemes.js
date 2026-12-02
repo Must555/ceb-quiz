@@ -2,7 +2,7 @@
 // (référentiel FWB, 5e primaire, bloc 3.2, p. 89-91 : identifier une opération ou une suite d'opérations à partir d'une
 // situation ; utiliser l'égalité en termes de résultat et d'équivalence — 12 × 3 = 72 : 2 ; enchainer correctement des
 // égalités et corriger les fausses égalités — 64 + 56 = 120 × 3 = 360 ; parenthèses ; deux calculs consécutifs maximum).
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
 import { espacer } from '../../lettres.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { situation } from '../p4/geo.js';
@@ -41,7 +41,7 @@ function probleme2(rnd, niveau) {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['probleme', 'probleme', 'egalite', 'parentheses'], ['probleme', 'quel-calcul', 'egalite', 'parentheses', 'question'], ['probleme', 'corriger', 'quel-calcul', 'egalite', 'question']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'probleme') return probleme2(rnd, niveau);
     if (type === 'egalite') { // 12 × 3 = 72 : 2 ? (vrai, ou faux de peu)
       const a = entre(rnd, 3, 12), b = entre(rnd, 3, 9), v = a * b, d = choisir(rnd, [2, 3, 4]), vrai = rnd() < 0.5, droite = vrai ? v * d : v * d + d;

@@ -2,7 +2,7 @@
 // (référentiel FWB, 4e primaire, bloc 1.2, p. 65-66 : hauteur, diagonale, médiane, axe de symétrie ; propriétés des
 // diagonales et des médianes du carré, du rectangle, du losange et du parallélogramme ; hauteur d'un triangle et
 // d'un parallélogramme ; axes qui coïncident avec des médianes ou des diagonales).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { forme, polygone4 } from '../../dessins-geo4.js';
 import { dessin, situation, estJuste, maj } from './geo.js';
 
@@ -32,7 +32,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   // Deux figures de même forme se dessinent pareil (le dessin est mis à l'échelle) : l'identifiant est l'énoncé.
   const memeDessin = (q) => (q && q.type !== 'situation' ? { ...q, id: `${q.type}-${q.enonce}` } : q);
   return sansDoublon(deja, () => memeDessin((() => {
-    const type = choisir(rnd, types), rot = niveau === 0 ? 0 : 15 * entre(rnd, 0, 11);
+    const type = choisirType(rnd, types), rot = niveau === 0 ? 0 : 15 * entre(rnd, 0, 11);
     if (type === 'quel') {
       const k = choisir(rnd, ['diagonale', 'mediane', 'hauteur']), d = dims(rnd);
       let f, fig, trait, marques = [];

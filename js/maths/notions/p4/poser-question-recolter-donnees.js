@@ -1,7 +1,7 @@
 // P4 · Données et logique · « Poser une question et récolter des données »
 // (référentiel FWB, 4e primaire, bloc 4.1, p. 77 : formuler une question exigeant une réponse par oui ou par non ;
 // collecter des informations à partir d'une question qui permet un classement ; représenter les résultats).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { batonnets } from '../../dessins-geo4.js';
 import { tableau2 } from '../../dessins-geo.js';
 import { dessin, situation, estJuste } from './geo.js';
@@ -26,7 +26,7 @@ const releve = (opts, ns) => tableau2(opts, ['réponses'], ns.map((n) => [batonn
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['ouinon', 'batonnets', 'plus', 'batonnets'], ['classer', 'total', 'ecart', 'batonnets'], ['total', 'ecart', 'verif', 'classer']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'ouinon') {
       const bon = choisir(rnd, OUI_NON), faux = [choisir(rnd, OUVERTES), choisir(rnd, SONDAGES)[0]];
       return situation({ id: `on-${bon}-${[...faux].sort().join('')}`, question: 'Quelle question se répond par oui ou par non ?', choix: melanger([bon, ...faux], rnd), bonne: bon, pourquoi: `« ${bon} » n'a que deux réponses possibles : oui ou non. Les autres questions ont beaucoup de réponses possibles.` });

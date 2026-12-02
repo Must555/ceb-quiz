@@ -3,7 +3,7 @@
 // au dixième ; résultats jusqu'à 10 000 pour + et − ; multiplications à multiplicateur d'un chiffre, résultats
 // jusqu'à 1 000 ; estimer, vérifier par l'opération réciproque).
 // Les décimaux sont manipulés en dixièmes entiers (345,6 → 3456) : aucune erreur d'arrondi.
-import { entre, choisir, melanger, sansDoublon, lireNombre, fmt, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, fmt, grand, choisirType } from '../../outils.js';
 import { RANGS } from '../../lettres.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 
@@ -91,7 +91,7 @@ function multiplication(niveau, rnd) {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['addition', 'soustraction', 'multiplication', 'probleme'], ['addition', 'soustraction', 'multiplication', 'estimer', 'trou', 'probleme'], ['addition', 'soustraction', 'multiplication', 'estimer', 'verifier', 'trou', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'probleme') {
       const qui = prenom(rnd);
       const sorte = choisir(rnd, niveau === 0 ? ['add', 'mul'] : ['add', 'sous', 'mul', 'trois']);

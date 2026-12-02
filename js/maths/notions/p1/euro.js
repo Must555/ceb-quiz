@@ -1,7 +1,7 @@
 // P1 · Grandeurs et mesures · « L'euro : acheter jusqu'à 20 € »
 // (référentiel FWB, 1re primaire, bloc 2.2, p. 29 : utiliser et symboliser l'euro ; problèmes d'achats de 2 articles
 // au maximum, prix entiers jusqu'à 20 € ; bloc 2.5, p. 30 : « nombre de… pour… » en situation vécue).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { argent } from '../../dessins-mesures.js';
 import { image } from '../../dessins.js';
@@ -30,7 +30,7 @@ function payer(p, rnd, varier = false) {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['compter', 'compter', 'pour', 'probleme'], ['compter', 'payer', 'reste', 'probleme'], ['deux', 'assez', 'pour', 'reste', 'payer', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'compter') {
       const pieces = niveau === 0 ? [5, 2, 2, 1, 1, 1] : [20, 10, 5, 5, 2, 2, 1, 1];
       const v = melanger([...pieces], rnd).slice(0, entre(rnd, 2, niveau === 0 ? 4 : 4)).sort((a, b) => b - a);

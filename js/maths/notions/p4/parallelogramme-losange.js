@@ -1,7 +1,7 @@
 // P4 · Géométrie · « Parallélogramme et losange »
 // (référentiel FWB, 4e primaire, bloc 1.2, p. 65-66 : identifier carré, rectangle, losange, parallélogramme ;
 // les comparer selon leurs côtés et leurs angles : parallélogramme et rectangle, losange et carré).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { dessinForme } from '../../dessins-geo4.js';
 import { dessin, choixDessin, situation, estJuste } from './geo.js';
 
@@ -64,7 +64,7 @@ const dims = (type, rnd) => ({ a: entre(rnd, 40, 60) / 10, b: type === 'losange'
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['nom', 'qui', 'vf', 'combien'], ['nom', 'comparer', 'vf', 'qui', 'combien'], ['intrus', 'nom', 'comparer', 'qui']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'nom') {
       const f = choisir(rnd, Object.keys(NOMS)), d = dims(f, rnd), rot = niveau === 0 ? 10 * entre(rnd, 0, 4) : entre(rnd, 1, 11) * 15;
       const svg = dessinForme(f, d, { rot }); // deux figures de même forme se dessinent pareil : l'identifiant est le dessin
