@@ -1,7 +1,7 @@
 // P1 · Nombres et calculs · « Compter jusqu'à 20 (et la comptine jusqu'à 39) »
 // (référentiel FWB, 1re primaire, bloc 3.1, p. 31-32 : dire les nombres dans l'ordre jusqu'à 39 ;
 // dénombrer des collections jusqu'à 20 ; juste avant, juste après).
-import { entre, choisir, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { objets, bande, OBJETS } from '../../dessins.js';
 import { estJuste, dessin, COLLECTION, qte, combienDe, pl } from './commun.js';
@@ -17,7 +17,7 @@ export const NIVEAUX = [
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['compter', 'compter', 'apres', 'avant', 'probleme'], ['compter', 'apres', 'avant', 'suite', 'probleme'], ['compter', 'suite', 'apres', 'verifier', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const o = choisir(rnd, COLLECTION);
     if (type === 'compter') {
       const n = [() => entre(rnd, 3, 10), () => entre(rnd, 8, 20), () => entre(rnd, 11, 20)][niveau]();

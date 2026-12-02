@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « L'heure à la seconde ; durées dans une heure »
 // (référentiel FWB, 4e primaire, bloc 2.2, p. 68-69 : lire l'heure (analogique, digital) en heures, minutes, secondes ;
 // déterminer une durée, un instant d'arrivée ou de départ au sein d'une même heure ; estimer une durée).
-import { entre, choisir, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { entre, choisir, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { horloge, ecran } from '../../dessins-p4.js';
 import { pl } from './grandeurs.js';
@@ -22,7 +22,7 @@ function lireHeure(r) {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['lire', 'lire', 'conv', 'quart'], ['arrivee', 'duree', 'lire', 'probleme'], ['depart', 'secondes', 'lire-s', 'estimer', 'duree', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'lire') {
       const h = entre(rnd, 1, 12), m = niveau === 0 ? 5 * entre(rnd, 0, 11) : entre(rnd, 0, 59);
       return { type, h, m, id: `l-${h}-${m}`, enonce: `Quelle heure est-il ? (Écris par exemple « 3 h 25 ».)${dessin(horloge(h, m))}`, saisie: true, bonne: hm(h, m), analog: true };

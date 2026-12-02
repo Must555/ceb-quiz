@@ -121,3 +121,48 @@ test('P5 Nombres : textes sans accord raté ; jamais deux fois le même énoncé
     }
   }
 });
+
+// Types ajoutés le 02/12 (comparaison avec jeuxmaths.fr) : réponses recalculées depuis l'énoncé ou le dessin.
+const lireDroite = (q) => {
+  const lab = [...q.enonce.matchAll(/class="dr-n" text-anchor="middle">([^<]+)</g)].map((m) => nb(m[1]));
+  const pos = (x) => lab[0] + (((Number(x) - 20) / 26) * (lab[1] - lab[0])) / 10;
+  const fl = q.enonce.match(/<path d="M([\d.]+) 30 l-7/), marques = [...q.enonce.matchAll(/<path d="M([\d.]+) 30 l-6[^>]*\/><text[^>]*>([ABC])</g)].map((m) => [m[2], pos(m[1])]);
+  return { fleche: fl ? pos(fl[1]) : null, marques };
+};
+test('droites graduées (grands nombres et décimaux) : lire et placer, recalculés dans le dessin', () => {
+  for (const id of ['nombres-million', 'decimaux-millieme']) for (const q of qs(id)) {
+    if (q.type !== 'droite' && q.type !== 'placer') continue;
+    const { fleche, marques } = lireDroite(q), t = txt(q.enonce);
+    if (q.choix) {
+      const cible = nb(t.match(/montre ([\d ,]+) \?/)[1]);
+      assert.equal(marques.length, 3);
+      assert.deepEqual(marques.filter(([, v]) => Math.abs(v - cible) < 1e-9).map(([l]) => l), [q.bonne], t);
+    } else assert.ok(Math.abs(fleche - nb(q.bonne)) < 1e-9, `${t} ${q.bonne}`);
+  }
+});
+test('calcul mental : × et : par 10, 100, 1 000 ; nombres cachés ; divisions de tête', () => {
+  for (const q of qs('calcul-mental')) {
+    const t = txt(q.enonce);
+    if (q.type === 'x10' || q.type === 'div-tete') assert.equal(nb(q.bonne), evaluer(t.split(': ').slice(1).join(': ').replace('= …', '')), t);
+    if (q.type === 'trou') { const [g, d] = t.split('? ')[1].split('='); const essai = (g + '=' + d).replace('…', q.bonne.replace(/ /g, '')); const [a, b] = essai.split('='); assert.equal(evaluer(a), evaluer(b), t); }
+  }
+});
+test('divisions et multiplications à trou : le nombre trouvé rend l\'égalité juste', () => {
+  for (const id of ['division-ecrite', 'multiplication-ecrite']) for (const q of qs(id)) {
+    if (q.type !== 'trou') continue;
+    const t = txt(q.enonce), [g, d] = t.split('? ')[1].replace('…', q.bonne.replace(/ /g, '')).split('=');
+    const m = d.match(/^\s*([\d ]+) reste (\d+)/);
+    if (m) { const [n, dv] = g.split(':').map(nb); assert.equal(Math.floor(n / dv), nb(m[1])); assert.equal(n % dv, Number(m[2])); assert.ok(Number(m[2]) < dv); } else assert.equal(evaluer(g), evaluer(d), t);
+    if (id === 'division-ecrite') assert.ok(Number(t.match(/: (\d+|…) =/)[1] === '…' ? q.bonne : t.match(/: (\d+) =/)[1]) <= 9);
+  }
+});
+test('intercaler : la réponse exemple est entre les deux nombres ; les nombres hors de l\'intervalle sont refusés', () => {
+  const m = mods['comparer-encadrer-dixieme'];
+  for (const q of qs('comparer-encadrer-dixieme')) {
+    if (q.type !== 'intercaler') continue;
+    const [a, b] = txt(q.enonce).match(/entre ([\d ,]+) et ([\d ,]+) \(/).slice(1).map(nb);
+    assert.ok(nb(q.bonne) > a && nb(q.bonne) < b);
+    assert.ok(m.estJuste(q, q.bonne)); assert.ok(!m.estJuste(q, String(a).replace('.', ','))); assert.ok(!m.estJuste(q, String(b).replace('.', ',')));
+    assert.ok(!m.estJuste(q, '1,23456'));
+  }
+});

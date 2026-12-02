@@ -1,7 +1,7 @@
 // P4 · Géométrie · « Développements du cube et du pavé »
 // (référentiel FWB, 4e primaire, bloc 1.2, p. 65-66 : cube et parallélépipède rectangle — faces, arêtes, sommets ;
 // dessiner le développement ; associer un développement correct parmi des propositions).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { patron, plier, OPPOSEE, HEXAMINOS, rectangles } from '../../dessins-geo4.js';
 import { dessin, choixDessin, situation, estJuste } from './geo.js';
 
@@ -35,7 +35,7 @@ function pave(L, l, h, sorte) {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['patron', 'patron', 'compter'], ['patron', 'opposee', 'compter', 'opposee'], ['opposee', 'pave', 'patron', 'pave']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'patron') {
       const bon = rnd() < 0.5, c = choisir(rnd, bon ? BONS : MAUVAIS);
       return { type, c, id: `p-${cle(c)}`, enonce: `Ces 6 carrés forment-ils un développement du cube ?${dessin(patron(c))}`, choix: ['Oui', 'Non'], bonne: bon ? 'Oui' : 'Non' };

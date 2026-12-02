@@ -2,7 +2,7 @@
 // (référentiel FWB, 5e primaire, bloc 3.1, p. 88-89 : nombres à partie entière limitée aux milliers et à partie décimale
 // limitée aux millièmes ; abaque ; rôle du zéro ; placer un nombre jusqu'au millième sur une droite graduée).
 // Les nombres sont gardés en millièmes entiers (3,045 → 3045) : aucune erreur d'arrondi.
-import { entre, choisir, melanger, sansDoublon, lireNombre, fmt, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, fmt, grand, choisirType } from '../../outils.js';
 import { espacer } from '../../lettres.js';
 
 export const SANS_PROBLEME = true; // lire et écrire les nombres : les problèmes viennent avec les opérations
@@ -23,19 +23,36 @@ function tirer(niveau, rnd) {
   return e * 1000 + d;
 }
 // Droite graduée : de a à a + 10 × u (en millièmes), flèche sur le trait t.
-export function droite(a, u, t) {
+// marques : [{ t, l }] flèches lettrées (« Où placer… ? ») ; ecrire : écriture des nombres des extrémités.
+export function droite(a, u, t, marques = [], ecrire = dec) {
   const W = 300, x = (i) => 20 + (i * (W - 40)) / 10;
   let s = `<line x1="10" y1="40" x2="${W - 10}" y2="40" class="dr-l"/>`;
   for (let i = 0; i <= 10; i++) s += `<line x1="${x(i)}" y1="${i % 10 === 0 ? 26 : i === 5 ? 30 : 33}" x2="${x(i)}" y2="47" class="dr-t${i % 5 === 0 ? ' fort' : ''}"/>`;
-  s += `<text x="${x(0)}" y="68" class="dr-n" text-anchor="middle">${dec(a)}</text><text x="${x(10)}" y="68" class="dr-n" text-anchor="middle">${dec(a + 10 * u)}</text>`;
+  s += `<text x="${x(0)}" y="68" class="dr-n" text-anchor="middle">${ecrire(a)}</text><text x="${x(10)}" y="68" class="dr-n" text-anchor="middle">${ecrire(a + 10 * u)}</text>`;
   if (t !== null) s += `<path d="M${x(t)} 30 l-7 -14 h14 z" class="dr-f"/>`;
-  return `<svg class="droite-q" viewBox="0 0 ${W} 76" width="${W}" role="img" aria-label="Une droite graduée de ${dec(a)} à ${dec(a + 10 * u)}">${s}</svg>`;
+  for (const m of marques) s += `<path d="M${x(m.t)} 30 l-6 -11 h12 z" class="dr-m"/><text x="${x(m.t)}" y="15" class="dr-lettre" text-anchor="middle">${m.l}</text>`;
+  const marge = Math.max(0, Math.ceil(Math.max(ecrire(a).length, ecrire(a + 10 * u).length) * 4.6 - 20)); // grands nombres : de la place aux deux bouts
+  return `<svg class="droite-q" viewBox="${-marge} 0 ${W + 2 * marge} 76" width="${W + 2 * marge}" role="img" aria-label="Une droite graduée de ${ecrire(a)} à ${ecrire(a + 10 * u)}">${s}</svg>`;
+}
+// « Où placer ce nombre ? » : la bonne flèche (trait t) et deux autres, lettrées A, B, C de gauche à droite.
+export function placerSurDroite(rnd, t) {
+  // La bonne flèche est en A, B ou C au hasard ; les autres : de préférence l'erreur « compter depuis la droite » (10 − t) ou un trait de trop / de moins.
+  const plaus = [10 - t, t - 1, t + 1, ...melanger([1, 2, 3, 4, 5, 6, 7, 8, 9], rnd)].filter((x, i, tab) => x >= 1 && x <= 9 && x !== t && tab.indexOf(x) === i);
+  const positions = melanger([0, 1, 2], rnd);
+  for (const p of positions) {
+    const avant = plaus.filter((x) => x < t).slice(0, p), apres = plaus.filter((x) => x > t).slice(0, 2 - p);
+    if (avant.length === p && apres.length === 2 - p) {
+      const marques = [...avant, t, ...apres].sort((x, y) => x - y).map((x, i) => ({ t: x, l: 'ABC'[i] }));
+      return { marques, bonne: 'ABC'[p] };
+    }
+  }
+  throw new Error('placerSurDroite');
 }
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['ecrire', 'rang', 'droite', 'zero'], ['ecrire', 'rang', 'droite', 'valeur', 'zero', 'parties'], ['ecrire', 'droite', 'valeur', 'zero', 'droite', 'rang']][niveau];
+  const types = [['ecrire', 'rang', 'droite', 'placer', 'zero'], ['ecrire', 'rang', 'droite', 'placer', 'valeur', 'zero', 'parties'], ['ecrire', 'droite', 'placer', 'valeur', 'zero', 'droite', 'rang']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types), v = tirer(niveau, rnd), e = Math.floor(v / 1000), d = v % 1000;
+    const type = choisirType(rnd, types), v = tirer(niveau, rnd), e = Math.floor(v / 1000), d = v % 1000;
     if (type === 'ecrire') {
       // « 7 unités et 308 millièmes » ou « 4 unités, 0 dixième, 5 centièmes »
       const nd = d % 10 ? 3 : d % 100 ? 2 : 1, frac = d / 10 ** (3 - nd), nom = ['', 'dixième', 'centième', 'millième'][nd];
@@ -66,6 +83,10 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     // Droite graduée : un petit trait vaut 0,1 (Découverte), 0,01 (Entrainement) ou 0,001 (Défi).
     const u = niveau === 0 ? 100 : niveau === 1 ? choisir(rnd, [100, 10]) : choisir(rnd, [10, 1]), a = u * 10 * entre(rnd, 0, niveau === 0 ? 9 : 49) + (u === 1 ? 1000 * entre(rnd, 0, 9) : 0), t = entre(rnd, 1, 9);
+    if (type === 'placer') {
+      const { marques, bonne } = placerSurDroite(rnd, t);
+      return { type, a, u, t, id: `d-${a}-${u}-${t}`, enonce: `Quelle flèche montre ${grand(`${dec(a + t * u)} ?`)}<span class="dessin">${droite(a, u, null, marques)}</span>`, choix: ['A', 'B', 'C'], bonne };
+    }
     return { type: 'droite', a, u, t, id: `d-${a}-${u}-${t}`, enonce: `Quel nombre la flèche montre-t-elle ?${`<span class="dessin">${droite(a, u, t)}</span>`}`, saisie: true, bonne: dec(a + t * u) };
   });
 }
@@ -82,6 +103,7 @@ export function explication(q) {
   if (q.type === 'valeur') return `<p>Après la virgule, le 1<sup>er</sup> chiffre donne les dixièmes, le 2<sup>e</sup> les centièmes, le 3<sup>e</sup> les millièmes. Ce chiffre vaut <b>${q.bonne}</b>.</p>`;
   if (q.type === 'zero') return `<p>Les zéros ajoutés <b>à la fin</b> ne changent rien : ${q.bonne.replace(/0+$/, '')} = ${q.bonne}. Mais un zéro <b>juste après la virgule</b> déplace les chiffres : ${q.choix.filter((c) => c !== q.bonne).join(' et ')} sont plus petits.</p>`;
   if (q.type === 'parties') return `<p>La partie entière est avant la virgule ; la partie décimale est après. ${dec(q.v)} = ${Math.floor(q.v / 1000)} + ${dec(q.v % 1000)}. Réponse : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'placer') return `<p>Entre ${dec(q.a)} et ${dec(q.a + 10 * q.u)}, il y a 10 petits intervalles : chaque petit trait ajoute ${dec(q.u)}. ${dec(q.a + q.t * q.u)} = ${dec(q.a)} + ${q.t} × ${dec(q.u)} : je compte ${q.t} trait${q.t > 1 ? 's' : ''} à partir de ${dec(q.a)}. C'est la flèche <b>${q.bonne}</b>.</p>`;
   return `<p>Entre ${dec(q.a)} et ${dec(q.a + 10 * q.u)}, il y a 10 petits intervalles : chaque petit trait ajoute ${dec(q.u)}. La flèche est sur le ${q.t}<sup>${q.t === 1 ? 'er' : 'e'}</sup> trait après ${dec(q.a)} : ${dec(q.a)} + ${q.t} × ${dec(q.u)} = <b>${q.bonne}</b>.</p>`;
 }
 export const bravo = () => '';

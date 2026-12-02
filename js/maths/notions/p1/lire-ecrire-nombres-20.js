@@ -1,7 +1,7 @@
 // P1 · Nombres et calculs · « Lire et écrire les nombres jusqu'à 20 (le zéro de 10 et 20) »
 // (référentiel FWB, 1re primaire, bloc 3.1, p. 31-32 : associer le nom d'un nombre jusqu'à 39 à son écriture
 // chiffrée ; dire, lire, écrire en chiffres les nombres jusqu'à 20 ; la présence du zéro dans 10 et 20).
-import { entre, choisir, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, sansDoublon, grand, choisirType } from '../../outils.js';
 import { enLettres } from '../../lettres.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 import { pictogramme } from '../../dessins.js';
@@ -28,7 +28,7 @@ const FILLE = /^(Léa|Emma|Chloé|Camille|Manon|Zoé|Juliette|Clara|Alice|Margau
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['dictee', 'dictee', 'mot-nombre', 'probleme'], ['dictee', 'dictee', 'mot-nombre', 'probleme'], ['dictee', 'mot-nombre', 'nombre-mot', 'zero', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const n = [() => entre(rnd, 0, 10), () => entre(rnd, 11, 20), () => (type === 'mot-nombre' ? entre(rnd, 11, 39) : entre(rnd, 10, 20))][niveau]();
     const mot = enLettres(n);
     if (type === 'dictee') {

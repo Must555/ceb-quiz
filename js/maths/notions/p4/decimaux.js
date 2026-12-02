@@ -4,7 +4,7 @@
 // bloc 2.4, p. 71 : 1/10, 1/100, 1/1000).
 // Les décimaux sont manipulés en entiers de millièmes pour éviter les erreurs d'arrondi.
 import { espacer } from '../../lettres.js';
-import { entre, choisir, melanger, sansDoublon, lireNombre, fmt, grand, tableau } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, fmt, grand, tableau, choisirType } from '../../outils.js';
 import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
@@ -88,7 +88,7 @@ function probleme4(niveau, rnd) {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['ecrire', 'rang', 'fraction', 'droite', 'encadrer'], ['ecrire', 'rang', 'fraction', 'droite', 'decomposer', 'probleme'], ['ecrire', 'rang', 'fraction', 'decomposer', 'encadrer', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'probleme') return probleme4(niveau, rnd);
     if (type === 'ecrire') {
       const m = tirer(niveau, rnd, niveau === 2 && rnd() < 0.6);

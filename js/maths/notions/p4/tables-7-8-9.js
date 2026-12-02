@@ -1,7 +1,7 @@
 // P4 · Nombres et calculs · « Les tables de 7, 8, 9 ; multiples et diviseurs »
 // (référentiel FWB, 4e primaire, bloc 3.1, p. 73-74 : T7, T8, T9 et leurs régularités (T2, T4, T8 ; T3, T6, T9) ;
 // pair/impair, multiple/diviseur ; bloc 3.2, p. 75 : toutes les tables jusqu'à T10 de mémoire).
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
 import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
@@ -15,7 +15,7 @@ const TABLES = [7, 8, 9];
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['produit', 'produit', 'produit', 'manquant', 'probleme'], ['produit', 'manquant', 'division', 'trou', 'probleme'], ['multiple', 'diviseur', 'lien', 'manquant', 'division', 'trou', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const t = choisir(rnd, TABLES), f = entre(rnd, niveau === 0 ? 1 : 2, 10);
     if (type === 'probleme') {
       if (f < 2) return null;

@@ -4,6 +4,7 @@
 //   data/maths/notions/<annee>-<id>.json : contenu d'une notion prête
 //   js/maths/notions/<annee>/<id>.js     : exercices générés de la notion
 import { readFileSync } from 'node:fs';
+import { cleTexte } from '../js/maths/outils.js';
 
 const SITE = 'https://missionceb.be/';
 export const MAX_TITRE = 60;
@@ -15,6 +16,37 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const T = (s) => String(s ?? '').replace(/(\d) (?=\d{3}\b)/g, '$1\u202f').replace(/ ([?!])/g, '\u00a0$1');
 const emoji = (racine, code, cls = 'ic') => `<img class="${cls}" src="${racine}assets/emoji/${code}.webp" alt="" width="40" height="40">`;
 const ATTENTION = readFileSync(new URL('../assets/ui/pictos/warning.svg', import.meta.url), 'utf8').trim().replace('<svg ', '<svg class="pi" aria-hidden="true" ');
+
+// Menu « type d'exercice » : on tire 400 questions par niveau (graine fixe) et on note les types rencontrés.
+// Un choix du menu = les clés qui portent le même nom dans data/maths/types-exercices.json ;
+// ses niveaux = ceux où il sort au moins 10 fois sur 400 ; il n'est proposé que s'il a au moins 12 questions différentes
+// (une série de 10 sans répétition).
+export const SEUIL_TYPE = 10, MIN_DIFFERENTES = 12;
+export function typesExercices(mod, noms) {
+  // mulberry32 : un générateur de bonne qualité (le générateur linéaire des tests lie les tirages successifs).
+  const graine = (x) => () => { x = (x + 0x6d2b79f5) | 0; let t = Math.imul(x ^ (x >>> 15), 1 | x); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const compte = new Map(), ids = new Map();
+  for (let niv = 0; niv < 3; niv++) {
+    const rnd = graine(7 + niv);
+    for (let i = 0; i < 400; i++) {
+      const q = mod.creerQuestion(niv, new Set(), rnd), k = q.genre ?? q.type;
+      if (!compte.has(k)) { compte.set(k, [0, 0, 0]); ids.set(k, [new Set(), new Set(), new Set()]); }
+      compte.get(k)[niv]++; ids.get(k)[niv].add(`i:${q.id}`).add(`t:${cleTexte(q)}`); // différentes par l'identifiant ET par ce que l'enfant voit
+    }
+  }
+  const groupes = new Map();
+  for (const [k, nom] of Object.entries(noms ?? {})) {
+    if (!compte.has(k)) continue;
+    if (!groupes.has(nom)) groupes.set(nom, { nom, genres: [], n: [0, 0, 0], ids: [new Set(), new Set(), new Set()] });
+    const g = groupes.get(nom); g.genres.push(k); compte.get(k).forEach((x, i) => { g.n[i] += x; ids.get(k)[i].forEach((id) => g.ids[i].add(id)); });
+  }
+  const menu = [...groupes.values()].map((g) => {
+    const niveaux = [0, 1, 2].filter((i) => g.n[i] >= SEUIL_TYPE);
+    const vus = niveaux.flatMap((i) => [...g.ids[i]]), nb = (p) => new Set(vus.filter((x) => x.startsWith(p))).size;
+    return { nom: g.nom, genres: g.genres, niveaux, differentes: Math.min(nb('i:'), nb('t:')) };
+  }).filter((g) => g.niveaux.length && g.differentes >= MIN_DIFFERENTES).map(({ nom, genres, niveaux }) => ({ nom, genres, niveaux }));
+  return { menu: menu.length > 1 ? menu : [], sansNom: [...compte.keys()].filter((k) => !(k in (noms ?? {}))) };
+}
 
 const notionsDe = (annee) => annee.domaines.flatMap((d) => d.notions.map((n) => ({ ...n, domaine: d })));
 const lienNotion = (annee, n) => `${SITE}maths/${annee.id}/${n.id}.html`;
@@ -74,7 +106,7 @@ function schemaClasses(n) {
 }
 
 // ------------------------------------------------------------------ page d'une notion
-function pageNotion(plan, annee, n, c, niveauxModule = null) {
+function pageNotion(plan, annee, n, c, niveauxModule = null, menuTypes = []) {
   const racine = '../../';
   const toutes = notionsDe(annee);
   const duDomaine = toutes.filter((x) => x.domaine.id === n.domaine.id);
@@ -129,6 +161,8 @@ ${c.retiens.schema?.type === 'classes' ? schemaClasses(c.retiens.schema.nombre) 
 <h2 id="t5"><span class="num">5</span>Je m'entraine</h2>
 <p>Choisis ton niveau : 10 questions, une étoile si tu en réussis au moins 8. Les questions changent à chaque fois.</p>
 <div class="niveaux" role="group" aria-label="Niveau">${(niveaux ?? DEFAUT_NIVEAUX).map((x, i) => `<button type="button" class="niveau" data-n="${i}" aria-pressed="${i === 0}">${emoji(racine, x.emoji, '')}<b>${esc(x.nom)}</b><small>${T(esc(x.detail))}</small><span class="ets">${emoji(racine, '2b50', 'et')}</span></button>`).join('')}</div>
+${menuTypes.length ? `<div class="types-exo"><p>Ou entraine-toi sur <b>un seul type d'exercice</b> (10 questions, sans étoile) :</p>
+<div class="types" role="group" aria-label="Type d'exercice">${menuTypes.map((t) => `<button type="button" class="type-exo" aria-pressed="false" data-genres="${esc(t.genres.join(' '))}" data-niveaux="${t.niveaux.join(' ')}">${T(esc(t.nom))}</button>`).join('')}</div></div>` : ''}
 <div class="exo" id="exo" aria-live="polite"><noscript>Active JavaScript pour faire les exercices.</noscript></div>
 </section>
 
@@ -245,6 +279,7 @@ function pageFiche() {
 // ------------------------------------------------------------------ point d'entrée
 export async function genererMaths(lireJson) {
   const plan = await lireJson('data/maths/plan.json');
+  const nomsTypes = await lireJson('data/maths/types-exercices.json');
   const out = { 'maths/index.html': pageEntree(plan), 'maths/fiche.html': pageFiche() };
   const urls = [`${SITE}maths/`];
   const dates = {};
@@ -254,7 +289,8 @@ export async function genererMaths(lireJson) {
     for (const n of notionsDe(annee).filter((x) => x.statut === 'pret')) {
       const c = await lireJson(`data/maths/notions/${annee.id}-${n.id}.json`);
       const mod = await import(new URL(`../js/maths/notions/${annee.id}/${n.id}.js`, import.meta.url));
-      out[`maths/${annee.id}/${n.id}.html`] = pageNotion(plan, annee, n, c, mod.NIVEAUX);
+      const { menu } = typesExercices(mod, nomsTypes[`${annee.id}/${n.id}`]);
+      out[`maths/${annee.id}/${n.id}.html`] = pageNotion(plan, annee, n, c, mod.NIVEAUX, menu);
       urls.push(lienNotion(annee, n));
       if (c.miseAJour) dates[lienNotion(annee, n)] = c.miseAJour;
     }

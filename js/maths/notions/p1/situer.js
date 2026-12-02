@@ -1,7 +1,7 @@
 // P1 · Géométrie · « Se situer : sur, sous, dans, entre, premier, dernier… »
 // (référentiel FWB, 1re primaire, bloc 1.1, p. 26 : vocabulaire des positions (à côté de, contre, entre, hors de,
 // autour de…) et des rangs (premier… dernier, au début, à la fin, avant, après) ; situer ou placer selon une consigne).
-import { choisir, melanger, sansDoublon, entre } from '../../outils.js';
+import { choisir, melanger, sansDoublon, entre, choisirType } from '../../outils.js';
 import { scene, GROUPES, autour, file, ANIMAUX } from '../../dessins-geo.js';
 import { estJuste, dessin, choixDessin } from './commun.js';
 
@@ -20,7 +20,7 @@ const maj = (s) => s[0].toUpperCase() + s.slice(1);
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['ou', 'ou', 'touche'], ['ou', 'touche', 'rang', 'ou'], ['autour', 'voisin', 'rang', 'ou', 'touche']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const groupes = niveau === 0 ? GROUPES.slice(0, 3) : GROUPES;
     if (type === 'ou') {
       const g = choisir(rnd, groupes), p = choisir(rnd, g);

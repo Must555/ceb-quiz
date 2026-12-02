@@ -1,7 +1,7 @@
 // P1 · Géométrie · « Carré, rectangle, triangle, disque »
 // (référentiel FWB, 1re primaire, bloc 1.2, p. 27 : identifier carré, rectangle, triangle, disque ; construire
 // un carré ou un rectangle en assemblant deux figures données).
-import { choisir, melanger, sansDoublon, entre } from '../../outils.js';
+import { choisir, melanger, sansDoublon, entre, choisirType } from '../../outils.js';
 import { figure, assemblage } from '../../dessins-geo.js';
 import { estJuste, dessin, choixDessin, situation } from './commun.js';
 
@@ -24,7 +24,7 @@ const ASSEMBLAGES = { 'carre-2triangles': ['un carré', '2 triangles'], 'carre-2
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['nom', 'nom', 'trouve'], ['nom', 'trouve', 'objet'], ['cotes', 'morceaux', 'trouve', 'objet']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const opts = () => ({ angle: niveau === 0 ? 0 : choisir(rnd, [0, 15, 30, 45, 60, 90]), taille: niveau === 0 ? 1 : choisir(rnd, [0.6, 0.8, 1, 1.15]), couleur: choisir(rnd, COUL) });
     if (type === 'nom') {
       const f = choisir(rnd, TYPES), o = opts();

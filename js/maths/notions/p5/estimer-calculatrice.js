@@ -2,7 +2,7 @@
 // (référentiel FWB, 5e primaire, bloc 3.2, p. 90 : estimer l'ordre de grandeur avant de calculer ; vérifier la
 // plausibilité d'un résultat ; vérifier avec la calculatrice ou par l'opération réciproque ; utiliser la calculatrice
 // en fonction de l'opération et des nombres).
-import { entre, choisir, melanger, sansDoublon, grand, fmt } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, grand, fmt, choisirType } from '../../outils.js';
 import { espacer } from '../../lettres.js';
 import { prenom, il } from '../../contextes.js';
 import { situation } from '../p4/geo.js';
@@ -32,7 +32,7 @@ function operation0(rnd, niveau) {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['estimer', 'estimer', 'outil', 'reciproque'], ['estimer', 'plausible', 'reciproque', 'outil', 'budget'], ['plausible', 'plausible', 'budget', 'estimer', 'reciproque']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'estimer') {
       const o = operation(rnd, niveau);
       if (!o || o.est <= 0) return null;

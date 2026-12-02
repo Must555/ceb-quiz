@@ -1,7 +1,7 @@
 // P4 · Géométrie · « Se repérer sur un plan codé : itinéraire ; de face, de dos, de profil »
 // (référentiel FWB, 4e primaire, bloc 1.1, p. 64-65 : situer et placer dans un quadrillage codé ; tracer un itinéraire
 // avec des repères ; positions relatives selon le point de vue : de face, de dos, de profil, droite et gauche).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { PRENOMS, il } from '../../contextes.js';
 import { plan, enfant, nomCase, lireCase, LIEUX, LETTRES } from '../../dessins-geo4.js';
 import { dessin, situation, estJuste, pl, maj } from './geo.js';
@@ -45,7 +45,7 @@ const suivre = (depart, moves) => { let [c, l] = lireCase(depart); for (const [d
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['case', 'quoi', 'itin', 'case', 'vue'], ['itin', 'case', 'droite', 'vue', 'lieu', 'repere'], ['itin', 'chemin', 'repere', 'lieu', 'droite']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'case' || type === 'quoi') {
       const lieux = quartier(rnd, 6), cles = Object.keys(lieux), k = choisir(rnd, cles), [c, l] = lireCase(k);
       if (type === 'case') return { type, lieux, k, id: `c-${cles.sort().join('')}-${k}`, enonce: `Dans quelle case est <b>${LIEUX[lieux[k]][0]}</b> ? (Écris la lettre, puis le chiffre : par exemple B3.)${dessin(plan(lieux))}`, consigneVoix: `Dans quelle case est ${LIEUX[lieux[k]][0]} ? Écris la lettre, puis le chiffre.`, saisie: true, case: true, bonne: k };

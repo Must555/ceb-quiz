@@ -1,7 +1,7 @@
 // P4 · Géométrie · « Agrandir et réduire dans un quadrillage »
 // (référentiel FWB, 4e primaire, bloc 1.3, p. 66 : réaliser des agrandissements et des réductions de figures ;
 // tracer l'image dans un quadrillage agrandi ou réduit).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 import { grilleMotifs, agrandir, tourner, deplacer } from '../../dessins-geo4.js';
 import { dessin, choixDessin, estJuste } from './geo.js';
@@ -30,7 +30,7 @@ const seule = (a, c = 20) => { const [w, h] = taille(a); return grilleMotifs([[d
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['cote', 'cote', 'nature', 'probleme'], ['facteur', 'bon', 'cote', 'probleme'], ['bon', 'nature', 'facteur', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types), f = base(rnd), [w, h] = taille(f);
+    const type = choisirType(rnd, types), f = base(rnd), [w, h] = taille(f);
     if (type === 'cote') {
       const reduire = niveau > 0 && rnd() < 0.4, k = reduire ? 2 : niveau === 0 ? 2 : entre(rnd, 2, 3), fig = reduire ? agrandir(f, 2) : f, [W] = taille(fig);
       if (W < 2 || (reduire && W < 4)) return null;

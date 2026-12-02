@@ -2,7 +2,7 @@
 // (référentiel FWB, 4e primaire, bloc 4.1, p. 77 : trier selon trois critères considérés successivement ; classer ;
 // déterminer le critère d'une organisation ; deux ensembles avec intersection, arbre dichotomique à trois critères,
 // tableau à double entrée, diagramme à bandes ; prélever des informations et résoudre des problèmes).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { jeton, ensembles, tableau2 } from '../../dessins-geo.js';
 import { venn, arbre, diagramme } from '../../dessins-geo4.js';
 import { dessin, maj, estJuste } from './geo.js';
@@ -30,7 +30,7 @@ const TRANSPORTS = ['à pied', 'à vélo', 'en voiture', 'en bus'];
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['zone', 'zone', 'tableau', 'diagramme'], ['compter', 'arbre', 'diagramme', 'tableau'], ['arbre', 'compter', 'critere', 'diagramme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'zone') {
       const [P, Q] = deux(rnd), o = objet(rnd), z = zone(o, P, Q);
       const choix = [`seulement dans « ${P[2]} »`, `seulement dans « ${Q[2]} »`, 'au milieu, dans les deux', 'dehors'];

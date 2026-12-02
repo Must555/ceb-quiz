@@ -9,6 +9,28 @@ import { espacer } from './lettres.js';
 
 export const entre = (rnd, a, b) => a + Math.floor(rnd() * (b - a + 1));
 export const choisir = (rnd, t) => t[Math.floor(rnd() * t.length)];
+// Type d'exercice tiré par un module (« choisirType(rnd, types) ») : noté dans la question (q.genre),
+// pour que l'enfant puisse s'entrainer sur un seul type (menu « Je m'entraine sur… »).
+let typeCourant = null;
+export const choisirType = (rnd, t) => (typeCourant = choisir(rnd, t));
+export const genreDe = (q) => q.genre ?? q.type;
+// Ce que l'enfant voit : l'énoncé et les propositions (dans n'importe quel ordre). Deux questions qui se montrent pareil
+// sont la même question, même si leurs identifiants diffèrent.
+export const cleTexte = (q) => `${q.enonce}|${q.choix ? q.choix.map((c) => (typeof c === 'object' ? c.html : c)).sort().join('¦') : ''}`;
+// Série d'un seul type d'exercice ({ genres, niveaux }) : les questions montent doucement dans les niveaux où ce type existe ;
+// si un niveau n'a plus de question nouvelle pour ce type, on prend dans un autre niveau.
+export function serieDuType(mod, type, deja, n = 10, rnd = Math.random) {
+  deja.genres = new Set(type.genres);
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const ordre = [type.niveaux[Math.floor((i * type.niveaux.length) / n)], ...type.niveaux];
+    let q = null, erreur = null;
+    for (const niv of ordre) { try { q = mod.creerQuestion(niv, deja, rnd); break; } catch (e) { erreur = e; } }
+    if (!q) throw erreur;
+    out.push(q);
+  }
+  return out;
+}
 export function melanger(t, rnd) {
   for (let i = t.length - 1; i > 0; i--) { const k = Math.floor(rnd() * (i + 1)); [t[i], t[k]] = [t[k], t[i]]; }
   return t;
@@ -19,20 +41,27 @@ export function melanger(t, rnd) {
 // (petites tables, exercices déjà vus aux séances précédentes), on accepte un exercice déjà vu avant,
 // mais jamais deux fois le même dans la série.
 // fabriquer() peut renvoyer null : tirage refusé, on recommence.
+// `deja.genres` (Set, facultatif) : seuls ces types d'exercices sont gardés (entrainement sur un type).
 export function sansDoublon(deja, fabriquer) {
-  const serie = deja.serie ?? deja;
+  const serie = deja.serie ?? deja, genres = deja.genres ?? null, max = genres ? 3000 : 400;
+  serie.textes ??= new Set(); // énoncés déjà posés dans la série
   let q = null, secours = null;
-  for (let essai = 0; essai < 400; essai++) {
+  for (let essai = 0; essai < max; essai++) {
+    typeCourant = null;
     const x = fabriquer();
     if (!x) continue;
+    if (typeCourant !== null && x.genre === undefined) x.genre = typeCourant;
+    if (genres && !genres.has(genreDe(x))) continue;
+    if (serie.textes.has(cleTexte(x))) continue;
     if (!deja.has(x.id)) { q = x; break; }
     if (!secours && !serie.has(x.id)) secours = x;
-    if (secours && essai >= 200) break;
+    if (secours && essai >= max / 2) break;
   }
   q ??= secours;
   if (!q) throw new Error('Aucune question n\'a pu être fabriquée');
   deja.add(q.id);
   if (deja.serie) deja.serie.add(q.id);
+  serie.textes.add(cleTexte(q));
   return q;
 }
 

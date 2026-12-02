@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « L'aire : cm² et m² »
 // (référentiel FWB, 4e primaire, blocs 2.1-2.2, p. 67-69 : aire, comparer et classer des surfaces selon leur aire ;
 // mesurer une aire en cm² par recouvrement ; cm², m² ; estimer une aire).
-import { entre, choisir, sansDoublon } from '../../outils.js';
+import { entre, choisir, sansDoublon, choisirType } from '../../outils.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 import { quadrillage, figureCarreaux } from '../../dessins-p4.js';
 import { carre } from './grandeurs.js';
@@ -42,7 +42,7 @@ function figure(n, d, rnd) {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['compter', 'compter', 'compter', 'probleme'], ['demis', 'comparer', 'compter', 'probleme'], ['unite', 'meme', 'demis', 'comparer', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'compter' || type === 'demis') {
       const n = entre(rnd, niveau === 0 ? 4 : 6, niveau === 0 ? 12 : 18), d = type === 'demis' ? entre(rnd, 1, 2) : 0;
       const f = figure(n, d, rnd);

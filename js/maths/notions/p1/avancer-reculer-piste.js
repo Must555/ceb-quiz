@@ -1,7 +1,7 @@
 // P1 · Géométrie · « Avancer et reculer sur une piste »
 // (référentiel FWB, 1re primaire, bloc 1.1, p. 26 : sur une bande orientée, situer, placer et déplacer un objet
 // d'une quantité donnée ; suivre deux consignes orales consécutives).
-import { choisir, sansDoublon, entre, grand } from '../../outils.js';
+import { choisir, sansDoublon, entre, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { bande } from '../../dessins.js';
 import { estJuste, dessin } from './commun.js';
@@ -20,7 +20,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['avancer', 'avancer', 'avancer', 'probleme'], ['avancer', 'reculer', 'reculer', 'probleme'], ['deux', 'deux', 'depart', 'probleme']][niveau];
   const max = niveau === 0 ? 10 : 20;
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'avancer' || type === 'reculer') {
       const d = entre(rnd, 1, 6), x = type === 'avancer' ? entre(rnd, 1, max - d) : entre(rnd, d + 1, max); // jamais la case 0
       const arr = type === 'avancer' ? x + d : x - d;

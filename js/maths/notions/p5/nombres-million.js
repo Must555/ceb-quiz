@@ -2,11 +2,12 @@
 // (référentiel FWB, 5e primaire, bloc 3.1, p. 88-89 : dire, lire, écrire les nombres jusqu'au million ; rangs et classes ;
 // rôle du zéro ; décomposer et recomposer des nombres de trois à six chiffres).
 import { enLettres, espacer, chiffre, RANGS } from '../../lettres.js';
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
 import { probleme, explicationProbleme } from '../../contextes.js';
+import { droite, placerSurDroite } from './decimaux-millieme.js';
 
 export const NIVEAUX = [
-  { nom: 'Découverte', detail: 'Lire, écrire, la valeur d\'un chiffre', emoji: '1f331' },
+  { nom: 'Découverte', detail: 'Lire, écrire, la valeur d\'un chiffre, la droite graduée', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'Décomposer, juste avant, juste après', emoji: '1f680' },
   { nom: 'Défi', detail: 'Des zéros partout, des problèmes', emoji: '1f3c6' },
 ];
@@ -35,9 +36,9 @@ const LIEUX = [
 ];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['ecrire', 'lire', 'valeur', 'apres'], ['ecrire', 'lire', 'decomposer', 'apres', 'probleme'], ['ecrire', 'zero', 'decomposer', 'apres', 'probleme', 'lire']][niveau];
+  const types = [['ecrire', 'lire', 'valeur', 'apres', 'droite'], ['ecrire', 'lire', 'decomposer', 'apres', 'droite', 'probleme'], ['ecrire', 'zero', 'decomposer', 'apres', 'droite', 'probleme', 'lire']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types), n = tirer(niveau, rnd);
+    const type = choisirType(rnd, types), n = tirer(niveau, rnd);
     if (type === 'ecrire') return { type, n, id: `e-${n}`, enonce: `Écris ce nombre en chiffres :${grand(enLettres(n))}`, saisie: true, bonne: espacer(n) };
     if (type === 'lire') {
       const v = voisins(n, rnd).slice(0, 2);
@@ -71,6 +72,14 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const quoi = pas === 1 ? (plus ? 'vient juste après' : 'vient juste avant') : `est ${espacer(pas)} de ${plus ? 'plus' : 'moins'} que`;
       return { type, m, pas, plus, id: `a-${m}-${pas}-${plus}`, enonce: `Quel nombre ${quoi} ${grand(`${espacer(m)} ?`)}`, saisie: true, bonne: espacer(r) };
     }
+    if (type === 'droite') { // lire ou placer un grand nombre sur une droite graduée (un petit trait vaut u)
+      const u = niveau === 0 ? 10000 : niveau === 1 ? 1000 : choisir(rnd, [1000, 100]), a = 10 * u * entre(rnd, u === 100 ? 100 : niveau === 0 ? 0 : 1, 100000 / u - 1), t = entre(rnd, 1, 9), v = a + t * u;
+      if (a + 10 * u > 1000000) return null;
+      const dessin = (tt, m) => `<span class="dessin">${droite(a, u, tt, m, (x) => espacer(x))}</span>`;
+      if (rnd() < 0.5) return { type, a, u, t, sens: 'lire', id: `dr-${a}-${u}-${t}`, enonce: `Quel nombre la flèche montre-t-elle ?${dessin(t)}`, saisie: true, bonne: espacer(v) };
+      const { marques, bonne } = placerSurDroite(rnd, t);
+      return { type, a, u, t, sens: 'placer', id: `dr-${a}-${u}-${t}`, enonce: `Quelle flèche montre ${grand(`${espacer(v)} ?`)}${dessin(null, marques)}`, choix: ['A', 'B', 'C'], bonne };
+    }
     // Problème : additionner de grands nombres.
     const [debut, milieu, fin, question, unite, a1, a2, b1, b2] = choisir(rnd, LIEUX), a = entre(rnd, a1, a2) * 1000 + entre(rnd, 0, 999), b = entre(rnd, b1, b2) * 1000 + entre(rnd, 0, 999);
     return probleme({ id: `pb-${a}-${b}`, histoire: `${debut} ${espacer(a)} ${milieu} ${espacer(b)} ${fin}.`, question, calcul: `${a} + ${b}`, bonne: espacer(a + b), cherche: 'le total : j\'additionne les deux nombres, classe par classe.', etapes: [`${espacer(a)} + ${espacer(b)} = ${espacer(a + b)}`], phrase: `${espacer(a + b)} ${unite}.` });
@@ -81,6 +90,7 @@ export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(r) 
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
+  if (q.type === 'droite') { const v = q.a + q.t * q.u; return `<p>Entre ${espacer(q.a)} et ${espacer(q.a + 10 * q.u)}, il y a 10 petits intervalles : chaque petit trait ajoute ${espacer(q.u)}. ${espacer(q.a)} + ${q.t} × ${espacer(q.u)} = ${espacer(v)}${q.sens === 'placer' ? ` : je compte ${q.t} trait${q.t > 1 ? 's' : ''} à partir de ${espacer(q.a)}. C'est la flèche <b>${q.bonne}</b>.` : `. La flèche montre <b>${q.bonne}</b>.`}</p>`; }
   const n = q.n ?? q.m, m = Math.floor(n / 1000), u = n % 1000;
   if (q.type === 'ecrire' || q.type === 'lire') return `<p>${m ? `La classe des mille : <b>${m}</b> (avant « mille »). La classe des unités : <b>${String(u).padStart(3, '0')}</b> (toujours trois chiffres).` : ''} ${espacer(n)} se lit « ${enLettres(n)} ».</p>`;
   if (q.type === 'valeur') return `<p>Le chiffre ${q.c} est au rang des <b>${VALEUR[q.r]}</b> : il vaut ${q.c} × ${espacer(10 ** q.r)} = <b>${q.bonne}</b>.</p>`;

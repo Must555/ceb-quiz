@@ -1,7 +1,7 @@
 // P1 · Grandeurs et mesures · « La moitié et le quart »
 // (référentiel FWB, 1re primaire, bloc 2.4, p. 30 : fraction-partage d'objets réels ou représentés ; un demi,
 // la moitié, un quart ; fractionner en demis et en quarts ; recomposer l'unité avec 2 demis ou 4 quarts).
-import { choisir, melanger, sansDoublon, entre } from '../../outils.js';
+import { choisir, melanger, sansDoublon, entre, choisirType } from '../../outils.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 import { partage } from '../../dessins-mesures.js';
 import { estJuste, dessin, choixDessin, situation } from './commun.js';
@@ -20,7 +20,7 @@ const OBJ = { disque: ['la pizza', 'la tarte', 'le gâteau'], rectangle: ['la ta
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['egales', 'egales', 'ou-moitie', 'combien'], ['ou-quart', 'nom', 'egales', 'combien', 'ou-moitie'], ['reste', 'quarts-moitie', 'ou-quart', 'nom', 'reste']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const f = choisir(rnd, FORMES);
     if (type === 'egales') {
       const k = niveau === 0 ? 2 : choisir(rnd, [2, 4]), egales = rnd() < 0.5;

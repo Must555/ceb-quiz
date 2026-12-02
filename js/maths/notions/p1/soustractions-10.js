@@ -1,7 +1,7 @@
 // P1 · Nombres et calculs · « Les soustractions jusqu'à 10 »
 // (référentiel FWB, 1re primaire, bloc 3.2, p. 33 : associer − à la soustraction ; mémoriser les soustractions
 // dont le premier terme vaut au maximum 10 ; sens de l'opération : enlever, reculer).
-import { entre, choisir, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { objets, bande } from '../../dessins.js';
 import { estJuste, dessin, qte, combienDe } from './commun.js';
@@ -17,7 +17,7 @@ export const NIVEAUX = [
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['calcul', 'calcul', 'calcul', 'probleme'], ['calcul', 'dix', 'trou', 'probleme'], ['trou', 'vrai-faux', 'lien', 'calcul', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'calcul') {
       const a = entre(rnd, niveau === 0 ? 3 : 2, niveau === 1 ? 9 : 10), b = entre(rnd, niveau === 2 ? 0 : 1, a); // en Entrainement, 10 − … est le type « dix »
       if (niveau === 0 && b === a) return null;

@@ -1,7 +1,7 @@
 // P4 · Géométrie · « Angles droits, aigus, obtus »
 // (référentiel FWB, 4e primaire, bloc 1.2, p. 65 : identifier un angle aigu ou obtus par comparaison à l'angle droit ;
 // nombre d'angles de chaque type dans une figure ; sans mesure en degrés).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { angle, forme, polygone4 } from '../../dessins-geo4.js';
 import { horloge } from '../../dessins-p4.js';
 import { dessin, situation, estJuste } from './geo.js';
@@ -39,7 +39,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   // Deux figures de même forme se dessinent pareil (le dessin est mis à l'échelle) : l'identifiant est l'énoncé.
   const memeDessin = (q) => (q && q.type !== 'situation' ? { ...q, id: `${q.type}-${q.enonce}` } : q);
   return sansDoublon(deja, () => memeDessin((() => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'type') {
       const s = choisir(rnd, ['aigu', 'droit', 'obtus']), deg = s === 'droit' ? 90 : s === 'aigu' ? 5 * entre(rnd, 5, 13) : 5 * entre(rnd, 23, 31);
       const rot = niveau === 0 ? 5 * entre(rnd, 0, 4) : 15 * entre(rnd, 0, 23), l1 = entre(rnd, 5, 12) / 10, l2 = entre(rnd, 5, 12) / 10;

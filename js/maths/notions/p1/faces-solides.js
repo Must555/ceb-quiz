@@ -1,7 +1,7 @@
 // P1 · Géométrie · « Les faces des solides (empreintes) »
 // (référentiel FWB, 1re primaire, bloc 1.2, p. 27 : associer les empreintes des faces d'un solide aux figures ;
 // dessiner le contour de toutes les faces d'une boite).
-import { choisir, melanger, sansDoublon } from '../../outils.js';
+import { choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { solide, empreintes, NOMS_SOLIDES } from '../../dessins-geo.js';
 import { estJuste, dessin, choixDessin, situation } from './commun.js';
 
@@ -22,7 +22,7 @@ const FACES = [['un cube', 6, 'des carrés'], ['une boite à chaussures', 6, 'de
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['empreinte', 'empreinte', 'solide'], ['solide', 'empreinte', 'solide'], ['faces', 'faces', 'solide', 'empreinte']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const s = choisir(rnd, niveau === 0 ? ['cube', 'pave', 'cylindre'] : ['cube', 'pave', 'cylindre', 'boule']);
     if (type === 'empreinte') {
       // Un objet de tous les jours (ou le solide lui-même) posé dans la pâte à modeler.

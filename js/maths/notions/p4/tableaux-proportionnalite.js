@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « Tableaux de proportionnalité (prix au kg) »
 // (référentiel FWB, 4e primaire, blocs 2.2 et 2.5, p. 69 et 72 : proportionnalité directe, prix au kg ; « nombre de…
 // pour… » ; graphe fléché ou tableau ; lien multiplicatif ou additif ; compléter un tableau de proportionnalité).
-import { entre, choisir, melanger, sansDoublon, lireNombre } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { tableau2 } from '../../dessins-geo.js';
 
@@ -18,7 +18,7 @@ const tab = (l1, l2, haut, bas) => dessin(tableau2([l1, l2], haut.map(() => ''),
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['prix', 'prix', 'prix', 'probleme'], ['tableau', 'multi', 'tableau', 'probleme'], ['colonnes', 'propo', 'tableau', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const [p, min, max] = choisir(rnd, PROD), u = entre(rnd, min, max), cher = u >= 6; // fruits chers : on en achète peu
     if (u < 2) return null;
     if (type === 'prix') {

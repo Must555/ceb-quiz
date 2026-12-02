@@ -2,7 +2,7 @@
 // (référentiel FWB, 4e primaire, bloc 3.1, p. 73-74 : nombres jusqu'à 100 000 ; chaines par 100, 125, 200, 250, 500
 // jusqu'à 2 000 et par 1 000 jusqu'à 20 000).
 import { espacer, chiffre, SIGLES, RANGS } from '../../lettres.js';
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand, tableau } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, tableau, choisirType } from '../../outils.js';
 import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
@@ -66,7 +66,7 @@ function probleme3(niveau, rnd) {
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['comparer', 'comparer', 'extreme', 'suite'], ['comparer', 'ordre', 'encadrer', 'suite', 'probleme'], ['comparer', 'somme', 'ordre', 'encadrer', 'suite', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'probleme') return probleme3(niveau, rnd);
     if (type === 'comparer') {
       const [a, b] = paire(niveau, rnd);

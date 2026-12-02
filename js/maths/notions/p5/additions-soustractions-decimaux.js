@@ -2,7 +2,7 @@
 // (référentiel FWB, 5e primaire, bloc 3.2, p. 89-90 : additions de trois termes maximum, limitées au millième ;
 // soustractions limitées au millième, par compensation et/ou emprunt ; vérification par l'opération réciproque).
 // Les nombres sont gardés en millièmes entiers ; l'opération posée montre trois chiffres après la virgule.
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand, fmt } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, fmt, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { colonnes } from '../p4/calcul-ecrit.js';
 import { dec } from './decimaux-millieme.js';
@@ -22,7 +22,7 @@ const eur = (v) => fmt(v / 10, 2), poseEur = (op, t, r) => colonnes(op, t.map((x
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['addition', 'soustraction', 'complement', 'probleme'], ['addition', 'soustraction', 'erreur', 'complement', 'probleme', 'verifier'], ['addition', 'soustraction', 'erreur', 'verifier', 'probleme', 'soustraction']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'addition') {
       const n = niveau === 0 ? 2 : entre(rnd, 2, 3), t = Array.from({ length: n }, (_, i) => nombre(rnd, niveau === 0 ? 99 : 999, niveau === 0 ? entre(rnd, 1, 2) : entre(rnd, 1, 3)));
       if (new Set(t.map(nd)).size < 2) return null; // des longueurs différentes : il faut ajouter des zéros

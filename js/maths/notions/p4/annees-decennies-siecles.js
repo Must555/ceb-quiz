@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « Années, décennies, siècles »
 // (référentiel FWB, 4e primaire, blocs 2.1-2.2, p. 67-68 : année, décennie, siècle ; 1 an = 365 ou 366 jours,
 // 1 décennie = 10 ans, 1 siècle = 100 ans ; temps instantané et durée ; durées de la vie courante).
-import { entre, choisir, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { entre, choisir, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { espacer } from '../../lettres.js';
 
@@ -23,7 +23,7 @@ const siecle = (an) => Math.ceil(an / 100);
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['conv', 'conv', 'conv', 'probleme'], ['conv-inv', 'age', 'date-duree', 'probleme'], ['siecle', 'jours', 'conv-inv', 'date-duree', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'conv') {
       const [n, u, f] = choisir(rnd, [[entre(rnd, 2, 9), 'décennies', 10], [entre(rnd, 2, 9), 'siècles', 100], [1, 'siècle', 100], [1, 'décennie', 10], [entre(rnd, 2, 4), 'décennies et 5 ans', 10]]);
       const bonne = u === 'décennies et 5 ans' ? n * 10 + 5 : n * f;

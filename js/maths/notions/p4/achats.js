@@ -1,7 +1,7 @@
 // P4 · Grandeurs et mesures · « Achats : 1 + 1 gratuit, 2e à moitié prix, bénéfice et perte »
 // (référentiel FWB, 4e primaire, bloc 2.2, p. 69 : problèmes d'achats avec prix en euros et centimes (1,50 €),
 // offres « 1 + 1 gratuit », « le deuxième à moitié prix », bénéfice et perte).
-import { entre, choisir, sansDoublon, lireNombre } from '../../outils.js';
+import { entre, choisir, sansDoublon, lireNombre, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { euros, egalEuros } from './grandeurs.js';
 
@@ -20,7 +20,7 @@ const e = (c) => euros(c).replace(' €', ' €');
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['total', 'monnaie', 'centimes', 'monnaie'], ['un-plus-un', 'moitie', 'total', 'monnaie'], ['benef', 'benef-sorte', 'un-plus-un', 'moitie', 'benef']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const qui = prenom(rnd), art = choisir(rnd, ART), [un, des] = art;
     if (type === 'centimes') {
       const c = entre(rnd, 101, 999);

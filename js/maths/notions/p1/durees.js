@@ -1,7 +1,7 @@
 // P1 · Grandeurs et mesures · « Les durées : plus long, plus court »
 // (référentiel FWB, 1re primaire, blocs 2.1-2.2, p. 28-29 : comparer la durée de situations vécues à une durée
 // de référence (sablier, chanson) : plus, moins ; utiliser une durée de référence pour déterminer une durée).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { deuxPrenoms, prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { sabliers } from '../../dessins-mesures.js';
 import { estJuste, dessin, situation } from './commun.js';
@@ -25,7 +25,7 @@ const maj = (s) => s[0].toUpperCase() + s.slice(1);
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['actions', 'actions', 'sabliers', 'probleme'], ['sabliers', 'actions', 'chanson', 'probleme'], ['ranger', 'sabliers', 'actions', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'actions') {
       const [a, b] = melanger([...ACTIONS], rnd).slice(0, 2);
       if (Math.max(a[1], b[1]) / Math.min(a[1], b[1]) < (niveau === 0 ? 20 : 5)) return null;

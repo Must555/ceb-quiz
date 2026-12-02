@@ -1,7 +1,7 @@
 // P1 · Nombres et calculs · « Problèmes d'addition et de soustraction »
 // (référentiel FWB, 1re primaire, bloc 3.2, p. 33, compétence : résoudre un problème avec des additions ou des
 // soustractions — dessin, verbalisation, écriture opératoire, calcul, réponse précise ; champ opératoire jusqu'à 20).
-import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { prenom, deuxPrenoms, il, probleme, explicationProbleme } from '../../contextes.js';
 import { objets, OBJETS } from '../../dessins.js';
 import { estJuste, dessin, qte, combienDe, dePl } from './commun.js';
@@ -56,7 +56,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const sortes = [['ajout', 'retrait', 'reunion'], ['ajout', 'retrait', 'reunion'], ['ajout', 'retrait', 'reunion', 'complement', 'comparaison', 'complement', 'comparaison']][niveau];
   const max = niveau === 0 ? 10 : 20;
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const h = histoire(choisir(rnd, sortes), rnd, max);
     if (h.r < 0 || h.r > 20 || h.a > 20) return null;
     const avecImage = niveau === 0 || (niveau === 1 && rnd() < 0.5);

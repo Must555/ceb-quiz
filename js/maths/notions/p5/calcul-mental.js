@@ -3,14 +3,14 @@
 // 101 ; 110 ; 25 ; divisions par 50 et par 25 ; décompositions de 100 en deux termes ou deux facteurs ; utiliser une
 // comparaison entre nombres : si 5 × 12 = 60, alors 0,5 × 12 et 5 × 1,2 s'en déduisent).
 // Les résultats sont gardés en millièmes entiers.
-import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
 import { espacer } from '../../lettres.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { dec } from './decimaux-millieme.js';
 
 export const NIVEAUX = [
-  { nom: 'Découverte', detail: '× 9, × 11, × 0,5, × 0,1', emoji: '1f331' },
-  { nom: 'Entrainement', detail: '× 99, × 101, × 25, : 25, : 50', emoji: '1f680' },
+  { nom: 'Découverte', detail: '× 9, × 11, × 0,5, × 0,1 ; × et : 10, 100 ; diviser de tête', emoji: '1f331' },
+  { nom: 'Entrainement', detail: '× 99, × 101, × 25, : 25, : 50, nombres cachés', emoji: '1f680' },
   { nom: 'Défi', detail: 'Toutes les astuces, déduire un calcul', emoji: '1f3c6' },
 ];
 const e = espacer;
@@ -32,9 +32,9 @@ const PAR_NIVEAU = [['x9', 'x11', 'x0,5', 'x0,1', 'x9', 'x11'], ['x99', 'x101', 
 const NOM = { 'x0,1': '× 0,1', 'x0,5': '× 0,5', 'x0,25': '× 0,25', x9: '× 9', x99: '× 99', x11: '× 11', x101: '× 101', x110: '× 110', x25: '× 25', d25: ': 25', d50: ': 50' };
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['calcul', 'calcul', 'astuce', 'cent'], ['calcul', 'calcul', 'astuce', 'cent', 'probleme'], ['calcul', 'deduire', 'astuce', 'probleme', 'calcul']][niveau];
+  const types = [['calcul', 'calcul', 'astuce', 'cent', 'x10', 'div-tete'], ['calcul', 'calcul', 'astuce', 'cent', 'probleme', 'x10', 'trou', 'div-tete'], ['calcul', 'deduire', 'astuce', 'probleme', 'calcul', 'x10', 'trou', 'div-tete']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'calcul') {
       const a = choisir(rnd, PAR_NIVEAU[niveau]), [ecr, tirer, res, etapes] = ASTUCES[a], n = tirer(rnd, niveau);
       return { type, a, n, etapes: etapes(n), id: `c-${a}-${n}`, enonce: `Calcule avec l'astuce :${grand(`${ecr(n)} = …`)}`, saisie: true, bonne: dec(res(n)) };
@@ -47,6 +47,28 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (rnd() < 0.5) { const a = entre(rnd, niveau ? 11 : 10, 89); if (niveau === 0 && a % 5) return null; return { type, add: true, a, id: `h-a-${a}`, enonce: `Complète :${grand(`100 = ${a} + …`)}`, saisie: true, bonne: String(100 - a) }; }
       const [x, y] = choisir(rnd, [[2, 50], [4, 25], [5, 20], [10, 10], [20, 5], [25, 4], [50, 2]]);
       return { type, add: false, x, y, id: `h-m-${x}`, enonce: `Complète :${grand(`100 = ${x} × …`)}`, saisie: true, bonne: String(y) };
+    }
+    if (type === 'x10') { // × ou : 10, 100, 1 000 (nombres en millièmes)
+      const f = niveau === 0 ? choisir(rnd, [10, 100]) : choisir(rnd, [10, 100, 1000]), fois = rnd() < 0.5;
+      const v = fois ? (niveau === 0 ? entre(rnd, 11, 999) * 10 : entre(rnd, 101, 9999)) : entre(rnd, 11, niveau === 0 ? 999 : 9999) * (f === 1000 ? 1000 : 100);
+      const r = fois ? v * f : v / f;
+      if (v % 10 === 0 && fois && niveau > 0 && rnd() < 0.5) return null;
+      return { type, v, f, fois, id: `x-${v}-${f}-${fois}`, enonce: `Calcule :${grand(`${dec(v)} ${fois ? '×' : ':'} ${e(f)} = …`)}`, saisie: true, bonne: dec(r) };
+    }
+    if (type === 'trou') { // multiplication ou division à trou, avec les tables
+      const a = entre(rnd, 3, 9), b = entre(rnd, 3, 9), k = choisir(rnd, [10, 100]), sorte = choisir(rnd, ['x1', 'x2', 'd1', 'd2']);
+      const B = b * k, P = a * B; // a × B = P
+      const ecrit = { x1: `… × ${a} = ${e(P)}`, x2: `${a} × … = ${e(P)}`, d1: `… : ${a} = ${e(B)}`, d2: `${e(P)} : … = ${e(B)}` }[sorte];
+      const bonne = { x1: B, x2: B, d1: P, d2: a }[sorte];
+      return { type, a, b, k, sorte, id: `t-${sorte}-${a}-${B}`, enonce: `Quel nombre manque ?${grand(ecrit)}`, saisie: true, bonne: e(bonne) };
+    }
+    if (type === 'div-tete') { // diviser de tête : avec les tables, en décomposant, ou : 4 = deux fois la moitié
+      const sorte = niveau === 0 ? 'table' : choisir(rnd, niveau === 1 ? ['table', 'decompose', 'decompose'] : ['decompose', 'moitie', 'table']);
+      if (sorte === 'table') { const d = entre(rnd, 3, 9), q = entre(rnd, 2, 9) * choisir(rnd, [10, 100]); return { type, sorte, n: d * q, d, id: `dt-${d * q}-${d}`, enonce: `Calcule de tête :${grand(`${e(d * q)} : ${d} = …`)}`, saisie: true, bonne: e(q) }; }
+      if (sorte === 'moitie') { const q = entre(rnd, 13, 99); if (q % 10 === 0) return null; return { type, sorte, n: 4 * q, d: 4, id: `dt-${4 * q}-4`, enonce: `Calcule de tête :${grand(`${e(4 * q)} : 4 = …`)}`, saisie: true, bonne: e(q) }; }
+      const d = entre(rnd, 2, niveau === 1 ? 6 : 9), q = entre(rnd, 12, niveau === 1 ? 49 : 99), dz = Math.floor(q / 10) * 10;
+      if (q % 10 === 0 || dz * d % 100 === 0) return null;
+      return { type, sorte, n: d * q, d, q, dz, id: `dt-${d * q}-${d}`, enonce: `Calcule de tête :${grand(`${e(d * q)} : ${d} = …`)}`, saisie: true, bonne: e(q) };
     }
     if (type === 'deduire') { // si 5 × 12 = 60, alors 0,5 × 12 = 6
       const a = entre(rnd, 2, 9), b = entre(rnd, 11, 25), v = choisir(rnd, ['a', 'b', 'a10']);
@@ -69,6 +91,13 @@ export function estJuste(q, r) { if (q.choix) return r === q.bonne; const k = q.
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'calcul') return `<p>Astuce pour ${NOM[q.a]} : ${ASTUCES[q.a][4]}.</p><ol class="etapes-calc">${q.etapes.map((x) => `<li>${x}</li>`).join('')}</ol><p>Réponse : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'x10') { const n = String(q.f).length - 1, rangs = `${n} rang${n > 1 ? 's' : ''}`; return `<p>${q.fois ? `Multiplier par ${e(q.f)} : chaque chiffre vaut ${e(q.f)} fois plus ; il glisse de ${rangs} vers la gauche.` : `Diviser par ${e(q.f)} : chaque chiffre vaut ${e(q.f)} fois moins ; il glisse de ${rangs} vers la droite.`} ${dec(q.v)} ${q.fois ? '×' : ':'} ${e(q.f)} = <b>${q.bonne}</b>.</p>`; }
+  if (q.type === 'trou') { const B = q.b * q.k, P = q.a * B; return `<p>J'utilise la table : ${q.a} × ${q.b} = ${q.a * q.b}, donc ${q.a} × ${e(B)} = ${e(P)}. ${q.sorte === 'd1' ? `Le nombre caché est ${e(B)} × ${q.a} = ${e(P)}.` : q.sorte === 'd2' ? `${e(P)} : ${q.a} = ${e(B)}.` : ''} Réponse : <b>${q.bonne}</b>.</p>`; }
+  if (q.type === 'div-tete') {
+    if (q.sorte === 'table') return `<p>J'utilise la table : ${q.n / q.d / (q.n / q.d >= 100 ? 100 : 10) * q.d} : ${q.d} = ${q.n / q.d / (q.n / q.d >= 100 ? 100 : 10)}, donc ${e(q.n)} : ${q.d} = <b>${q.bonne}</b>.</p>`;
+    if (q.sorte === 'moitie') return `<p>Diviser par 4, c'est prendre la moitié de la moitié : la moitié de ${e(q.n)} = ${e(q.n / 2)} ; la moitié de ${e(q.n / 2)} = <b>${q.bonne}</b>.</p>`;
+    return `<p>Je décompose ${e(q.n)} en deux nombres faciles à diviser par ${q.d} : ${e(q.n)} = ${e(q.dz * q.d)} + ${q.n - q.dz * q.d}.</p><ol class="etapes-calc"><li>${e(q.dz * q.d)} : ${q.d} = ${q.dz}</li><li>${q.n - q.dz * q.d} : ${q.d} = ${q.q - q.dz}</li><li>${q.dz} + ${q.q - q.dz} = <b>${q.bonne}</b></li></ol>`;
+  }
   if (q.type === 'astuce') return `<p>Pour ${NOM[q.a]} : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'cent') return q.add ? `<p>100 − ${q.a} = <b>${q.bonne}</b>.</p>` : `<p>${q.x} × ${q.y} = 100. Réponse : <b>${q.bonne}</b>.</p>`;
   return `<p>${q.v === 'a' ? `${dec(q.a * 100)} est 10 fois plus petit que ${q.a} : le résultat est 10 fois plus petit que ${q.a * q.b}.` : q.v === 'b' ? `${dec(q.b * 100)} est 10 fois plus petit que ${q.b} : le résultat est 10 fois plus petit que ${q.a * q.b}.` : `${q.a * 10} est 10 fois plus grand que ${q.a} : le résultat est 10 fois plus grand que ${q.a * q.b}.`} Réponse : <b>${q.bonne}</b>.</p>`;

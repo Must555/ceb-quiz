@@ -1,7 +1,7 @@
 // P1 · Données et logique · « Trier et classer ; ensembles et tableaux »
 // (référentiel FWB, 1re primaire, bloc 4.1, p. 34 : trier (a / n'a pas), classer selon 3 caractéristiques au plus,
 // trouver le critère, ensembles disjoints, tableau à double entrée, question à réponse oui/non).
-import { choisir, melanger, sansDoublon, entre } from '../../outils.js';
+import { choisir, melanger, sansDoublon, entre, choisirType } from '../../outils.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 import { jeton, ensembles, tableau2 } from '../../dessins-geo.js';
 import { estJuste, dessin, situation } from './commun.js';
@@ -24,7 +24,7 @@ const NOM_CRIT = { couleur: 'La couleur', forme: 'La forme', taille: 'La taille'
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['paquet', 'paquet', 'ou-va'], ['regle', 'tableau', 'ou-va', 'oui-non'], ['regle', 'total', 'tableau', 'oui-non']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     if (type === 'paquet') {
       // Classer par forme (ou couleur) : 3 paquets.
       const c = choisir(rnd, ['forme', 'couleur']), vals = c === 'forme' ? FORMES : COUL;

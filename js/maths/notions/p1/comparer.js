@@ -1,7 +1,7 @@
 // P1 · Nombres et calculs · « Comparer : plus que, moins que, autant ; <, >, = »
 // (référentiel FWB, 1re primaire, bloc 3.1, p. 31-32 : vocabulaire de la cardinalité (égal, plus petit, plus grand) ;
 // associer les symboles <, > et = ; comparer les nombres de 1 à 20).
-import { entre, choisir, melanger, sansDoublon, grand } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon, grand, choisirType } from '../../outils.js';
 import { deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 import { objets } from '../../dessins.js';
 import { estJuste, COLLECTION, qte, dePl } from './commun.js';
@@ -22,7 +22,7 @@ const SIGNES = (s) => s.replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['tas', 'tas', 'signe', 'probleme'], ['signe', 'signe', 'plus-grand', 'tas', 'probleme'], ['vrai-faux', 'signe', 'plus-petit', 'plus-grand', 'probleme']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const max = niveau === 0 ? 10 : 20;
     if (type === 'tas') {
       const o = choisir(rnd, COLLECTION), a = entre(rnd, 2, niveau === 0 ? 10 : 15);

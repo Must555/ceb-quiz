@@ -1,6 +1,6 @@
 // P1 · Grandeurs et mesures · « Contour et surface »
 // (référentiel FWB, 1re primaire, bloc 2.3, p. 29 : montrer le contour d'une figure et montrer sa surface).
-import { choisir, melanger, sansDoublon } from '../../outils.js';
+import { choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { figure, NOMS_FORMES } from '../../dessins-mesures.js';
 import { estJuste, dessin, choixDessin, situation } from './commun.js';
 
@@ -26,7 +26,7 @@ const MOTS = { contour: 'Le contour', surface: 'La surface' };
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['ou', 'ou', 'quoi', 'situation'], ['situation', 'situation', 'ou', 'quoi'], ['complet', 'situation', 'ou', 'complet']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisir(rnd, types);
+    const type = choisirType(rnd, types);
     const f = choisir(rnd, FORMES);
     if (type === 'ou') {
       const cherche = choisir(rnd, ['contour', 'surface']);
