@@ -19,8 +19,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
     if (type === 'boite' || type === 'tour') {
-      const L = type === 'tour' ? 1 : entre(rnd, 2, niveau === 0 ? 3 : 5), P = type === 'tour' ? 1 : entre(rnd, 1, niveau === 0 ? 2 : 3), H = entre(rnd, type === 'tour' ? 3 : 1, niveau === 0 ? 3 : 4);
-      return { type, L, P, H, id: `b-${L}-${P}-${H}`, enonce: `Combien de petits cubes forment cette construction ? ${P > 1 ? '(Elle est pleine : il y a aussi des cubes cachés.)' : ''}${dessin(cubes(boite(L, P, H)))}`, saisie: true, bonne: String(L * P * H) };
+      const L = type === 'tour' ? 1 : entre(rnd, 2, niveau === 0 ? 4 : 5), P = type === 'tour' ? 1 : entre(rnd, 1, niveau === 0 ? 2 : 3), H = type === 'tour' ? entre(rnd, 2, 5) : entre(rnd, 1, niveau === 0 ? 3 : 4);
+      return { type, L, P, H, id: `b-${L}-${P}-${H}`, enonce: `Combien de petits cubes forment cette construction ? ${P > 1 && H > 1 ? '(Elle est pleine : il y a aussi des cubes cachés.)' : ''}${dessin(cubes(boite(L, P, H)))}`, saisie: true, bonne: String(L * P * H) };
     }
     if (type === 'couches') {
       const L = entre(rnd, 3, 8), P = entre(rnd, 2, 6), H = entre(rnd, 2, 6);

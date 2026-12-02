@@ -45,8 +45,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'estimer') {
       const [quoi, v, u] = choisir(rnd, ESTIMATIONS);
-      const autres = U.filter((x) => x !== u && Math.abs(E[x] - E[u]) >= 1 && Math.abs(E[x] - E[u]) <= 3 && ['mm', 'cm', 'm', 'km'].includes(x));
-      const choix = melanger([u, ...melanger(autres, rnd).slice(0, 2)].map((x) => `${nombreEn(v, u)} ${x}`), rnd);
+      // Toujours 3 propositions : les deux unités usuelles les plus proches de la bonne.
+      const autres = melanger(['mm', 'cm', 'm', 'km'].filter((x) => x !== u), rnd).sort((x, y) => Math.abs(E[x] - E[u]) - Math.abs(E[y] - E[u]));
+      const choix = melanger([u, ...autres.slice(0, 2)].map((x) => `${nombreEn(v, u)} ${x}`), rnd);
       return { type, quoi, id: `es-${quoi}`, enonce: `Quelle est la mesure la plus plausible pour <b>${quoi}</b> ?`, choix, bonne: `${nombreEn(v, u)} ${u}` };
     }
     // Problème : deux trajets ou deux rubans en unités différentes.
@@ -77,10 +78,10 @@ function abaque(v, u1, u2) {
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'estimer') return `<p>Pour ${q.quoi}, la mesure qui a du sens est <b>${q.bonne}</b>. Repères : un ongle ≈ 1 cm ; une porte ≈ 2 m ; 1 km ≈ 12 minutes à pied.</p>`;
-  if (q.type === 'comparer') return `<p>Je mets tout dans la même unité : ${mesure(q.a, 'mm').replace(/ mm$/, '')} mm et ${mesure(q.b, 'mm').replace(/ mm$/, '')} mm. ${q.a === q.b ? 'Les deux sont égales' : `${mesure(q.a, q.u1)} ${q.a < q.b ? 'est plus petit que' : 'est plus grand que'} ${mesure(q.b, q.u2)}`} : <b>${q.bonne.replace('<', '&lt;').replace('>', '&gt;')}</b>.</p>`;
+  if (q.type === 'estimer') return `<p>Pour ${q.quoi}, la mesure qui a du sens est <b>${q.bonne}</b>. Repères : un ongle ≈ 1 cm ; une porte ≈ 2 m ; 1 km ≈ 15 minutes à pied.</p>`;
+  if (q.type === 'comparer') return `<p>Je mets tout dans la même unité : ${mesure(q.a, q.u1)} et ${mesure(q.b, q.u1)}. ${q.a === q.b ? 'Les deux sont égales' : `${mesure(q.a, q.u1)} ${q.a < q.b ? 'est plus petit que' : 'est plus grand que'} ${mesure(q.b, q.u2)}`} : <b>${q.bonne.replace('<', '&lt;').replace('>', '&gt;')}</b>.</p>`;
   const d = Math.abs(UNITES.longueur[q.u1] - UNITES.longueur[q.u2]);
-  return `<p>Entre ${q.u1} et ${q.u2}, il y a ${d} colonne${d > 1 ? 's' : ''} : ${UNITES.longueur[q.u1] > UNITES.longueur[q.u2] ? `je multiplie par ${espacer(10 ** d)}` : `je divise par ${espacer(10 ** d)}`}.</p><p>Dans l'abaque :</p>${abaque(q.v, q.u1, q.u2)}<p>${q.type === 'complexe' ? complexe(q.v, q.u1, q.u2) : mesure(q.v, q.u1)} = <b>${mesure(q.v, q.u2)}</b>.</p>`;
+  return `<p>De ${q.u1} à ${q.u2}, j'avance de ${d} colonne${d > 1 ? 's' : ''} : ${UNITES.longueur[q.u1] > UNITES.longueur[q.u2] ? `je multiplie par ${espacer(10 ** d)}` : `je divise par ${espacer(10 ** d)}`}.</p><p>Dans l'abaque :</p>${abaque(q.v, q.u1, q.u2)}<p>${q.type === 'complexe' ? complexe(q.v, q.u1, q.u2) : mesure(q.v, q.u1)} = <b>${mesure(q.v, q.u2)}</b>.</p>`;
 }
 
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.choix ? '' : `${q.type === 'complexe' ? complexe(q.v, q.u1, q.u2) : mesure(q.v, q.u1)} = ${mesure(q.v, q.u2)}.`);

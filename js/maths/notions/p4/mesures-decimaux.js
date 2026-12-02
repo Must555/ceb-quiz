@@ -38,7 +38,10 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, v, G, p, id: `dv-${v}-${G}`, enonce: `Convertis :${grand(`${mesure(v, G)} = … ${p}`)}`, saisie: true, bonne: nombreEn(v, p) };
     }
     if (type === 'ranger') {
-      const vs = new Set(); while (vs.size < 3) { const v = tirer(rnd, G, p); if (v) vs.add(v); }
+      // Au moins deux mesures avec la même partie entière (3,5 m et 3,45 m) : il faut vraiment lire la virgule.
+      const d = E(G) - E(p), ent = entre(rnd, 1, 8), ents = [ent, ent, rnd() < 0.5 ? ent : ent + 1];
+      const vs = new Set(); for (let e = 0; e < 50 && vs.size < 3; e++) vs.add((ents[vs.size] * 10 ** d + entre(rnd, 1, 10 ** d - 1)) * 10 ** E(p));
+      if (vs.size < 3) return null;
       const t = [...vs], ecr = t.map((v, i) => (i === 0 ? mesure(v, G) : i === 1 ? mesure(v, p) : (E(G) - E(p) >= 2 ? complexe(v, G, p) : mesure(v, G))));
       const ordre = [0, 1, 2].sort((a, b) => t[a] - t[b]).map((i) => ecr[i]).join(' &lt; ');
       const autres = new Set(); while (autres.size < 2) { const m = melanger([0, 1, 2], rnd).map((i) => ecr[i]).join(' &lt; '); if (m !== ordre) autres.add(m); }

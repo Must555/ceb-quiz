@@ -10,7 +10,14 @@ export const NIVEAUX = [
   { nom: 'Entrainement', detail: 'Âges et durées, date ou durée ?', emoji: '1f680' },
   { nom: 'Défi', detail: 'Le siècle d\'une date, jours et années', emoji: '1f3c6' },
 ];
-const ACTUEL = 2026;
+const ACTUEL = new Date().getFullYear(); // l'année en cours (le site sert encore en 2027)
+// Chiffres romains : « XVIII », « XVIIIe » → 18.
+function romain(r) {
+  const t = String(r ?? '').trim().toUpperCase().replace(/(E|ÈME|EME)$/, '');
+  if (!/^[IVXL]+$/.test(t)) return null;
+  const V = { I: 1, V: 5, X: 10, L: 50 };
+  return [...t].reduce((s, c, i, a) => s + (V[c] < (V[a[i + 1]] ?? 0) ? -V[c] : V[c]), 0);
+}
 const siecle = (an) => Math.ceil(an / 100);
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
@@ -27,7 +34,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, k, u, f, id: `ci-${k}-${u}`, enonce: `Complète :${grand(`${espacer(k * f)} ans = … ${u}`)}`, saisie: true, bonne: String(k) };
     }
     if (type === 'age') {
-      const ne = entre(rnd, 1930, 2020), quoi = choisir(rnd, ['La maison de mes grands-parents a été construite', 'Mon école a été ouverte', 'Le pont du village a été bâti', 'Le vieux chêne du parc a été planté']);
+      // Une année vraisemblable pour chaque chose.
+      const [quoi, de, a] = choisir(rnd, [['La maison de mes grands-parents a été construite', 1930, 1975], ['Mon école a été ouverte', 1950, 2010], ['Le pont du village a été bâti', 1900, 1990], ['Le vieux chêne du parc a été planté', 1850, 1940]]), ne = entre(rnd, de, a);
       return { type, ne, id: `a-${ne}-${quoi}`, enonce: `${quoi} en ${ne}. Nous sommes en ${ACTUEL}. Quel âge a-t-${/maison|école/.test(quoi) ? 'elle' : 'il'} ?`, saisie: true, bonne: String(ACTUEL - ne) };
     }
     if (type === 'date-duree') {
@@ -36,7 +44,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'siecle') {
       const an = choisir(rnd, [entre(rnd, 1501, 2099), choisir(rnd, [1800, 1900, 2000, 1901, 2001])]);
-      return { type, an, id: `s-${an}`, enonce: `En quel siècle est l'année ${grand(`${an} ?`)}(Écris le numéro du siècle : par exemple 19 pour le 19<sup>e</sup> siècle.)`, consigneVoix: `En quel siècle est l'année ${an} ? Écris le numéro du siècle.`, saisie: true, bonne: String(siecle(an)) };
+      return { type, an, id: `s-${an}`, enonce: `En quel siècle est l'année ${grand(`${an} ?`)}(Écris le numéro du siècle : par exemple 12 pour le 12<sup>e</sup> siècle.)`, consigneVoix: `En quel siècle est l'année ${an} ? Écris le numéro du siècle.`, saisie: true, bonne: String(siecle(an)) };
     }
     if (type === 'jours') {
       const [txt, rep] = choisir(rnd, [['1 an (pas bissextile) = … jours', 365], ['1 année bissextile = … jours', 366], ['2 ans (sans année bissextile) = … jours', 730], ['1 an = … mois', 12], ['1 semaine = … jours', 7]]);
@@ -44,15 +52,19 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     const qui = prenom(rnd);
     if (rnd() < 0.5) {
-      const n = entre(rnd, 2010, 2018);
+      const n = ACTUEL - entre(rnd, 8, 12);
       return probleme({ id: `pb-n-${n}`, histoire: `${qui} est né${il(qui) === 'elle' ? 'e' : ''} en ${n}. Nous sommes en ${ACTUEL}.`, question: `Quel âge ${qui} a-t-${il(qui)} cette année ?`, calcul: `${ACTUEL} − ${n}`, bonne: String(ACTUEL - n), cherche: `le temps passé de ${n} à ${ACTUEL}.`, etapes: [`${ACTUEL} − ${n} = ${ACTUEL - n}`], phrase: `${qui} a ${ACTUEL - n} ans cette année.` });
     }
-    const g = entre(rnd, 2, 5), a = entre(rnd, 2020, 2026);
+    const g = entre(rnd, 2, 5), a = ACTUEL - entre(rnd, 0, 4);
     return probleme({ id: `pb-g-${g}-${a}`, histoire: `Une machine à laver achetée en ${a} a une garantie de ${g} ans.`, question: 'Jusqu\'en quelle année est-elle garantie ?', calcul: `${a} + ${g}`, bonne: String(a + g), cherche: `l'année ${g} ans après ${a}.`, etapes: [`${a} + ${g} = ${a + g}`], phrase: `Elle est garantie jusqu'en ${a + g}.` });
   });
 }
 
-export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(r) === Number(q.bonne); }
+export function estJuste(q, r) {
+  if (q.choix) return r === q.bonne;
+  if (q.type === 'siecle' && romain(r) !== null) return romain(r) === Number(q.bonne);
+  return lireNombre(String(r ?? '').replace(/^(\d+)\s*(e|ème|eme)$/i, '$1')) === Number(q.bonne);
+}
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);

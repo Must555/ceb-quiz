@@ -22,7 +22,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const d = choisir(rnd, D);
     if (type === 'somme') {
       const a = entre(rnd, 1, d - 1), b = entre(rnd, 1, d - a);
-      return { type, a, b, d, n: a + b, id: `s-${a}-${b}-${d}`, enonce: `Calcule :${grand(`${frac(a, d)} + ${frac(b, d)} = …`)}${niveau === 0 ? dessin(barreFraction(d, a + b)) : ''}`, consigneVoix: `${a} sur ${d} plus ${b} sur ${d} ?`, saisie: true, bonne: f(a + b, d) };
+      return { type, a, b, d, n: a + b, id: `s-${a}-${b}-${d}`, enonce: `Calcule :${grand(`${frac(a, d)} + ${frac(b, d)} = …`)}${niveau === 0 ? dessin(`${barreFraction(d, a, { larg: 150 })} <b>+</b> ${barreFraction(d, b, { larg: 150 })}`) : ''}`, consigneVoix: `${a} sur ${d} plus ${b} sur ${d} ?`, saisie: true, bonne: f(a + b, d) };
     }
     if (type === 'produit') {
       const a = entre(rnd, 1, 3), k = entre(rnd, 2, Math.floor(d / a));
@@ -41,7 +41,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     const k = entre(rnd, 2, 5), q4 = choisir(rnd, [4, 8, 10]);
     if (k > q4) return null;
-    return probleme({ id: `pb-p-${k}-${q4}`, histoire: `${qui} coupe ${k} morceaux de ruban de ${f(1, q4)} de mètre chacun.`, question: 'Quelle longueur de ruban a-t-' + il(qui) + ' coupée en tout ? (Écris une fraction de mètre.)', calcul: `${k} × 1`, bonne: f(k, q4), cherche: `${k} fois ${f(1, q4)} m.`, etapes: [`${k} × ${f(1, q4)} = ${f(k, q4)}${simplifier(k, q4)[1] !== q4 ? ` = ${f(...simplifier(k, q4))}` : ''}`], phrase: `${qui} a coupé ${f(k, q4)} m de ruban.`, n: k, d: q4, frac: true, implicites: [1] });
+    return probleme({ id: `pb-p-${k}-${q4}`, histoire: `${qui} coupe ${k} morceaux de ruban de ${f(1, q4)} de mètre chacun.`, question: 'Quelle longueur de ruban a-t-' + il(qui) + ' coupée en tout ? (Écris une fraction de mètre.)', calcul: `${k} × 1`, bonne: f(k, q4), cherche: `${k} fois ${f(1, q4)} m.`, etapes: [`${k} × ${f(1, q4)} = ${f(k, q4)}${k === q4 ? ' = 1' : simplifier(k, q4)[1] !== q4 ? ` = ${f(...simplifier(k, q4))}` : ''}`], phrase: k === q4 ? `${qui} a coupé ${f(k, q4)} m de ruban, c'est-à-dire 1 m.` : `${qui} a coupé ${f(k, q4)} m de ruban.`, n: k, d: q4, frac: true, implicites: [1] });
   });
 }
 
@@ -50,7 +50,7 @@ export function estJuste(q, r) {
   if (q.type === 'simplifier') { const x = lireFraction(r); return !!x && x[0] === q.s[0] && x[1] === q.s[1]; }
   const x = lireFraction(r);
   if (x) return x[0] * q.d === x[1] * q.n;
-  return q.n === q.d && /^\s*1\s*$/.test(String(r));
+  return q.n === q.d && /^\s*1(\s*(m|mètres?|metres?|gâteau|unité))?\s*$/i.test(String(r));
 }
 
 export function explication(q) {

@@ -105,3 +105,25 @@ test('P4 Grandeurs : jamais deux fois le même énoncé dans une série', () => 
     }
   }
 });
+
+test('P4 Grandeurs : textes sans accord raté, sans trou, sans « 0 kg 964 g », réponses booléennes', () => {
+  for (const id of IDS) for (const q of qs(id, 250)) {
+    const t = txt(`${q.enonce} ${mods[id].explication(q)} ${mods[id].bravo(q)}`);
+    assert.doesNotMatch(t, /(^|[^\d,])1 (parts|minutes|rangées|quarts|tiers coloriés|coloriées|carreaux)\b/, `${id} : ${t}`);
+    assert.doesNotMatch(t, /(^|[^\d,])0 (km|m|l|kg) \d/, `${id} : ${t}`);
+    assert.doesNotMatch(t, / à {1,2}(et|\.)| = 1\/1|\/1\b|coût/, `${id} : ${t}`);
+    assert.equal(typeof mods[id].estJuste(q, 'xyz'), 'boolean', id);
+  }
+});
+
+test('P4 Grandeurs : unités tapées par l\'enfant', async () => {
+  const g = await import('../js/maths/notions/p4/grandeurs.js');
+  assert.ok(g.egalEn('3,5 m', 3500, 'm') && g.egalEn('3,5', 3500, 'm') && !g.egalEn('3,5 cm', 3500, 'm') && !g.egalEn('300 mm', 3000, 'cm'));
+  assert.ok(g.egalEuros('9 € 25', 925) && g.egalEuros('9,25 €', 925) && g.egalEuros('9 euros 25', 925) && !g.egalEuros('9 € 5', 925));
+  assert.ok(mods.aire.estJuste({ bonne: '12' }, '12 cm2') && mods['aire-rectangle-carre'].estJuste({ bonne: '12' }, '12 cm²'));
+  const h = mods['heure-seconde'];
+  assert.ok(h.estJuste({ bonne: '2', sorte: 'vers-min', m: 2, s: 45 }, '2 min 45 s') && h.estJuste({ bonne: '2', sorte: 'vers-min', m: 2, s: 45 }, '2'));
+  assert.ok(!h.estJuste({ bonne: '12 h 30', analog: true }, '24 h 30') && h.estJuste({ bonne: '3 h 30', analog: true }, '15 h 30'));
+  assert.ok(mods['annees-decennies-siecles'].estJuste({ type: 'siecle', bonne: '18' }, 'XVIIIe'));
+  assert.ok(mods['additionner-fractions-multiplier-nombre'].estJuste({ type: 'probleme', n: 4, d: 4 }, '1 m'));
+});

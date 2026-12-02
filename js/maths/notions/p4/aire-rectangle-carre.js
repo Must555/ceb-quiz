@@ -4,6 +4,7 @@
 import { entre, choisir, melanger, sansDoublon, lireNombre } from '../../outils.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 import { rectangleQuadrille } from '../../dessins-p4.js';
+import { carre } from './grandeurs.js';
 
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Rectangles quadrillés', emoji: '1f331' },
@@ -23,7 +24,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, L, l, u, id: `${type}-${L}-${l}-${u}`, enonce: `Quelle est l'aire ${type === 'carre' ? `d'un carré de <b>${L} ${u}</b> de côté` : `d'un rectangle de <b>${L} ${u}</b> sur <b>${l} ${u}</b>`} (en ${u}²) ?`, saisie: true, bonne: String(L * l) };
     }
     if (type === 'cote') {
-      const L = entre(rnd, 3, 12), l = entre(rnd, 2, 9);
+      const L = entre(rnd, 3, 10), l = entre(rnd, 2, L - 1); // tables jusqu'à 10
       return { type, L, l, id: `c-${L}-${l}`, enonce: `Un rectangle a une aire de <b>${L * l} cm²</b>. Sa longueur mesure <b>${L} cm</b>. Combien mesure sa largeur (en cm) ?`, saisie: true, bonne: String(l) };
     }
     if (type === 'meme') {
@@ -39,12 +40,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const [phrase, rep] = choisir(rnd, [['On pose de la moquette sur tout le sol de la chambre.', 'l\'aire'], ['On met une plinthe tout le long du bas des murs.', 'le périmètre'], ['On peint tout le mur.', 'l\'aire'], ['On entoure le potager d\'une clôture.', 'le périmètre'], ['On couvre la table d\'une nappe.', 'l\'aire'], ['On colle une bordure autour d\'un tableau.', 'le périmètre']]);
       return { type, phrase, id: `ap-${phrase}`, enonce: `${phrase} <b>Faut-il calculer l'aire ou le périmètre ?</b>`, choix: ['l\'aire', 'le périmètre'], bonne: rep };
     }
-    const qui = prenom(rnd), L = entre(rnd, 3, 9), l = entre(rnd, 2, L);
+    const qui = prenom(rnd), L = entre(rnd, 3, 5), l = entre(rnd, 3, L); // une vraie chambre : 3 à 5 m de côté
     return probleme({ id: `pb-${L}-${l}`, histoire: `La chambre de ${qui} est un rectangle de ${L} m sur ${l} m. On veut couvrir tout le sol de moquette.`, question: 'Combien de m² de moquette faut-il ?', calcul: `${L} × ${l}`, bonne: String(L * l), cherche: 'l\'aire du sol : longueur × largeur.', etapes: [`${L} × ${l} = ${L * l}`], phrase: `Il faut ${L * l} m² de moquette.` });
   });
 }
 
-export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(r) === Number(q.bonne); }
+export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(carre(r)) === Number(q.bonne); }
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
@@ -55,4 +56,4 @@ export function explication(q) {
   if (q.type === 'meme') return `<p>Je multiplie les deux côtés de chaque rectangle : seul <b>${q.bonne}</b> donne ${q.a} cm².</p>`;
   return `<p>${q.bonne === 'l\'aire' ? 'On couvre toute la surface : c\'est <b>l\'aire</b> (en m²).' : 'On suit le tour : c\'est <b>le périmètre</b> (en m).'}</p>`;
 }
-export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.choix ? '' : `L'aire est ${q.bonne} ${q.u ?? 'cm'}².`);
+export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.choix ? '' : q.type === 'cote' ? `La largeur mesure ${q.bonne} cm.` : `L'aire est ${q.bonne} ${q.u ?? 'cm'}².`);

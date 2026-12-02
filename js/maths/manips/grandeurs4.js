@@ -28,7 +28,7 @@ export function abaque(el, { grandeur = 'longueur', virgule = false } = {}) {
 <div class="m-defile"><table class="abaque"><tr>${cols.map((c) => `<th class="${c === u ? 'vise' : ''}${us.includes(c) ? '' : ' grise'}">${c}</th>`).join('')}</tr><tr>${chiffres.map((c, i) => `<td class="${cols[i] === u ? 'vise' : ''}">${c}${cols[i] === u && virgule && ex(u) > 0 ? '<b class="virgule">,</b>' : ''}</td>`).join('')}</tr></table></div>
 <p class="m-nb" aria-live="polite">${mesure(v, u)}</p>
 <div class="actions"><span>Mesure : ${reglage('v', 'Mesure')}</span><span class="ab-unites">Unité : ${us.map((x) => `<button type="button" class="btn-l" data-u="${x}" aria-pressed="${x === u}">${x}</button>`).join('')}</span></div>
-<p class="bulle">${us.map((x) => mesure(v, x)).join(' = ')}</p>`;
+<p class="bulle">${us.map((x) => nombreEn(v, x)).map((t, i) => [t, us[i]]).filter(([t]) => (t.split(',')[1] ?? '').length <= 3 && Number(t.replace(/\s/g, '').replace(',', '.')) <= 100000).map(([t, x]) => `${t} ${x}`).join(' = ')}</p>`; // seulement les écritures du programme (millièmes au plus, 100 000 au plus)
   };
   clics(el, (d) => {
     if (d.g) { g = d.g; v = g === 'capacite' ? 250 : 2500000; u = Object.keys(UNITES[g])[0]; }
@@ -66,7 +66,7 @@ export function deplier(el) {
   const afficher = () => {
     const c = FIG[i], tot = c.reduce((a, b) => a + b, 0);
     const ligne = `<svg class="poly-s" viewBox="0 0 ${tot * 14 + 20} 50" width="${tot * 14 + 20}">${c.map((x, k) => { const x0 = 10 + c.slice(0, k).reduce((a, b) => a + b, 0) * 14; return `<line x1="${x0}" y1="20" x2="${x0 + x * 14}" y2="20" stroke="${['#e0533f', '#2f6fe0', '#2e8b57', '#c77d0a', '#7a4fb3'][k]}" stroke-width="6"/><text x="${x0 + x * 7}" y="42" class="cote" text-anchor="middle">${x} cm</text>`; }).join('')}</svg>`;
-    el.innerHTML = `<div class="m-centre">${deplie ? ligne : polygone(c.map((x) => `${x} cm`))}</div>
+    el.innerHTML = `<div class="m-centre">${deplie ? ligne : polygone(c.map((x) => `${x} cm`), c)}</div>
 <p class="m-nb" aria-live="polite">${deplie ? `Périmètre : ${c.join(' + ')} = ${tot} cm` : ''}</p>
 <div class="actions"><button type="button" class="btn-p" data-a="deplier">${deplie ? 'Replier' : 'Déplier'}</button><button type="button" class="btn-l" data-a="autre">🎲 Une autre figure</button></div>`;
   };
@@ -80,7 +80,7 @@ export function aireRectangle(el) {
   const afficher = () => {
     const memes = []; for (let x = 1; x <= L * l; x++) if ((L * l) % x === 0 && x >= (L * l) / x) memes.push(`${x} × ${(L * l) / x}`);
     el.innerHTML = `<div class="m-centre">${rectangleQuadrille(L, l)}</div>
-<p class="m-nb" aria-live="polite">${l} rangées de ${L} carreaux : ${L} × ${l} = ${L * l} cm²</p>
+<p class="m-nb" aria-live="polite">${l} ${l > 1 ? "rangées" : "rangée"} de ${L} ${L > 1 ? "carreaux" : "carreau"} : ${L} × ${l} = ${L * l} cm²</p>
 <div class="actions"><span>Longueur : ${reglage('L', 'Longueur')}</span><span>Largeur : ${reglage('l', 'Largeur')}</span></div>
 <p class="bulle">Rectangles de ${L * l} cm² : ${memes.join(' ; ')}. Périmètre de celui-ci : ${2 * L + 2 * l} cm.</p>`;
   };
@@ -116,15 +116,16 @@ export function horloge(el) {
 
 // ------------------------------------------------------------ frise du temps
 export function frise(el) {
+  const NOW = new Date().getFullYear(); // l'année en cours
   let an = 1976;
   const afficher = () => {
     const sie = Math.ceil(an / 100), dec = Math.floor(an / 10) * 10, x = (a) => ((a - 1900) / 140) * 300 + 10;
-    el.innerHTML = `<svg class="poly-s" viewBox="0 0 320 70" width="320"><line x1="10" y1="35" x2="310" y2="35" class="h-h" stroke-width="3"/>${[1900, 1950, 2000, 2026].map((a) => `<line x1="${x(a)}" y1="28" x2="${x(a)}" y2="42" class="q-l"/><text x="${x(a)}" y="60" class="cote" text-anchor="middle">${a}</text>`).join('')}<rect x="${x(dec)}" y="26" width="${(10 / 140) * 300}" height="18" fill="#f6c445" opacity=".7"/><circle cx="${x(an)}" cy="35" r="7" fill="#e0533f"/></svg>
+    el.innerHTML = `<svg class="poly-s" viewBox="0 0 320 70" width="320"><line x1="10" y1="35" x2="310" y2="35" class="h-h" stroke-width="3"/>${[1900, 1950, 2000].map((a) => `<line x1="${x(a)}" y1="28" x2="${x(a)}" y2="42" class="q-l"/><text x="${x(a)}" y="60" class="cote" text-anchor="middle">${a}</text>`).join('')}<line x1="${x(NOW)}" y1="28" x2="${x(NOW)}" y2="42" class="q-l"/><text x="${x(NOW)}" y="18" class="cote" text-anchor="middle">${NOW}</text><rect x="${x(dec)}" y="26" width="${(10 / 140) * 300}" height="18" fill="#f6c445" opacity=".7"/><circle cx="${x(an)}" cy="35" r="7" fill="#e0533f"/></svg>
 <p class="m-nb" aria-live="polite">${an}</p>
-<p class="bulle">Décennie : ${dec} à ${dec + 9}. Siècle : le ${sie}<sup>e</sup> (${(sie - 1) * 100 + 1} à ${sie * 100}). Il y a ${2026 - an} ans, soit ${Math.floor((2026 - an) / 10)} décennie${Math.floor((2026 - an) / 10) > 1 ? 's' : ''} et ${(2026 - an) % 10} an${(2026 - an) % 10 > 1 ? 's' : ''}.</p>
+<p class="bulle">Décennie : les années ${dec} (${dec} à ${dec + 9}). Siècle : le ${sie}<sup>e</sup> (${(sie - 1) * 100 + 1} à ${sie * 100}). Il y a ${NOW - an} an${NOW - an > 1 ? 's' : ''}, soit ${Math.floor((NOW - an) / 10)} décennie${Math.floor((NOW - an) / 10) > 1 ? 's' : ''} et ${(NOW - an) % 10} an${(NOW - an) % 10 > 1 ? 's' : ''}.</p>
 <div class="actions"><span>Année : ${reglage('a', 'Année')}</span><button type="button" class="btn-l" data-a="-10">−10 ans</button><button type="button" class="btn-l" data-a="10">+10 ans</button></div>`;
   };
-  clics(el, (d) => { if (d.c) an = borne(an + Number(d.d), 1901, 2026); if (d.a) an = borne(an + Number(d.a), 1901, 2026); afficher(); });
+  clics(el, (d) => { if (d.c) an = borne(an + Number(d.d), 1901, NOW); if (d.a) an = borne(an + Number(d.a), 1901, NOW); afficher(); });
   afficher();
 }
 
@@ -147,14 +148,14 @@ export function fractions(el, { mode = 'lire' } = {}) {
   const afficher = (msg = '') => {
     const g = pgcd(k, n);
     el.innerHTML = `<div class="m-centre">${barreFraction(n, k)}</div>
-<p class="m-nb" aria-live="polite">${k}/${n}${k === n ? ' = 1' : g > 1 ? ` = ${k / g}/${n / g}` : ''}</p>
+<p class="m-nb" aria-live="polite">${k}/${n}${k > 0 && k % n === 0 && n > 1 ? ` = ${k / n}` : n > 1 && g > 1 ? ` = ${k / g}/${n / g}` : ''}</p>
 <div class="actions"><span>Parts : ${reglage('n', 'Nombre de parts')}</span><span>${mode === 'somme' ? 'Ajouter des parts' : 'Colorier'} : ${reglage('k', 'Parts coloriées')}</span>${mode === 'somme' ? '<button type="button" class="btn-l" data-a="simp">Simplifier</button>' : ''}</div>
 <p class="bulle">${msg || `Dénominateur ${n} : l'unité est coupée en ${n} parts égales. Numérateur ${k} : ${k} part${k > 1 ? 's' : ''} coloriée${k > 1 ? 's' : ''}.`}</p>`;
   };
   clics(el, (d) => {
     if (d.c === 'n') { n = borne(n + Number(d.d), 1, 12); k = Math.min(k, n); }
     if (d.c === 'k') k = borne(k + Number(d.d), 0, mode === 'somme' ? 2 * n : n);
-    if (d.a === 'simp') { const g = pgcd(k, n); if (g > 1) { const av = `${k}/${n}`; k /= g; n /= g; return afficher(`${av} = ${k}/${n} : même grandeur, avec des parts plus grandes.`); } return afficher('On ne peut plus simplifier.'); }
+    if (d.a === 'simp') { const g = pgcd(k, n); if (g > 1) { const av = `${k}/${n}`; k /= g; n /= g; return afficher(n === 1 ? `${av} = ${k} : ${k === 1 ? 'l\'unité entière' : `${k} unités entières`}.` : `${av} = ${k}/${n} : même grandeur, avec des parts plus grandes.`); } return afficher('On ne peut plus simplifier.'); }
     afficher();
   });
   afficher();
@@ -165,7 +166,7 @@ export function proportionnalite(el) {
   let u = 3;
   const ks = [1, 2, 3, 4, 5, 10];
   const afficher = () => {
-    el.innerHTML = `<p class="m-q">1 kg de pommes coûte <b class="m-prix">${u} €</b></p><div class="actions">${reglage('u', 'Prix du kilo')}</div>
+    el.innerHTML = `<p class="m-q">1 kg de fruits coute <b class="m-prix">${u} €</b></p><div class="actions">${reglage('u', 'Prix du kilo')}</div>
 <div class="m-defile">${tableau2(['kg', '€'], ks.map(() => ''), [ks, ks.map((k) => k * u)]).replace(/<thead>[\s\S]*?<\/thead>/, '')}</div>
 <p class="bulle">On passe de la 1<sup>re</sup> ligne à la 2<sup>e</sup> en multipliant par ${u}. Et 5 kg = 2 kg + 3 kg : ${2 * u} + ${3 * u} = ${5 * u} €.</p>`;
   };

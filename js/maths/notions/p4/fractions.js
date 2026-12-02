@@ -12,6 +12,7 @@ export const NIVEAUX = [
   { nom: 'Défi', detail: 'Ranger, la fraction d\'une quantité', emoji: '1f3c6' },
 ];
 const D = [2, 3, 4, 5, 6, 8, 10, 12];
+const NOM1 = { 2: 'demi', 3: 'tiers', 4: 'quart', 5: 'cinquième', 6: 'sixième', 8: 'huitième', 10: 'dixième', 12: 'douzième', 20: 'vingtième', 100: 'centième' };
 const NOMS = { 2: 'demis', 3: 'tiers', 4: 'quarts', 5: 'cinquièmes', 6: 'sixièmes', 8: 'huitièmes', 10: 'dixièmes', 12: 'douzièmes', 20: 'vingtièmes', 100: 'centièmes' };
 const dessin = (h) => `<span class="dessin">${h}</span>`;
 const fig = (n, k, rnd) => (n <= 8 && rnd() < 0.4 ? disqueFraction(n, k) : barreFraction(n, k));
@@ -68,9 +69,9 @@ export function estJuste(q, r) {
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'lire') return `<p>L'unité est coupée en <b>${q.n}</b> parts égales (le dénominateur). <b>${q.k}</b> parts sont coloriées (le numérateur). C'est ${frac(q.k, q.n)}.</p>`;
-  if (q.type === 'colorier') return `<p>${frac(q.k, q.n)} : l'unité coupée en ${q.n} parts égales, ${q.k} coloriées.</p>${dessin(barreFraction(q.n, q.k))}`;
-  if (q.type === 'unite') return `<p>L'unité entière, c'est ${frac(q.n, q.n)}. J'ai ${q.k} ${NOMS[q.n]} : il en manque ${q.n} − ${q.k} = <b>${q.n - q.k}</b>.</p>`;
+  if (q.type === 'lire') return `<p>L'unité est coupée en <b>${q.n}</b> parts égales (le dénominateur). <b>${q.k}</b> ${q.k > 1 ? 'parts sont coloriées' : 'part est coloriée'} (le numérateur). C'est ${frac(q.k, q.n)}.</p>`;
+  if (q.type === 'colorier') return `<p>${frac(q.k, q.n)} : l'unité coupée en ${q.n} parts égales, ${q.k} ${q.k > 1 ? 'coloriées' : 'coloriée'}.</p>${dessin(barreFraction(q.n, q.k))}`;
+  if (q.type === 'unite') return `<p>L'unité entière, c'est ${frac(q.n, q.n)}. J'ai ${q.k} ${q.k > 1 ? NOMS[q.n] : NOM1[q.n]} : il en manque ${q.n} − ${q.k} = <b>${q.n - q.k}</b>.</p>`;
   if (q.type === 'egale') { const f = q.c / q.a; return `<p>On multiplie le numérateur et le dénominateur par le même nombre (× ${f}) : ${frac(q.a, q.b)} = ${frac(q.c, q.d)}.</p>`; }
   if (q.type === 'comparer') return q.meme === 'den' ? `<p>Même dénominateur : les parts ont la même taille. Je compare les numérateurs : ${q.a} et ${q.c}. Réponse : <b>${q.bonne.replace('<', '&lt;').replace('>', '&gt;')}</b>.</p>` : `<p>Même numérateur : plus le dénominateur est grand, plus les parts sont petites. Réponse : <b>${q.bonne.replace('<', '&lt;').replace('>', '&gt;')}</b>.</p>`;
   return `<p>${frac(1, q.n)} de ${q.m}, c'est ${q.m} : ${q.n} = ${q.m / q.n}. ${q.k > 1 ? `${frac(q.k, q.n)}, c'est ${q.k} fois plus : ${q.k} × ${q.m / q.n} = ` : ''}<b>${q.bonne} ${q.u}</b>.</p>`;

@@ -10,7 +10,8 @@ export const NIVEAUX = [
   { nom: 'Entrainement', detail: 'Compléter un tableau, trouver le × ', emoji: '1f680' },
   { nom: 'Défi', detail: 'Additionner des colonnes, est-ce proportionnel ?', emoji: '1f3c6' },
 ];
-const PROD = [['pommes', 'kg', '€'], ['pommes de terre', 'kg', '€'], ['tomates', 'kg', '€'], ['carottes', 'kg', '€'], ['poires', 'kg', '€']];
+// Produits et prix du kilo vraisemblables (en €, de … à …).
+const PROD = [['pommes', 2, 3], ['pommes de terre', 1, 2], ['tomates', 2, 4], ['carottes', 1, 2], ['poires', 2, 3], ['fraises', 6, 9], ['cerises', 6, 9], ['bananes', 2, 3]];
 const dessin = (h) => `<span class="dessin">${h}</span>`;
 const tab = (l1, l2, haut, bas) => dessin(tableau2([l1, l2], haut.map(() => ''), [haut, bas]).replace('<thead><tr><th></th>' + haut.map(() => '<th></th>').join('') + '</tr></thead>', ''));
 
@@ -18,10 +19,11 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['prix', 'prix', 'prix', 'probleme'], ['tableau', 'multi', 'tableau', 'probleme'], ['colonnes', 'propo', 'tableau', 'probleme']][niveau];
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
-    const [p] = choisir(rnd, PROD), u = entre(rnd, 2, 6);
+    const [p, min, max] = choisir(rnd, PROD), u = entre(rnd, min, max), cher = u >= 6; // fruits chers : on en achète peu
+    if (u < 2) return null;
     if (type === 'prix') {
-      const k = entre(rnd, 2, 9);
-      return { type, u, k, p, id: `p-${u}-${k}-${p}`, enonce: `1 kg de ${p} coûte <b>${u}\u00a0€</b>. Combien coûtent <b>${k} kg</b> (en €) ?`, saisie: true, bonne: String(u * k) };
+      const k = entre(rnd, 2, cher ? 3 : 9);
+      return { type, u, k, p, id: `p-${u}-${k}-${p}`, enonce: `1 kg de ${p} coute <b>${u}\u00a0€</b>. Combien coutent <b>${k} kg</b> (en €) ?`, saisie: true, bonne: String(u * k) };
     }
     if (type === 'tableau' || type === 'multi') {
       const ks = [1, ...melanger([2, 3, 4, 5, 6, 10], rnd).slice(0, 3).sort((a, b) => a - b)], cache = type === 'multi' ? -1 : entre(rnd, 1, 3);
@@ -31,8 +33,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'colonnes') {
       const a = entre(rnd, 2, 4), b = entre(rnd, 2, 5);
-      if (a === b) return null;
-      return { type, u, a, b, id: `co-${u}-${a}-${b}`, enonce: `${a} kg de ${p} coûtent <b>${u * a}\u00a0€</b>. ${b} kg coûtent <b>${u * b}\u00a0€</b>. Combien coûtent <b>${a + b} kg</b> (en €) ?`, saisie: true, bonne: String(u * (a + b)) };
+      if (a === b || (cher && a + b > 5)) return null;
+      return { type, u, a, b, id: `co-${u}-${a}-${b}`, enonce: `${a} kg de ${p} coutent <b>${u * a}\u00a0€</b>. ${b} kg coutent <b>${u * b}\u00a0€</b>. Combien coutent <b>${a + b} kg</b> (en €) ?`, saisie: true, bonne: String(u * (a + b)) };
     }
     if (type === 'propo') {
       const oui = rnd() < 0.5, ks = [1, 2, 3, 4], bas = ks.map((k) => u * k);
@@ -44,8 +46,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const o = entre(rnd, 1, 3), cr = 4 * o, k = entre(rnd, 2, 5);
       return probleme({ id: `pb-c-${o}-${k}`, histoire: `Pour faire ${cr} crêpes, il faut ${o} œuf${o > 1 ? 's' : ''}. ${qui} veut faire ${cr * k} crêpes.`, question: 'Combien d\'œufs lui faut-il ?', calcul: `${o} × ${k}`, bonne: String(o * k), cherche: `combien de fois ${cr} crêpes dans ${cr * k} crêpes : ${cr * k} : ${cr} = ${k}.`, etapes: [`${cr * k} crêpes, c'est ${k} fois plus que ${cr} crêpes.`, `${o} × ${k} = ${o * k}`], phrase: `Il lui faut ${o * k} œufs.`, implicites: [k] });
     }
-    const k = entre(rnd, 2, 6);
-    return probleme({ id: `pb-k-${u}-${k}`, histoire: `Au marché, les ${p} coûtent ${u}\u00a0€ le kilo. ${qui} en achète ${k} kg.`, question: `Combien paie-t-${il(qui)} ?`, calcul: `${u} × ${k}`, bonne: String(u * k), cherche: `le prix de ${k} kg, à ${u}\u00a0€ le kilo.`, etapes: [`${u} × ${k} = ${u * k}`], phrase: `${qui} paie ${u * k}\u00a0€.` });
+    const k = entre(rnd, 2, cher ? 3 : 6);
+    return probleme({ id: `pb-k-${u}-${k}`, histoire: `Au marché, les ${p} coutent ${u}\u00a0€ le kilo. ${qui} en achète ${k} kg.`, question: `Combien paie-t-${il(qui)} ?`, calcul: `${u} × ${k}`, bonne: String(u * k), cherche: `le prix de ${k} kg, à ${u}\u00a0€ le kilo.`, etapes: [`${u} × ${k} = ${u * k}`], phrase: `${qui} paie ${u * k}\u00a0€.` });
   });
 }
 
@@ -53,7 +55,7 @@ export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(r) 
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'prix') return `<p>1 kg coûte ${q.u}\u00a0€ ; ${q.k} kg coûtent ${q.k} fois plus : ${q.k} × ${q.u} = <b>${q.u * q.k}\u00a0€</b>.</p>`;
+  if (q.type === 'prix') return `<p>1 kg coute ${q.u}\u00a0€ ; ${q.k} kg coutent ${q.k} fois plus : ${q.k} × ${q.u} = <b>${q.u * q.k}\u00a0€</b>.</p>`;
   if (q.type === 'multi') return `<p>1 kg → ${q.u}\u00a0€ : on multiplie par <b>${q.u}</b>. Vérification : ${q.ks.slice(1).map((k) => `${k} × ${q.u} = ${k * q.u}`).join(' ; ')}.</p>`;
   if (q.type === 'tableau') return `<p>On multiplie toujours par ${q.u} (1 → ${q.u}) : ${q.ks[q.cache]} × ${q.u} = <b>${q.u * q.ks[q.cache]}</b>.</p>`;
   if (q.type === 'colonnes') return `<p>${q.a + q.b} kg = ${q.a} kg + ${q.b} kg, donc le prix = ${q.u * q.a} + ${q.u * q.b} = <b>${q.u * (q.a + q.b)}\u00a0€</b>.</p>`;

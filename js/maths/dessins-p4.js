@@ -39,18 +39,39 @@ export function rectangleQuadrille(L, l, { u = 'cm', grille = true, cotes = true
   return `<svg class="rect-q" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="Un rectangle de ${L} sur ${l}">${s}</svg>`;
 }
 
-// Polygone (3 à 6 côtés) avec la longueur de chaque côté écrite (le dessin n'est pas à l'échelle).
-export function polygone(cotes, u = 'cm') {
-  const n = cotes.length, R = 70, cx = 110, cy = 95;
-  const pts = Array.from({ length: n }, (_, i) => { const a = (-90 + (360 / n) * i + (n === 4 ? 45 : 0)) * Math.PI / 180; return [cx + R * Math.cos(a) * (n === 4 ? 1.35 : 1), cy + R * Math.sin(a)]; });
-  let s = `<path d="M${pts.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join(' L')} Z" class="poly"/>`;
-  pts.forEach((p, i) => {
-    const q = pts[(i + 1) % n], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
-    const dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1;
-    const k = 12 + Math.abs(dx / d) * String(cotes[i]).length * 4.5 + Math.abs(dy / d) * 4; // assez loin du côté pour ne pas le toucher
-    s += `<text x="${(mx + (dx / d) * k).toFixed(1)}" y="${(my + (dy / d) * k + 5).toFixed(1)}" class="cote" text-anchor="middle">${cotes[i]}</text>`;
+// Polygone (3 à 6 côtés) dessiné à peu près à l'échelle : polygone inscrit dans un cercle, qui existe pour toutes
+// longueurs possibles (le plus grand côté plus court que la somme des autres). etiquettes : le texte de chaque côté
+// (« 7 cm », « ? », « 1 m 20 cm ») ; longueurs : les nombres (même unité), dans le même ordre.
+export function polygone(etiquettes, longueurs) {
+  const c = longueurs ?? etiquettes.map((t) => parseFloat(String(t).replace(',', '.')) || 1);
+  const n = c.length, k = c.indexOf(Math.max(...c)), M = c[k];
+  const arc = (x, R) => 2 * Math.asin(Math.min(1, x / (2 * R)));
+  const autres = (R) => c.reduce((s, x, i) => (i === k ? s : s + arc(x, R)), 0);
+  const centreDedans = autres(M / 2) + Math.PI >= 2 * Math.PI;
+  const f = (R) => (centreDedans ? autres(R) + arc(M, R) - 2 * Math.PI : autres(R) - arc(M, R));
+  let lo = M / 2, hi = M * 100;
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if ((f(m) > 0) === centreDedans) lo = m; else hi = m; }
+  const R = (lo + hi) / 2, pts = [];
+  let t = -Math.PI / 2 - autres(R) / 2;
+  for (let j = 1; j <= n; j++) { const i = (k + j) % n; pts[i] = [R * Math.cos(t), R * Math.sin(t)]; if (i !== k) t += arc(c[i], R); }
+  // Mise à l'échelle dans un cadre de 190 × 140.
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const e = Math.min(190 / (Math.max(...xs) - Math.min(...xs) || 1), 140 / (Math.max(...ys) - Math.min(...ys) || 1));
+  const P = pts.map(([x, y]) => [15 + (x - Math.min(...xs)) * e + (190 - (Math.max(...xs) - Math.min(...xs)) * e) / 2, 25 + (y - Math.min(...ys)) * e]);
+  // P[i] → P[i+1] est le côté i ; sens de parcours pour trouver l'extérieur.
+  const sens = Math.sign(P.reduce((s, p, i) => { const q = P[(i + 1) % n]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) || 1;
+  let s = `<path d="M${P.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join(' L')} Z" class="poly"/>`;
+  const bx = [...P.map((p) => p[0])], by = [...P.map((p) => p[1])]; // cadre : figure + étiquettes
+  P.forEach((p, i) => {
+    const q = P[(i + 1) % n], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy) || 1;
+    const nx = (dy / d) * sens, ny = (-dx / d) * sens;
+    const r = 10 + Math.abs(nx) * String(etiquettes[i]).length * 4.6 + Math.abs(ny) * 5; // loin du côté
+    const tx = (p[0] + q[0]) / 2 + nx * r, ty = (p[1] + q[1]) / 2 + ny * r + 5, demi = String(etiquettes[i]).length * 4.6;
+    bx.push(tx - demi, tx + demi); by.push(ty - 14, ty + 4);
+    s += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" class="cote" text-anchor="middle">${etiquettes[i]}</text>`;
   });
-  return `<svg class="poly-s" viewBox="-30 0 280 195" width="280" role="img" aria-label="Un polygone à ${n} côtés">${s}</svg>`;
+  const x0 = Math.min(...bx) - 6, y0 = Math.min(...by) - 6, w = Math.max(...bx) + 6 - x0, h = Math.max(...by) + 6 - y0;
+  return `<svg class="poly-s" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" width="${Math.round(w)}" role="img" aria-label="Un polygone à ${n} côtés">${s}</svg>`;
 }
 
 // Construction de cubes : hauteurs[y][x] (y = profondeur, 0 = devant). Vue en perspective cavalière.

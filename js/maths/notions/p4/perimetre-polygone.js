@@ -12,7 +12,7 @@ export const NIVEAUX = [
 ];
 const dessin = (h) => `<span class="dessin">${h}</span>`;
 // Un polygone existe si son plus grand côté est plus court que la somme des autres.
-const existe = (c) => Math.max(...c) < c.reduce((a, b) => a + b, 0) - Math.max(...c);
+const existe = (c) => Math.max(...c) <= c.reduce((a, b) => a + b, 0) - Math.max(...c) - 2; // marge : pas de figure toute plate
 const NOMS = { 3: 'ce triangle', 4: 'ce quadrilatère', 5: 'ce pentagone', 6: 'cet hexagone' };
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
@@ -22,24 +22,24 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'somme') {
       const n = niveau === 0 ? choisir(rnd, [3, 4]) : entre(rnd, 3, 6), c = Array.from({ length: n }, () => entre(rnd, 2, niveau === 0 ? 9 : 25));
       if (!existe(c)) return null;
-      return { type, c, id: `s-${c.join('.')}`, enonce: `Quel est le périmètre de ${NOMS[n]} (en cm) ?${dessin(polygone(c.map((x) => `${x} cm`)))}`, saisie: true, bonne: String(c.reduce((a, b) => a + b, 0)), u: 'cm' };
+      return { type, c, id: `s-${c.join('.')}`, enonce: `Quel est le périmètre de ${NOMS[n]} (en cm) ?${dessin(polygone(c.map((x) => `${x} cm`), c))}`, saisie: true, bonne: String(c.reduce((a, b) => a + b, 0)), u: 'cm' };
     }
     if (type === 'carre' || type === 'rectangle') {
       const L = entre(rnd, 3, niveau === 2 ? 40 : 12), l = type === 'carre' ? L : entre(rnd, 2, L - 1);
       if (type === 'rectangle' && l >= L) return null;
       const u = niveau === 2 ? 'm' : 'cm';
-      return { type, L, l, u, id: `${type}-${L}-${l}-${u}`, enonce: `Quel est le périmètre de ce ${type === 'carre' ? 'carré' : 'rectangle'} (en ${u}) ?${dessin(rectangleQuadrille(Math.min(L, 12), Math.min(l, 12) * (type === 'carre' ? 1 : 1), { grille: false, u, etiquettes: [`${L} ${u}`, `${l} ${u}`] }))}`, consigneVoix: `Quel est le périmètre d'un ${type === 'carre' ? `carré de ${L} ${u} de côté` : `rectangle de ${L} ${u} sur ${l} ${u}`} ?`, saisie: true, bonne: String(2 * L + 2 * l) };
+      return { type, L, l, u, id: `${type}-${L}-${l}-${u}`, enonce: `Quel est le périmètre de ce ${type === 'carre' ? 'carré' : 'rectangle'} (en ${u}) ?${dessin(rectangleQuadrille(L, l, { grille: false, u, etiquettes: [`${L} ${u}`, `${l} ${u}`] }))}`, consigneVoix: `Quel est le périmètre d'un ${type === 'carre' ? `carré de ${L} ${u} de côté` : `rectangle de ${L} ${u} sur ${l} ${u}`} ?`, saisie: true, bonne: String(2 * L + 2 * l) };
     }
     if (type === 'manque') {
       const n = choisir(rnd, [3, 4]), c = Array.from({ length: n }, () => entre(rnd, 3, 20)), p = c.reduce((a, b) => a + b, 0), k = entre(rnd, 0, n - 1);
       if (!existe(c)) return null;
-      return { type, c, k, p, id: `m-${c.join('.')}-${k}`, enonce: `Le périmètre de ${NOMS[n]} est de ${p} cm. Combien mesure le côté marqué « ? » (en cm) ?${dessin(polygone(c.map((x, i) => (i === k ? '?' : `${x} cm`))))}`, saisie: true, bonne: String(c[k]) };
+      return { type, c, k, p, id: `m-${c.join('.')}-${k}`, enonce: `Le périmètre de ${NOMS[n]} est de ${p} cm. Combien mesure le côté marqué « ? » (en cm) ?${dessin(polygone(c.map((x, i) => (i === k ? '?' : `${x} cm`)), c))}`, saisie: true, bonne: String(c[k]) };
     }
     if (type === 'unites') {
       const a = 1, b = entre(rnd, 10, 60), c2 = entre(rnd, 60, 99), d = entre(rnd, 50, 99);
       const cm = [a * 100 + b, c2, d];
       if (!existe(cm)) return null;
-      return { type, cm, id: `u-${cm.join('.')}`, enonce: `Quel est le périmètre de ce triangle, en cm ?${dessin(polygone([`${a} m ${b} cm`, `${c2} cm`, `${d} cm`]))}`, saisie: true, bonne: String(cm.reduce((x, y) => x + y, 0)) };
+      return { type, cm, id: `u-${cm.join('.')}`, enonce: `Quel est le périmètre de ce triangle, en cm ?${dessin(polygone([`${a} m ${b} cm`, `${c2} cm`, `${d} cm`], cm))}`, saisie: true, bonne: String(cm.reduce((x, y) => x + y, 0)) };
     }
     // Problèmes : clôture d'un jardin rectangulaire, ruban autour d'un cadre carré.
     const qui = prenom(rnd);
@@ -62,4 +62,4 @@ export function explication(q) {
   if (q.type === 'manque') return `<p>Les côtés connus : ${q.c.filter((_, i) => i !== q.k).join(' + ')} = ${q.p - q.c[q.k]}. Il manque ${q.p} − ${q.p - q.c[q.k]} = <b>${q.c[q.k]} cm</b>.</p>`;
   return `<p>Je mets tout en cm : ${Math.floor(q.cm[0] / 100)} m ${q.cm[0] % 100} cm = ${q.cm[0]} cm. Puis ${q.cm.join(' + ')} = <b>${q.bonne} cm</b>.</p>`;
 }
-export const bravo = (q) => (q.type === 'probleme' ? q.phrase : `Le périmètre est ${q.bonne} ${q.u ?? 'cm'}.`);
+export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'manque' ? `Le côté mesure ${q.bonne} cm.` : `Le périmètre est ${q.bonne} ${q.u ?? 'cm'}.`);

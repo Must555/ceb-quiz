@@ -4,6 +4,7 @@
 import { entre, choisir, sansDoublon } from '../../outils.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 import { quadrillage, figureCarreaux } from '../../dessins-p4.js';
+import { carre } from './grandeurs.js';
 import { lireNombre } from '../../outils.js';
 
 export const NIVEAUX = [
@@ -26,7 +27,16 @@ function figure(n, d, rnd) {
     if (x + dx < 0 || x + dx >= 10 || y + dy < 0 || y + dy >= 6 || pris.has(k)) continue;
     pris.add(k); demis.push([x + dx, y + dy, coin]);
   }
-  return demis.length === 2 * d ? { c, demis } : null;
+  if (demis.length !== 2 * d) return null;
+  // Pas de carreau blanc enfermé dans la figure (l'enfant risquerait de le compter).
+  const vu = new Set(), pile = ['-1,-1'];
+  while (pile.length) {
+    const k = pile.pop(); if (vu.has(k) || pris.has(k)) continue; vu.add(k);
+    const [x, y] = k.split(',').map(Number);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (x + dx >= -1 && x + dx <= 10 && y + dy >= -1 && y + dy <= 6) pile.push(`${x + dx},${y + dy}`);
+  }
+  for (let x = 0; x < 10; x++) for (let y = 0; y < 6; y++) if (!pris.has(`${x},${y}`) && !vu.has(`${x},${y}`)) return null;
+  return { c, demis };
 }
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
@@ -50,13 +60,13 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const [s, u] = choisir(rnd, SURFACES);
       return { type, s, u, id: `u-${s}`, enonce: `Pour mesurer l'aire <b>${s}</b>, quelle unité choisis-tu ?`, choix: ['cm²', 'm²'], bonne: u };
     }
-    // Problème : carrelage, une rangée de carreaux de 1 m².
-    const qui = prenom(rnd), r = entre(rnd, 2, 6), k = entre(rnd, 3, 9);
-    return probleme({ id: `pb-${r}-${k}`, histoire: `Dans la cuisine de ${qui}, on pose ${r} rangées de ${k} dalles. Chaque dalle mesure 1 m².`, question: 'Quelle est l\'aire du sol couvert, en m² ?', calcul: `${r} × ${k}`, bonne: String(r * k), cherche: `le nombre de dalles de 1 m² : ${r} rangées de ${k}.`, etapes: [`${r} × ${k} = ${r * k}`], phrase: `Le sol couvert mesure ${r * k} m².`, implicites: [1] });
+    // Problème : des tapis de gym de 1 m² posés en rangées.
+    const qui = prenom(rnd), r = entre(rnd, 2, 5), k = entre(rnd, 3, 8);
+    return probleme({ id: `pb-${r}-${k}`, histoire: `Pour le cours de gym, ${qui} aide à poser ${r} rangées de ${k} tapis. Chaque tapis mesure 1 m².`, question: 'Quelle est l\'aire du sol couvert par les tapis, en m² ?', calcul: `${r} × ${k}`, bonne: String(r * k), cherche: `le nombre de tapis de 1 m² : ${r} rangées de ${k}.`, etapes: [`${r} × ${k} = ${r * k}`], phrase: `Les tapis couvrent ${r * k} m².`, implicites: [1] });
   });
 }
 
-export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(r) === Number(q.bonne); }
+export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(carre(r)) === Number(q.bonne); }
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
