@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P1, Grandeurs et mesures, notion 6. Rédigé le 02/12/2026 (lot P1 Grandeurs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "moitie-quart",
+ "titre": "La moitié et le quart",
+ "emoji": "1f355",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "La moitié et le quart – Maths 1re primaire",
+  "description": "Partager en deux moitiés et en quatre quarts, reconnaitre des parts égales et refaire l'entier : 2 demis, 4 quarts. Manipulation et exercices corrigés."
+ },
+ "objectifs": [
+  "partager un objet en deux parts égales : deux moitiés ;",
+  "partager un objet en quatre parts égales : quatre quarts ;",
+  "reconnaitre si les parts sont égales ;",
+  "refaire l'objet entier avec deux demis ou quatre quarts ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis une forme et coupe-la en 2 ou en 4 parts égales. Touche les parts pour les colorier. Combien de parts faut-il pour refaire le tout ?",
+  "manip": "partager",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Couper en <b>deux parts égales</b>, c'est couper en deux <b>moitiés</b>. Une moitié, c'est aussi <b>un demi</b>.",
+   "Couper en <b>quatre parts égales</b>, c'est couper en quatre <b>quarts</b>.",
+   "Les parts doivent être <b>pareilles</b> : sinon, ce ne sont pas des moitiés ni des quarts.",
+   "<b>2 demis</b> font le tout. <b>4 quarts</b> font le tout. 2 quarts font une moitié."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "La pizza en quatre",
+   "etapes": [
+    "Je coupe la pizza en deux moitiés, puis chaque moitié encore en deux.",
+    "J'ai 4 parts pareilles."
+   ],
+   "resultat": "Chaque part est un quart de la pizza."
+  },
+  {
+   "titre": "Refaire la tarte",
+   "etapes": [
+    "J'ai mangé un quart de la tarte.",
+    "Il reste 3 quarts."
+   ],
+   "resultat": "1 quart + 3 quarts = la tarte entière."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Des parts pas égales",
+   "texte": "Un gâteau coupé en une grosse et une petite part n'est <s>pas</s> coupé en moitiés ✗. Les deux parts doivent être <u>pareilles</u> ✓."
+  },
+  {
+   "titre": "Un quart, ce n'est pas 4",
+   "texte": "Un <b>quart</b>, c'est <u>une part sur quatre</u> ✓. Un quart, c'est plus petit qu'une moitié."
+  }
+ ],
+ "parents": "Fraction-partage en lien avec des objets réels ou représentés : un demi, la moitié, un quart ; fractionner en demis et en quarts ; recomposer l'unité avec deux demis ou quatre quarts (bloc 2.4, p. 30)."
+}

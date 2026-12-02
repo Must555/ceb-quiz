@@ -337,3 +337,48 @@ body:not(.voix-ok) .avec-voix { display:none; }
 .deux-tas > span { flex:1 1 0; min-width:0; padding:6px 4px; }
 .deux-tas .objets .obj { width:24px; height:24px; }
 .deux-tas .objets, .deux-tas .rangee { gap:2px; }
+/* Grandeurs (1re primaire) */
+.rubans, .mesure { display:block; max-width:100%; height:auto; margin:4px auto; }
+.rubans .et-r, .verres .et-v { font:800 20px/1 var(--titre); fill:var(--txt); }
+.verres .et-v { text-anchor:middle; }
+.verres { max-width:100%; height:auto; }
+.verre { fill:none; stroke:var(--txt); stroke-width:2.5; }
+.eau { fill:#7fb8f0; }
+.balance { max-width:100%; height:auto; }
+.bal-b { stroke:var(--txt); stroke-width:5; stroke-linecap:round; } .bal-f { stroke:var(--txt); stroke-width:2; }
+.bal-p { fill:var(--mute); }
+.et-depart { stroke:var(--txt); stroke-width:2; stroke-dasharray:4 3; }
+.et-trombone { fill:none; stroke:#8a96a8; stroke-width:2.2; }
+.et-gomme { fill:#f2a7b8; stroke:#a0566a; stroke-width:1.2; } .et-gomme2 { fill:#6fa8dc; stroke:none; }
+.et-crayon { fill:#f6c445; stroke:#9a7410; stroke-width:1.2; } .et-mine { fill:#333; }
+.sabliers { display:inline-flex; flex-wrap:wrap; gap:2px; vertical-align:middle; }
+.argent { display:inline-flex; flex-wrap:wrap; gap:6px; align-items:center; vertical-align:middle; }
+.p-or { fill:#e2b33c; stroke:#9a7410; stroke-width:1.5; } .p-arg { fill:#cfd6de; stroke:#7d8794; stroke-width:1.5; }
+.p-t, .b-t { font:800 15px/1 var(--titre); text-anchor:middle; fill:#1d1a0b; }
+.b-t { font-size:24px; }
+.b-5 { fill:#b9bfc7; } .b-10 { fill:#e89a8f; } .b-20 { fill:#8fb3e8; }
+.figure, .partage { max-width:100%; height:auto; }
+.fig { fill:var(--panel); stroke:var(--mute); stroke-width:2; }
+.fig-contour { stroke:#e0533f; stroke-width:7; stroke-linejoin:round; }
+.fig-surface { fill:#7fd6a3; }
+.part { fill:var(--panel); stroke:var(--txt); stroke-width:2.5; }
+.part.coloriee { fill:#f6c445; }
+.lignes-q { display:grid; gap:6px; }
+.article { display:inline-flex; flex-direction:column; align-items:center; gap:2px; padding:6px 10px; border:2px solid var(--ligne); border-radius:12px; background:var(--panel); }
+.article b { font:800 18px/1 var(--titre); }
+.article .obj { width:40px; height:40px; }
+.m-sep { border:0; border-top:2px dashed var(--ligne); margin:14px 0; }
+.sab-v { fill:none; stroke:var(--txt); stroke-width:3; stroke-linecap:round; }
+.sab-haut, .sab-bas { fill:#e2b33c; }
+.m-sablier .sab-haut { transform-origin:40px 54px; } .m-sablier .sab-bas { transform-origin:40px 108px; transform:scaleY(.08); }
+.m-sablier.coule .sab-haut { animation:sab-vide var(--sab, 10s) linear forwards; }
+.m-sablier.coule .sab-bas { animation:sab-plein var(--sab, 10s) linear forwards; }
+@keyframes sab-vide { from { transform:scaleY(1); } to { transform:scaleY(0); } }
+@keyframes sab-plein { from { transform:scaleY(.08); } to { transform:scaleY(1); } }
+.m-argent { padding:4px 6px; }
+.m-argent .argent { pointer-events:none; }
+.m-prix { font:800 28px/1 var(--titre); color:var(--bleu-v); }
+.m-paye { min-height:60px; }
+.m-fig.anime .fig-contour { stroke-dasharray:600; stroke-dashoffset:600; animation:fig-tour 2s linear forwards; }
+@keyframes fig-tour { to { stroke-dashoffset:0; } }
+.m-parts .part:hover { fill:color-mix(in srgb, #f6c445 40%, var(--panel)); } .m-parts .part.coloriee:hover { fill:#f6c445; }

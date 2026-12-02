@@ -181,9 +181,10 @@ test('problèmes (toutes les notions prêtes) : réponse recalculée, nombres du
   let total = 0;
   for (const cle of pretes) {
     const mod = modules[cle], rnd = graine(cle.length * 31);
-    let n = 0;
+    let n = 0, situations = 0;
     for (let niveau = 0; niveau < 3; niveau++) for (let k = 0; k < 600; k++) {
       const q = mod.creerQuestion(niveau, new Set(), rnd);
+      if (q.type === 'situation') { situations++; assert.ok(q.pourquoi && q.choix.includes(q.bonne), `${cle} : situation ${q.id}`); continue; }
       if (q.type !== 'probleme') continue;
       n++;
       const t = txt(q.enonce);
@@ -208,7 +209,7 @@ test('problèmes (toutes les notions prêtes) : réponse recalculée, nombres du
       if (q.choix) assert.equal(q.choix.filter((c) => val(c) === q.bonne).length, 1);
       assert.ok(mod.estJuste(q, `${q.bonne} unités`) || q.choix, `${cle} : réponse avec unité refusée`);
     }
-    assert.ok(n > 20, `${cle} : seulement ${n} problèmes`);
+    assert.ok(n > 20 || situations > 20, `${cle} : seulement ${n} problèmes et ${situations} situations`);
     total += n;
   }
   assert.ok(total > 500);

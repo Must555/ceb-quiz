@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P1, Données et logique, notion 1. Rédigé le 02/12/2026 (lot P1 Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "trier-classer",
+ "titre": "Trier et classer ; ensembles et tableaux",
+ "emoji": "1f5c2",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Trier et classer, ensembles et tableaux – Maths 1re",
+  "description": "Trier (a ou n'a pas), classer selon la couleur ou la forme, trouver la règle d'un tri, lire des ensembles et un tableau à double entrée. Exercices corrigés."
+ },
+ "objectifs": [
+  "trier : mettre ensemble ce qui a, et à part ce qui n'a pas ;",
+  "classer selon un critère (la couleur, la forme…) ;",
+  "trouver la règle d'un tri ;",
+  "lire des ensembles et un tableau à double entrée ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis une règle (la couleur ou la forme), puis touche chaque objet pour le ranger dans le bon ensemble.",
+  "manip": "trier",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Trier</b>, c'est séparer ce qui <b>a</b> une chose et ce qui ne l'a <b>pas</b> : les rouges et les pas rouges.",
+   "<b>Classer</b>, c'est faire des paquets selon un critère : par couleur → les rouges, les bleus, les jaunes.",
+   "La <b>règle</b> (le critère) dit comment on a rangé : par couleur, par forme, par taille…",
+   "Dans un <b>tableau à double entrée</b>, je lis la ligne et la colonne : la case où elles se croisent donne la réponse."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Trier les fruits",
+   "etapes": [
+    "La pomme, la banane, la carotte, la poire.",
+    "Fruits : pomme, banane, poire. Pas fruit : carotte."
+   ],
+   "resultat": "J'ai trié : fruits et pas fruits."
+  },
+  {
+   "titre": "Trouver la règle",
+   "etapes": [
+    "D'un côté : un carré rouge, un rond rouge. De l'autre : un carré bleu, un rond bleu."
+   ],
+   "resultat": "La règle, c'est la couleur."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Changer de règle en cours de route",
+   "texte": "Si je trie par couleur, je ne regarde <b>que</b> la couleur, pas la forme."
+  },
+  {
+   "titre": "Lire un tableau",
+   "texte": "Je cherche la <b>ligne</b> et la <b>colonne</b>, puis je descends et j'avance jusqu'à la case où elles se croisent."
+  }
+ ],
+ "parents": "Trier selon un critère, classer selon 3 caractéristiques au plus ; trouver le critère d'un tri ; compléter et lire des ensembles disjoints et un tableau à double entrée ; questions à réponse oui/non (bloc 4.1, p. 34)."
+}

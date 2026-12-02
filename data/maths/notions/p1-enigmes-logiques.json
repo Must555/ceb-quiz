@@ -1,0 +1,52 @@
+{
+ "_doc": "Mission Maths, P1, Données et logique, notion 2. Rédigé le 02/12/2026 (lot P1 Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "enigmes-logiques",
+ "titre": "Énigmes logiques (tableau de 9 cases)",
+ "emoji": "1f9e9",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Énigmes logiques : le tableau de 9 cases – Maths 1re",
+  "description": "Trois enfants, trois animaux : avec des indices et un tableau de 9 cases, trouver qui a quoi. Énigmes qui changent à chaque fois, solution expliquée."
+ },
+ "objectifs": [
+  "lire un indice et le noter dans un tableau (oui ✓, non ✗) ;",
+  "trouver la case qui reste quand les autres sont barrées ;",
+  "résoudre une énigme avec 3 personnes et 3 choses ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Lis les indices. Touche une case pour mettre ✓ (oui) ou ✗ (non). Dans chaque ligne et chaque colonne, il n'y a qu'un seul ✓.",
+  "manip": "enigme",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Dans le tableau, chaque <b>ligne</b> est un enfant et chaque <b>colonne</b> une chose.",
+   "Un indice « oui » → je mets ✓ et je barre (✗) le reste de la ligne et de la colonne.",
+   "Un indice « non » → je mets ✗ dans la case.",
+   "Quand il ne reste qu'une case libre dans une ligne ou une colonne, c'est forcément ✓."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Qui a le chat ?",
+   "etapes": [
+    "Léa n'a pas le chat. Hugo n'a pas le chat.",
+    "Dans la colonne « chat », il reste la case de Zoé."
+   ],
+   "resultat": "Zoé a le chat."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Deux ✓ dans une ligne",
+   "texte": "Chaque enfant n'a qu'une chose : <s>deux ✓</s> ✗ dans la même ligne, c'est impossible."
+  },
+  {
+   "titre": "Oublier de barrer",
+   "texte": "Après un ✓, je barre <u>toute la ligne et toute la colonne</u> ✓ : c'est ce qui fait avancer."
+  }
+ ],
+ "parents": "Résoudre des problèmes de logique déductive en complétant un tableau à double entrée de neuf cases (bloc 4.1, p. 34)."
+}

@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P1, Géométrie, notion 5. Rédigé le 02/12/2026 (lot P1 Géométrie). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "faces-solides",
+ "titre": "Les faces des solides (empreintes)",
+ "emoji": "1f9ca",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Les faces des solides : les empreintes – Maths 1re primaire",
+  "description": "Quelle trace laisse un solide dans le sable ou la pâte à modeler ? Carrés, rectangles, disques : associer les faces aux figures. Exercices corrigés."
+ },
+ "objectifs": [
+  "dire quelle empreinte laisse une face d'un solide (carré, rectangle, disque, triangle) ;",
+  "retrouver le solide à partir de ses empreintes ;",
+  "dessiner le contour des faces d'une boite ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis un solide, puis touche « Tamponner » : regarde l'empreinte de chacune de ses faces.",
+  "manip": "empreintes",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Une <b>face</b>, c'est une partie plate d'un solide. Quand je la pose dans la pâte à modeler, elle laisse une <b>empreinte</b>.",
+   "Le cube laisse des <b>carrés</b>. Le pavé laisse des <b>rectangles</b> (et parfois des carrés).",
+   "Le cylindre laisse des <b>disques</b> avec ses deux bouts. La boule n'a pas de face plate : elle ne laisse qu'un petit point.",
+   "Pour dessiner les faces d'une boite, je pose chaque face sur la feuille et je trace son contour."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le dé dans le sable",
+   "etapes": [
+    "Le dé est un cube.",
+    "Chaque face est un carré."
+   ],
+   "resultat": "Le dé laisse des carrés."
+  },
+  {
+   "titre": "Une empreinte ronde",
+   "etapes": [
+    "Un disque, c'est le bout d'un cylindre."
+   ],
+   "resultat": "Le solide est un cylindre."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "La boule et le disque",
+   "texte": "Une boule ne laisse <s>pas de disque</s> ✗ : elle n'a pas de face plate. C'est le <u>cylindre</u> ✓ qui laisse des disques."
+  },
+  {
+   "titre": "Le pavé a deux sortes de faces",
+   "texte": "Une boite à chaussures laisse des rectangles longs et d'autres plus courts : <b>toutes</b> ses faces sont des rectangles."
+  }
+ ],
+ "parents": "Associer les empreintes des faces d'un solide aux figures (carré, rectangle, disque, triangle) ; dessiner le contour de toutes les faces d'une boite (bloc 1.2, p. 27)."
+}

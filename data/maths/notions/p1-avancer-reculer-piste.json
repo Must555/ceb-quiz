@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P1, Géométrie, notion 2. Rédigé le 02/12/2026 (lot P1 Géométrie). Balises permises : <b>, <s>, <u>.",
+ "annee": "p1",
+ "id": "avancer-reculer-piste",
+ "titre": "Avancer et reculer sur une piste",
+ "emoji": "1f3c1",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Avancer et reculer sur une piste – Maths 1re primaire",
+  "description": "Avancer et reculer un pion sur une piste numérotée, suivre deux consignes l'une après l'autre et dire où il arrive. Manipulation et exercices corrigés."
+ },
+ "objectifs": [
+  "avancer ou reculer un pion d'un nombre de cases ;",
+  "suivre deux consignes l'une après l'autre ;",
+  "dire sur quelle case le pion arrive ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Lance le dé : le pion avance. Touche « Recule de 2 » pour le faire reculer. Sur quelle case arrive-t-il ?",
+  "manip": "piste",
+  "options": {
+   "max": 20
+  }
+ },
+ "retiens": {
+  "points": [
+   "Pour <b>avancer</b> de 3, je compte 3 cases vers la fin de la piste : 1, 2, 3. Je ne compte pas la case de départ.",
+   "Pour <b>reculer</b> de 2, je compte 2 cases vers le début.",
+   "Deux consignes : je fais la première, puis la deuxième, à partir de là où je suis arrivé."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Avancer de 3",
+   "etapes": [
+    "Le pion est sur la case 5.",
+    "J'avance : 6, 7, 8."
+   ],
+   "resultat": "Il arrive sur la case 8."
+  },
+  {
+   "titre": "Deux consignes",
+   "etapes": [
+    "Le pion est sur la case 4. Avance de 3, puis recule de 1.",
+    "4 → 7, puis 7 → 6."
+   ],
+   "resultat": "Il arrive sur la case 6."
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Compter la case de départ",
+   "texte": "Sur la case 5, avancer de 3 : je dis « 6, 7, 8 » → <u>8</u> ✓. Si je dis « 5, 6, 7 », j'arrive sur <s>7</s> ✗."
+  },
+  {
+   "titre": "Oublier la deuxième consigne",
+   "texte": "Avance de 3, <b>puis</b> recule de 1 : je fais bien les deux."
+  }
+ ],
+ "parents": "Sur une bande orientée, situer, placer, déplacer un objet d'une quantité donnée ; suivre deux consignes consécutives (bloc 1.1, p. 26)."
+}
