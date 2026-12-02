@@ -18,5 +18,7 @@ export function situation({ id, histoire = '', question, choix, bonne, pourquoi,
 export function estJuste(q, r) {
   if (q.choix) return String(r) === String(q.bonne);
   if (q.case) { const a = lireCase(r), b = lireCase(q.bonne); return !!a && a[0] === b[0] && a[1] === b[1]; }
-  return lireNombre(r) === Number(q.bonne);
+  // « aucun », « zéro » valent 0 ; « × 3 », « x3 », « fois 3 » valent 3.
+  const t = String(r ?? '').trim().replace(/^(aucun|aucune|zéro|zero)\b.*$/i, '0').replace(/^(?:[×xX*]|fois)\s*/, '');
+  return lireNombre(t) === Number(q.bonne);
 }

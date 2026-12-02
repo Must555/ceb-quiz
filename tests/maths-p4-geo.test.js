@@ -119,7 +119,7 @@ test('mouvements, agrandissements, frises : recalculés sur les cases coloriées
       else assert.equal(q.bonne, wb / wa === hb / ha && b.length === a.length * (wb / wa) ** 2 ? (wb > wa ? 'un agrandissement' : 'une réduction') : 'ni l\'un ni l\'autre : la forme a changé');
     }
   }
-  for (const q of qs('frises-pavages')) if (q.type === 'pavage') assert.equal(['carré', 'triangle (côtés égaux)', 'hexagone', 'rectangle'].includes(q.bonne), !q.inverse);
+  for (const q of qs('frises-pavages')) if (q.type === 'pavage') assert.equal(['carré', 'triangle (côtés égaux)', 'hexagone (côtés égaux)', 'rectangle'].includes(q.bonne), !q.inverse);
 });
 
 test('données : bâtonnets, ensembles, arbre, tableau et diagramme lus dans le dessin', () => {

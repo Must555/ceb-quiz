@@ -1,10 +1,10 @@
 // P4 · Géométrie · « Agrandir et réduire dans un quadrillage »
 // (référentiel FWB, 4e primaire, bloc 1.3, p. 66 : réaliser des agrandissements et des réductions de figures ;
 // tracer l'image dans un quadrillage agrandi ou réduit).
-import { entre, choisir, melanger, sansDoublon, lireNombre } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
 import { prenom, probleme, explicationProbleme } from '../../contextes.js';
 import { grilleMotifs, agrandir, tourner, deplacer } from '../../dessins-geo4.js';
-import { dessin, choixDessin } from './geo.js';
+import { dessin, choixDessin, estJuste } from './geo.js';
 
 export const NIVEAUX = [
   { nom: 'Découverte', detail: '× 2 : compter les carreaux', emoji: '1f331' },
@@ -65,7 +65,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   });
 }
 
-export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(r) === Number(q.bonne); }
+export { estJuste };
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);

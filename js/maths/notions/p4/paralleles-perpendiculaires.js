@@ -66,8 +66,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'symbole') {
       const f = choisir(rnd, ['rectangle', 'parallelogramme']), fig = forme(f, { a: entre(rnd, 45, 60) / 10, b: entre(rnd, 25, 33) / 10, ang: entre(rnd, 55, 68) });
       const [x, y] = choisir(rnd, [['AB', 'DC'], ['AD', 'BC'], ['AB', 'BC'], ['BC', 'CD'], ['AD', 'DC'], ['AB', 'AD']]), opp = (x === 'AB' && y === 'DC') || (x === 'AD' && y === 'BC');
-      const bonne = opp ? '//' : f === 'rectangle' ? '⊥' : 'ni // ni ⊥';
-      return { type, f, x, y, id: `s-${f}-${x}${y}-${fig.pts.flat().join('.')}`, enonce: `Quel symbole faut-il écrire entre les côtés ? (${f === 'rectangle' ? 'C\'est un rectangle.' : 'C\'est un parallélogramme sans angle droit.'})<span class="grand">${x} … ${y}</span>${dessin(polygone4(fig.pts, { ticks: fig.ticks, droits: fig.droits, lettres: ['A', 'B', 'C', 'D'], rot: 15 * entre(rnd, 0, 3) }))}`, choix: ['//', '⊥', 'ni // ni ⊥'], bonne };
+      const bonne = opp ? '//' : f === 'rectangle' ? '⊥' : 'ni l\'un ni l\'autre';
+      return { type, f, x, y, id: `s-${f}-${x}${y}-${fig.pts.flat().join('.')}`, enonce: `Quel symbole faut-il écrire entre les côtés ? (${f === 'rectangle' ? 'C\'est un rectangle.' : 'C\'est un parallélogramme sans angle droit.'})<span class="grand">${x} … ${y}</span>${dessin(polygone4(fig.pts, { ticks: fig.ticks, droits: fig.droits, lettres: ['A', 'B', 'C', 'D'], rot: 15 * entre(rnd, 0, 3) }))}`, choix: ['//', '⊥', 'ni l\'un ni l\'autre'], bonne };
     }
     // Remettre dans l'ordre les étapes d'un tracé.
     const [quoi, etapes] = choisir(rnd, TRACES), ordre = melanger([0, 1, 2], rnd);
@@ -82,6 +82,6 @@ export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'droites') return `<p>${q.k === 0 ? 'L\'écart entre les deux droites reste toujours le même : elles ne se croiseront jamais. Elles sont <b>parallèles</b> (d1 // d2).' : q.k === 1 ? 'Les deux droites se croisent (ou se croiseraient) en formant un angle droit : je le vérifie avec l\'équerre. Elles sont <b>perpendiculaires</b> (d1 ⊥ d2).' : q.piege ? 'Elles ne se croisent pas sur le dessin, mais l\'écart change : si je les prolonge, elles se croisent, et pas à angle droit. <b>Ni l\'un ni l\'autre</b>.' : 'Elles se croisent sans former d\'angle droit : <b>ni l\'un ni l\'autre</b>.'}</p>`;
   const opp = q.bonne === '//';
-  return `<p>${opp ? `${q.x} et ${q.y} sont des côtés opposés : ils sont parallèles. ${q.x} <b>//</b> ${q.y}.` : q.f === 'rectangle' ? `${q.x} et ${q.y} se touchent dans un coin du rectangle, qui est un angle droit : ${q.x} <b>⊥</b> ${q.y}.` : `${q.x} et ${q.y} se touchent, mais ce parallélogramme n'a pas d'angle droit : <b>ni // ni ⊥</b>.`}</p>`;
+  return `<p>${opp ? `${q.x} et ${q.y} sont des côtés opposés : ils sont parallèles. ${q.x} <b>//</b> ${q.y}.` : q.f === 'rectangle' ? `${q.x} et ${q.y} se touchent dans un coin du rectangle, qui est un angle droit : ${q.x} <b>⊥</b> ${q.y}.` : `${q.x} et ${q.y} se touchent, mais ce parallélogramme n'a pas d'angle droit : <b>ni l'un ni l'autre</b> (ni //, ni ⊥).`}</p>`;
 }
 export const bravo = (q) => (q.type === 'situation' ? q.pourquoi : '');

@@ -14,7 +14,8 @@ export const NIVEAUX = [
 ];
 const QUADS = ['carre', 'rectangle', 'losange', 'parallelogramme'];
 const NOM = { carre: 'ce carré', rectangle: 'ce rectangle', losange: 'ce losange', parallelogramme: 'ce parallélogramme', equilateral: 'ce triangle équilatéral', isocele: 'ce triangle isocèle', 'triangle-rectangle': 'ce triangle rectangle' };
-const AXES = { carre: 4, rectangle: 2, losange: 2, parallelogramme: 0, equilateral: 3, isocele: 1, 'triangle-rectangle': 0 };
+// Axes de symétrie : les quadrilatères de la leçon.
+const AXES = { carre: 4, rectangle: 2, losange: 2, parallelogramme: 0 };
 const LESQUELS = { carre: 'ses 2 médianes et ses 2 diagonales', rectangle: 'ses 2 médianes (pas ses diagonales)', losange: 'ses 2 diagonales (pas ses médianes)', parallelogramme: 'quand on le plie, les deux moitiés ne se superposent jamais', equilateral: 'un axe par sommet, qui coupe le côté opposé en son milieu', isocele: 'l\'axe qui part du sommet entre les deux côtés égaux', 'triangle-rectangle': 'ses 3 côtés sont de longueurs différentes, aucun pliage ne superpose les deux moitiés' };
 const nAxes = (n) => (n === '0' ? 'n\'a aucun axe de symétrie' : `a ${n} axe${n > 1 ? 's' : ''} de symétrie`);
 const mil = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
@@ -36,7 +37,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const k = choisir(rnd, ['diagonale', 'mediane', 'hauteur']), d = dims(rnd);
       let f, fig, trait, marques = [];
       if (k === 'hauteur') {
-        f = choisir(rnd, ['triangle', 'isocele', 'parallelogramme']); fig = forme(f, d);
+        f = choisir(rnd, ['triangle', 'parallelogramme']); fig = forme(f, d); // pas d'isocèle : sa hauteur serait aussi un axe
         const top = f === 'parallelogramme' ? fig.pts[3] : fig.pts[2], pied = [top[0], 0];
         if (pied[0] <= 0.3 || pied[0] >= d.a - 0.3) return null; // le pied tombe bien sur la base
         trait = [top, pied]; marques = [[pied, top, fig.pts[1]]];
@@ -48,7 +49,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, k, f, id: `q-${k}-${f}-${d.a}-${d.b}-${d.ang}-${trait.flat().map((x) => x.toFixed(1)).join('.')}-${rot}`, enonce: `Le trait rouge est-il une diagonale, une médiane ou une hauteur ?${dessin(polygone4(fig.pts, { ticks: fig.ticks, droits: fig.droits, traits: [[...trait, 'g4-rouge']], marques, rot }))}`, choix: ['une diagonale', 'une médiane', 'une hauteur'], bonne };
     }
     if (type === 'axes') {
-      const f = choisir(rnd, Object.keys(AXES)), d = dims(rnd), fig = forme(f, f === 'triangle-rectangle' ? { a: d.a, b: d.b } : d);
+      const f = choisir(rnd, Object.keys(AXES)), d = dims(rnd), fig = forme(f, d);
       return { type, f, id: `a-${f}-${d.a}-${d.b}-${d.ang}-${rot}-${niveau}`, enonce: `Combien d'axes de symétrie a ${niveau === 2 ? 'cette figure' : NOM[f]} ? (Les petits traits montrent les côtés de même longueur.)${dessin(polygone4(fig.pts, { ticks: fig.ticks, droits: fig.droits, rot }))}`, saisie: true, bonne: String(AXES[f]) };
     }
     if (type === 'estaxe') {

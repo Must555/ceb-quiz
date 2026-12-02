@@ -12,7 +12,7 @@ export const SANS_PROBLEME = true;
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Des indices « oui », une case remplie', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'Des indices « oui » et « non »', emoji: '1f680' },
-  { nom: 'Défi', detail: 'Presque que des indices « non »', emoji: '1f3c6' },
+  { nom: 'Défi', detail: 'Presque uniquement des indices « non »', emoji: '1f3c6' },
 ];
 const THEMES = [
   { choses: ['le football', 'la natation', 'la danse', 'le judo'], titres: ['football', 'natation', 'danse', 'judo'], a: (p, c) => `${p} fait ${c.replace(/^le /, 'du ').replace(/^la /, 'de la ')}.`, na: (p, c) => `${p} ne fait pas ${c.replace(/^le /, 'de ').replace(/^la /, 'de ')}.`, qui: (c) => `Qui fait ${c.replace(/^le /, 'du ').replace(/^la /, 'de la ')} ?`, quoi: (p) => `Quel sport fait ${p} ?` },
@@ -28,7 +28,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
     const th = choisir(rnd, THEMES), enfants = melanger([...PRENOMS], rnd).slice(0, 4), sol = choisir(rnd, PERMS);
     const tous = []; for (let e = 0; e < 4; e++) for (let c = 0; c < 4; c++) tous.push([e, c, sol[e] === c]);
-    const maxOui = [2, 2, 1][niveau], maxInd = [5, 6, 7][niveau];
+    const maxOui = [3, 2, 1][niveau], maxInd = [5, 6, 7][niveau];
     let indices = niveau === 0 ? melanger(tous.filter((x) => x[2]), rnd).slice(0, 1) : [];
     for (const x of melanger(tous.filter((y) => !indices.includes(y)), rnd)) {
       if (compatibles(indices).length === 1) break;
@@ -52,6 +52,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 export function explication(q) {
   const th = THEMES[q.th], cases = q.enfants.map((_, e) => th.titres.map((__, c) => (q.sol[e] === c ? '✓' : '✗')));
-  return `<p>Je note chaque indice : ✓ pour « oui », ✗ pour « non ». Après un ✓, je mets des ✗ dans le reste de sa ligne et de sa colonne. Quand il ne reste qu'une case libre dans une ligne ou une colonne, c'est un ✓.</p>${dessin(tableau2(q.enfants, th.titres, cases))}<p>Réponse : <b>${q.bonne}</b>.</p>`;
+  // La ligne (ou la colonne) qui donne la réponse : trois ✗, il reste une seule case.
+  const decisif = q.sorte === 'quoi' ? `Dans la ligne de ${q.enfants[q.k]}, il y a ✗ pour ${th.titres.filter((_, c) => c !== q.sol[q.k]).join(', ')} : il ne reste que <b>${q.bonne}</b>.` : `Dans la colonne « ${th.titres[q.k]} », il y a ✗ pour ${q.enfants.filter((_, e) => q.sol[e] !== q.k).join(', ')} : il ne reste que <b>${q.bonne}</b>.`;
+  return `<p>Je note chaque indice : ✓ pour « oui », ✗ pour « non ». Après un ✓, je mets des ✗ dans le reste de sa ligne et de sa colonne. Quand il ne reste qu'une case libre dans une ligne ou une colonne, c'est un ✓.</p>${dessin(tableau2(q.enfants, th.titres, cases))}<p>${decisif}</p>`;
 }
-export const bravo = (q) => `C'est bien ${q.bonne}.`;
+export const bravo = (q) => `C'est bien ${q.sorte === 'qui' ? q.bonne : THEMES[q.th].choses[q.sol[q.k]]}.`;

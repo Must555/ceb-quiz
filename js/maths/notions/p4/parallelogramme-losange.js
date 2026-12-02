@@ -22,7 +22,7 @@ const VF = [
   ['Un carré est aussi un losange.', true, 'Le carré a 4 côtés de même longueur : c\'est un losange qui a, en plus, 4 angles droits.'],
   ['Un losange est toujours un carré.', false, 'Un losange n\'a pas toujours d\'angle droit : s\'il n\'en a pas, ce n\'est pas un carré.'],
   ['Un rectangle est un parallélogramme.', true, 'Les côtés opposés du rectangle sont parallèles : c\'est un parallélogramme qui a 4 angles droits.'],
-  ['Un parallélogramme a toujours 4 angles droits.', false, 'Seul le parallélogramme « rectangle » a 4 angles droits ; souvent, il a 2 angles aigus et 2 obtus.'],
+  ['Un parallélogramme a toujours 4 angles droits.', false, 'Seul un parallélogramme particulier, le rectangle (ou le carré), a 4 angles droits ; souvent, il a 2 angles aigus et 2 obtus.'],
   ['Un losange a 4 côtés de même longueur.', true, 'C\'est ce qui fait un losange : 4 côtés de même longueur.'],
   ['Les côtés opposés d\'un parallélogramme sont parallèles.', true, 'C\'est sa définition : ses côtés opposés sont parallèles deux à deux.'],
   ['Un rectangle a toujours 4 côtés de même longueur.', false, 'Le rectangle a 2 longueurs et 2 largeurs ; s\'il a 4 côtés égaux, c\'est un carré.'],
@@ -30,6 +30,26 @@ const VF = [
   ['Un losange a toujours 4 angles droits.', false, 'Un losange peut avoir 2 angles aigus et 2 obtus ; avec 4 angles droits, ce serait un carré.'],
   ['Un carré est aussi un parallélogramme.', true, 'Ses côtés opposés sont parallèles : le carré est un parallélogramme (le plus particulier de tous).'],
   ['Un parallélogramme a toujours 4 côtés de même longueur.', false, 'Seuls ses côtés opposés ont la même longueur ; avec 4 côtés égaux, ce serait un losange.'],
+];
+// Qui suis-je ? (propriétés → nom) et « combien » (angles droits, côtés égaux, paires de côtés parallèles).
+const QUI = [
+  ['J\'ai 4 côtés de même longueur et 4 angles droits.', 'carré', '4 côtés égaux et 4 angles droits : c\'est le carré.'],
+  ['J\'ai 4 angles droits, mais mes 4 côtés ne sont pas tous de même longueur.', 'rectangle', '4 angles droits sans 4 côtés égaux : c\'est le rectangle.'],
+  ['J\'ai 4 côtés de même longueur, mais aucun angle droit.', 'losange', '4 côtés égaux sans angle droit : c\'est le losange.'],
+  ['Mes côtés opposés sont parallèles et de même longueur, mais je n\'ai ni angle droit, ni 4 côtés égaux.', 'parallélogramme', 'Des côtés opposés parallèles, sans angle droit ni 4 côtés égaux : c\'est le parallélogramme.'],
+  ['Je suis un parallélogramme qui a 4 angles droits, mais pas 4 côtés égaux.', 'rectangle', 'Un parallélogramme avec 4 angles droits (mais pas 4 côtés égaux), c\'est le rectangle.'],
+  ['Je suis un parallélogramme qui a 4 côtés égaux, mais pas d\'angle droit.', 'losange', 'Un parallélogramme avec 4 côtés égaux (mais sans angle droit), c\'est le losange.'],
+  ['Je suis à la fois un rectangle et un losange.', 'carré', 'Rectangle (4 angles droits) et losange (4 côtés égaux) à la fois : c\'est le carré.'],
+];
+const COMBIEN = [
+  ['d\'angles droits a un losange qui n\'est pas un carré', '0', 'Un losange qui n\'est pas un carré n\'a aucun angle droit : 2 angles aigus et 2 angles obtus.'],
+  ['d\'angles droits a un rectangle', '4', 'Le rectangle a 4 angles droits.'],
+  ['d\'angles droits a un parallélogramme qui n\'est pas un rectangle', '0', 'Sans être un rectangle, le parallélogramme n\'a aucun angle droit.'],
+  ['de côtés de même longueur a un losange', '4', 'Les 4 côtés du losange ont la même longueur.'],
+  ['de paires de côtés parallèles a un parallélogramme', '2', 'Ses côtés opposés sont parallèles deux à deux : 2 paires.'],
+  ['de paires de côtés parallèles a un losange', '2', 'Le losange est un parallélogramme : ses côtés opposés sont parallèles, 2 paires.'],
+  ['de paires de côtés parallèles a un carré', '2', 'Le carré est un parallélogramme : ses côtés opposés sont parallèles, 2 paires.'],
+  ['d\'angles droits a un carré', '4', 'Le carré a 4 angles droits.'],
 ];
 const COMPARER = [
   ['Qu\'ont en commun le rectangle et le parallélogramme ?', 'Les côtés opposés sont parallèles et de même longueur.', ['Ils ont 4 angles droits.', 'Ils ont 4 côtés de même longueur.'], 'Les deux ont des côtés opposés parallèles et de même longueur ; seul le rectangle a 4 angles droits.'],
@@ -42,7 +62,7 @@ const COMPARER = [
 const dims = (type, rnd) => ({ a: entre(rnd, 40, 60) / 10, b: type === 'losange' ? entre(rnd, 22, 32) / 10 : entre(rnd, 24, 34) / 10, ang: entre(rnd, 50, 68) });
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['nom', 'nom', 'vf'], ['nom', 'comparer', 'vf'], ['intrus', 'nom', 'comparer']][niveau];
+  const types = [['nom', 'qui', 'vf', 'combien'], ['nom', 'comparer', 'vf', 'qui', 'combien'], ['intrus', 'nom', 'comparer', 'qui']][niveau];
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
     if (type === 'nom') {
@@ -53,6 +73,14 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'vf') {
       const [phrase, vrai, pq] = choisir(rnd, VF);
       return situation({ id: `vf-${phrase}`, question: `Vrai ou faux ? « ${phrase} »`, choix: ['Vrai', 'Faux'], bonne: vrai ? 'Vrai' : 'Faux', pourquoi: `${vrai ? 'Vrai' : 'Faux'} : ${pq[0].toLowerCase()}${pq.slice(1)}` });
+    }
+    if (type === 'qui') {
+      const [phrase, nom, pq] = choisir(rnd, QUI);
+      return situation({ id: `qui-${phrase}`, question: `Qui suis-je ? « ${phrase} »`, choix: ['carré', 'rectangle', 'losange', 'parallélogramme'], bonne: nom, pourquoi: pq });
+    }
+    if (type === 'combien') {
+      const [quoi, n, pq] = choisir(rnd, COMBIEN);
+      return situation({ id: `cb-${quoi}`, question: `Combien ${quoi} ?`, choix: ['0', '2', '4'], bonne: n, pourquoi: pq });
     }
     if (type === 'comparer') {
       const [qu, bon, faux, pq] = choisir(rnd, COMPARER);
@@ -71,6 +99,6 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'nom') return `<p>${POURQUOI[q.f]} Réponse : <b>${q.bonne}</b>.</p>`;
-  return q.sorte === 'pas-para' ? `<p>La figure ${q.bonne} n'a qu'une paire de côtés parallèles : c'est un trapèze. Les autres ont leurs côtés opposés parallèles deux à deux.</p>` : `<p>Seule la figure ${q.bonne} a 4 angles droits (les petits carrés dans les coins). Les losanges et les parallélogrammes n'en ont pas.</p>`;
+  return q.sorte === 'pas-para' ? `<p>La figure ${q.bonne} n'a qu'une paire de côtés parallèles : ce n'est pas un parallélogramme. Les autres ont leurs côtés opposés parallèles deux à deux.</p>` : `<p>Seule la figure ${q.bonne} a 4 angles droits (les petits carrés dans les coins). Les losanges et les parallélogrammes n'en ont pas.</p>`;
 }
 export const bravo = (q) => (q.type === 'situation' ? q.pourquoi : '');

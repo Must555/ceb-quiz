@@ -52,10 +52,10 @@ export function angleManip(el) {
   let deg = 60;
   const afficher = () => {
     const s = deg === 90 ? 'droit' : deg < 90 ? 'aigu' : 'obtus';
-    el.innerHTML = `<div class="m-centre">${dessinAngle(deg, { rot: 0 })}</div>
+    el.innerHTML = `<div class="m-centre">${dessinAngle(deg, { rot: 0, equerre: true })}</div>
 <p class="m-nb" aria-live="polite">Angle ${s}</p>
 <div class="actions">${btn('data-d="-1"', 'Fermer', 'fermer l\'angle')}${btn('data-d="1"', 'Ouvrir', 'ouvrir l\'angle')}</div>
-<p class="bulle">${s === 'droit' ? 'Les côtés suivent exactement le coin de l\'équerre : angle droit.' : s === 'aigu' ? 'Plus fermé que le coin de l\'équerre : angle aigu.' : 'Plus ouvert que le coin de l\'équerre : angle obtus.'}</p>`;
+<p class="bulle">${s === 'droit' ? 'Les côtés suivent exactement le coin de l\'équerre (en gris) : angle droit.' : s === 'aigu' ? 'Plus fermé que le coin de l\'équerre (en gris) : angle aigu.' : 'Plus ouvert que le coin de l\'équerre (en gris) : angle obtus.'}</p>`;
   };
   clics(el, (d) => { if (d.d) { deg = borne(deg + 15 * Number(d.d), 15, 165); afficher(); } });
   afficher();
@@ -100,11 +100,15 @@ export function patronManip(el) {
   const COUL = { B: '#f6c445', T: '#f6c445', N: '#7fd6a3', S: '#7fd6a3', E: '#f2a3a3', W: '#f2a3a3' };
   const afficher = () => {
     const cel = [...pris].map((k) => k.split(',').map(Number)), faces = cel.length === 6 ? plier(cel) : null;
+    // Les 6 carrés se touchent-ils tous (par un côté) ?
+    const vu = new Set(), pile = cel.length ? [cel[0].join(',')] : [];
+    while (pile.length) { const k = pile.pop(); if (vu.has(k) || !pris.has(k)) continue; vu.add(k); const [x, y] = k.split(',').map(Number); pile.push(`${x + 1},${y}`, `${x - 1},${y}`, `${x},${y + 1}`, `${x},${y - 1}`); }
+    const colles = vu.size === pris.size;
     let g = '';
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = `${x},${y}`; g += `<button type="button" class="pt-b${pris.has(k) ? ' pris' : ''}" data-k="${k}" aria-pressed="${pris.has(k)}" aria-label="Carré ${x + 1}, ${y + 1}" ${faces && faces[k] ? `style="background:${COUL[faces[k]]}"` : ''}></button>`; }
     el.innerHTML = `<div class="pt-grille" style="grid-template-columns:repeat(${W}, 44px)">${g}</div>
 <p class="m-nb" aria-live="polite">${pris.size} carré${pris.size > 1 ? 's' : ''} sur 6</p>
-<p class="bulle">${pris.size !== 6 ? 'Touche les carrés pour en colorier exactement 6, collés par un côté.' : faces ? 'C\'est un développement du cube ! Les carrés de même couleur seront face à face.' : 'Ce n\'est pas un développement du cube : en pliant, des carrés se chevauchent.'}</p>`;
+<p class="bulle">${pris.size !== 6 ? 'Touche les carrés pour en colorier exactement 6, collés par un côté.' : !colles ? 'Les 6 carrés doivent tous se toucher par un côté.' : faces ? 'C\'est un développement du cube ! Les carrés de même couleur seront face à face.' : 'Ce n\'est pas un développement du cube : en pliant, des carrés se chevauchent.'}</p>`;
   };
   clics(el, (d) => { if (!d.k) return; if (pris.has(d.k)) pris.delete(d.k); else pris.add(d.k); afficher(); });
   afficher();
@@ -134,16 +138,18 @@ export function mouvements(el) {
 
 // ------------------------------------------------------------ 8. agrandir, réduire
 export function agrandirManip(el) {
+  // Figure de départ : 4 carreaux de large sur 6 de haut (un L). × 2, × 3 ou : 2 à partir de cette figure.
   const base = [[0, 0], [0, 1], [0, 2], [1, 2]];
-  let k = 1;
+  let k = 2, op = 'depart';
   const afficher = () => {
-    const f = agr(base, k), w = 2 * k, h = 3 * k;
-    el.innerHTML = `<div class="m-centre">${grilleMotifs([[deplacer(f, 1, 1), 'm-bleu']], { W: 8, H: 11, c: 14 })}</div>
+    const f = agr(base, k), w = 2 * k, h = 3 * k, c = k > 4 ? 10 : 14;
+    const msg = { depart: 'La figure de départ : 4 carreaux de large sur 6 de haut.', x2: 'Toutes les longueurs × 2 : 4 × 2 = 8 et 6 × 2 = 12. Même forme, plus grande.', x3: 'Toutes les longueurs × 3 : 4 × 3 = 12 et 6 × 3 = 18. Même forme, plus grande.', d2: 'Toutes les longueurs : 2 : 4 : 2 = 2 et 6 : 2 = 3. Même forme, plus petite.' }[op];
+    el.innerHTML = `<div class="m-centre">${grilleMotifs([[deplacer(f, 1, 1), 'm-bleu']], { W: w + 2, H: h + 2, c })}</div>
 <p class="m-nb" aria-live="polite">${w} carreaux de large, ${h} carreaux de haut</p>
-<div class="actions">${btn('data-k="1"', 'Départ')}${btn('data-k="2"', '× 2')}${btn('data-k="3"', '× 3')}${btn(`data-k="half" ${k === 2 ? '' : 'disabled'}`, ': 2')}</div>
-<p class="bulle">${k === 1 ? 'La figure de départ : 2 sur 3.' : `Toutes les longueurs × ${k} : ${2} × ${k} = ${w} et 3 × ${k} = ${h}. Même forme, plus grande.`}</p>`;
+<div class="actions">${btn('data-k="depart"', 'Départ')}${btn('data-k="x2"', '× 2')}${btn('data-k="x3"', '× 3')}${btn('data-k="d2"', ': 2')}</div>
+<p class="bulle">${msg}</p>`;
   };
-  clics(el, (d) => { if (!d.k) return; k = d.k === 'half' ? k / 2 : Number(d.k); afficher(); });
+  clics(el, (d) => { if (!d.k) return; op = d.k; k = { depart: 2, x2: 4, x3: 6, d2: 1 }[op]; afficher(); });
   afficher();
 }
 
@@ -152,7 +158,7 @@ export function frisesManip(el) {
   let nom = 'F', mv = 'glisser';
   const afficher = () => {
     const m = MOTIFS[nom], w = Math.max(...m.map((p) => p[0])) + 1, groupes = [];
-    for (let i = 0, x = 1; i < 6; i++, x += w + 1) groupes.push([deplacer(mv === 'retourner' && i % 2 ? retourner(m) : m, x, 1), i % 2 ? 'm-orange' : 'm-bleu']);
+    for (let i = 0, x = 1; i < 6; i++, x += w + 1) groupes.push([deplacer(mv === 'retourner' && i % 2 ? retourner(m) : m, x, 1), mv === 'retourner' && i % 2 ? 'm-orange' : 'm-bleu']);
     el.innerHTML = `<div class="actions" role="group" aria-label="Motif">${choixBtns('m', [['F', 'Motif 1'], ['L', 'Motif 2'], ['P', 'Motif 3']], nom)}</div>
 <div class="m-centre m-defile">${grilleMotifs(groupes, { W: 6 * (w + 1) + 1, H: 6, c: 12 })}</div>
 <div class="actions" role="group" aria-label="Mouvement">${choixBtns('v', [['glisser', 'Glisser'], ['retourner', 'Retourner']], mv)}</div>
@@ -169,7 +175,7 @@ export function sondage(el) {
     el.innerHTML = `<p class="m-q">« Quel est ton fruit préféré ? »</p>
 ${tableau2(fruits, ['bâtonnets', 'nombre', ''], fruits.map((_, i) => [batonnets(n[i]), String(n[i]), `${btn(`data-i="${i}" data-d="-1"`, '−', `${fruits[i]} : moins`)}${btn(`data-i="${i}" data-d="1"`, '+', `${fruits[i]} : plus`)}`]), { coin: 'fruit' })}
 <div class="m-centre">${diagramme(fruits.map((f, i) => [f, n[i]]), { echelle: 1, traits: 10 })}</div>
-<p class="bulle" aria-live="polite">${n.reduce((a, b) => a + b, 0)} élèves ont répondu (un bâtonnet chacun).</p>`;
+<p class="bulle" aria-live="polite">${((t) => (t > 1 ? `${t} élèves ont répondu` : t === 1 ? '1 élève a répondu' : 'Personne n\'a encore répondu'))(n.reduce((a, b) => a + b, 0))} (un bâtonnet par réponse).</p>`;
   };
   clics(el, (d) => { if (d.i === undefined) return; n[d.i] = borne(n[d.i] + Number(d.d), 0, 10); afficher(); });
   afficher();
@@ -177,12 +183,13 @@ ${tableau2(fruits, ['bâtonnets', 'nombre', ''], fruits.map((_, i) => [batonnets
 
 // ------------------------------------------------------------ 11. arbre à trois questions
 export function arbreManip(el) {
-  const qs = ['Rouge ?', 'Carré ?', 'Grand ?'], props = [(o) => o.couleur === 'rouge', (o) => o.forme === 'carre', (o) => o.grand];
+  const qs = ['Rouge ?', 'Grand ?', 'Rond ?'], props = [(o) => o.couleur === 'rouge', (o) => o.grand, (o) => o.forme === 'disque'];
+  const nom = (o) => `${o.grand ? 'grand' : 'petit'} ${{ carre: 'carré', disque: 'disque (rond)', triangle: 'triangle' }[o.forme]} ${o.couleur}`;
   let o, rep;
   const nouveau = () => { o = { forme: ['carre', 'disque', 'triangle'][Math.floor(Math.random() * 3)], couleur: ['rouge', 'bleu', 'jaune'][Math.floor(Math.random() * 3)], grand: Math.random() < 0.5 }; rep = []; };
   const afficher = (msg = '') => {
     const fini = rep.length === 3;
-    el.innerHTML = `<div class="m-centre">${jeton(o)}${dessinArbre(qs, { chemin: rep.length ? [...rep, ...Array(3 - rep.length).fill(-1)] : null })}</div>
+    el.innerHTML = `<p class="m-q">${jeton(o)} un ${nom(o)}</p><div class="m-centre">${dessinArbre(qs, { chemin: rep.length ? [...rep, ...Array(3 - rep.length).fill(-1)] : null })}</div>
 <p class="m-nb" aria-live="polite">${fini ? `Case ${rep[0] * 4 + rep[1] * 2 + rep[2] + 1}` : qs[rep.length]}</p>
 <div class="actions">${fini ? btn('data-a="n"', 'Un autre jeton') : `${btn('data-r="0"', 'Oui')}${btn('data-r="1"', 'Non')}`}</div>
 <p class="bulle">${msg || 'Réponds à chaque question pour descendre dans l\'arbre : oui à gauche, non à droite.'}</p>`;

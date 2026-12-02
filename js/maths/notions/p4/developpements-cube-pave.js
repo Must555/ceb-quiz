@@ -47,9 +47,11 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, c, etoile, lettres, id: `o-${cle(c)}-${etoile}`, enonce: `On plie ce développement pour faire un cube. Quelle lettre sera sur la face <b>en face</b> de l'étoile ?${dessin(patron(c, { etiquettes: { ...lettres, [etoile]: '★' }, couleurs: { [etoile]: '#f6c445' } }))}`, choix: ['A', 'B', 'C', 'D', 'E'], bonne: lettres[face] };
     }
     if (type === 'pave') {
-      const L = entre(rnd, 3, 4), l = 2, h = 1, k = entre(rnd, 0, 2), sortes = melanger(['rabat', 'bande'], rnd); sortes.splice(k, 0, 'bon');
-      const choix = sortes.map((s, i) => choixDessin('ABC'[i], `<b>${'ABC'[i]}</b>${rectangles(pave(L, l, h, s), { c: 16 })}`));
-      return { type, L, k, sortes, id: `pv-${L}-${sortes.join('.')}`, enonce: `Une boite (un pavé) a été dépliée. Quel est le bon développement ?`, choix, bonne: 'ABC'[k] };
+      const L = entre(rnd, 4, 5), l = entre(rnd, 2, 3), h = entre(rnd, 1, 2), k = entre(rnd, 0, 2);
+      if (h >= l) return null;
+      const sortes = melanger(['rabat', 'bande'], rnd); sortes.splice(k, 0, 'bon');
+      const choix = sortes.map((s, i) => choixDessin('ABC'[i], `<b>${'ABC'[i]}</b>${rectangles(pave(L, l, h, s), { c: 15 })}`));
+      return { type, L, k, sortes, id: `pv-${L}-${l}-${h}-${sortes.join('.')}`, enonce: `Une boite (un pavé) a été dépliée. Quel est le bon développement ?`, choix, bonne: 'ABC'[k] };
     }
     const [qu, rep, pq] = choisir(rnd, COMPTER);
     return situation({ id: `c-${qu}`, question: qu, choix: ['4', '6', '8', '12'], bonne: rep, pourquoi: pq });

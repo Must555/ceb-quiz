@@ -104,7 +104,7 @@ export function forme(type, p = {}) {
 export const dessinForme = (type, p = {}, o = {}) => { const f = forme(type, p); return polygone4(f.pts, { ticks: f.ticks, droits: f.droits, ...o }); };
 
 // ------------------------------------------------------------ angles et droites
-export function angle(deg, { rot = 0, l1 = 1, l2 = 1 } = {}) {
+export function angle(deg, { rot = 0, l1 = 1, l2 = 1, equerre = false } = {}) {
   const r = (rot * Math.PI) / 180, r2 = ((rot + deg) * Math.PI) / 180, R = 90;
   const pts = [[0, 0], [Math.cos(r) * l1, Math.sin(r) * l1], [Math.cos(r2) * l2, Math.sin(r2) * l2]];
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys);
@@ -112,7 +112,10 @@ export function angle(deg, { rot = 0, l1 = 1, l2 = 1 } = {}) {
   const [V, A, B] = pts.map(T), w = Math.ceil((Math.max(...xs) - x0) * R + 40), h = Math.ceil((y1 - Math.min(...ys)) * R + 40);
   const a1 = -rot, a2 = -(rot + deg), rr = 22, P1 = [V[0] + rr * Math.cos((a1 * Math.PI) / 180), V[1] + rr * Math.sin((a1 * Math.PI) / 180)], P2 = [V[0] + rr * Math.cos((a2 * Math.PI) / 180), V[1] + rr * Math.sin((a2 * Math.PI) / 180)];
   const arc = `<path d="M${f1(P1[0])} ${f1(P1[1])} A${rr} ${rr} 0 0 0 ${f1(P2[0])} ${f1(P2[1])}" class="g4-arc"/>`;
-  return `<svg class="g4" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="Un angle">${arc}<line x1="${V[0]}" y1="${V[1]}" x2="${A[0]}" y2="${A[1]}" class="g4-ray"/><line x1="${V[0]}" y1="${V[1]}" x2="${B[0]}" y2="${B[1]}" class="g4-ray"/><circle cx="${V[0]}" cy="${V[1]}" r="3.5" class="g4-pt"/></svg>`;
+  // Coin d'équerre (gris) posé sur le sommet, le long du premier côté : pour comparer avec l'angle droit.
+  const q = 46, u = [Math.cos((a1 * Math.PI) / 180), Math.sin((a1 * Math.PI) / 180)], v = [Math.cos(((a1 - 90) * Math.PI) / 180), Math.sin(((a1 - 90) * Math.PI) / 180)];
+  const eq = equerre ? `<path d="M${V[0]} ${V[1]} L${f1(V[0] + u[0] * q)} ${f1(V[1] + u[1] * q)} L${f1(V[0] + u[0] * q + v[0] * 12)} ${f1(V[1] + u[1] * q + v[1] * 12)} L${f1(V[0] + u[0] * 12 + v[0] * 12)} ${f1(V[1] + u[1] * 12 + v[1] * 12)} L${f1(V[0] + u[0] * 12 + v[0] * q)} ${f1(V[1] + u[1] * 12 + v[1] * q)} L${f1(V[0] + v[0] * q)} ${f1(V[1] + v[1] * q)} Z" class="g4-equerre"/>` : '';
+  return `<svg class="g4" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="Un angle">${eq}${arc}<line x1="${V[0]}" y1="${V[1]}" x2="${A[0]}" y2="${A[1]}" class="g4-ray"/><line x1="${V[0]}" y1="${V[1]}" x2="${B[0]}" y2="${B[1]}" class="g4-ray"/><circle cx="${V[0]}" cy="${V[1]}" r="3.5" class="g4-pt"/></svg>`;
 }
 // Deux segments de droites : chacun [x1, y1, x2, y2] dans un cadre 240 × 150 (y vers le bas), avec leur nom.
 export function droites(d1, d2, noms = ['d1', 'd2']) {
@@ -219,7 +222,8 @@ export function arbre(questions, { chemin = null } = {}) {
   for (let niv = 0; niv < 3; niv++) xs(niv).forEach((x, i) => {
     for (const [j, mot] of [[0, 'oui'], [1, 'non']]) {
       const x2 = xs(niv + 1)[2 * i + j], actif = !!chemin && i === chemin.slice(0, niv).reduce((a, v) => a * 2 + v, 0) && chemin[niv] === j;
-      s += `<line x1="${x}" y1="${Y[niv] + 8}" x2="${x2}" y2="${Y[niv + 1] - 10}" class="ar-l${actif ? ' actif' : ''}"/><text x="${f1((x + x2) / 2 + (j ? 8 : -8))}" y="${(Y[niv] + Y[niv + 1]) / 2 + 2}" class="ar-m" text-anchor="${j ? 'start' : 'end'}">${mot}</text>`;
+      s += `<line x1="${x}" y1="${Y[niv] + 8}" x2="${x2}" y2="${Y[niv + 1] - 10}" class="ar-l${actif ? ' actif' : ''}"/>`;
+      if (niv < 2) s += `<text x="${f1((x + x2) / 2 + (j ? 8 : -8))}" y="${(Y[niv] + Y[niv + 1]) / 2 + 2}" class="ar-m" text-anchor="${j ? 'start' : 'end'}">${mot}</text>`; // en bas, trop serré : même règle (oui à gauche)
     }
     s += `<text x="${x}" y="${Y[niv] + 4}" class="ar-q" text-anchor="middle">${questions[niv]}</text>`;
   });

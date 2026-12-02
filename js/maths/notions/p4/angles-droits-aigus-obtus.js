@@ -66,7 +66,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const f = choisir(rnd, FIGURES), a = entre(rnd, 40, 60) / 10, b = entre(rnd, 25, 35) / 10, ang = entre(rnd, 50, 68);
     const fig = f === 'obtusangle' ? { pts: [[0, 0], [a, 0], [-1.6, b * 0.7]], ticks: [], droits: [] } : forme(f, { a, b, ang });
     const degres = angles(fig.pts);
-    if (degres.some((d) => d > 78 && d < 102 && Math.abs(d - 90) > 0.5)) return null; // jamais un angle « presque droit »
+    // Jamais un angle « presque droit », et tout angle droit est marqué d'un petit carré.
+    if (degres.some((d, i) => d > 78 && d < 102 && !(fig.droits.includes(i) && Math.abs(d - 90) < 0.01))) return null;
     const as = degres.map(sorte), s = choisir(rnd, ['aigu', 'droit', 'obtus']), n = as.filter((x) => x === s).length;
     const rot = 15 * entre(rnd, 0, 23);
     return { type: 'compter', f, s, n, as, id: `c-${f}-${a}-${b}-${ang}-${s}`, enonce: `Combien d'angles <b>${PL[s]}</b> a ${NOM[f]} ? (Un petit carré marque un angle droit.)${dessin(polygone4(fig.pts, { ticks: fig.ticks, droits: fig.droits, rot }))}`, saisie: true, bonne: String(n) };

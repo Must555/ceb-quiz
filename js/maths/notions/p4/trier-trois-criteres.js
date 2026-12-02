@@ -2,10 +2,10 @@
 // (référentiel FWB, 4e primaire, bloc 4.1, p. 77 : trier selon trois critères considérés successivement ; classer ;
 // déterminer le critère d'une organisation ; deux ensembles avec intersection, arbre dichotomique à trois critères,
 // tableau à double entrée, diagramme à bandes ; prélever des informations et résoudre des problèmes).
-import { entre, choisir, melanger, sansDoublon, lireNombre } from '../../outils.js';
+import { entre, choisir, melanger, sansDoublon } from '../../outils.js';
 import { jeton, ensembles, tableau2 } from '../../dessins-geo.js';
 import { venn, arbre, diagramme } from '../../dessins-geo4.js';
-import { dessin, maj } from './geo.js';
+import { dessin, maj, estJuste } from './geo.js';
 
 // Les problèmes sont posés sur les données lues (totaux, « combien de plus ») : pas de problème de calcul à part.
 export const SANS_PROBLEME = true;
@@ -19,7 +19,7 @@ const NOMF = { carre: 'carré', disque: 'disque', triangle: 'triangle' };
 // Propriétés « a ou n'a pas » : [critère, valeur, titre au masculin].
 const PROPS = [...COULEURS.map((c) => ['couleur', c, c]), ...FORMES.map((f) => ['forme', f, NOMF[f]]), ['grand', true, 'grand']];
 const a = (o, [crit, val]) => o[crit] === val;
-const decrire = (o) => `${NOMF[o.forme]} ${o.couleur}, ${o.grand ? 'grand' : 'petit'}`;
+const decrire = (o) => `${o.grand ? 'grand' : 'petit'} ${NOMF[o.forme]} ${o.couleur}`;
 const objet = (rnd) => ({ forme: choisir(rnd, FORMES), couleur: choisir(rnd, COULEURS), grand: rnd() < 0.5 });
 const cleO = (o) => `${o.forme[0]}${o.couleur[0]}${o.grand ? 'G' : 'p'}`;
 const zone = (o, P, Q) => (a(o, P) && a(o, Q) ? 'AB' : a(o, P) ? 'A' : a(o, Q) ? 'B' : 'dehors');
@@ -41,8 +41,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const quoi = choisir(rnd, niveau === 2 ? ['A', 'dehors', 'B'] : ['AB', 'A', 'B']);
       const n = objs.filter((o) => (quoi === 'A' ? a(o, P) : quoi === 'B' ? a(o, Q) : quoi === 'AB' ? o.zone === 'AB' : o.zone === 'dehors')).length;
       if (!objs.some((o) => o.zone === 'AB') || n === 0) return null;
-      const txt = { A: `« ${P[2]} »`, B: `« ${Q[2]} »`, AB: `à la fois « ${P[2]} » et « ${Q[2]} »`, dehors: `ni « ${P[2]} » ni « ${Q[2]} »` }[quoi];
-      return { type, P, Q, quoi, n, objs, id: `c-${P[1]}-${Q[1]}-${quoi}-${objs.map(cleO).join('')}`, enonce: `Combien de jetons sont ${txt} ?${dessin(venn(P[2], Q[2], objs))}`, saisie: true, bonne: String(n) };
+      const qu = { A: `Combien de jetons y a-t-il dans l'ensemble « ${P[2]} » (milieu compris) ?`, B: `Combien de jetons y a-t-il dans l'ensemble « ${Q[2]} » (milieu compris) ?`, AB: 'Combien de jetons sont dans les deux ensembles à la fois (au milieu) ?', dehors: 'Combien de jetons sont dehors, dans aucun des deux ensembles ?' }[quoi];
+      return { type, P, Q, quoi, n, objs, id: `c-${P[1]}-${Q[1]}-${quoi}-${objs.map(cleO).join('')}`, enonce: `${qu}${dessin(venn(P[2], Q[2], objs))}`, saisie: true, bonne: String(n) };
     }
     if (type === 'arbre') {
       const P = melanger([choisir(rnd, PROPS.filter((x) => x[0] === 'couleur')), choisir(rnd, PROPS.filter((x) => x[0] === 'forme')), PROPS.at(-1)], rnd), o = objet(rnd);
@@ -61,6 +61,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'tableau') {
       const cols = melanger([...SPORTS], rnd).slice(0, 3), t = [0, 1].map(() => cols.map(() => entre(rnd, 1, 9))), quoi = niveau === 0 ? 'case' : choisir(rnd, ['ligne', 'colonne']);
+      if (t.flat().reduce((x, y) => x + y, 0) > 28 || t.flat().reduce((x, y) => x + y, 0) < 15) return null; // une vraie classe
       const i = entre(rnd, 0, 1), j = entre(rnd, 0, 2), lig = ['filles', 'garçons'];
       const n = quoi === 'case' ? t[i][j] : quoi === 'ligne' ? t[i].reduce((x, y) => x + y, 0) : t[0][j] + t[1][j];
       const qu = quoi === 'case' ? `Combien de ${lig[i]} font du ${cols[j]} ?`.replace('du natation', 'de la natation').replace('du danse', 'de la danse') : quoi === 'ligne' ? `Combien de ${lig[i]} font du sport en tout ?` : `Combien d'élèves (filles et garçons) font du ${cols[j]} ?`.replace('du natation', 'de la natation').replace('du danse', 'de la danse');
@@ -68,13 +69,14 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     // Diagramme à bandes : lire une valeur, ou un écart (avec l'échelle).
     const echelle = niveau === 0 ? 1 : niveau === 1 ? choisir(rnd, [1, 2]) : choisir(rnd, [2, 5]), vs = TRANSPORTS.map(() => echelle * entre(rnd, 2, niveau === 0 ? 8 : 7));
-    const ecart = niveau === 2 && rnd() < 0.5, [i, j] = melanger([0, 1, 2, 3], rnd);
+    const ecole = echelle > 1, ecart = niveau === 2 && rnd() < 0.5, [i, j] = melanger([0, 1, 2, 3], rnd);
+    if (!ecole && vs.reduce((x, y) => x + y, 0) > 28) return null; // une classe : au plus 28 élèves
     if (ecart && vs[i] <= vs[j]) return null;
-    return { type: 'diagramme', vs, echelle, ecart, i, j, id: `d-${vs.join('.')}-${ecart}-${i}${j}`, enonce: `Comment les élèves viennent-ils à l'école ? ${ecart ? `Combien d'élèves de plus viennent <b>${TRANSPORTS[i]}</b> ${/^[àe]/.test(TRANSPORTS[j]) ? 'qu\'' : 'que '}<b>${TRANSPORTS[j]}</b> ?` : `Combien d'élèves viennent <b>${TRANSPORTS[i]}</b> ?`}${echelle > 1 ? ` (Attention : un trait vaut ${echelle}.)` : ''}${dessin(diagramme(TRANSPORTS.map((t, k) => [t, vs[k]]), { echelle }))}`, saisie: true, bonne: String(ecart ? vs[i] - vs[j] : vs[i]) };
+    return { type: 'diagramme', vs, echelle, ecart, i, j, id: `d-${vs.join('.')}-${ecart}-${i}${j}`, enonce: `Comment les élèves ${ecole ? 'de toute l\'école' : 'de la classe'} viennent-ils à l'école ? ${ecart ? `Combien d'élèves de plus viennent <b>${TRANSPORTS[i]}</b> ${/^[àe]/.test(TRANSPORTS[j]) ? 'qu\'' : 'que '}<b>${TRANSPORTS[j]}</b> ?` : `Combien d'élèves viennent <b>${TRANSPORTS[i]}</b> ?`}${echelle > 1 ? ` (Attention : un trait vaut ${echelle}.)` : ''}${dessin(diagramme(TRANSPORTS.map((t, k) => [t, vs[k]]), { echelle }))}`, saisie: true, bonne: String(ecart ? vs[i] - vs[j] : vs[i]) };
   });
 }
 
-export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(r) === Number(q.bonne); }
+export { estJuste };
 
 export function explication(q) {
   if (q.type === 'zone') return `<p>Le jeton est-il « ${q.P[2]} » ? ${a(q.o, q.P) ? 'Oui' : 'Non'}. Est-il « ${q.Q[2]} » ? ${a(q.o, q.Q) ? 'Oui' : 'Non'}. ${q.z === 'AB' ? 'Les deux : il va <b>au milieu</b>.' : q.z === 'dehors' ? 'Aucun des deux : il va <b>dehors</b>.' : `Il va <b>${q.bonne}</b>.`}</p>`;
