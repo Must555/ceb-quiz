@@ -74,8 +74,8 @@ test('P4 « nombres jusqu\'à 100 000 » : 3 × 500 séries sans doublon ni erre
   for (let niveau = 0; niveau < 3; niveau++) for (let k = 0; k < 500; k++) {
     const deja = new Set();
     const qs = Array.from({ length: NB_QUESTIONS }, () => P4N1.creerQuestion(niveau, deja, rnd));
-    assert.equal(new Set(qs.map((q) => q.n)).size, NB_QUESTIONS, 'deux fois le même nombre dans une série');
-    for (const q of qs) {
+    assert.equal(new Set(qs.map((q) => q.id ?? q.n)).size, NB_QUESTIONS, 'deux fois le même exercice dans une série');
+    for (const q of qs.filter((x) => x.type !== 'probleme')) {
       assert.ok(q.n >= 1000 && q.n <= 100000);
       if (niveau === 0) assert.ok(q.n <= 9999);
       if (niveau === 1) assert.ok(q.n >= 10000 && q.n <= 99999);

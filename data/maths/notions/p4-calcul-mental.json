@@ -12,12 +12,25 @@
  "objectifs": [
   "calculer de tête plus vite grâce à des astuces ;",
   "multiplier par 9, 11, 5, 50 et diviser par 10, 100, 5, 4, 8 ;",
-  "décomposer, distribuer et compenser."
+  "décomposer, distribuer et compenser ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
  ],
  "decouvrir": {
   "consigne": "Choisis une astuce. Essaie de calculer de tête, puis clique sur « Étape suivante » pour voir comment faire.",
   "manip": "strategies",
-  "options": { "module": "p4/calcul-mental", "astuces": ["x9", "x11", "x5", "x50", "d4", "d8", "plus99", "distribuer"] }
+  "options": {
+   "module": "p4/calcul-mental",
+   "astuces": [
+    "x9",
+    "x11",
+    "x5",
+    "x50",
+    "d4",
+    "d8",
+    "plus99",
+    "distribuer"
+   ]
+  }
  },
  "retiens": {
   "points": [
@@ -29,15 +42,48 @@
   ]
  },
  "exemples": [
-  { "titre": "36 × 9", "etapes": ["36 × 10 = 360.", "360 − 36 = 324."], "resultat": "324" },
-  { "titre": "1 456 + 99", "etapes": ["J'ajoute 100 : 1 556.", "J'enlève le 1 en trop : 1 555."], "resultat": "1 555" },
-  { "titre": "528 : 8", "etapes": ["La moitié de 528, c'est 264 ; la moitié de 264, c'est 132.", "La moitié de 132, c'est 66."], "resultat": "66" }
+  {
+   "titre": "36 × 9",
+   "etapes": [
+    "36 × 10 = 360.",
+    "360 − 36 = 324."
+   ],
+   "resultat": "324"
+  },
+  {
+   "titre": "1 456 + 99",
+   "etapes": [
+    "J'ajoute 100 : 1 556.",
+    "J'enlève le 1 en trop : 1 555."
+   ],
+   "resultat": "1 555"
+  },
+  {
+   "titre": "528 : 8",
+   "etapes": [
+    "La moitié de 528, c'est 264 ; la moitié de 264, c'est 132.",
+    "La moitié de 132, c'est 66."
+   ],
+   "resultat": "66"
+  }
  ],
  "pieges": [
-  { "titre": "× 9 : enlever 1 au lieu du nombre", "texte": "36 × 9 = 360 − <b>36</b> = <u>324</u> ✓ (pas <s>359</s> ✗)." },
-  { "titre": "Compenser dans le mauvais sens", "texte": "1 456 + 99 : j'ai ajouté 100, une unité de trop → j'<b>enlève</b> 1 : <u>1 555</u> ✓ (pas <s>1 557</s> ✗). Pour − 99 : j'enlève 100, puis je <b>rajoute</b> 1." },
-  { "titre": "Oublier un morceau en distribuant", "texte": "6 × 23 = (6 × 20) + <b>(6 × 3)</b> = 120 + 18 = <u>138</u> ✓ (pas <s>(6 × 20) + 3 = 123</s> ✗)." },
-  { "titre": "× 5 : oublier la moitié", "texte": "48 × 5 : 48 × 10 = 480, <b>puis</b> la moitié → <u>240</u> ✓." }
+  {
+   "titre": "× 9 : enlever 1 au lieu du nombre",
+   "texte": "36 × 9 = 360 − <b>36</b> = <u>324</u> ✓ (pas <s>359</s> ✗)."
+  },
+  {
+   "titre": "Compenser dans le mauvais sens",
+   "texte": "1 456 + 99 : j'ai ajouté 100, une unité de trop → j'<b>enlève</b> 1 : <u>1 555</u> ✓ (pas <s>1 557</s> ✗). Pour − 99 : j'enlève 100, puis je <b>rajoute</b> 1."
+  },
+  {
+   "titre": "Oublier un morceau en distribuant",
+   "texte": "6 × 23 = (6 × 20) + <b>(6 × 3)</b> = 120 + 18 = <u>138</u> ✓ (pas <s>(6 × 20) + 3 = 123</s> ✗)."
+  },
+  {
+   "titre": "× 5 : oublier la moitié",
+   "texte": "48 × 5 : 48 × 10 = 480, <b>puis</b> la moitié → <u>240</u> ✓."
+  }
  ],
  "parents": "Calcul mental par décomposition, distributivité et compensation ; multiplications spécifiques par 9, 11, 5, 50 ; divisions spécifiques par 10, 100, 5, 4, 8 (+ et − jusqu'à 10 000, × et : jusqu'à 1 000)."
 }

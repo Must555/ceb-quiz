@@ -12,7 +12,8 @@
  "objectifs": [
   "poser une addition (jusqu'à 3 nombres) et une soustraction, même avec des dixièmes ;",
   "poser une multiplication par un nombre d'un chiffre ;",
-  "estimer le résultat avant, et le vérifier après."
+  "estimer le résultat avant, et le vérifier après ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
  ],
  "decouvrir": {
   "consigne": "Choisis une opération, puis regarde-la se calculer colonne par colonne, de droite à gauche. Clique sur « Colonne suivante » et observe les <b>retenues</b> et les <b>emprunts</b>.",
@@ -29,15 +30,48 @@
   ]
  },
  "exemples": [
-  { "titre": "345,6 + 78,9", "etapes": ["J'aligne les virgules ; dixièmes : 6 + 9 = 15, j'écris 5 et je retiens 1.", "Unités : 5 + 8 + 1 = 14 (j'écris 4, je retiens 1) ; dizaines : 4 + 7 + 1 = 12 (j'écris 2, je retiens 1) ; centaines : 3 + 1 = 4."], "resultat": "424,5" },
-  { "titre": "4 005 − 1 278", "etapes": ["Unités : 5 − 8 impossible : j'emprunte. Il n'y a ni dizaine ni centaine : je casse 1 millier en 9 centaines, 9 dizaines et 10 unités.", "15 − 8 = 7 ; 9 − 7 = 2 ; 9 − 2 = 7 ; 3 − 1 = 2. Vérification : 2 727 + 1 278 = 4 005."], "resultat": "2 727" },
-  { "titre": "247 × 4", "etapes": ["7 × 4 = 28 : j'écris 8, je retiens 2.", "4 × 4 = 16, + 2 = 18 : j'écris 8, je retiens 1 ; 2 × 4 = 8, + 1 = 9."], "resultat": "988" }
+  {
+   "titre": "345,6 + 78,9",
+   "etapes": [
+    "J'aligne les virgules ; dixièmes : 6 + 9 = 15, j'écris 5 et je retiens 1.",
+    "Unités : 5 + 8 + 1 = 14 (j'écris 4, je retiens 1) ; dizaines : 4 + 7 + 1 = 12 (j'écris 2, je retiens 1) ; centaines : 3 + 1 = 4."
+   ],
+   "resultat": "424,5"
+  },
+  {
+   "titre": "4 005 − 1 278",
+   "etapes": [
+    "Unités : 5 − 8 impossible : j'emprunte. Il n'y a ni dizaine ni centaine : je casse 1 millier en 9 centaines, 9 dizaines et 10 unités.",
+    "15 − 8 = 7 ; 9 − 7 = 2 ; 9 − 2 = 7 ; 3 − 1 = 2. Vérification : 2 727 + 1 278 = 4 005."
+   ],
+   "resultat": "2 727"
+  },
+  {
+   "titre": "247 × 4",
+   "etapes": [
+    "7 × 4 = 28 : j'écris 8, je retiens 2.",
+    "4 × 4 = 16, + 2 = 18 : j'écris 8, je retiens 1 ; 2 × 4 = 8, + 1 = 9."
+   ],
+   "resultat": "988"
+  }
  ],
  "pieges": [
-  { "titre": "Aligner à gauche au lieu d'aligner les unités", "texte": "345 + 78 : le 8 se met sous le 5 (les unités), pas sous le 3." },
-  { "titre": "Oublier que 60 = 60,0", "texte": "60 − 23,4 : j'écris <b>60,0 − 23,4</b> → <u>36,6</u> ✓ (pas <s>37,4</s> ✗)." },
-  { "titre": "Oublier la retenue", "texte": "247 × 4 : 4 × 4 = 16, <b>+ 2</b> de retenue = 18 → <u>988</u> ✓ (pas <s>968</s> ✗)." },
-  { "titre": "Ne pas vérifier l'ordre de grandeur", "texte": "1 571 + 803 + 179, c'est environ 1 600 + 800 + 200 = 2 600 : <s>25 530</s> ✗ est impossible → <u>2 553</u> ✓." }
+  {
+   "titre": "Aligner à gauche au lieu d'aligner les unités",
+   "texte": "345 + 78 : le 8 se met sous le 5 (les unités), pas sous le 3."
+  },
+  {
+   "titre": "Oublier que 60 = 60,0",
+   "texte": "60 − 23,4 : j'écris <b>60,0 − 23,4</b> → <u>36,6</u> ✓ (pas <s>37,4</s> ✗)."
+  },
+  {
+   "titre": "Oublier la retenue",
+   "texte": "247 × 4 : 4 × 4 = 16, <b>+ 2</b> de retenue = 18 → <u>988</u> ✓ (pas <s>968</s> ✗)."
+  },
+  {
+   "titre": "Ne pas vérifier l'ordre de grandeur",
+   "texte": "1 571 + 803 + 179, c'est environ 1 600 + 800 + 200 = 2 600 : <s>25 530</s> ✗ est impossible → <u>2 553</u> ✓."
+  }
  ],
  "parents": "Additions de trois termes au plus et soustractions limitées au dixième ; multiplication à multiplicateur d'un chiffre ; estimation, vérification par l'opération réciproque et la calculatrice."
 }

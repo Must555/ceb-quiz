@@ -3,6 +3,7 @@
 // égalités ; parenthèses). Les calculs avec plusieurs opérations sont toujours écrits avec des parenthèses
 // (les règles de priorité ne sont pas au programme de P4).
 import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Additions jusqu\'à 100, une parenthèse', emoji: '1f331' },
@@ -28,10 +29,27 @@ const nombres = (t) => t.split(/\D+/).filter(Boolean).map(Number);
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const ops = niveau === 0 ? ['+'] : ['+', '−', '×'];
   const max = niveau === 0 ? 100 : 200;
-  const types = [['vraifaux', 'trou', 'trou', 'parentheses'], ['vraifaux', 'trou', 'corriger', 'parentheses'], ['vraifaux', 'trou', 'corriger', 'placer']][niveau];
+  const types = [['vraifaux', 'trou', 'trou', 'parentheses'], ['vraifaux', 'trou', 'corriger', 'parentheses', 'probleme'], ['vraifaux', 'trou', 'corriger', 'placer', 'probleme']][niveau];
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
     const v = entre(rnd, 20, max);
+    if (type === 'probleme') {
+      const [x, y] = deuxPrenoms(rnd);
+      if (rnd() < 0.5) {
+        // Autant des deux côtés : (a + b) = c + … ; tout reste ≤ 200.
+        const a = entre(rnd, 20, 99), b = entre(rnd, 10, 99), c = entre(rnd, 10, a + b - 5);
+        if (a + b > 200) return null;
+        return probleme({ id: `pb-e-${a}-${b}-${c}`, histoire: `${x} a ${a} billes et en gagne ${b}. ${y} a ${c} billes.`, question: `Combien de billes faut-il donner à ${y} pour que les deux enfants en aient autant ?`, calcul: `(${a} + ${b}) − ${c}`, bonne: String(a + b - c),
+          cherche: `le nombre qui manque dans ${a} + ${b} = ${c} + …`, etapes: [`${x} : ${a} + ${b} = ${a + b} billes.`, `${y} : ${c} + … = ${a + b}, donc … = ${a + b} − ${c} = ${a + b - c}.`], phrase: `il faut lui donner ${a + b - c} billes.` });
+      }
+      // Quel calcul convient ? Paquets de a + b autocollants, c paquets (toujours avec des parenthèses).
+      const a = entre(rnd, 4, 15), b = entre(rnd, 2, 10), c = entre(rnd, 2, 6);
+      if ((a + b) * c > 200) return null;
+      const t = [`(${a} + ${b}) × ${c}`, `${a} + (${b} × ${c})`, `(${a} × ${b}) + ${c}`, `${a} × (${b} + ${c})`];
+      if (new Set(t).size < 4) return null;
+      return probleme({ id: `pb-c-${a}-${b}-${c}`, histoire: `Un paquet contient ${a} autocollants rouges et ${b} autocollants bleus. ${x} achète ${c} paquets.`, question: 'Quel calcul donne le nombre d\'autocollants achetés ?', choix: melanger([...t], rnd), bonne: t[0], calcul: t[0],
+        cherche: 'le nombre d\'autocollants dans 1 paquet, puis dans tous les paquets.', etapes: [`Dans 1 paquet : (${a} + ${b}) = ${a + b} autocollants.`, `Pour ${c} paquets : (${a} + ${b}) × ${c} = ${a + b} × ${c} = ${(a + b) * c}.`], phrase: `(${a} + ${b}) × ${c} = ${(a + b) * c} autocollants.` });
+    }
     if (type === 'vraifaux') {
       const g = expression(v, ops, rnd);
       const vrai = rnd() < 0.5;
@@ -87,6 +105,7 @@ export function estJuste(q, reponse) {
 }
 
 export function explication(q) {
+  if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'vraifaux') return `<p>Je calcule chaque côté : ${q.g.txt} = ${q.g.v} et ${q.d.txt} = ${q.d.v}.</p><p>${q.g.v === q.d.v ? `Les deux côtés valent ${q.g.v} : l'égalité est <b>vraie</b>.` : `${q.g.v} ≠ ${q.d.v} : l'égalité est <b>fausse</b>.`}</p>`;
   if (q.type === 'trou') return `<p>Le côté gauche vaut ${q.g.txt} = <b>${q.g.v}</b>. Le côté droit doit valoir ${q.g.v} aussi.</p><p>${q.c} ${q.op} <b>${q.x}</b> = ${q.g.v}.</p>`;
   if (q.type === 'corriger') return `<p>${q.g.txt} = ${q.v}, pas ${q.faux}.</p><p>L'égalité vraie est : ${q.g.txt} = <b>${q.v}</b>.</p>`;
@@ -95,4 +114,4 @@ export function explication(q) {
   return `<p>Je calcule chaque proposition, en commençant par la parenthèse :</p><ul>${q.t.map(([x, r]) => `<li>${x} = ${r}${r === q.cible ? ' ✔' : ''}</li>`).join('')}</ul>`;
 }
 
-export const bravo = (q) => (q.type === 'parentheses' ? `${q.txt} = ${q.r}.` : q.type === 'trou' ? `${q.g.txt} = ${q.c} ${q.op} ${q.x}.` : '');
+export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'parentheses' ? `${q.txt} = ${q.r}.` : q.type === 'trou' ? `${q.g.txt} = ${q.c} ${q.op} ${q.x}.` : '');
