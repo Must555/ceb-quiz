@@ -52,6 +52,9 @@ export function typesExercices(mod, noms) {
 // La page demande donc une mise à jour, et se recharge une fois quand la nouvelle version a pris la main.
 const MAJ_SW = "if('serviceWorker'in navigator&&navigator.serviceWorker.controller){var r=0;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!r++)location.reload()});navigator.serviceWorker.getRegistration().then(function(g){if(g)g.update()})}";
 
+// Difficulté écrite sur chaque niveau (Découverte, Entrainement, Défi).
+const DIFFICULTE = ['Facile', 'Moyen', 'Difficile'];
+
 const notionsDe = (annee) => annee.domaines.flatMap((d) => d.notions.map((n) => ({ ...n, domaine: d })));
 const lienNotion = (annee, n) => `${SITE}maths/${annee.id}/${n.id}.html`;
 
@@ -164,8 +167,8 @@ ${c.retiens.schema?.type === 'classes' ? schemaClasses(c.retiens.schema.nombre) 
 
 <section class="bloc" aria-labelledby="t5" id="entrainement">
 <h2 id="t5"><span class="num">5</span>Je m'entraine</h2>
-<p>Choisis ton niveau : 10 questions, une étoile si tu en réussis au moins 8. Les questions changent à chaque fois.</p>
-<div class="niveaux" role="group" aria-label="Niveau">${(niveaux ?? DEFAUT_NIVEAUX).map((x, i) => `<button type="button" class="niveau" data-n="${i}" aria-pressed="${i === 0}">${emoji(racine, x.emoji, '')}<b>${esc(x.nom)}</b><small>${T(esc(x.detail))}</small><span class="ets">${emoji(racine, '2b50', 'et')}</span></button>`).join('')}</div>
+<p>Choisis ton niveau, du plus facile au plus difficile : 10 questions, une étoile si tu en réussis au moins 8. Les questions changent à chaque fois.</p>
+<div class="niveaux" role="group" aria-label="Niveau">${(niveaux ?? DEFAUT_NIVEAUX).map((x, i) => `<button type="button" class="niveau" data-n="${i}" aria-pressed="${i === 0}">${emoji(racine, x.emoji, '')}<b>${esc(x.nom)}</b><span class="diff d${i}"><span aria-hidden="true">${'●'.repeat(i + 1)}${'○'.repeat(2 - i)}</span> ${DIFFICULTE[i]}</span><small>${T(esc(x.detail))}</small><span class="ets">${emoji(racine, '2b50', 'et')}</span></button>`).join('')}</div>
 ${menuTypes.length ? `<div class="types-exo"><p>Ou entraine-toi sur <b>un seul type d'exercice</b> (10 questions, sans étoile) :</p>
 <div class="types" role="group" aria-label="Type d'exercice">${menuTypes.map((t) => `<button type="button" class="type-exo" aria-pressed="false" data-genres="${esc(t.genres.join(' '))}" data-niveaux="${t.niveaux.join(' ')}">${T(esc(t.nom))}</button>`).join('')}</div></div>` : ''}
 <div class="exo" id="exo" aria-live="polite"><noscript>Active JavaScript pour faire les exercices.</noscript></div>
