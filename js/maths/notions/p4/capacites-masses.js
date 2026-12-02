@@ -14,6 +14,8 @@ export const NIVEAUX = [
 
 const PAIRES = [['l', 'dl'], ['l', 'cl'], ['l', 'ml'], ['dl', 'cl'], ['cl', 'ml'], ['dl', 'ml'], ['kg', 'g'], ['g', 'mg']];
 const ESTIM = [['une cuillère à café', 5, 'ml', 'capacite'], ['un verre d\'eau', 20, 'cl', 'capacite'], ['une baignoire', 150, 'l', 'capacite'], ['un seau', 10, 'l', 'capacite'], ['un trombone', 1, 'g', 'masse'], ['un paquet de sucre', 1, 'kg', 'masse'], ['une pomme', 150, 'g', 'masse'], ['un enfant de 10 ans', 32, 'kg', 'masse'], ['un grain de riz', 20, 'mg', 'masse']];
+// Situations : mesure-t-on une capacité (ce qu'un récipient contient) ou une masse (ce qu'un objet pèse) ?
+const SITUATIONS = [['Le boucher pose la viande sur sa balance.', 'masse'], ['On remplit le biberon jusqu\'au trait.', 'capacite'], ['Le médecin te fait monter sur la balance.', 'masse'], ['On verse le lait dans un verre doseur.', 'capacite'], ['Le facteur vérifie si le colis est trop lourd.', 'masse'], ['On remplit la piscine gonflable avec le tuyau.', 'capacite'], ['On cherche combien de seaux il faut pour remplir l\'arrosoir.', 'capacite'], ['On vérifie que la valise n\'est pas trop lourde pour l\'avion.', 'masse'], ['On remplit le réservoir de la voiture.', 'capacite'], ['Le marchand pèse les cerises.', 'masse']];
 const ex = (u) => UNITES[u in UNITES.capacite ? 'capacite' : 'masse'][u];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
@@ -36,16 +38,17 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const [quoi, n, u, gr] = choisir(rnd, ESTIM);
       const us = Object.keys(UNITES[gr]).filter((x) => x !== u);
       const choix = melanger([u, ...melanger(us, rnd).slice(0, 2)].map((x) => `${n} ${x}`), rnd);
-      return { type, quoi, id: `es-${quoi}`, enonce: `Quelle est la mesure la plus plausible pour <b>${quoi}</b> ?`, choix, bonne: `${n} ${u}`, gr };
+      return { type, quoi, id: `es-${quoi}`, enonce: `Quelle est la ${gr === 'masse' ? 'masse' : 'capacité'} la plus plausible pour <b>${quoi}</b> ?`, choix, bonne: `${n} ${u}`, gr };
     }
     if (type === 'unite') {
-      const [quoi, , u, gr] = choisir(rnd, ESTIM);
-      return { type, quoi, id: `un-${quoi}`, enonce: `Pour mesurer <b>${quoi}</b>, que mesure-t-on : ${gr === 'capacite' ? 'ce qu\'il contient ou ce qu\'il pèse' : 'ce qu\'il pèse ou ce qu\'il contient'} ? On choisit…`, choix: ['une capacité (l, cl, ml)', 'une masse (kg, g, mg)'], bonne: gr === 'capacite' ? 'une capacité (l, cl, ml)' : 'une masse (kg, g, mg)', u };
+      const [quoi, gr] = choisir(rnd, SITUATIONS);
+      return { type, quoi, id: `un-${quoi}`, enonce: `${quoi} <b>Que mesure-t-on : une capacité ou une masse ?</b>`, choix: ['une capacité (l, cl, ml)', 'une masse (kg, g, mg)'], bonne: gr === 'capacite' ? 'une capacité (l, cl, ml)' : 'une masse (kg, g, mg)' };
     }
     const qui = prenom(rnd);
     if (rnd() < 0.5) {
       const k = entre(rnd, 2, 6), c = choisir(rnd, [20, 25, 33, 50]);
-      return probleme({ id: `pb-v-${k}-${c}`, histoire: `${qui} remplit ${k} verres de ${c} cl avec une bouteille d'eau.`, question: 'Combien de centilitres d\'eau a-t-' + il(qui) + ' versés ?', calcul: `${k} × ${c}`, bonne: String(k * c), cherche: `${k} fois ${c} cl.`, etapes: [`${k} × ${c} = ${k * c}`, k * c >= 100 ? `${k * c} cl = ${nombreEn(k * c * 10, 'l')} l` : `${k * c} cl, c'est moins d'un litre.`], phrase: `${qui} a versé ${k * c} cl d'eau.`, u: 'cl' });
+      if (k * c > 150) return null; // une grande bouteille contient 1,5 l
+      return probleme({ id: `pb-v-${k}-${c}`, histoire: `${qui} remplit ${k} verres de ${c} cl avec une grande bouteille d'eau de 1,5 l.`, question: 'Combien de centilitres d\'eau a-t-' + il(qui) + ' versés ?', calcul: `${k} × ${c}`, bonne: String(k * c), cherche: `${k} fois ${c} cl.`, etapes: [`${k} × ${c} = ${k * c}`, k * c >= 100 ? `${k * c} cl = ${nombreEn(k * c * 10, 'l')} l` : `${k * c} cl, c'est moins d'un litre.`], phrase: `${qui} a versé ${k * c} cl d'eau.`, u: 'cl' });
     }
     const a = entre(rnd, 2, 9) * 100, b = entre(rnd, 1, 9) * 50;
     if (a + b > 1000) return null;
@@ -62,7 +65,7 @@ export function estJuste(q, r) {
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'estimer') return `<p>Pour ${q.quoi}, la mesure qui a du sens est <b>${q.bonne}</b>.</p>`;
-  if (q.type === 'unite') return `<p>${q.bonne.startsWith('une capacité') ? 'On veut savoir ce que le récipient peut contenir' : 'On veut savoir ce que l\'objet pèse'} : on mesure <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'unite') return `<p>${q.bonne.startsWith('une capacité') ? 'On s\'occupe de ce qu\'un récipient peut contenir' : 'On s\'occupe de ce que l\'objet pèse'} : on mesure <b>${q.bonne}</b>.</p>`;
   if (q.type === 'comparer') return `<p>Je mets tout dans la même unité : ${mesure(q.b, q.u2)} = ${mesure(q.b, q.u1)}. Je compare ${mesure(q.a, q.u1)} et ${mesure(q.b, q.u1)} : <b>${q.bonne.replace('<', '&lt;').replace('>', '&gt;')}</b>.</p>`;
   const d = Math.abs(ex(q.u1) - ex(q.u2)), f = espacer(10 ** d);
   return `<p>1 ${ex(q.u1) > ex(q.u2) ? q.u1 : q.u2} = ${f} ${ex(q.u1) > ex(q.u2) ? q.u2 : q.u1}. ${ex(q.u1) > ex(q.u2) ? `Je multiplie par ${f}` : `Je divise par ${f}`} : ${mesure(q.v, q.u1)} = <b>${mesure(q.v, q.u2)}</b>.</p>`;

@@ -28,7 +28,7 @@
    "Chaque unité vaut <b>10 fois</b> la suivante : 1 m = 10 dm = 100 cm = 1 000 mm ; 1 km = 1 000 m.",
    "<b>kilo</b> veut dire 1 000 ; <b>déci</b> veut dire un dixième ; <b>centi</b> veut dire un centième ; <b>milli</b> veut dire un millième.",
    "Dans l'abaque, je mets le chiffre des unités dans la colonne de l'unité donnée, puis je lis le nombre jusqu'à la colonne de l'unité demandée (j'ajoute des 0 si besoin).",
-   "Pour se faire une idée : un ongle mesure environ 1 cm ; une porte, environ 2 m ; 1 km, c'est environ 12 minutes à pied."
+   "Pour se faire une idée : un ongle mesure environ 1 cm ; une porte, environ 2 m ; 1 km, c'est environ 15 minutes à pied."
   ]
  },
  "exemples": [
@@ -52,7 +52,7 @@
  "pieges": [
   {
    "titre": "Ajouter un seul 0",
-   "texte": "1 m = <u>100 cm</u> ✓, pas <s>10 cm</s> ✗ : entre m et cm, il y a deux colonnes (dm et cm)."
+   "texte": "1 m = <u>100 cm</u> ✓, pas <s>10 cm</s> ✗ : de m à cm, j'avance de deux colonnes (dm, puis cm)."
   },
   {
    "titre": "Mélanger les unités pour comparer",

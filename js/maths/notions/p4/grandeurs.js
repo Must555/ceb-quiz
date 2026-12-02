@@ -20,7 +20,10 @@ export function nombreEn(v, u) {
 }
 export const mesure = (v, u) => `${nombreEn(v, u)} ${u}`;
 // La réponse tapée vaut-elle v exprimé en u ? (accepte « 2,5 », « 2.5 », « 2,50 », « 2,5 km »)
+// Une unité tapée doit être celle qui est demandée : « 3,5 cm » est refusé pour « … m ».
 export function egalEn(reponse, v, u) {
+  const tapee = String(reponse ?? '').trim().match(/[\d\s,.]\s*([a-zA-Z]+)\.?$/)?.[1]?.toLowerCase();
+  if (tapee && grandeurDe(tapee) && tapee !== u) return false;
   const k = exp(u), r = lireNombre(reponse, 3);
   if (r === null || Number.isNaN(r)) return false;
   return r * 10 ** k === v * 1000;
@@ -32,16 +35,21 @@ export function complexe(v, u1, u2) {
 }
 
 // Euros en centimes : 150 → « 1,50 € ».
-export const euros = (c) => `${espacer(Math.floor(c / 100))}${c % 100 ? `,${String(c % 100).padStart(2, '0')}` : ''} €`;
-export const egalEuros = (reponse, c) => { const r = lireNombre(reponse, 2); return r !== null && !Number.isNaN(r) && r === c; };
+export const euros = (c) => `${espacer(Math.floor(c / 100))}${c % 100 ? `,${String(c % 100).padStart(2, '0')}` : ''}\u00a0€`;
+// Accepte aussi l'écriture courante « 9 € 25 » / « 9 euros 25 ».
+export const egalEuros = (reponse, c) => { const r = lireNombre(String(reponse ?? '').trim().replace(/^(\d+)\s*(?:€|euros?)\s*(\d{2})$/i, '$1,$2'), 2); return r !== null && !Number.isNaN(r) && r === c; };
 
 // Fractions : pgcd, simplification, lecture « 3/4 ».
 export const pgcd = (a, b) => (b ? pgcd(b, a % b) : a);
 export const simplifier = (n, d) => { const g = pgcd(n, d); return [n / g, d / g]; };
 export function lireFraction(reponse) {
-  const m = String(reponse ?? '').replace(/\s/g, '').match(/^(\d+)\/(\d+)$/);
+  const m = String(reponse ?? '').replace(/\s/g, '').match(/^(\d+)\/(\d+)(?:[^\d/].*)?$/); // « 3/4 », « 3/4 m », « 3/4 de mètre »
   if (!m || Number(m[2]) === 0) return null;
   return [Number(m[1]), Number(m[2])];
 }
 // HTML d'une fraction écrite en colonne.
 export const frac = (n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+// « 12 cm2 » tapé sans exposant : on le lit comme « 12 cm² ».
+export const carre = (reponse) => String(reponse ?? '').replace(/(mm|cm|dm|m|km)2\s*$/i, '$1²');
+// Pluriel simple : pl(1, 'part') → « 1 part », pl(3, 'part') → « 3 parts ».
+export const pl = (n, mot, plur = `${mot}s`) => `${n} ${n > 1 ? plur : mot}`;

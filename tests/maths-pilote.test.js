@@ -23,7 +23,8 @@ function evaluer(expr) {
 }
 
 test('pilote : les 8 notions « Nombres et calculs » de P4 sont prêtes', () => {
-  assert.deepEqual(pretes.filter((c) => c.startsWith('p4/')), ['p4/nombres-100000', 'p4/decomposer', 'p4/comparer-ranger', 'p4/decimaux', 'p4/tables-7-8-9', 'p4/calcul-mental', 'p4/egalites', 'p4/calcul-ecrit']);
+  const nombresP4 = plan.annees[3].domaines[0].notions.filter((n) => n.statut === 'pret').map((n) => `p4/${n.id}`);
+  assert.deepEqual(nombresP4, ['p4/nombres-100000', 'p4/decomposer', 'p4/comparer-ranger', 'p4/decimaux', 'p4/tables-7-8-9', 'p4/calcul-mental', 'p4/egalites', 'p4/calcul-ecrit']);
 });
 
 // Une proposition est un texte ou un dessin { v, html } : v est la valeur comparée à q.bonne.
@@ -200,7 +201,8 @@ test('problèmes (toutes les notions prêtes) : réponse recalculée, nombres du
         continue;
       }
       const v = evaluer(q.calcul);
-      if (!q.choix || /^\d+$/.test(q.bonne)) assert.equal(nb(q.bonne), v, `${cle} : ${t} → ${q.calcul}`);
+      if (q.frac) assert.equal(Number(q.bonne.split('/')[0]), v, `${cle} : ${t} → ${q.calcul}`); // réponse en fraction : le calcul donne le numérateur
+      else if (!q.choix || /^\d+$/.test(q.bonne)) assert.equal(nb(q.bonne), v, `${cle} : ${t} → ${q.calcul}`);
       else if (q.bonne !== q.calcul) assert.ok(new RegExp(`(^|\\D)${v}(\\D|$)`).test(q.bonne), `${cle} : la phrase réponse « ${q.bonne} » ne contient pas ${v}`);
       assert.ok(v > 0 && v <= 100000, `${cle} : ${q.calcul} = ${v}`);
       const dans = new Set((t.match(/\d+(?:[ \u00a0]\d{3})*(?:,\d+)?/g) ?? []).map(nb));
