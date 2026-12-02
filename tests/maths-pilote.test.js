@@ -132,6 +132,7 @@ test('tables de 7, 8, 9 : la réponse recalculée depuis l\'énoncé', () => {
 
 test('calcul mental : résultats exacts, étapes cohérentes, limites de P4', () => {
   for (const { q } of questions('p4/calcul-mental', 600)) {
+    if (q.type === 'probleme') continue; // vérifiés dans le test des problèmes
     const v = evaluer(q.calcul);
     assert.equal(q.resultat, v, q.calcul);
     assert.ok(Number.isInteger(v) && v > 0, q.calcul);
@@ -169,6 +170,38 @@ test('calcul écrit : la réponse recalculée depuis l\'énoncé ; 3 termes au p
     } else if (q.type === 'estimer') { const v = evaluer(t.split('de')[t.split('de').length - 1].replace('?', '')); for (const c of q.choix) assert.equal(nb(c) === v, c === q.bonne, `${t} : ${c}`); }
     else if (q.type === 'verifier') { const [, a, b, r] = t.match(/calculé ([\d\s,]+) − ([\d\s,]+) = ([\d\s,]+) Quel/); assert.equal(Math.round((nb(r) + nb(b)) * 10), Math.round(nb(a) * 10), t); for (const c of q.choix) { const ok = c.includes('+') && Math.abs(evaluer(c) - nb(a)) < 1e-9 && !c.startsWith(a.trim()); assert.equal(ok, c === q.bonne, `${t} : ${c}`); } }
   }
+});
+
+test('problèmes (8 notions) : réponse recalculée, nombres du calcul pris dans l\'énoncé, prénoms, limites', async () => {
+  const { enLettres } = await import('../js/maths/lettres.js');
+  const { PRENOMS } = await import('../js/maths/contextes.js');
+  let total = 0;
+  for (const cle of pretes) {
+    const mod = modules[cle], rnd = graine(cle.length * 31);
+    let n = 0;
+    for (let niveau = 0; niveau < 3; niveau++) for (let k = 0; k < 600; k++) {
+      const q = mod.creerQuestion(niveau, new Set(), rnd);
+      if (q.type !== 'probleme') continue;
+      n++;
+      const t = txt(q.enonce);
+      assert.ok(q.cherche && q.etapes?.length && q.phrase, `${cle} : ${t}`);
+      assert.match(t, /\?|\.$/, `${cle} : ${t}`);
+      for (const p of t.match(/\b[A-ZÉ][a-zéèëï]+\b/g) ?? []) if (/^(Léa|Lucas)$/.test(p) === false && PRENOMS.includes(p) === false) assert.ok(!/^(Lina|Noah|Inès|Nora|Sarah|Adam|Mia)$/.test(p), `${cle} : prénom ${p}`);
+      if (q.lettres !== undefined) { assert.ok(t.includes(enLettres(q.lettres)), t); assert.equal(nb(q.bonne), q.lettres, t); continue; }
+      if (q.villes) { const v = [...t.matchAll(/(Les [A-ZÉ]\p{L}+) : ([\d ]+)/gu)].map(([, nom, x]) => [nom, nb(x)]); const best = v.reduce((a, b) => ((q.plus ? b[1] > a[1] : b[1] < a[1]) ? b : a)); assert.equal(q.bonne, best[0], t); continue; }
+      assert.ok(q.calcul, `${cle} : problème sans calcul : ${t}`);
+      const v = evaluer(q.calcul);
+      if (!q.choix) assert.equal(nb(q.bonne), v, `${cle} : ${t} → ${q.calcul}`);
+      assert.ok(v > 0 && v <= 100000, `${cle} : ${q.calcul} = ${v}`);
+      const dans = new Set((t.match(/\d+(?:[ \u00a0]\d{3})*(?:,\d+)?/g) ?? []).map(nb));
+      for (const x of q.calcul.match(/\d+(?:[ \u00a0]\d{3})*(?:,\d+)?/g)) assert.ok(dans.has(nb(x)) || (q.implicites ?? []).includes(nb(x)), `${cle} : le nombre ${x} du calcul n'est pas dans l'énoncé : ${t}`);
+      if (q.choix) { assert.equal(q.bonne, q.calcul); assert.equal(q.choix.filter((c) => c === q.bonne).length, 1); }
+      assert.ok(mod.estJuste(q, `${q.bonne} unités`) || q.choix, `${cle} : réponse avec unité refusée`);
+    }
+    assert.ok(n > 20, `${cle} : seulement ${n} problèmes`);
+    total += n;
+  }
+  assert.ok(total > 500);
 });
 
 test('outils : lecture des réponses tapées', () => {

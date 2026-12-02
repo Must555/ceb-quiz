@@ -3,6 +3,7 @@
 // terme manquant, et au niveau Défi : rangs « qui débordent » (15 C = 1 UM + 5 C) et « combien de centaines en tout ».
 import { espacer, chiffre, SIGLES, RANGS } from '../../lettres.js';
 import { entre, choisir, melanger, sansDoublon, lireNombre, grand, tableau } from '../../outils.js';
+import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Recomposer dans l\'ordre', emoji: '1f331' },
@@ -25,10 +26,28 @@ function tirer(niveau, rnd) {
 
 const tableauNombre = (n) => tableau(rangs(n).map((r) => SIGLES[r]), rangs(n).map((r) => chiffre(n, r)));
 
+function probleme2(niveau, rnd) {
+  const qui = prenom(rnd);
+  if (rnd() < 0.5) {
+    // Billets et pièces : a × 100 € + b × 10 € + c × 1 € (au Défi, plus de 9 billets de 10 €).
+    const a = entre(rnd, 1, 9), b = niveau === 2 ? entre(rnd, 10, 19) : entre(rnd, 1, 9), c = entre(rnd, 1, 9);
+    const t = a * 100 + b * 10 + c;
+    return probleme({ id: `pb-b-${a}-${b}-${c}`, histoire: `${qui} paie un vélo au prix exact avec ${a} billet${a > 1 ? 's' : ''} de 100 €, ${b} billet${b > 1 ? 's' : ''} de 10 € et ${c} pièce${c > 1 ? 's' : ''} de 1 €.`, question: 'Combien coûte le vélo, en euros ?', calcul: `(${a} × 100) + (${b} × 10) + ${c}`, bonne: espacer(t),
+      cherche: 'la somme de tous les billets et de toutes les pièces.', etapes: [`${a} × 100 = ${a * 100} ; ${b} × 10 = ${b * 10}`, `${a * 100} + ${b * 10} + ${c} = ${espacer(t)}`], phrase: `le vélo coûte ${espacer(t)} €.` });
+  }
+  // Boîtes de 100 : combien de boîtes pleines ? (le nombre de centaines « en tout »)
+  const n = entre(rnd, 1201, 9899);
+  if (n % 100 === 0) return null;
+  const boites = Math.floor(n / 100);
+  return probleme({ id: `pb-c-${n}`, histoire: `Une usine a fabriqué ${espacer(n)} crayons. Elle les range par boîtes de 100 crayons.`, question: 'Combien de boîtes pleines peut-elle remplir ?', calcul: `(${n} − ${n % 100}) : 100`, implicites: [n % 100], bonne: String(boites),
+    cherche: `combien de centaines il y a en tout dans ${espacer(n)}.`, etapes: [`1 millier = 10 centaines. Pour compter les centaines en tout, je cache les deux derniers chiffres : ${espacer(n).replace(/\d\d$/, '')}|${String(n % 100).padStart(2, '0')}.`, `Il y a ${boites} centaines en tout dans ${espacer(n)} : ${boites} boîtes de 100 et il reste ${n % 100} crayons.`], phrase: `${boites} boîtes pleines (il reste ${n % 100} crayons).` });
+}
+
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['additive', 'rangs'], ['additive', 'rangs', 'qcm', 'manquant'], ['manquant', 'echange', 'combien', 'qcm']][niveau];
+  const types = [['additive', 'rangs'], ['additive', 'rangs', 'qcm', 'manquant', 'probleme'], ['manquant', 'echange', 'combien', 'qcm', 'probleme']][niveau];
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
+    if (type === 'probleme') return probleme2(niveau, rnd);
     const n = tirer(niveau, rnd);
     if (type === 'additive' || type === 'rangs') {
       const t = termes(n).map(([r, c]) => (type === 'additive' ? espacer(c * 10 ** r) : `${c} ${SIGLES[r]}`));
@@ -85,6 +104,7 @@ export function estJuste(q, reponse) {
 }
 
 export function explication(q) {
+  if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'echange') {
     const r = q.r, plus = Math.floor(q.gros / 10), reste = q.gros % 10;
     return `<p>${q.gros} ${SIGLES[r]}, c'est ${plus} ${SIGLES[r + 1]} et ${reste} ${SIGLES[r]} : 10 ${RANGS[r]} font 1 ${RANGS[r + 1].replace(/s\b/g, '')}.</p>${tableauNombre(q.n)}<p>Le nombre est <b>${espacer(q.n)}</b>.</p>`;
@@ -96,4 +116,4 @@ export function explication(q) {
   return `<p>Place chaque chiffre à son rang dans le tableau :</p>${tableauNombre(q.n)}<p>${espacer(q.n)} = ${decompositionAdditive(q.n)} = ${decompositionRangs(q.n)}.</p>${/0/.test(String(q.n).slice(1)) ? '<p>Un rang vide s\'écrit avec un <b>0</b>.</p>' : ''}`;
 }
 
-export const bravo = (q) => (q.type === 'combien' ? `Il y a bien ${q.bonne} ${RANGS[q.r]} en tout.` : `${espacer(q.n)} = ${decompositionAdditive(q.n)}.`);
+export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'combien' ? `Il y a bien ${q.bonne} ${RANGS[q.r]} en tout.` : `${espacer(q.n)} = ${decompositionAdditive(q.n)}.`);

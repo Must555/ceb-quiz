@@ -47,7 +47,9 @@ export function fmt(entier, k = 0) {
 // Réponse tapée → nombre (accepte « 45 302 », « 45.302 » pour les entiers, « 3,4 » ou « 3.4 » pour les décimaux).
 // Renvoie null si ce n'est pas un nombre. Comparaison exacte en « entier de 10^-k ».
 export function lireNombre(reponse, k = 0) {
-  let t = String(reponse ?? '').trim().replace(/[\s  ]/g, '');
+  // On accepte une unité ou un mot après le nombre : « 56 biscuits », « 3,4 m », « 207 € ».
+  let t = String(reponse ?? '').trim().replace(/^(-?[\d\s\u00a0\u202f.,]*\d)[\s\u00a0\u202f]*[^\d\s.,][^\d]*$/u, '$1').replace(/[\s\u00a0\u202f]/g, '');
+  t = t.replace(/[.,]$/, ''); // « 16. » → 16
   if (!t) return null;
   if (k === 0) t = t.replace(/\.(?=\d{3}(\D|$))/g, ''); // 45.302 → 45302 (point des milliers)
   t = t.replace(',', '.');

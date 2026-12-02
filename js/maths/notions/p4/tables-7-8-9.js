@@ -2,6 +2,7 @@
 // (référentiel FWB, 4e primaire, bloc 3.1, p. 73-74 : T7, T8, T9 et leurs régularités (T2, T4, T8 ; T3, T6, T9) ;
 // pair/impair, multiple/diviseur ; bloc 3.2, p. 75 : toutes les tables jusqu'à T10 de mémoire).
 import { entre, choisir, melanger, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Tables de 7, 8 et 9', emoji: '1f331' },
@@ -12,10 +13,23 @@ export const NIVEAUX = [
 const TABLES = [7, 8, 9];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['produit', 'produit', 'produit', 'manquant'], ['produit', 'manquant', 'division', 'division'], ['multiple', 'diviseur', 'lien', 'manquant', 'division']][niveau];
+  const types = [['produit', 'produit', 'produit', 'manquant', 'probleme'], ['produit', 'manquant', 'division', 'trou', 'probleme'], ['multiple', 'diviseur', 'lien', 'manquant', 'division', 'trou', 'probleme']][niveau];
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
     const t = choisir(rnd, TABLES), f = entre(rnd, niveau === 0 ? 1 : 2, 10);
+    if (type === 'probleme') {
+      if (f < 2) return null;
+      const qui = prenom(rnd);
+      const sorte = niveau === 0 ? 'paquets' : choisir(rnd, ['paquets', 'partage', 'boites']);
+      if (sorte === 'paquets') return probleme({ id: `pb-p-${t}-${f}`, histoire: `Un paquet contient ${t} biscuits. ${qui} achète ${f} paquets.`, question: 'Combien de biscuits y a-t-il en tout ?', calcul: `${t} × ${f}`, bonne: String(t * f), cherche: `${f} fois ${t} biscuits.`, etapes: [`${t} × ${f} = ${t * f}`], phrase: `${t * f} biscuits.` });
+      if (sorte === 'partage') return probleme({ id: `pb-d-${t * f}-${t}`, histoire: `${qui} partage ${t * f} billes entre ${t} amis : chacun en reçoit le même nombre.`, question: 'Combien de billes chaque ami reçoit-il ?', calcul: `${t * f} : ${t}`, bonne: String(f), cherche: `${t * f} partagé en ${t} parts égales.`, etapes: [`${t} × … = ${t * f}`, `${t} × ${f} = ${t * f}, donc ${t * f} : ${t} = ${f}`], phrase: `${f} billes chacun.` });
+      return probleme({ id: `pb-b-${t * f}-${t}`, histoire: `Pour la fête de l'école, ${qui} installe ${t * f} chaises en rangées de ${t} chaises.`, question: 'Combien de rangées y a-t-il ?', calcul: `${t * f} : ${t}`, bonne: String(f), cherche: `combien de fois ${t} dans ${t * f}.`, etapes: [`${t} × ${f} = ${t * f}, donc ${t * f} : ${t} = ${f}`], phrase: `${f} rangées.` });
+    }
+    if (type === 'trou') {
+      // Divisions à trou : … : 8 = 7 (le dividende) ou 63 : … = 7 (le diviseur).
+      if (rnd() < 0.5) return { type, sorte: 'dividende', id: `t1-${t}-${f}`, a: t * f, b: t, enonce: `Quel nombre manque ?${grand(`… : ${t} = ${f}`)}`, saisie: true, bonne: String(t * f) };
+      return { type, sorte: 'diviseur', id: `t2-${t * f}-${f}`, a: t * f, b: t, enonce: `Quel nombre manque ?${grand(`${t * f} : … = ${f}`)}`, saisie: true, bonne: String(t), f };
+    }
     if (type === 'produit') {
       const [a, b] = rnd() < 0.5 ? [t, f] : [f, t];
       return { type, id: `p-${a}x${b}`, a, b, enonce: `Calcule :${grand(`${a} × ${b}`)}`, saisie: true, bonne: String(a * b) };
@@ -65,6 +79,10 @@ export function estJuste(q, reponse) {
 const ligneTable = (t) => Array.from({ length: 10 }, (_, i) => t * (i + 1)).join(', ');
 
 export function explication(q) {
+  if (q.type === 'probleme') return explicationProbleme(q);
+  if (q.type === 'trou') return q.sorte === 'dividende'
+    ? `<p>… : ${q.b} = ${q.a / q.b}, c'est chercher le nombre qui, partagé en ${q.b}, donne ${q.a / q.b}.</p><p>${q.b} × ${q.a / q.b} = <b>${q.a}</b>, donc ${q.a} : ${q.b} = ${q.a / q.b}.</p>`
+    : `<p>${q.a} : … = ${q.a / q.b}, c'est chercher : ${q.a / q.b} × … = ${q.a}.</p><p>${q.a / q.b} × <b>${q.b}</b> = ${q.a}, donc ${q.a} : ${q.b} = ${q.a / q.b}.</p>`;
   if (q.type === 'produit') { const t = TABLES.includes(q.a) ? q.a : q.b; return `<p>Table de ${t} : ${ligneTable(t)}.</p><p>${q.a} × ${q.b} = <b>${q.a * q.b}</b>${q.a !== q.b ? ` (et aussi ${q.b} × ${q.a} : l'ordre ne change rien).` : '.'}</p>`; }
   if (q.type === 'manquant') return `<p>Je cherche combien de fois ${q.a} il faut pour faire ${q.a * q.b}. Table de ${q.a} : ${ligneTable(q.a)}.</p><p>${q.a} × <b>${q.b}</b> = ${q.a * q.b}.</p>`;
   if (q.type === 'division') return `<p>${q.a} : ${q.b}, c'est chercher : ${q.b} × … = ${q.a}.</p><p>${q.b} × ${q.bonne} = ${q.a}, donc ${q.a} : ${q.b} = <b>${q.bonne}</b>.</p>`;
@@ -75,4 +93,4 @@ export function explication(q) {
   return `<p>6, c'est le double de 3 : 6 × ${q.g} = 2 × (3 × ${q.g}) = 2 × ${3 * q.g} = <b>${6 * q.g}</b>.</p>`;
 }
 
-export const bravo = (q) => (q.type === 'produit' ? `${q.a} × ${q.b} = ${q.a * q.b}.` : q.type === 'division' ? `${q.a} : ${q.b} = ${q.bonne}.` : '');
+export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'trou' ? `${q.a} : ${q.b} = ${q.a / q.b}.` : q.type === 'produit' ? `${q.a} × ${q.b} = ${q.a * q.b}.` : q.type === 'division' ? `${q.a} : ${q.b} = ${q.bonne}.` : '');

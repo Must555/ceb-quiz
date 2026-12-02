@@ -235,3 +235,6 @@ button.btn-jouer { border:0; cursor:pointer; display:inline-flex; align-items:ce
 .pose.grande .retenues { font-size:20px; }
 .qr-aide { margin:0 0 8px; font-size:14px; color:var(--mute); }
 .profil-maths .qr-boite { max-width:340px; }
+/* Problèmes : l histoire en texte normal, la question en gras */
+.enonce .histoire { display:block; font-weight:400; margin-bottom:6px; }
+.exercices .histoire { display:block; }

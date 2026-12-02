@@ -4,6 +4,7 @@
 // divisions par 10, 100, 5, 4, 8).
 import { espacer } from '../../lettres.js';
 import { entre, choisir, sansDoublon, lireNombre, grand } from '../../outils.js';
+import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
   { nom: 'Découverte', detail: '× 5, : 10, : 100, + 99, − 99', emoji: '1f331' },
@@ -46,8 +47,25 @@ const PAR_NIVEAU = [
   ['d5', 'd8', 'x11', 'x9', 'distribuer', 'plus99', 'moins99'],
 ];
 
+// Problèmes de la vie courante, chacun résolu avec une astuce de calcul mental.
+const PROBLEMES = {
+  x9: (rnd) => { const n = entre(rnd, 12, 99); return { s: 'x9', n, histoire: `Un livre coûte 9 €. L'école en achète ${n}.`, question: 'Combien paie-t-elle, en euros ?', calcul: `${n} × 9`, r: n * 9, unite: '€', etapesPerso: [`× 9, c'est × 10 moins 1 fois le nombre.`, `${n} × 10 = ${e(n * 10)}`, `${e(n * 10)} − ${n} = ${e(n * 9)}`] }; },
+  x5: (rnd) => { const n = entre(rnd, 12, 198); return { s: 'x5', n, histoire: `Une place de cinéma coûte 5 €. ${n} enfants vont voir le film.`, question: 'Combien coûtent toutes les places, en euros ?', calcul: `${n} × 5`, r: n * 5, unite: '€', etapesPerso: [`× 5, c'est × 10 puis la moitié.`, `${n} × 10 = ${e(n * 10)}`, `la moitié de ${e(n * 10)}, c'est ${e(n * 5)}`] }; },
+  x11: (rnd) => { const n = entre(rnd, 12, 40); return { s: 'x11', n, histoire: `Une équipe de football a 11 joueurs. Un grand tournoi réunit ${n} équipes.`, question: 'Combien y a-t-il de joueurs en tout ?', calcul: `${n} × 11`, r: n * 11, unite: 'joueurs', etapesPerso: [`× 11, c'est × 10 plus 1 fois le nombre.`, `${n} × 10 = ${e(n * 10)}`, `${e(n * 10)} + ${n} = ${e(n * 11)}`] }; },
+  d4: (rnd) => { const q = entre(rnd, 12, 250); return { s: 'd4', n: q, histoire: `On partage ${espacer(q * 4)} € en parts égales entre 4 associations.`, question: 'Combien reçoit chaque association, en euros ?', calcul: `${q * 4} : 4`, r: q, unite: '€', etapesPerso: [`: 4, c'est la moitié de la moitié.`, `la moitié de ${e(q * 4)}, c'est ${e(q * 2)}`, `la moitié de ${e(q * 2)}, c'est ${q}`] }; },
+  plus99: (rnd) => { const a = entre(rnd, 120, 4000), [x, y] = deuxPrenoms(rnd); return { s: 'plus99', n: a, histoire: `Dans un jeu, ${x} a ${espacer(a)} points. ${y} a 99 points de plus.`, question: `Combien de points a ${y} ?`, calcul: `${a} + 99`, r: a + 99, unite: 'points', etapesPerso: [`+ 99, c'est + 100 − 1.`, `${espacer(a)} + 100 = ${espacer(a + 100)}`, `${espacer(a + 100)} − 1 = ${espacer(a + 99)}`] }; },
+};
+function probleme6(niveau, rnd) {
+  const id = choisir(rnd, niveau === 1 ? ['x5', 'x9', 'x11', 'plus99'] : ['x9', 'x11', 'd4', 'plus99']);
+  const p = PROBLEMES[id](rnd);
+  const etapes = p.etapesPerso;
+  return probleme({ id: `pb-${p.s}-${p.n}`, histoire: p.histoire, question: p.question, calcul: p.calcul, bonne: e(p.r),
+    cherche: `${p.calcul.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1\u00a0')} (astuce « ${STRATEGIES[p.s].nom} »).`, etapes, phrase: `${e(p.r)} ${p.unite}.`, implicites: [100, 10, 2] });
+}
+
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
+    if (niveau > 0 && rnd() < 0.2) return probleme6(niveau, rnd);
     const s = choisir(rnd, PAR_NIVEAU[niveau]);
     const c = STRATEGIES[s].creer(rnd);
     if (!c) return null;
@@ -55,6 +73,6 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   });
 }
 
-export const estJuste = (q, reponse) => lireNombre(reponse) === q.resultat;
-export const explication = (q) => `<p>Astuce « ${STRATEGIES[q.type].nom} » :</p><ol class="etapes-calc">${q.etapes.map((x) => `<li>${x}</li>`).join('')}</ol><p>${q.calcul} = <b>${e(q.resultat)}</b></p>`;
-export const bravo = (q) => `${q.calcul} = ${e(q.resultat)}.`;
+export const estJuste = (q, reponse) => lireNombre(reponse) === (q.type === 'probleme' ? lireNombre(q.bonne) : q.resultat);
+export const explication = (q) => (q.type === 'probleme' ? explicationProbleme(q) : `<p>Astuce « ${STRATEGIES[q.type].nom} » :</p><ol class="etapes-calc">${q.etapes.map((x) => `<li>${x}</li>`).join('')}</ol><p>${q.calcul} = <b>${e(q.resultat)}</b></p>`);
+export const bravo = (q) => (q.type === 'probleme' ? q.phrase : `${q.calcul} = ${e(q.resultat)}.`);

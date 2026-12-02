@@ -12,12 +12,15 @@
  "objectifs": [
   "comprendre ce que veulent dire les chiffres après la virgule ;",
   "écrire un nombre à virgule à partir des dixièmes, centièmes et millièmes ;",
-  "lire un nombre sur une droite graduée en dixièmes."
+  "lire un nombre sur une droite graduée en dixièmes ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
  ],
  "decouvrir": {
   "consigne": "Fais glisser le curseur sur la droite graduée. Entre deux nombres entiers, il y a 10 petits pas : chaque pas vaut <b>un dixième</b> (0,1).",
   "manip": "droite",
-  "options": { "max": 10 }
+  "options": {
+   "max": 10
+  }
  },
  "retiens": {
   "points": [
@@ -29,15 +32,48 @@
   ]
  },
  "exemples": [
-  { "titre": "Écrire 3 unités, 2 dixièmes et 5 centièmes", "etapes": ["Unités : 3, puis la virgule.", "Dixièmes : 2 ; centièmes : 5."], "resultat": "3,25" },
-  { "titre": "Écrire 6 unités et 4 centièmes", "etapes": ["Il n'y a pas de dixièmes : j'écris 0 au rang des dixièmes.", "Puis 4 au rang des centièmes."], "resultat": "6,04" },
-  { "titre": "Écrire 35/100 en nombre décimal", "etapes": ["35 centièmes, c'est 3 dixièmes et 5 centièmes.", "Il n'y a pas d'unité : 0 unité."], "resultat": "0,35" }
+  {
+   "titre": "Écrire 3 unités, 2 dixièmes et 5 centièmes",
+   "etapes": [
+    "Unités : 3, puis la virgule.",
+    "Dixièmes : 2 ; centièmes : 5."
+   ],
+   "resultat": "3,25"
+  },
+  {
+   "titre": "Écrire 6 unités et 4 centièmes",
+   "etapes": [
+    "Il n'y a pas de dixièmes : j'écris 0 au rang des dixièmes.",
+    "Puis 4 au rang des centièmes."
+   ],
+   "resultat": "6,04"
+  },
+  {
+   "titre": "Écrire 35/100 en nombre décimal",
+   "etapes": [
+    "35 centièmes, c'est 3 dixièmes et 5 centièmes.",
+    "Il n'y a pas d'unité : 0 unité."
+   ],
+   "resultat": "0,35"
+  }
  ],
  "pieges": [
-  { "titre": "Oublier le 0 d'un rang vide", "texte": "4 unités et 7 centièmes : <s>4,7</s> ✗ (ce serait 7 dixièmes) → <u>4,07</u> ✓." },
-  { "titre": "Confondre dixièmes et centièmes", "texte": "Le 1er chiffre après la virgule, ce sont les <b>dixièmes</b> ; le 2e, les centièmes ; le 3e, les millièmes." },
-  { "titre": "Lire 0,5 et 0,05 de la même façon", "texte": "0,5 = 5 dixièmes ; 0,05 = 5 centièmes, c'est 10 fois plus petit : <u>0,5 &gt; 0,05</u> ✓." },
-  { "titre": "Compter le trait de départ", "texte": "Je compte les <b>pas</b> à partir de 2 (le trait du 2 ne compte pas) : 6 pas → <u>2,6</u> ✓ (pas <s>2,7</s> ✗ en comptant aussi le trait du 2)." }
+  {
+   "titre": "Oublier le 0 d'un rang vide",
+   "texte": "4 unités et 7 centièmes : <s>4,7</s> ✗ (ce serait 7 dixièmes) → <u>4,07</u> ✓."
+  },
+  {
+   "titre": "Confondre dixièmes et centièmes",
+   "texte": "Le 1er chiffre après la virgule, ce sont les <b>dixièmes</b> ; le 2e, les centièmes ; le 3e, les millièmes."
+  },
+  {
+   "titre": "Lire 0,5 et 0,05 de la même façon",
+   "texte": "0,5 = 5 dixièmes ; 0,05 = 5 centièmes, c'est 10 fois plus petit : <u>0,5 &gt; 0,05</u> ✓."
+  },
+  {
+   "titre": "Compter le trait de départ",
+   "texte": "Je compte les <b>pas</b> à partir de 2 (le trait du 2 ne compte pas) : 6 pas → <u>2,6</u> ✓ (pas <s>2,7</s> ✗ en comptant aussi le trait du 2)."
+  }
  ],
  "parents": "Nombres décimaux : partie non entière jusqu'aux millièmes ; placer des nombres limités au dixième sur une droite graduée ; encadrer à l'unité près ; fractions 1/10, 1/100, 1/1 000 (bloc 2.4, p. 71)."
 }

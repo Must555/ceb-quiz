@@ -12,15 +12,21 @@
  "objectifs": [
   "lire et écrire les nombres jusqu'à 100 000 ;",
   "repérer les classes et les rangs d'un nombre ;",
-  "ne jamais oublier un zéro."
+  "ne jamais oublier un zéro ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
  ],
  "decouvrir": {
   "consigne": "Clique sur <b>+</b> et <b>−</b> pour construire un nombre, puis lis-le à voix haute. Vérifie avec la ligne en dessous.",
   "manip": "numeration",
-  "options": { "max": 100000 }
+  "options": {
+   "max": 100000
+  }
  },
  "retiens": {
-  "schema": { "type": "classes", "nombre": 45302 },
+  "schema": {
+   "type": "classes",
+   "nombre": 45302
+  },
   "points": [
    "Un grand nombre se découpe en <b>classes de 3 chiffres</b>, en partant de la droite.",
    "La <b>classe des unités simples</b> : centaines (C), dizaines (D), unités (U). La <b>classe des mille</b> : centaines de mille (CM), dizaines de mille (DM), unités de mille (UM).",
@@ -30,15 +36,48 @@
   ]
  },
  "exemples": [
-  { "titre": "Lire 70 405", "etapes": ["Classe des mille : 70 → « septante-mille ».", "Classe des unités simples : 405 → « quatre-cent-cinq »."], "resultat": "septante-mille-quatre-cent-cinq" },
-  { "titre": "Écrire « quatre-vingt-mille-six-cent-douze »", "etapes": ["Avant « mille » : quatre-vingt → 80 dans la classe des mille.", "Après « mille » : six-cent-douze → 612."], "resultat": "80 612" },
-  { "titre": "Écrire « douze-mille-neuf »", "etapes": ["Avant « mille » : douze → 12.", "Après « mille » : neuf → la classe doit avoir 3 chiffres : 009."], "resultat": "12 009" }
+  {
+   "titre": "Lire 70 405",
+   "etapes": [
+    "Classe des mille : 70 → « septante-mille ».",
+    "Classe des unités simples : 405 → « quatre-cent-cinq »."
+   ],
+   "resultat": "septante-mille-quatre-cent-cinq"
+  },
+  {
+   "titre": "Écrire « quatre-vingt-mille-six-cent-douze »",
+   "etapes": [
+    "Avant « mille » : quatre-vingt → 80 dans la classe des mille.",
+    "Après « mille » : six-cent-douze → 612."
+   ],
+   "resultat": "80 612"
+  },
+  {
+   "titre": "Écrire « douze-mille-neuf »",
+   "etapes": [
+    "Avant « mille » : douze → 12.",
+    "Après « mille » : neuf → la classe doit avoir 3 chiffres : 009."
+   ],
+   "resultat": "12 009"
+  }
  ],
  "pieges": [
-  { "titre": "Oublier les zéros", "texte": "« vingt-trois-mille-huit » : <s>238</s> ou <s>2 308</s> ✗ → <u>23 008</u> ✓. Après l'espace, il y a toujours 3 chiffres." },
-  { "titre": "Mal placer l'espace", "texte": "On groupe par 3 <b>en partant de la droite</b> : <s>453 02</s> ✗ → <u>45 302</u> ✓." },
-  { "titre": "Chiffre des… ou nombre de… ?", "texte": "Dans 45 302, le <b>chiffre</b> des unités de mille est 5, mais le <b>nombre</b> de milliers est 45." },
-  { "titre": "« Mille » ne prend jamais de s", "texte": "<s>deux-milles</s> ✗ → <u>deux-mille</u> ✓." }
+  {
+   "titre": "Oublier les zéros",
+   "texte": "« vingt-trois-mille-huit » : <s>238</s> ou <s>2 308</s> ✗ → <u>23 008</u> ✓. Après l'espace, il y a toujours 3 chiffres."
+  },
+  {
+   "titre": "Mal placer l'espace",
+   "texte": "On groupe par 3 <b>en partant de la droite</b> : <s>453 02</s> ✗ → <u>45 302</u> ✓."
+  },
+  {
+   "titre": "Chiffre des… ou nombre de… ?",
+   "texte": "Dans 45 302, le <b>chiffre</b> des unités de mille est 5, mais le <b>nombre</b> de milliers est 45."
+  },
+  {
+   "titre": "« Mille » ne prend jamais de s",
+   "texte": "<s>deux-milles</s> ✗ → <u>deux-mille</u> ✓."
+  }
  ],
  "parents": "Lire et écrire les nombres jusqu'à 100 000 ; rangs et classes."
 }

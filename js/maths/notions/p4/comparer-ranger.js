@@ -3,6 +3,7 @@
 // jusqu'à 2 000 et par 1 000 jusqu'à 20 000).
 import { espacer, chiffre, SIGLES, RANGS } from '../../lettres.js';
 import { entre, choisir, melanger, sansDoublon, lireNombre, grand, tableau } from '../../outils.js';
+import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Comparer et compter de 100 en 100', emoji: '1f331' },
@@ -38,10 +39,35 @@ function encadrer(n, r) {
 const NOMS_U = { 1: 'à la dizaine près', 2: 'à la centaine près', 3: 'au millier près', 4: 'à la dizaine de mille près' };
 const UNITE = { 1: 'La dizaine', 2: 'La centaine', 3: 'Le millier', 4: 'La dizaine de mille' };
 
+// Communes imaginaires (pas de vraies villes : les nombres d'habitants seraient faux).
+const VILLES = ['Les Saules', 'Les Chênes', 'Les Tilleuls', 'Les Érables', 'Les Bouleaux', 'Les Peupliers', 'Les Noisetiers', 'Les Frênes'];
+function probleme3(niveau, rnd) {
+  if (rnd() < 0.6) {
+    // Quelle ville a le plus (le moins) d'habitants ? Nombres proches.
+    const villes = melanger([...VILLES], rnd).slice(0, 4);
+    const base = entre(rnd, 10, 89) * 1000;
+    const vals = new Set();
+    while (vals.size < 4) vals.add(base + (niveau === 2 ? entre(rnd, 0, 999) : entre(rnd, 0, 9) * 100 + entre(rnd, 0, 99)));
+    const v = [...vals];
+    const plus = rnd() < 0.5;
+    const k = v.indexOf(plus ? Math.max(...v) : Math.min(...v));
+    return probleme({ id: `pb-v-${v.join('-')}-${plus}`, histoire: `Voici le nombre d'habitants de quatre communes. ${villes.map((x, i) => `${x} : ${espacer(v[i])}`).join(' ; ')}.`, question: `Quelle commune a le ${plus ? 'plus' : 'moins'} d'habitants ?`, choix: [...villes], bonne: villes[k], villes, valeurs: v, plus,
+      cherche: `le ${plus ? 'plus grand' : 'plus petit'} des quatre nombres.`, etapes: ['Même nombre de chiffres : je compare rang par rang, de gauche à droite.', `Du plus petit au plus grand : ${[...v].sort((x, y) => x - y).map((x) => espacer(x)).join(' &lt; ')}.`], phrase: `${villes[k]} (${espacer(v[k])} habitants).` });
+  }
+  // Points d'un jeu qui augmentent toujours du même nombre.
+  const pas = choisir(rnd, [125, 250, 500]);
+  const depart = pas * entre(rnd, 1, Math.floor(2000 / pas) - 3);
+  const t = [0, 1, 2].map((i) => depart + i * pas);
+  const qui = prenom(rnd);
+  return probleme({ id: `pb-s-${depart}-${pas}`, histoire: `À chaque niveau réussi d'un jeu, ${qui} gagne toujours le même nombre de points. Son score est d'abord de ${espacer(t[0])}, puis de ${espacer(t[1])}, puis de ${espacer(t[2])}.`, question: 'Quel sera son score au niveau suivant ?', calcul: `${t[2]} + (${t[1]} − ${t[0]})`, bonne: espacer(t[2] + pas),
+    cherche: 'le nombre de points gagnés à chaque niveau, puis le score suivant.', etapes: [`${espacer(t[1])} − ${espacer(t[0])} = ${pas} : on gagne ${pas} points à chaque niveau.`, `${espacer(t[2])} + ${pas} = ${espacer(t[2] + pas)}`], phrase: `${espacer(t[2] + pas)} points.` });
+}
+
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['comparer', 'comparer', 'extreme', 'suite'], ['comparer', 'ordre', 'encadrer', 'suite'], ['comparer', 'somme', 'ordre', 'encadrer', 'suite']][niveau];
+  const types = [['comparer', 'comparer', 'extreme', 'suite'], ['comparer', 'ordre', 'encadrer', 'suite', 'probleme'], ['comparer', 'somme', 'ordre', 'encadrer', 'suite', 'probleme']][niveau];
   return sansDoublon(deja, () => {
     const type = choisir(rnd, types);
+    if (type === 'probleme') return probleme3(niveau, rnd);
     if (type === 'comparer') {
       const [a, b] = paire(niveau, rnd);
       return { type, id: `cmp-${a}-${b}`, a, b, enonce: `Quel signe faut-il mettre ?${grand(`${espacer(a)} … ${espacer(b)}`)}`, choix: ['<', '>', '='], bonne: signe(a, b) };
@@ -109,6 +135,7 @@ function rangDifferent(a, b) {
 }
 
 export function explication(q) {
+  if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'comparer') {
     const { a, b } = q;
     if (nbChiffres(a) !== nbChiffres(b)) return `<p>${espacer(a)} a ${nbChiffres(a)} chiffres et ${espacer(b)} en a ${nbChiffres(b)} : le nombre qui a le plus de chiffres est le plus grand.</p><p>${espacer(a)} <b>${esc(q.bonne)}</b> ${espacer(b)}</p>`;
@@ -127,4 +154,4 @@ export function explication(q) {
   return `<p>D'un nombre au suivant, on ${sens} <b>${espacer(q.pas)}</b> à chaque fois.</p><p>${q.liste.map((x) => espacer(x)).join(' ; ')}</p>`;
 }
 
-export const bravo = (q) => (q.type === 'comparer' || q.type === 'somme' ? q.type === 'somme' ? `${espacer(q.x)} + ${espacer(q.y)} = ${espacer(q.b)}.` : `${espacer(q.a)} ${esc(q.bonne)} ${espacer(q.b)}.` : q.type === 'suite' ? `On compte de ${espacer(q.pas)} en ${espacer(q.pas)}.` : '');
+export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'comparer' || q.type === 'somme' ? q.type === 'somme' ? `${espacer(q.x)} + ${espacer(q.y)} = ${espacer(q.b)}.` : `${espacer(q.a)} ${esc(q.bonne)} ${espacer(q.b)}.` : q.type === 'suite' ? `On compte de ${espacer(q.pas)} en ${espacer(q.pas)}.` : '');

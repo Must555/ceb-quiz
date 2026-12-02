@@ -1,6 +1,8 @@
 // P4 · Nombres et calculs · « Les nombres jusqu'à 100 000 » (référentiel FWB, 4e primaire, bloc 3.1, p. 73-74).
 // Exercices générés : 3 niveaux, 10 questions par série, jamais deux fois le même nombre dans une série.
 import { enLettres, espacer, chiffre, RANGS, SIGLES } from '../../lettres.js';
+import { lireNombre } from '../../outils.js';
+import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
 
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Nombres jusqu\'à 9 999', emoji: '1f331' },
@@ -37,7 +39,30 @@ export function troisAutres(n, pieges, rnd = Math.random) {
 
 const grand = (t) => `<span class="grand">${t}</span>`;
 
+// [début, unité, ajout (p = nombre ajouté), question]
+const LIEUX = [
+  ['Une ville compte', 'habitants', (p) => `Cette année, ${p} nouveaux habitants s'installent.`, 'Combien d\'habitants la ville compte-t-elle maintenant ?'],
+  ['Le stade peut accueillir', 'spectateurs', (p) => `On construit ${p} places de plus.`, 'Combien de spectateurs le stade peut-il accueillir maintenant ?'],
+  ['La bibliothèque de la ville possède', 'livres', (p) => `Elle achète ${p} nouveaux livres.`, 'Combien de livres possède-t-elle maintenant ?'],
+  ['Une voiture coûte', 'euros', (p) => `Avec les options, elle coûte ${p} euros de plus.`, 'Quel est son nouveau prix, en euros ?'],
+  ['Un camion a déjà roulé', 'kilomètres', (p) => `Ce mois-ci, il roule encore ${p} kilomètres.`, 'Combien de kilomètres a-t-il roulé en tout ?'],
+];
+// Problème : un grand nombre dans la vie de tous les jours.
+function probleme1(niveau, rnd) {
+  const [debut, unite, ajout, question] = LIEUX[Math.floor(rnd() * LIEUX.length)];
+  const n = niveau === 1 ? 10000 + Math.floor(rnd() * 89999) : tirerNombre(2, rnd);
+  if (rnd() < 0.5) {
+    return probleme({ id: `pb-l-${n}`, histoire: `${debut} ${enLettres(n)} ${unite}.`, question: 'Écris ce nombre en chiffres.', bonne: espacer(n), lettres: n,
+      cherche: 'le nombre écrit en chiffres.', etapes: [`Avant « mille » : ${Math.floor(n / 1000)} ; après « mille » : ${String(n % 1000).padStart(3, '0')}.`], phrase: `${espacer(n)} ${unite}.` });
+  }
+  const p = [10, 100, 1000][Math.floor(rnd() * 3)];
+  if (n + p > 100000 || (unite === 'euros' && p === 10)) return null;
+  return probleme({ id: `pb-p-${n}-${p}`, histoire: `${debut} ${espacer(n)} ${unite}. ${ajout(espacer(p))}`, question, calcul: `${n} + ${p}`, bonne: espacer(n + p),
+    cherche: `le nombre ${/^[aeiouéh]/.test(unite) ? 'd\'' : 'de '}${unite} après en avoir ajouté ${espacer(p)}.`, etapes: [`Ajouter ${espacer(p)}, c'est ajouter 1 au rang des ${RANGS[String(p).length - 1]} (attention aux échanges si ce rang vaut 9).`, `${espacer(n)} + ${espacer(p)} = ${espacer(n + p)}`], phrase: `${espacer(n + p)} ${unite}.` });
+}
+
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
+  if (niveau > 0 && rnd() < 0.2) { let q; do { q = probleme1(niveau, rnd); } while (!q || deja.has(q.id)); deja.add(q.id); return q; }
   let n;
   do { n = tirerNombre(niveau, rnd); } while (deja.has(n));
   deja.add(n);
@@ -59,7 +84,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 // Réponse tapée : on accepte « 45302 », « 45 302 », « 45.302 ».
 const net = (x) => String(x).replace(/[\s  .]/g, '');
-export const estJuste = (q, reponse) => (q.choix ? reponse === q.bonne : net(reponse) === net(q.bonne));
+export const estJuste = (q, reponse) => (q.choix ? reponse === q.bonne : q.type === 'probleme' ? lireNombre(reponse) === lireNombre(q.bonne) : net(reponse) === net(q.bonne));
 
 function tableauMini(n) {
   const rs = [5, 4, 3, 2, 1, 0].filter((r) => r < String(n).length);
@@ -67,6 +92,7 @@ function tableauMini(n) {
 }
 
 export function explication(q) {
+  if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'rang') return `<p>Place le nombre dans le tableau, rang par rang, en partant de la droite :</p>${tableauMini(q.n)}<p>Le chiffre des ${RANGS[q.r]} est <b>${chiffre(q.n, q.r)}</b>.</p>`;
   const m = Math.floor(q.n / 1000), s = q.n % 1000;
   const avant = m === 1 ? 'on dit seulement « mille » : <b>1</b> dans la classe des mille' : `Avant « mille » : <b>${m}</b> (classe des mille)`;
@@ -74,4 +100,4 @@ export function explication(q) {
   return `<p>${avant[0].toUpperCase()}${avant.slice(1)}. ${apres}.</p>${tableauMini(q.n)}<p><b>${espacer(q.n)}</b> se lit « ${enLettres(q.n)} ».</p>`;
 }
 
-export const bravo = (q) => (q.type === 'rang' ? '' : `${espacer(q.n)} = ${enLettres(q.n)}.`);
+export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'rang' ? '' : `${espacer(q.n)} = ${enLettres(q.n)}.`);

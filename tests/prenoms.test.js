@@ -15,6 +15,11 @@ const fichiers = [
   ...readdirSync('data').filter((f) => f.startsWith('fiches')).map((f) => `data/${f}`),
   ...readdirSync('js/engine/generateurs').map((f) => `js/engine/generateurs/${f}`),
   'js/engine/traces.js',
+  // Mission Maths
+  ...readdirSync('data/maths/notions').map((f) => `data/maths/notions/${f}`),
+  ...readdirSync('js/maths/notions/p4').map((f) => `js/maths/notions/p4/${f}`),
+  ...readdirSync('js/maths/manips').map((f) => `js/maths/manips/${f}`),
+  'js/maths/contextes.js',
 ];
 
 test('les questions générées n\'utilisent que des prénoms français', () => {
