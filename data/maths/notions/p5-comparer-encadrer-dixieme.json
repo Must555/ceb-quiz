@@ -1,0 +1,62 @@
+{
+ "_doc": "Mission Maths, P5, Nombres et calculs, notion 4. Rédigé le 02/12/2026 (lot P5 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "comparer-encadrer-dixieme",
+ "titre": "Comparer, ranger, encadrer au dixième ; décomposer 1",
+ "emoji": "2696",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "Comparer, encadrer au dixième – Maths 5e primaire",
+  "description": "Comparer et ranger des décimaux, encadrer et arrondir au dixième, décomposer 1. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "comparer et ranger des nombres, avec ou sans virgule ;",
+  "encadrer un nombre décimal entre deux dixièmes, et l'arrondir au dixième ;",
+  "décomposer le nombre 1 en additions et en multiplications ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Place deux nombres dans l'abaque, virgule sous virgule, et compare-les rang par rang, en partant de la gauche. Puis coupe la barre de 1 en dixièmes.",
+  "manip": "comparer-decimaux",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Pour comparer, je compare d'abord les <b>parties entières</b>. Si elles sont égales, je compare les <b>dixièmes</b>, puis les centièmes, puis les millièmes.",
+   "Je peux ajouter des zéros à la fin pour avoir autant de chiffres après la virgule : 12,6 = 12,600, donc 12,006 &lt; 12,6.",
+   "<b>Encadrer au dixième</b> : je cherche les deux dixièmes qui entourent le nombre : 4,3 &lt; 4,37 &lt; 4,4.",
+   "<b>Arrondir au dixième</b> : je garde le dixième le plus proche : 4,37 est plus près de 4,4 que de 4,3.",
+   "<b>Décomposer 1</b> : 1 = 0,3 + 0,7 = 0,25 + 0,75 ; 1 = 10 × 0,1 = 4 × 0,25 = 2 × 0,5."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Comparer",
+   "etapes": [
+    "3,45 et 3,5.",
+    "Mêmes unités (3).",
+    "Dixièmes : 4 < 5."
+   ],
+   "resultat": "3,45 < 3,5"
+  },
+  {
+   "titre": "Encadrer",
+   "etapes": [
+    "8,72 est entre 8,7 et 8,8.",
+    "Il est plus près de 8,7."
+   ],
+   "resultat": "8,7 < 8,72 < 8,8 ; arrondi au dixième : 8,7"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le nombre le plus long",
+   "texte": "3,45 a plus de chiffres que 3,5, mais <u>3,45 &lt; 3,5</u> ✓, pas <s>3,45 &gt; 3,5</s> ✗ : je compare rang par rang."
+  },
+  {
+   "titre": "Décomposer 1",
+   "texte": "0,3 + 0,7 = <u>1</u> ✓ ; mais 0,3 + 0,07 = <s>1</s> ✗ (0,37) : j'additionne des dixièmes avec des dixièmes."
+  }
+ ],
+ "parents": "Comparer et ordonner des nombres de trois à six chiffres, avec ou sans virgule ; encadrer un nombre décimal au dixième près ; décomposer et recomposer le nombre 1 additivement et multiplicativement (bloc 3.1, p. 88-89 ; bloc 3.2, p. 89)."
+}

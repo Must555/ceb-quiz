@@ -65,7 +65,7 @@ test('nombres en lettres : Belgique et orthographe rectifiée', () => {
   };
   for (const [n, l] of Object.entries(cas)) assert.equal(enLettres(Number(n)), l, n);
   for (let n = 0; n <= 100000; n++) assert.doesNotMatch(enLettres(n), /--|\s|milles|cents-|vingts-/, String(n));
-  assert.throws(() => enLettres(1000000)); assert.throws(() => enLettres(-1)); assert.throws(() => enLettres(1.5));
+  assert.equal(enLettres(1000000), 'un million'); assert.throws(() => enLettres(1000001)); assert.throws(() => enLettres(-1)); assert.throws(() => enLettres(1.5));
   assert.equal(espacer(45302), '45 302'); assert.equal(espacer(100000, ' '), '100 000'); assert.equal(chiffre(45302, 3), 5);
 });
 

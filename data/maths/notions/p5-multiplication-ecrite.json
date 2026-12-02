@@ -1,0 +1,63 @@
+{
+ "_doc": "Mission Maths, P5, Nombres et calculs, notion 7. Rédigé le 02/12/2026 (lot P5 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "multiplication-ecrite",
+ "titre": "Multiplication écrite (multiplicateur de 2 chiffres)",
+ "emoji": "1f9ee",
+ "miseAJour": "2026-12-02",
+ "seo": {
+  "titre": "La multiplication écrite – Maths 5e primaire",
+  "description": "Poser une multiplication avec un multiplicateur de 2 chiffres, estimer, trouver l'erreur. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "poser et calculer une multiplication dont le multiplicateur a 2 chiffres ;",
+  "estimer le résultat avant de calculer ;",
+  "trouver et corriger une erreur dans une multiplication posée ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Suis la multiplication posée étape par étape : d'abord par les unités, puis par les dizaines (avec un zéro), puis on additionne.",
+  "manip": "multiplication-posee",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Pour 346 × 27, je multiplie d'abord 346 par les <b>unités</b> (7) : 2 422.",
+   "Puis je multiplie 346 par les <b>dizaines</b> (2 dizaines, donc 20) : je commence la ligne par un <b>zéro</b>, puis j'écris 346 × 2 → 6 920.",
+   "J'<b>additionne</b> les deux lignes : 2 422 + 6 920 = 9 342.",
+   "Avant de calculer, j'<b>estime</b> : 346 × 27 ≈ 350 × 30 = 10 500. Mon résultat doit être proche.",
+   "Les mots : 346 et 27 sont les <b>facteurs</b>, 9 342 est le <b>produit</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Poser 58 × 34",
+   "etapes": [
+    "58 × 4 = 232.",
+    "58 × 30 = 1 740 (zéro, puis 58 × 3).",
+    "232 + 1 740 = 1 972."
+   ],
+   "resultat": "58 × 34 = 1 972"
+  },
+  {
+   "titre": "Estimer",
+   "etapes": [
+    "412 × 19 ≈ 400 × 20 = 8 000.",
+    "Je calcule : 7 828.",
+    "C'est proche de 8 000."
+   ],
+   "resultat": "Le résultat est plausible"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Oublier le zéro",
+   "texte": "Dans la 2e ligne, je multiplie par des dizaines : <u>je commence par un zéro</u> ✓. Sans lui, la ligne est <s>10 fois trop petite</s> ✗."
+  },
+  {
+   "titre": "Les retenues",
+   "texte": "J'<u>ajoute la retenue après avoir multiplié</u> ✓, pas <s>avant</s> ✗ (7 × 4 + 2 = 30, pas 7 × 6)."
+  }
+ ],
+ "parents": "Algorithme écrit de la multiplication de nombres naturels dont le multiplicateur a deux chiffres au maximum ; estimation de l'ordre de grandeur ; vocabulaire facteurs, produit (bloc 3.2, p. 89-90)."
+}
