@@ -48,7 +48,7 @@ export function etalon(el) {
     el.innerHTML = `<div class="actions" role="group" aria-label="Étalon">${Object.keys(ETALONS).map((k) => `<button type="button" class="btn-l" data-e="${k}" aria-pressed="${k === e}">${ETALONS[k].p[0].toUpperCase() + ETALONS[k].p.slice(1)}</button>`).join('')}</div>
 <div class="m-defile">${mesure(e, longueur, n)}</div>
 <p class="m-nb" aria-live="polite">${n} ${n > 1 ? ETALONS[e].p : ETALONS[e].s}</p>
-<div class="actions"><button type="button" class="btn-p" data-a="poser"${fin ? ' disabled' : ''}>+ Poser</button><button type="button" class="btn-l" data-a="zero">Recommencer</button><button type="button" class="btn-l" data-a="ruban">🎲 Un autre ruban</button></div>
+<div class="actions"><button type="button" class="btn-p" data-a="poser"${fin ? ' disabled' : ''}>+ Poser</button><button type="button" class="btn-l" data-a="ruban">🎲 Un autre ruban</button></div>
 <p class="bulle">${fin ? `Le ruban mesure ${(() => { const r = (longueur - rentre * t) / t, nom = (k) => `${k} ${k > 1 ? ETALONS[e].p : ETALONS[e].s}`; return r < 0.1 ? nom(rentre) : r < 0.4 ? `un peu plus de ${nom(rentre)}` : r > 0.6 ? `presque ${nom(rentre + 1)}` : `entre ${rentre} et ${rentre + 1} ${ETALONS[e].p}`; })()}. Essaie avec un autre étalon !` : ''}</p>`;
   };
   clics(el, (x) => {

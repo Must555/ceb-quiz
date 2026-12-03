@@ -46,7 +46,7 @@ export function sauts(el) {
     el.innerHTML = `<div class="actions" role="group" aria-label="Le pas">${choixBtns('p', [[100, '0,1'], [200, '0,2'], [500, '0,5'], [250, '0,25'], [125, '0,125']], pas)}</div>
 <div class="m-centre"><svg class="droite-q" viewBox="0 0 ${W} 82" width="${W}" role="img" aria-label="Droite de 0 à 2">${s}</svg></div>
 <p class="m-nb" aria-live="polite">${n} saut${n > 1 ? 's' : ''} : ${dec(v) || '0'}</p>
-<div class="actions">${btn(`data-a="saut" ${v + pas > 2000 ? 'disabled' : ''}`, '+ 1 saut')}${btn('data-a="zero"', 'Recommencer')}</div>
+<div class="actions">${btn(`data-a="saut" ${v + pas > 2000 ? 'disabled' : ''}`, '+ 1 saut')}</div>
 <p class="bulle">${n ? Array.from({ length: n }, (_, i) => dec((i + 1) * pas)).join(' ; ') : 'Saute de ' + dec(pas) + ' en ' + dec(pas) + '.'}${v === 1000 ? ` — Il faut <b>${n} sauts</b> pour arriver à 1.` : ''}</p>`;
   };
   clics(el, (d) => { if (d.p) { pas = Number(d.p); n = 0; } if (d.a === 'saut' && (n + 1) * pas <= 2000) n++; if (d.a === 'zero') n = 0; afficher(); });
@@ -180,7 +180,7 @@ export function problemeBarres(el) {
     if (etape >= 3) { s = bar(0, 38, 'pb-a', '38'); for (let i = 0; i < 14; i++) s += `<rect x="${10 + (38 + i * 6) * k}" y="0" width="${6 * k}" height="34" class="pb-eq"/>`; s += `<rect x="${10 + 122 * k}" y="0" width="${2 * k}" height="34" class="pb-reste"/>`; }
     const msg = ['L\'école a 124 élèves. 38 vont à la piscine, les autres font des équipes de 6 dans la cour. Combien d\'équipes ?', 'D\'abord : combien d\'élèves dans la cour ?', '124 − 38 = 86 élèves dans la cour.', 'Ensuite : 86 : 6 = 14 équipes, et il reste 2 élèves.'][etape];
     el.innerHTML = `<div class="m-centre"><svg class="g4" viewBox="0 0 ${W} 36" width="${W}" role="img" aria-label="Schéma en barres">${s}</svg></div><p class="bulle" aria-live="polite">${msg}</p>
-<div class="actions">${btn(`data-a="suite" ${etape === 3 ? 'disabled' : ''}`, 'Étape suivante')}${btn('data-a="z"', 'Recommencer')}</div>`;
+<div class="actions">${btn(`data-a="suite" ${etape === 3 ? 'disabled' : ''}`, 'Étape suivante')}</div>`;
   };
   clics(el, (d) => { if (d.a === 'suite') etape = Math.min(3, etape + 1); if (d.a === 'z') etape = 0; afficher(); });
   afficher();
