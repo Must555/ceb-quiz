@@ -539,3 +539,8 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .mots dt { display:inline; font-weight:800; color:#2f6fe0; }
 .mots dt::after { content:" : "; color:var(--txt); font-weight:400; }
 .mots dd { display:inline; margin:0; }
+
+/* ---------- P2 Grandeurs, Géométrie, Données ---------- */
+.latte { max-width:100%; height:auto; }
+.lt-bois { fill:#f6d68c; stroke:#b98a2a; stroke-width:1.5; } .lt-trait { stroke:#4a3712; stroke-width:1.6; } .lt-mm { stroke:#4a3712; stroke-width:.7; } .lt-n { font:700 11px/1 var(--titre); fill:#4a3712; }
+.lt-crayon { fill:#2f6fe0; stroke:#123; stroke-width:1.2; } .lt-mine { fill:#123; } .lt-ruban { fill:#e0533f; } .lt-repere { stroke:#e0533f; stroke-width:1.5; stroke-dasharray:4 3; }
