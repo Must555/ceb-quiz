@@ -55,7 +55,9 @@ export function typesExercices(mod, noms) {
 
 // Copie hors ligne de Mission CEB (service worker) : une version ancienne servirait d'anciens codes à une page nouvelle.
 // La page demande donc une mise à jour, et se recharge une fois quand la nouvelle version a pris la main.
-const MAJ_SW = "if('serviceWorker'in navigator&&navigator.serviceWorker.controller){var r=0;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!r++)location.reload()});navigator.serviceWorker.getRegistration().then(function(g){if(g)g.update()})}";
+// Cherche une nouvelle version du site, sans recharger la page : les pages Maths sont servies « réseau d'abord »
+// (page et code toujours assortis). Le rechargement automatique coupait la lecture 🔊 en plein milieu.
+const MAJ_SW = "if('serviceWorker'in navigator&&navigator.serviceWorker.controller)navigator.serviceWorker.getRegistration().then(function(g){if(g)g.update()})";
 
 // Difficulté écrite sur chaque niveau (Découverte, Entrainement, Défi).
 const DIFFICULTE = ['Facile', 'Moyen', 'Difficile'];
