@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P5, Géométrie, notion 1. Rédigé le 03/12/2026 (lot P5 Géométrie, Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "plans-itineraires",
+ "titre": "Plans et itinéraires",
+ "emoji": "1f916",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Plans et itinéraires – Maths 5e primaire",
+  "description": "Lire un plan codé, suivre un itinéraire avec des repères, la droite et la gauche d'une autre personne. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "lire un plan à quadrillage codé et y placer un objet ;",
+  "suivre ou décrire un itinéraire qui passe par au moins quatre points de repère ;",
+  "dire où est un objet du point de vue d'une autre personne ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Donne des ordres au robot : avance, tourne à gauche, tourne à droite. Son chemin se trace sur le plan. Passe par l'école, le parc, le marché et la piscine.",
+  "manip": "robot5",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Une <b>case</b> se nomme par sa lettre (colonne) puis son chiffre (ligne) : C4.",
+   "Pour décrire un <b>itinéraire</b>, je dis les déplacements et les <b>points de repère</b> : « Je pars de la gare, je passe devant l'école, je tourne à gauche au parc… »",
+   "Sur un plan, « tourner à droite » dépend du sens dans lequel on avance : je me mets <b>à la place du personnage</b>.",
+   "Quand une personne est <b>face à moi</b>, sa droite est de mon côté gauche, et sa gauche de mon côté droit."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Une case",
+   "etapes": [
+    "la piscine est dans la colonne D, à la ligne 2."
+   ],
+   "resultat": "D2"
+  },
+  {
+   "titre": "Face à face",
+   "etapes": [
+    "Tom est face à moi et lève la main droite.",
+    "Je vois cette main à ma gauche."
+   ],
+   "resultat": "Sa droite est à ma gauche"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "La lettre d'abord",
+   "texte": "la case s'écrit <u>C4</u> ✓, pas <s>4C</s> ✗ : d'abord la lettre."
+  },
+  {
+   "titre": "Ma droite ou la sienne",
+   "texte": "si le robot avance vers le bas du plan, « tourner à droite » l'envoie <u>vers la gauche du plan</u> ✓, pas <s>vers la droite du plan</s> ✗."
+  }
+ ],
+ "parents": "Situer selon son point de vue ou celui d'une autre personne ; expliquer un déplacement avec des points de repère ; tracer sur un plan à quadrillage codé un itinéraire respectant au moins quatre points de repère (bloc 1.1, p. 79)."
+}

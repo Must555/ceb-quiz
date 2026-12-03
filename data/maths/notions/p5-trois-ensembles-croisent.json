@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P5, Données et logique, notion 9. Rédigé le 03/12/2026 (lot P5 Géométrie, Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "trois-ensembles-croisent",
+ "titre": "Trois ensembles ; tableaux et diagrammes",
+ "emoji": "1f4ca",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Trois ensembles et diagrammes – Maths 5e",
+  "description": "Trier dans trois ensembles, lire un tableau, des bandes verticales ou horizontales, un diagramme circulaire. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "trier des données dans trois ensembles qui se croisent ;",
+  "lire un tableau à double entrée et un diagramme à bandes (verticales ou horizontales) ;",
+  "lire un diagramme en bâtonnets ou un diagramme circulaire ;",
+  "trouver le critère d'un tri et résoudre des problèmes avec les données."
+ ],
+ "decouvrir": {
+  "consigne": "Range chaque enfant dans les ensembles : sport, musique, lecture. Certains vont dans deux ou trois ensembles à la fois.",
+  "manip": "ensembles3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Trois ensembles qui se croisent forment <b>7 zones à l'intérieur des cercles</b> (plus l'extérieur, pour ce qui n'est dans aucun) : dans un seul ensemble, dans deux à la fois, ou dans les trois (au centre).",
+   "« Dans A <b>et</b> B » : la zone où A et B se croisent. « Dans A <b>mais pas</b> dans B » : la partie de A en dehors de B.",
+   "Un <b>diagramme à bandes</b> peut être vertical ou horizontal : la longueur de la bande donne l'effectif. Je lis l'<b>échelle</b> avant de compter.",
+   "Dans un <b>diagramme circulaire</b>, le disque entier représente tout le groupe : une <b>moitié</b> du disque, c'est la moitié du groupe ; un <b>quart</b>, le quart."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Trois ensembles",
+   "etapes": [
+    "Léa fait du sport et de la musique, mais ne lit pas."
+   ],
+   "resultat": "Elle est dans la zone sport-musique, hors de lecture"
+  },
+  {
+   "titre": "Circulaire",
+   "etapes": [
+    "24 élèves ; la part « vélo » est un quart du disque.",
+    "24 : 4."
+   ],
+   "resultat": "6 élèves viennent à vélo"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Compter deux fois",
+   "texte": "un enfant au centre compte dans les trois ensembles, mais c'est <u>un seul enfant</u> ✓ ; je ne l'additionne <s>pas trois fois</s> ✗ au total."
+  },
+  {
+   "titre": "L'échelle",
+   "texte": "si un carreau vaut 2 élèves, une bande de 5 carreaux fait <u>10 élèves</u> ✓, pas <s>5</s> ✗."
+  }
+ ],
+ "parents": "Représenter un tri par trois ensembles incluant une intersection, un arbre dichotomique, un tableau à double entrée ou un diagramme à bandes horizontales ou verticales ; prélever des informations dans des ensembles, un arbre, un tableau, un diagramme (à bandes, en bâtonnets, circulaire) ; déterminer les critères d'un tri ; résoudre des problèmes (bloc 4.1, p. 91-92)."
+}

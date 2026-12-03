@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P5, Données et logique, notion 10. Rédigé le 03/12/2026 (lot P5 Géométrie, Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "enigmes-logiques",
+ "titre": "Énigmes logiques (25 cases)",
+ "emoji": "1f9e9",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Énigmes logiques à 25 cases – Maths 5e primaire",
+  "description": "Résoudre une énigme logique dans un tableau de 5 sur 5 avec des ✓ et des ✗. Cours simple, méthode et exercices corrigés."
+ },
+ "objectifs": [
+  "traduire des indices dans un tableau à double entrée de 25 cases ;",
+  "mettre ✓ quand c'est sûr et ✗ quand c'est impossible ;",
+  "utiliser le fait qu'il n'y a qu'un ✓ par ligne et par colonne ;",
+  "trouver la solution complète d'une énigme."
+ ],
+ "decouvrir": {
+  "consigne": "Lis les indices et touche les cases : ✓, puis ✗, puis vide. Quand une ligne a son ✓, les autres cases de la ligne et de la colonne deviennent ✗.",
+  "manip": "enigme5",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le tableau a <b>5 lignes et 5 colonnes</b> : 25 cases. Chaque personne n'a qu'<b>une</b> réponse, et chaque réponse ne va qu'à <b>une</b> personne.",
+   "Un indice « Zoé ne joue pas au foot » donne un <b>✗</b>. Un indice « Zoé joue au tennis » donne un <b>✓</b>.",
+   "Quand je place un <b>✓</b>, je mets <b>✗</b> dans le reste de sa ligne et de sa colonne.",
+   "Quand une ligne a <b>4 ✗</b>, la dernière case est forcément <b>✓</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Un ✓",
+   "etapes": [
+    "« Hugo joue de la guitare »."
+   ],
+   "resultat": "✓ dans la case Hugo-guitare, ✗ ailleurs dans sa ligne et sa colonne"
+  },
+  {
+   "titre": "La dernière case",
+   "etapes": [
+    "dans la ligne de Lucie, il y a déjà 4 ✗ ; il reste la case « piano »."
+   ],
+   "resultat": "Lucie joue du piano"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Deviner",
+   "texte": "je ne mets un ✓ que quand c'est <u>sûr</u> ✓ ; sinon, je laisse la case vide ou je cherche un ✗ <s>au hasard</s> ✗."
+  },
+  {
+   "titre": "Oublier la colonne",
+   "texte": "un ✓ élimine les autres cases de sa ligne <u>et de sa colonne</u> ✓."
+  }
+ ],
+ "parents": "Résoudre des problèmes de logique déductive en complétant un tableau à double entrée limité à 25 cases (bloc 4.1, p. 91-92)."
+}

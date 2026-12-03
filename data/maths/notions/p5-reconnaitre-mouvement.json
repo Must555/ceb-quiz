@@ -1,0 +1,57 @@
+{
+ "_doc": "Mission Maths, P5, Géométrie, notion 7. Rédigé le 03/12/2026 (lot P5 Géométrie, Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "reconnaitre-mouvement",
+ "titre": "Mouvements, symétrie ; agrandir × 2, réduire de moitié",
+ "emoji": "1f98b",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Mouvements, symétrie, agrandir – Maths 5e",
+  "description": "Glisser, retourner, demi-tour, symétrie dans un quadrillage, agrandir × 2 et réduire de moitié. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre un glissement, un retournement, un pivotement (dont le demi-tour) ;",
+  "tracer dans un quadrillage le symétrique d'une figure par rapport à un axe ;",
+  "agrandir une figure deux fois, ou la réduire de moitié, dans le même quadrillage ;",
+  "choisir la bonne image d'un motif."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis un mouvement : le motif glisse, se retourne, fait un demi-tour, double ou devient deux fois plus petit.",
+  "manip": "mouvements5",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Glisser</b> : le motif se déplace sans tourner ni se retourner. <b>Pivoter</b> : il tourne autour d'un point ; le <b>demi-tour</b> le met la tête en bas. <b>Retourner</b> : on le voit comme dans un miroir.",
+   "<b>Symétrie</b> : chaque case de l'image est <b>à la même distance de l'axe</b> que la case de départ, de l'autre côté.",
+   "<b>Agrandir deux fois</b> : chaque longueur est <b>multipliée par 2</b>. <b>Réduire de moitié</b> : chaque longueur est <b>divisée par 2</b>. La forme reste la même."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Symétrie",
+   "etapes": [
+    "une case est à 2 cases à gauche de l'axe."
+   ],
+   "resultat": "Son image est à 2 cases à droite de l'axe"
+  },
+  {
+   "titre": "Agrandir",
+   "etapes": [
+    "un rectangle de 3 carreaux sur 2, agrandi deux fois."
+   ],
+   "resultat": "6 carreaux sur 4"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Retourner ou demi-tour",
+   "texte": "un demi-tour met le motif <u>la tête en bas</u> ✓ ; il ne le montre <s>pas comme dans un miroir</s> ✗ : ça, c'est le retournement."
+  },
+  {
+   "titre": "Agrandir deux fois",
+   "texte": "un carré de 2 carreaux de côté devient un carré de <u>4 carreaux de côté</u> ✓, pas de <s>3</s> ✗ (on multiplie, on n'ajoute pas)."
+  }
+ ],
+ "parents": "Identifier glisser, pivoter, retourner ; désigner l'image d'un motif par un mouvement donné (glissement, demi-tour, retournement) ; tracer dans un quadrillage l'image d'une figure selon un axe de symétrie ; agrandissement double et réduction moitié dans un même quadrillage (bloc 1.3, p. 81-82)."
+}
