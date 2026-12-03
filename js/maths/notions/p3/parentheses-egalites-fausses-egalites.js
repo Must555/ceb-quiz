@@ -2,7 +2,7 @@
 // (référentiel FWB, 3e primaire, bloc 3.2, p. 60-61 : égalité (=, ≠) ; parenthèses ; égalité en équivalence jusqu'à
 // 100 ; enchainements ; ajuster une fausse égalité).
 import { entre, choisir, sansDoublon, grand, choisirType } from '../../outils.js';
-import { prenom, probleme, explicationProbleme } from '../../contextes.js';
+import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { estJuste } from './commun.js';
 
 export { estJuste };
@@ -50,8 +50,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     // probleme : un enchainement avec parenthèses
     const qui = prenom(rnd), p = entre(rnd, 3, 8), n = entre(rnd, 2, 5), m = entre(rnd, 2, 5);
-    return probleme({ id: `pb-${p}-${n}-${m}`, histoire: `${qui} achète ${n} cahiers et ${m} classeurs. Chaque article coute ${p} €.`, question: 'Combien paie-t-on en tout ?', calcul: `(${n} + ${m}) × ${p}`, bonne: String((n + m) * p),
-      cherche: `le nombre d'articles, puis le prix : (${n} + ${m}) × ${p}.`, etapes: [`D'abord les parenthèses : ${n} + ${m} = ${n + m} articles`, `Puis ${n + m} × ${p} = ${(n + m) * p}`], phrase: `On paie ${(n + m) * p} € en tout.` });
+    return probleme({ id: `pb-${p}-${n}-${m}`, histoire: `${qui} achète ${n} cahiers et ${m} classeurs. Chaque article coute ${p} €.`, question: `Combien paie-t-${il(qui)} en tout ?`, calcul: `(${n} + ${m}) × ${p}`, bonne: String((n + m) * p),
+      cherche: `le nombre d'articles, puis le prix : (${n} + ${m}) × ${p}.`, etapes: [`D'abord les parenthèses : ${n} + ${m} = ${n + m} articles`, `Puis ${n + m} × ${p} = ${(n + m) * p}`], phrase: `${qui} paie ${(n + m) * p} € en tout.` });
   });
 }
 
