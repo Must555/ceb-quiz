@@ -548,3 +548,4 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .bt { fill:color-mix(in srgb, #2f6fe0 30%, white); stroke:#2f6fe0; stroke-width:1.5; } .bt-et { fill:#2f6fe0; }
 .bouteilles { max-width:100%; height:auto; }
 .b-50 { fill:#f0b26a; }
+.bo-fl { stroke:var(--txt); stroke-width:2; fill:none; } .bo-pt { fill:var(--txt); }

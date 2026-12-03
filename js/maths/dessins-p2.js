@@ -31,3 +31,24 @@ export function bouteilles(n) {
   const w = 16 + n * 34;
   return `<svg class="bouteilles" viewBox="0 0 ${w} 92" width="${w}" role="img" aria-label="${n} bouteille${n > 1 ? 's' : ''} de 1 litre">${s}</svg>`;
 }
+
+const BASE = new URL('../../assets/emoji/', import.meta.url).href;
+const img = (code, x, y, t) => `<image href="${BASE}${code}.webp" x="${x}" y="${y}" width="${t}" height="${t}"/>`;
+export const OBJETS2 = { pomme: ['1f34e', 'la pomme'], fleur: ['1f338', 'la fleur'], reveil: ['23f0', 'le réveil'], livres: ['1f4da', 'les livres'], puzzle: ['1f9e9', 'le puzzle'], cadeau: ['1f381', 'le cadeau'], ballon: ['1f388', 'le ballon'], lion: ['1f981', 'le lion'] };
+// Une rangée d'objets posés sur une étagère, vus de face (gauche → droite comme on les voit).
+export function rangee(noms) {
+  const s = noms.map((n, i) => img(OBJETS2[n][0], 14 + i * 62, 14, 48)).join(''), w = 28 + noms.length * 62;
+  return `<svg class="scene" viewBox="0 0 ${w} 80" width="${w}" role="img" aria-label="Des objets sur une étagère"><rect x="4" y="64" width="${w - 8}" height="8" rx="2" class="meuble"/>${s}</svg>`;
+}
+// Une étagère à deux planches : objet du haut, objet du bas.
+export function etagere(haut, bas) {
+  return `<svg class="scene" viewBox="0 0 160 160" width="150" role="img" aria-label="Une étagère à deux planches"><rect x="10" y="66" width="140" height="8" class="meuble"/><rect x="10" y="146" width="140" height="8" class="meuble"/><rect x="10" y="6" width="8" height="148" class="meuble"/><rect x="142" y="6" width="8" height="148" class="meuble"/>${img(OBJETS2[haut][0], 56, 16, 48)}${img(OBJETS2[bas][0], 56, 96, 48)}</svg>`;
+}
+// Bande orientée de 0 à n, jeton sur la case c.
+export function bandeOrientee(n, c) {
+  const U = 30;
+  let s = `<path d="M6 46 H${16 + (n + 1) * U}" class="bo-fl" marker-end="url(#bo-m)"/>`;
+  for (let i = 0; i <= n; i++) s += `<rect x="${8 + i * U}" y="10" width="${U - 2}" height="28" rx="4" class="case-b${i === c ? ' marque' : ''}"/><text x="${7 + i * U + U / 2}" y="30" class="nb-b">${i}</text>`;
+  const w = 30 + (n + 1) * U;
+  return `<svg class="bande" viewBox="0 0 ${w} 56" width="${w}" role="img" aria-label="Une bande orientée de 0 à ${n}"><defs><marker id="bo-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="bo-pt"/></marker></defs>${s}</svg>`;
+}
