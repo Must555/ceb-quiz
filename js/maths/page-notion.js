@@ -209,7 +209,8 @@ if (menuTypes && PETITS) {
 function texteBloc(bloc) {
   const c = bloc.cloneNode(true);
   c.querySelectorAll('h2, .manip, .manip-barre, .btn-voix, svg, noscript').forEach((x) => x.remove());
-  c.querySelectorAll('li, p, .res, .pas > li > b, .pieges li > b').forEach((x) => x.append('. '));
+  c.querySelectorAll('dt').forEach((x) => x.append(' : '));
+  c.querySelectorAll('li, p, dd, .res, .pas > li > b, .pieges li > b').forEach((x) => x.append('. '));
   return aDire(c.innerHTML).replace(/([.:;!?])\s*\./g, '$1').replace(/\.\s*\./g, '.');
 }
 for (const h of document.querySelectorAll('.bloc > h2')) {
