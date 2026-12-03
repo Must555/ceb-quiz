@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P2, Grandeurs et mesures, notion 2. Rédigé le 03/12/2026 (lot P2 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "metre-centimetre",
+ "titre": "Le mètre et le centimètre",
+ "emoji": "1f4cf",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Le mètre et le centimètre – Maths 2e primaire",
+  "description": "Mesurer avec la latte en partant du 0, choisir le mètre ou le centimètre, 1 m = 100 cm. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "mesurer une longueur avec une latte, en cm ;",
+  "choisir entre le mètre (m) et le centimètre (cm) ;",
+  "savoir que 1 m = 100 cm ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Pose l'objet contre la latte, au 0. Lis le nombre au bout de l'objet. Essaie aussi avec le mètre.",
+  "manip": "latte",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>1 m = 100 cm.</b>",
+   "Je mesure en <b>cm</b> les petites choses (un crayon, un livre) et en <b>m</b> les grandes (la classe, un couloir).",
+   "Avec la latte, je pose le début de l'objet <b>sur le 0</b>, puis je lis le nombre au bout."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Lire la latte",
+   "etapes": [
+    "le crayon part du 0 et s'arrête au 14."
+   ],
+   "resultat": "Le crayon mesure 14 cm"
+  },
+  {
+   "titre": "Choisir l'unité",
+   "etapes": [
+    "la longueur d'une piscine.",
+    "C'est très long."
+   ],
+   "resultat": "en mètres (m)"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Partir du 0",
+   "texte": "si le crayon commence au 2 et finit au 9, il mesure <u>7 cm</u> ✓, pas <s>9 cm</s> ✗."
+  },
+  {
+   "titre": "Le bon nombre de centimètres",
+   "texte": "1 m, c'est <u>100 cm</u> ✓, pas <s>10 cm</s> ✗."
+  }
+ ],
+ "parents": "Utiliser et symboliser le mètre et le centimètre ; mesurer une longueur en m ou en cm ; distinguer grandeur, mesure et unité (bloc 2.2, p. 40-41)."
+}

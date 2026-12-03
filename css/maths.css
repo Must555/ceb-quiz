@@ -539,3 +539,38 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .mots dt { display:inline; font-weight:800; color:#2f6fe0; }
 .mots dt::after { content:" : "; color:var(--txt); font-weight:400; }
 .mots dd { display:inline; margin:0; }
+
+/* ---------- P2 Grandeurs, Géométrie, Données ---------- */
+.latte { max-width:100%; height:auto; }
+.lt-bois { fill:#f6d68c; stroke:#b98a2a; stroke-width:1.5; } .lt-trait { stroke:#4a3712; stroke-width:1.6; } .lt-mm { stroke:#4a3712; stroke-width:.7; } .lt-n { font:700 11px/1 var(--titre); fill:#4a3712; }
+.lt-crayon { fill:#2f6fe0; stroke:#123; stroke-width:1.2; } .lt-mine { fill:#123; } .lt-ruban { fill:#e0533f; } .lt-repere { stroke:#e0533f; stroke-width:1.5; stroke-dasharray:4 3; }
+.kg-sac { fill:#d9b07a; stroke:#7a5524; stroke-width:1.5; } .kg-t { font:800 12px/1 var(--titre); fill:#4a3712; } .kg-poids { fill:#6b7280; stroke:#374151; } .kg-p { font:800 9px/1 var(--titre); fill:#fff; }
+.bt { fill:color-mix(in srgb, #2f6fe0 30%, white); stroke:#2f6fe0; stroke-width:1.5; } .bt-et { fill:#2f6fe0; }
+.bouteilles { max-width:100%; height:auto; }
+.b-50 { fill:#f0b26a; }
+.bo-fl { stroke:var(--txt); stroke-width:2; fill:none; } .bo-pt { fill:var(--txt); }
+.gq { fill:var(--panel); stroke:var(--txt); stroke-width:1.3; } .gq-m { fill:color-mix(in srgb, var(--soleil) 60%, var(--panel)); }
+.grille-nc { max-width:100%; height:auto; }
+.axe-s { stroke:#e0533f; stroke-width:3.5; stroke-dasharray:8 5; fill:none; }
+.pp { fill:var(--txt); opacity:.55; } .pp-m { fill:#2f6fe0; } .pp-c { fill:none; stroke:#e0533f; stroke-width:2.5; } .pp-t { stroke:#2f6fe0; stroke-width:3; }
+.pp-l { font:800 16px/1 var(--titre); fill:#e0533f; } .papier-p { max-width:100%; height:auto; }
+/* P2 grandeurs (manipulations) */
+.bx-f { fill:color-mix(in srgb, var(--soleil) 45%, var(--panel)); stroke:var(--txt); stroke-width:1.5; } .bx-h { fill:color-mix(in srgb, var(--soleil) 25%, var(--panel)); } .bx-c { fill:color-mix(in srgb, var(--soleil) 65%, var(--panel)); }
+.bx-L { stroke:#e0533f; stroke-width:5; stroke-linecap:round; } .bx-l { stroke:#2f6fe0; stroke-width:5; stroke-linecap:round; } .bx-ht { stroke:#2e8b57; stroke-width:5; stroke-linecap:round; }
+.t-L { color:#e0533f; } .t-l { color:#2f6fe0; } .t-h { color:#2e8b57; }
+@media (prefers-color-scheme: dark) { .t-L { color:#ff8a78; } .t-l { color:#8fb6ff; } .t-h { color:#6fd39a; } }
+.boite-m, .seau { max-width:100%; height:auto; }
+.mt-a { fill:#f6c445; stroke:var(--txt); } .mt-b { fill:#fff3c4; stroke:var(--txt); }
+.se-b { fill:var(--panel); stroke:var(--txt); stroke-width:2.5; } .se-eau { fill:#7fb8f0; opacity:.85; }
+.pp-g { fill:none; stroke:color-mix(in srgb, var(--txt) 25%, transparent); }
+.m-cache { visibility:hidden; }
+/* P2 géométrie (manipulations) */
+.sc2 { display:flex; align-items:flex-end; justify-content:center; gap:10px; } .sc2-c { display:flex; gap:4px; min-width:96px; min-height:50px; justify-content:center; align-items:flex-end; padding:6px; border-bottom:3px solid var(--ligne); }
+.f2-f { fill:color-mix(in srgb, #7fb8f0 55%, var(--panel)); stroke:var(--txt); stroke-width:2; } .f2-on { stroke:#e0533f; stroke-width:6; stroke-linecap:round; } .f2-pt { fill:#e0533f; stroke:var(--panel); stroke-width:2; } .f2-dr { fill:none; stroke:#e0533f; stroke-width:3.5; }
+.solide2 { max-width:100%; height:auto; } .so-f { fill:color-mix(in srgb, var(--soleil) 40%, var(--panel)); stroke:none; } .so-f.on { fill:color-mix(in srgb, #e0533f 45%, var(--panel)); }
+.so-a { stroke:var(--txt); stroke-width:2.2; stroke-linecap:round; } .so-a.cache { stroke-dasharray:5 5; opacity:.55; } .so-a.on { stroke:#e0533f; stroke-width:4; } .so-s { fill:#e0533f; stroke:var(--panel); stroke-width:2; } .so-s.cache { opacity:.4; }
+.pl-f { fill:#7fb8f0; stroke:var(--txt); stroke-width:2.5; } .pl-r { fill:#e0533f; fill-opacity:.55; stroke:#e0533f; stroke-width:2.5; }
+.dehors2 { display:grid; justify-items:center; gap:4px; padding:8px 12px; border:3px dashed var(--ligne); border-radius:12px; min-width:120px; } .dehors2 > span { display:flex; flex-wrap:wrap; gap:2px; justify-content:center; max-width:160px; }
+.m-msg { font:700 18px/1.35 var(--titre); text-align:center; margin:10px 4px; color:var(--txt); }
+.rc-c { fill:color-mix(in srgb, #7fb8f0 35%, var(--panel)); stroke:color-mix(in srgb, var(--txt) 45%, transparent); stroke-width:1.2; } .rc-b { fill:none; stroke:#e0533f; stroke-width:4; stroke-linejoin:round; }
+.m-ecran-l { display:inline-grid; justify-items:center; gap:2px; } .m-ecran-l small { font:700 13px/1 'Atkinson Hyperlegible',sans-serif; color:var(--mute); }

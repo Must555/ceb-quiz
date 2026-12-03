@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P2, Géométrie, notion 13. Rédigé le 03/12/2026 (lot P2 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "solides",
+ "titre": "Les solides : faces, arêtes, sommets",
+ "emoji": "1f9ca",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Les solides : faces, arêtes, sommets – Maths 2e",
+  "description": "Cube, pavé, cylindre et sphère : compter les faces, les arêtes et les sommets, trouver les empreintes. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre le cube, le pavé, le cylindre et la sphère ;",
+  "compter les faces, les arêtes et les sommets d'un cube et d'un pavé ;",
+  "dire la forme des faces ;",
+  "trouver l'empreinte d'une face."
+ ],
+ "decouvrir": {
+  "consigne": "Fais tourner le cube et la boite. Touche « Les faces », « Les arêtes », puis « Les sommets » : ils s'allument. Compte-les.",
+  "manip": "solides2",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le <b>cube</b> a <b>6 faces carrées</b>, toutes pareilles (comme un dé). Il a 12 arêtes et 8 sommets.",
+   "Le <b>pavé</b> (on dit aussi parallélépipède rectangle) a <b>6 faces</b> rectangulaires (comme une boite à chaussures). Il a aussi 12 arêtes et 8 sommets.",
+   "Le <b>cylindre</b> (une boite de conserve) a 2 faces plates en forme de disque. La <b>sphère</b> (une balle) n'a ni face plate, ni arête, ni sommet.",
+   "L'<b>empreinte</b> d'une face, c'est la trace qu'elle laisse quand on la pose dans le sable ou sur de la peinture : un carré pour le cube, un disque pour le cylindre."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Compter les faces",
+   "etapes": [
+    "un dé : dessus, dessous, devant, derrière, gauche, droite."
+   ],
+   "resultat": "6 faces"
+  },
+  {
+   "titre": "L'empreinte",
+   "etapes": [
+    "je pose la boite de conserve sur la peinture, sur son fond."
+   ],
+   "resultat": "Un disque"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Les faces cachées",
+   "texte": "un cube dessiné ne montre que 3 faces, mais il en a <u>6</u> ✓, pas <s>3</s> ✗."
+  },
+  {
+   "titre": "La sphère",
+   "texte": "elle roule et n'a <u>aucune face plate</u> ✓, ni arête, ni sommet ; dire qu'elle a <s>une face</s> ✗ est faux."
+  }
+ ],
+ "parents": "Identifier cube, parallélépipède rectangle, cylindre, sphère ; énoncer composantes (faces, arêtes, sommets) et caractéristiques (nombre et forme des faces, faces de même empreinte) ; associer une empreinte à une face ; dessiner le contour de toutes les faces d'une boite (bloc 1.2, p. 37-38)."
+}

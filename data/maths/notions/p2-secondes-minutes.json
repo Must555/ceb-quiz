@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P2, Grandeurs et mesures, notion 5. Rédigé le 03/12/2026 (lot P2 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "secondes-minutes",
+ "titre": "Secondes et minutes",
+ "emoji": "23f1",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Secondes et minutes – Maths 2e primaire",
+  "description": "La trotteuse, 1 minute = 60 secondes, estimer une durée, choisir la bonne unité. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "savoir que 1 minute = 60 secondes ;",
+  "choisir la bonne unité : seconde, minute ou heure ;",
+  "mesurer une action courte avec la trotteuse ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Lance le chronomètre. La trotteuse fait un tour complet en 60 secondes : c'est 1 minute. Essaie de taper dans tes mains pendant 10 secondes.",
+  "manip": "chrono2",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>1 minute (min) = 60 secondes.</b> Une minute, c'est le temps de se brosser les dents à moitié.",
+   "<b>1 heure (h) = 60 minutes.</b> Un quart d'heure, c'est <b>15 minutes</b> (une récréation).",
+   "Pour une action très courte, je compte en <b>secondes</b> ; pour une action plus longue, en <b>minutes</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Choisir l'unité",
+   "etapes": [
+    "le temps pour lacer ses chaussures.",
+    "C'est court."
+   ],
+   "resultat": "quelques secondes"
+  },
+  {
+   "titre": "Convertir",
+   "etapes": [
+    "1 minute et 10 secondes.",
+    "60 + 10."
+   ],
+   "resultat": "70 secondes"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "1 minute",
+   "texte": "1 minute, c'est <u>60 secondes</u> ✓, pas <s>100 secondes</s> ✗."
+  },
+  {
+   "titre": "L'unité qui va",
+   "texte": "un film dure <u>plus d'une heure</u> ✓, pas <s>90 secondes</s> ✗."
+  }
+ ],
+ "parents": "Utiliser et symboliser h, min, s ; énoncer que 1 min = 60 s ; utiliser une horloge à trotteuse pour une action de moins de 3 minutes ; associer seconde, minute, quelques minutes, 15 minutes à des situations vécues ; vérifier si une activité tient dans le temps imparti (bloc 2.2, p. 40-41)."
+}

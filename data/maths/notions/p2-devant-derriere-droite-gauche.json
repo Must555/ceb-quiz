@@ -1,0 +1,57 @@
+{
+ "_doc": "Mission Maths, P2, Géométrie, notion 10. Rédigé le 03/12/2026 (lot P2 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "devant-derriere-droite-gauche",
+ "titre": "Devant, derrière, à droite, à gauche",
+ "emoji": "1f9ed",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Devant, derrière, droite, gauche – Maths 2e",
+  "description": "Se situer : devant, derrière, au-dessus, en dessous, à droite, à gauche, face à face, dos à dos. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "dire où est un objet : devant, derrière, au-dessus, en dessous, à droite, à gauche ;",
+  "reconnaitre face à face et dos à dos ;",
+  "me déplacer en suivant trois consignes ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Place le chat, le ballon et la boite dans la scène en suivant les consignes. Le personnage peut se retourner : regarde ce qui change pour lui.",
+  "manip": "scene2",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "« À droite » dépend de <b>qui regarde</b> : si le personnage me fait face, sa droite est de mon côté gauche.",
+   "Pour suivre un <b>trajet</b>, je fais les consignes <b>dans l'ordre</b> : « avance de 3 pas, tourne à gauche, avance de 2 pas »."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Où est le ballon ?",
+   "etapes": [
+    "le chat est sur la table, le ballon dessous."
+   ],
+   "resultat": "Le ballon est en dessous de la table"
+  },
+  {
+   "titre": "Sur la bande",
+   "etapes": [
+    "le jeton est sur la case 4 ; il avance de 3 cases.",
+    "4 + 3."
+   ],
+   "resultat": "Il arrive sur la case 7"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "La droite d'un autre",
+   "texte": "quand quelqu'un est <u>face à moi</u> ✓, sa droite est à ma gauche ; je ne réponds pas <s>avec ma droite à moi</s> ✗."
+  },
+  {
+   "titre": "L'ordre des consignes",
+   "texte": "« avance puis tourne » n'est <s>pas pareil</s> ✗ que « tourne puis avance » : je respecte <u>l'ordre</u> ✓."
+  }
+ ],
+ "parents": "Vocabulaire des positions et des déplacements ; situer et placer selon son point de vue ; se déplacer en suivant au moins trois consignes ; bande orientée (bloc 1.1, p. 36)."
+}

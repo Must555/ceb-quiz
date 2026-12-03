@@ -1,0 +1,57 @@
+{
+ "_doc": "Mission Maths, P2, Données et logique, notion 16. Rédigé le 03/12/2026 (lot P2 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "enigmes-logiques",
+ "titre": "Énigmes logiques (9 cases)",
+ "emoji": "1f9e9",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Énigmes logiques (9 cases) – Maths 2e primaire",
+  "description": "Lire des indices, mettre ✓ et ✗ dans un tableau de 9 cases, trouver qui a quoi. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "lire des indices et les placer dans un tableau de 9 cases ;",
+  "mettre ✓ quand c'est sûr et ✗ quand c'est impossible ;",
+  "trouver la case qui reste ;",
+  "trouver la solution complète d'une énigme."
+ ],
+ "decouvrir": {
+  "consigne": "Lis les indices. Touche les cases : ✓, puis ✗, puis vide. Trouve qui a quel animal.",
+  "manip": "enigme",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le tableau a <b>3 lignes</b> (les enfants) et <b>3 colonnes</b> (les animaux) : 9 cases. Chaque enfant a <b>un seul</b> animal, et chaque animal va à <b>un seul</b> enfant.",
+   "« Léa n'a pas le chat » : je mets <b>✗</b> dans la case Léa-chat. « Léa a le chien » : je mets <b>✓</b> dans la case Léa-chien, et <b>✗</b> dans le reste de sa ligne et de sa colonne.",
+   "Quand une ligne a <b>2 ✗</b>, la dernière case est forcément <b>✓</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Un ✗",
+   "etapes": [
+    "« Tom n'a pas le lapin. »"
+   ],
+   "resultat": "✗ dans la case Tom-lapin"
+  },
+  {
+   "titre": "La dernière case",
+   "etapes": [
+    "dans la ligne de Zoé, il y a ✗ pour le chat et ✗ pour le chien."
+   ],
+   "resultat": "Zoé a le lapin"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Deviner",
+   "texte": "je ne mets un ✓ que quand c'est <u>sûr</u> ✓, pas <s>au hasard</s> ✗."
+  },
+  {
+   "titre": "La colonne aussi",
+   "texte": "un ✓ met des ✗ dans sa ligne <u>et dans sa colonne</u> ✓."
+  }
+ ],
+ "parents": "Résoudre des problèmes de logique déductive en complétant un tableau à double entrée limité à 9 cases (bloc 4.1, p. 47)."
+}

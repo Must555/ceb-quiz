@@ -64,7 +64,7 @@ export function assemblage(sorte) {
 export const NOMS_SOLIDES = { cube: 'le cube', pave: 'le pavé', cylindre: 'le cylindre', boule: 'la boule' };
 export function solide(type) {
   const s = {
-    cube: '<path d="M30 45 L70 45 L70 95 L30 95 Z" class="s1"/><path d="M30 45 L50 28 L90 28 L70 45 Z" class="s2"/><path d="M70 45 L90 28 L90 78 L70 95 Z" class="s3"/>',
+    cube: '<path d="M28 48 L73 48 L73 93 L28 93 Z" class="s1"/><path d="M28 48 L46 32 L91 32 L73 48 Z" class="s2"/><path d="M73 48 L91 32 L91 77 L73 93 Z" class="s3"/>',
     pave: '<path d="M14 55 L84 55 L84 95 L14 95 Z" class="s1"/><path d="M14 55 L32 40 L102 40 L84 55 Z" class="s2"/><path d="M84 55 L102 40 L102 80 L84 95 Z" class="s3"/>',
     cylindre: '<path d="M30 30 V90 A30 10 0 0 0 90 90 V30" class="s1"/><ellipse cx="60" cy="30" rx="30" ry="10" class="s2"/>',
     boule: '<circle cx="60" cy="62" r="38" class="s1"/><ellipse cx="46" cy="48" rx="12" ry="8" class="s-reflet"/>',
