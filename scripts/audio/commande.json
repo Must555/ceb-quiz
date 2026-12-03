@@ -1,7 +1,14 @@
 {
  "mode": "maths",
- "voix": { "1": "fr-FR-Vivienne:DragonHDLatestNeural" },
+ "notions": [
+  "p2/ensembles-arbre-tableau-diagramme",
+  "p2/reperer-dans-quadrillage",
+  "p5/prismes-pyramides-developpements"
+ ],
+ "voix": {
+  "1": "fr-FR-Vivienne:DragonHDLatestNeural"
+ },
  "vitesse": "-5%",
  "debut": 400,
- "lancement": 8
+ "lancement": 9
 }
