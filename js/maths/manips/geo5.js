@@ -19,7 +19,7 @@ export function robot5(el) {
     const k = nomCase(c, l), ici = lieux[k];
     el.innerHTML = `<div class="m-centre">${dessinPlan(lieux, { robot: k, chemin: chemin.length > 1 ? chemin : null })}</div>
 <p class="m-nb" aria-live="polite">${k}${ici ? ` : ${LIEUX[ici][0]}` : ''} · regarde vers ${o === 0 ? 'le haut' : o === 2 ? 'le bas' : `la ${DIR[o]}`}</p>
-<div class="actions">${btn('data-a="g"', '↶ Tourne à sa gauche')}${btn('data-a="av"', 'Avance de 1')}${btn('data-a="d"', 'Tourne à sa droite ↷')}${btn('data-a="z"', 'Recommencer')}</div>
+<div class="actions">${btn('data-a="g"', '↶ Tourne à sa gauche')}${btn('data-a="av"', 'Avance de 1')}${btn('data-a="d"', 'Tourne à sa droite ↷')}</div>
 <p class="bulle">${msg}</p>`;
   };
   clics(el, (d) => {
@@ -129,7 +129,7 @@ export function mouvements5(el) {
   const afficher = () => {
     const forme = grand ? agr(m, 2) : m, cel = deplacer(forme, x, y);
     el.innerHTML = `<div class="m-centre">${grilleMotifs([[deplacer(depart, 1, 1), 'm-gris'], [cel, 'm-orange']], { W: 14, H: 8, c: 18, axe: 7 })}</div>
-<div class="actions">${btn('data-a="g"', 'Glisser')}${btn('data-a="r"', 'Retourner (axe rouge)')}${btn('data-a="t"', 'Demi-tour')}${btn('data-a="x"', grand ? 'Réduire de moitié' : 'Agrandir × 2')}${btn('data-a="z"', 'Recommencer')}</div>
+<div class="actions">${btn('data-a="g"', 'Glisser')}${btn('data-a="r"', 'Retourner (axe rouge)')}${btn('data-a="t"', 'Demi-tour')}${btn('data-a="x"', grand ? 'Réduire de moitié' : 'Agrandir × 2')}</div>
 <p class="bulle" aria-live="polite">${msg}</p>`;
   };
   clics(el, (d) => {
@@ -169,7 +169,7 @@ export function ensembles3(el) {
     const c = {}; for (const [nom, z] of E.slice(0, n)) c[z] = c[z] ? `${c[z]}, ${nom}` : nom;
     el.innerHTML = `<div class="m-centre">${venn3(['sport', 'musique', 'lecture'], { ...c, dehors: c.dehors ?? '' })}</div>
 <p class="m-nb" aria-live="polite">${n < E.length ? `${E[n][0]} ${E[n][2]}.` : 'Tous les enfants sont rangés !'}</p>
-<div class="actions">${btn(`data-a="p"${n >= E.length ? ' disabled' : ''}`, n < E.length ? `Ranger ${E[n][0]}` : 'Fini')}${btn('data-a="z"', 'Recommencer')}</div>
+<div class="actions">${btn(`data-a="p"${n >= E.length ? ' disabled' : ''}`, n < E.length ? `Ranger ${E[n][0]}` : 'Fini')}</div>
 <p class="bulle">7 zones à l'intérieur des cercles, plus le dehors. ${n ? `${E[n - 1][0]} va ${E[n - 1][1] === 'dehors' ? 'dehors' : E[n - 1][1] === 'ABC' ? 'au centre, dans les trois' : E[n - 1][1].length === 2 ? 'là où deux ensembles se croisent' : 'dans un seul ensemble'}.` : ''}</p>`;
   };
   clics(el, (d) => { if (d.a === 'p') n = Math.min(n + 1, E.length); if (d.a === 'z') n = 0; afficher(); });

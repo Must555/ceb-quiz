@@ -28,7 +28,7 @@ export function piste(el, { max = 20 } = {}) {
   let pos = 0, msg = 'Lance le dé !';
   const afficher = (sauts = []) => {
     el.innerHTML = `<div class="m-defile">${bande(0, max, { marque: [pos], sauts })}</div><p class="m-nb" aria-live="polite">Case ${pos}</p>
-<div class="actions"><button type="button" class="btn-p" data-a="de">🎲 Lancer le dé</button><button type="button" class="btn-l" data-a="recule">Recule de 2</button><button type="button" class="btn-l" data-a="zero">Recommencer</button></div><p class="bulle">${msg}</p>`;
+<div class="actions"><button type="button" class="btn-p" data-a="de">🎲 Lancer le dé</button><button type="button" class="btn-l" data-a="recule">Recule de 2</button></div><p class="bulle">${msg}</p>`;
   };
   clics(el, (d) => {
     const avant = pos;

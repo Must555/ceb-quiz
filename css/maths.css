@@ -521,3 +521,4 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .tri2 { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:10px 0; } .tri2 span { border:2px solid var(--ligne); border-radius:12px; padding:8px 12px; font:700 17px/1.4 var(--titre); } .tri2 b { display:block; font-size:13px; color:var(--doux, inherit); }
 .c5-gros { stroke:#e0533f; stroke-width:16; stroke-linecap:round; } .m-nb .rouge { color:#e0533f; } .m-nb .bleu { color:#2f6fe0; }
 @media (max-width:440px) { .tab2 { font-size:14px; } .tab2 th, .tab2 td { padding:4px 3px; min-width:38px; } }
+.manip-barre { display:flex; justify-content:flex-end; margin:0 0 6px; } .manip-raz { font-size:14px; padding:6px 12px; }

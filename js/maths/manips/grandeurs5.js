@@ -117,7 +117,7 @@ export function chrono(el) {
 <div class="actions">${btn('data-a="go"', depart ? '⏹ Arrêter' : '▶ Lancer')}${btn('data-a="zero"', 'Remettre à zéro')}</div>
 <p class="bulle">1 seconde = 100 centièmes de seconde. 1 millénaire = 10 siècles = 1 000 ans : nous sommes au 3<sup>e</sup> millénaire (de 2001 à 3000).</p>`;
   };
-  const tic = () => { cs = Math.min(9999, Math.round((performance.now() - depart) / 10)); const e = el.querySelector('.chrono'); if (e) e.outerHTML = chronometre(cs); };
+  const tic = () => { if (!el.isConnected) { clearInterval(minuteur); return; } cs = Math.min(9999, Math.round((performance.now() - depart) / 10)); const e = el.querySelector('.chrono'); if (e) e.outerHTML = chronometre(cs); };
   clics(el, (d) => {
     if (d.a === 'go') { if (depart) { clearInterval(minuteur); tic(); depart = null; } else { depart = performance.now(); cs = 0; minuteur = setInterval(tic, 37); } }
     if (d.a === 'zero') { clearInterval(minuteur); depart = null; cs = 0; }

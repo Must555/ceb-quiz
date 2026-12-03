@@ -103,7 +103,7 @@ export function sauts(el, { pas = 2, max = 20 } = {}) {
     el.innerHTML = `<div class="actions" role="group" aria-label="Taille du saut">${[2, 5].map((x) => `<button type="button" class="btn-l" data-a="pas" data-p="${x}" aria-pressed="${x === p}">Sauts de ${x}</button>`).join('')}</div>
 <div class="m-defile">${dessinBande(0, max, { marque: faits, sauts: faits.slice(1).map((x, i) => [faits[i], x]) })}</div>
 <p class="m-nb" aria-live="polite">${pictogramme('1f438', 40)} ${pos}</p>
-<div class="actions"><button type="button" class="btn-p" data-a="sauter"${pos + p > max ? ' disabled' : ''}>Sauter</button><button type="button" class="btn-l" data-a="zero">Recommencer</button></div>
+<div class="actions"><button type="button" class="btn-p" data-a="sauter"${pos + p > max ? ' disabled' : ''}>Sauter</button></div>
 <p class="bulle">${faits.length > 1 ? faits.join(', ') : ''}</p>`;
   };
   clics(el, (d) => {

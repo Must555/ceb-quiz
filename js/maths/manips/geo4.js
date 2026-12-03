@@ -121,7 +121,7 @@ export function mouvements(el) {
   const cadre = (c) => { const xs = c.map((p) => p[0]), ys = c.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys)]; };
   const afficher = () => {
     el.innerHTML = `<div class="m-centre">${grilleMotifs([[depart, 'm-gris'], [m, 'm-orange']], { W: 14, H: 7, c: 20, axe: 7 })}</div>
-<div class="actions">${btn('data-a="g"', 'Glisser')}${btn('data-a="r"', 'Retourner')}${btn('data-a="p"', 'Pivoter')}${btn('data-a="z"', 'Recommencer')}</div>
+<div class="actions">${btn('data-a="g"', 'Glisser')}${btn('data-a="r"', 'Retourner')}${btn('data-a="p"', 'Pivoter')}</div>
 <p class="bulle" aria-live="polite">${msg}</p>`;
   };
   clics(el, (d) => {

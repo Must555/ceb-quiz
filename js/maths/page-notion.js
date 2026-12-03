@@ -186,8 +186,18 @@ document.querySelectorAll('.type-exo').forEach((b) => b.addEventListener('click'
 
 // ------------------------------------------------------------------ démarrage
 if (manip) {
-  const { monter } = await import(`./manips/${manip}.js`);
-  monter($('#manip'), JSON.parse(options || '{}'));
+  const { monter } = await import(`./manips/${manip}.js`), opts = JSON.parse(options || '{}');
+  monter($('#manip'), opts);
+  // ↺ Recommencer : la manipulation est remontée dans un cadre neuf (sans les écouteurs de l'ancien), comme au départ.
+  const barre = document.createElement('div');
+  barre.className = 'manip-barre';
+  barre.innerHTML = '<button type="button" class="btn-l manip-raz">↺ Recommencer</button>';
+  $('#manip').before(barre);
+  barre.firstChild.addEventListener('click', () => {
+    const ancien = $('#manip'), neuf = ancien.cloneNode(false);
+    ancien.replaceWith(neuf);
+    monter(neuf, JSON.parse(options || '{}'));
+  });
 }
 // 🔊 sur le menu des types d'exercices (petites classes) : la phrase, puis chaque choix.
 const menuTypes = $('.types-exo');
@@ -198,7 +208,7 @@ if (menuTypes && PETITS) {
 // 🔊 sur chaque partie du cours (consigne, Je retiens, exemples, pièges) : le texte de la partie, phrase par phrase.
 function texteBloc(bloc) {
   const c = bloc.cloneNode(true);
-  c.querySelectorAll('h2, .manip, .btn-voix, svg, noscript').forEach((x) => x.remove());
+  c.querySelectorAll('h2, .manip, .manip-barre, .btn-voix, svg, noscript').forEach((x) => x.remove());
   c.querySelectorAll('li, p, .res, .pas > li > b, .pieges li > b').forEach((x) => x.append('. '));
   return aDire(c.innerHTML).replace(/([.:;!?])\s*\./g, '$1').replace(/\.\s*\./g, '.');
 }
