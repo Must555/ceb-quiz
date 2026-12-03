@@ -60,3 +60,13 @@ export function grilleNC(W, H, items, { marque = [], c = 46 } = {}) {
   for (const [col, lig, n] of items) s += img(OBJETS2[n][0], 4 + (col - 1) * c + 6, 4 + (H - lig) * c + 6, c - 12);
   return `<svg class="grille-nc" viewBox="0 0 ${8 + W * c} ${8 + H * c}" width="${8 + W * c}" role="img" aria-label="Un quadrillage de ${W} colonnes et ${H} lignes">${s}</svg>`;
 }
+
+// Le cercle (trait rond) ou le disque (surface ronde).
+export function rond(sorte, couleur = '#2f6fe0') {
+  return `<svg class="figure-g" viewBox="0 0 120 120" width="100" height="100" role="img" aria-label="Une figure ronde"><circle cx="60" cy="60" r="40" fill="${sorte === 'disque' ? couleur : 'none'}" stroke="${sorte === 'disque' ? 'var(--txt)' : couleur}" stroke-width="${sorte === 'disque' ? 2 : 5}"/></svg>`;
+}
+// Un coin : deux traits qui partent d'un sommet, avec un angle de deg degrés (90 = angle droit). rot : orientation.
+export function coin(deg, rot = 0) {
+  const r = (a) => [50 + 58 * Math.cos(a * Math.PI / 180), 88 - 58 * Math.sin(a * Math.PI / 180)].map((v) => v.toFixed(1)).join(' ');
+  return `<svg class="figure-g" viewBox="0 0 120 120" width="90" height="90" role="img" aria-label="Un coin"><path d="M${r(0)} L50 88 L${r(deg)}" fill="none" stroke="var(--txt)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(${rot} 60 60)"/></svg>`;
+}
