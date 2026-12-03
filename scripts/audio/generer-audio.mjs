@@ -61,6 +61,30 @@ if (commande.mode === 'comparer') {
   process.exit(0);
 }
 
+// Mode « maths » : textes des leçons de Mission Maths (data/maths/audio-textes.json, produit par
+// scripts/maths-audio-textes.py sur la branche maths). Un fichier par bloc ; seuls les textes nouveaux ou changés
+// (empreinte différente) sont refaits. commande.notions : liste de « annee/id » (facultatif, sinon tout).
+if (commande.mode === 'maths') {
+  const textes = JSON.parse(await readFile('data/maths/audio-textes.json', 'utf8'));
+  await mkdir('assets/audio/maths', { recursive: true });
+  const idx = JSON.parse(await readFile('assets/audio/maths/index.json', 'utf8').catch(() => '{"fichiers":{}}'));
+  const voix = commande.voix?.[1] ?? VOIX[1];
+  let n = 0, car = 0;
+  for (const [cle, { h, t }] of Object.entries(textes)) {
+    if (commande.notions && !commande.notions.some((x) => cle.startsWith(`${x}/`))) continue;
+    if (idx.fichiers[cle]?.h === h && idx.voix === voix && idx.vitesse === vitesse) continue;
+    const nom = `${cle.replace(/\//g, '-')}.mp3`;
+    await writeFile(`assets/audio/maths/${nom}`, await synthese(t, voix));
+    idx.fichiers[cle] = { h, f: nom };
+    n++; car += t.length;
+    console.log(`${cle} : ok (${t.length} caractères)`);
+  }
+  idx.voix = voix; idx.vitesse = vitesse;
+  await writeFile('assets/audio/maths/index.json', JSON.stringify(idx, null, 1) + '\n');
+  console.log(`Terminé : ${n} fichiers, ${car} caractères.`);
+  process.exit(0);
+}
+
 const fichiers = (await readdir('data/examens')).filter((f) => /^ceb-.*\.json$/.test(f)).sort();
 const dejaFait = new Map(); // même texte (2026 socles / tronc commun) : un seul fichier
 const sortie = essai ? 'audio-essais' : 'assets/audio';
