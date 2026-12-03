@@ -3,7 +3,7 @@
 import * as store from '../app/store.js';
 import { brancherProfil } from './profil.js';
 import { cleNotion, enregistrerSerie, etoilesDe, nbEtoiles, memoriserVus, vusDe, MAX_VUS, NB_QUESTIONS, NIVEAUX, SEUIL } from './progression.js';
-import { aDire, boutonVoix, dire, taire, voixDisponible } from './voix.js';
+import { aDire, boutonVoix, dire, taire, voixDisponible, empreinte } from './voix.js';
 import { serieDuType } from './outils.js';
 
 const { annee, notion, manip, options } = document.body.dataset;
@@ -206,6 +206,13 @@ if (menuTypes && PETITS) {
   if (b) $('p', menuTypes).append(b);
 }
 // 🔊 sur chaque partie du cours (consigne, Je retiens, exemples, pièges) : le texte de la partie, phrase par phrase.
+// Enregistrements des blocs de la leçon (assets/audio/maths/index.json, produit sur la branche « audio »).
+let indexAudio = null;
+async function fichierLecon(bloc, texte) {
+  indexAudio ??= fetch(new URL('../../assets/audio/maths/index.json', location.href)).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const f = (await indexAudio).fichiers?.[`${document.body.dataset.annee}/${document.body.dataset.notion}/${bloc}`];
+  return f && f.h === empreinte(texte) ? new URL(`../../assets/audio/maths/${f.f}`, location.href).href : null;
+}
 function texteBloc(bloc) {
   const c = bloc.cloneNode(true);
   c.querySelectorAll('h2, .manip, .manip-barre, .btn-voix, svg, noscript').forEach((x) => x.remove());
@@ -215,7 +222,7 @@ function texteBloc(bloc) {
 }
 for (const h of document.querySelectorAll('.bloc > h2')) {
   if (!['t1', 't2', 't3', 't4'].includes(h.id)) continue;
-  const b = boutonVoix(() => texteBloc(h.closest('.bloc')), { etiquette: `Écouter : ${h.textContent.replace(/^\d+/, '')}` });
+  const b = boutonVoix(() => texteBloc(h.closest('.bloc')), { etiquette: `Écouter : ${h.textContent.replace(/^\d+/, '')}`, fichier: (texte) => fichierLecon(h.id, texte) });
   if (b) h.append(b);
 }
 bandeauJoueur();
