@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P5, Géométrie, notion 5. Rédigé le 03/12/2026 (lot P5 Géométrie, Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "notations",
+ "titre": "Notations : A, a, [AB], //, ⊥",
+ "emoji": "1f4cf",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Notations A, a, [AB], //, ⊥ – Maths 5e",
+  "description": "Lire et écrire les symboles de la géométrie : point, droite, segment, parallèle, perpendiculaire. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "lire et écrire les symboles de la géométrie ;",
+  "décrire une figure avec ces symboles ;",
+  "vérifier sur une figure ce qu'une écriture affirme."
+ ],
+ "decouvrir": {
+  "consigne": "Touche un symbole : ce qu'il désigne s'allume sur la figure.",
+  "manip": "symboles",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>A</b> (lettre majuscule) : le <b>point</b> A.",
+   "<b>a</b> (lettre minuscule) : la <b>droite</b> a.",
+   "<b>[AB]</b> : le <b>segment</b> d'extrémités A et B.",
+   "<b>//</b> : « est parallèle à ». <b>⊥</b> : « est perpendiculaire à ».",
+   "Exemple : dans le rectangle ABCD, [AB] // [DC] et [AB] ⊥ [BC]."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Lire",
+   "etapes": [
+    "« a ⊥ b »."
+   ],
+   "resultat": "La droite a est perpendiculaire à la droite b"
+  },
+  {
+   "titre": "Écrire",
+   "etapes": [
+    "le segment d'extrémités E et F est parallèle au segment d'extrémités G et H."
+   ],
+   "resultat": "[EF] // [GH]"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Majuscule ou minuscule",
+   "texte": "<u>A</u> est un point ✓, <u>a</u> est une droite ✓ ; ne pas écrire <s>a</s> ✗ pour un point."
+  },
+  {
+   "titre": "// ou ⊥",
+   "texte": "// veut dire <u>parallèle</u> ✓ (deux traits qui ne se croisent jamais) ; ⊥ veut dire <u>perpendiculaire</u> ✓ (un angle droit)."
+  }
+ ],
+ "parents": "Associer et utiliser les symboles A (point A), a (droite a), [AB] (segment d'extrémités A et B), // (parallèles), ⊥ (perpendiculaires) (bloc 1.2, p. 80)."
+}

@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P5, Géométrie, notion 6. Rédigé le 03/12/2026 (lot P5 Géométrie, Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "prismes-pyramides-developpements",
+ "titre": "Prismes, pyramides et développements",
+ "emoji": "1f9f1",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Prismes, pyramides, développements – Maths 5e",
+  "description": "Prisme droit et pyramide : faces, arêtes, sommets, développements, assemblages de 3 cubes. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre un prisme, une pyramide, et les autres solides ;",
+  "compter les faces, les arêtes et les sommets ;",
+  "associer un prisme droit à son développement ;",
+  "trouver les faces que l'on voit sur un assemblage d'au plus trois cubes."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis un prisme ou une pyramide. Compte ses faces, ses arêtes et ses sommets, puis vérifie avec les boutons.",
+  "manip": "solides5",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Un <b>polyèdre</b> n'a que des faces planes (cube, pavé, prisme, pyramide). Le cylindre, le cône et la sphère ne sont <b>pas</b> des polyèdres.",
+   "Ici, les prismes sont des <b>prismes droits</b>. Un prisme droit a <b>deux bases</b> identiques et parallèles ; ses autres faces sont des <b>rectangles</b>.",
+   "Une <b>pyramide</b> a <b>une base</b> ; ses autres faces sont des <b>triangles</b> qui se rejoignent en un même sommet.",
+   "Le nom vient de la base : prisme droit à base triangulaire (5 faces, 9 arêtes, 6 sommets) ; pyramide à base carrée (5 faces, 8 arêtes, 5 sommets).",
+   "Un assemblage de 3 cubes, vu de face, de dessus ou de côté, montre un <b>carré</b>, un <b>rectangle</b> ou une <b>forme en L</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Prisme",
+   "etapes": [
+    "2 triangles et 3 rectangles."
+   ],
+   "resultat": "Un prisme droit à base triangulaire"
+  },
+  {
+   "titre": "Pyramide",
+   "etapes": [
+    "une base carrée et 4 triangles."
+   ],
+   "resultat": "5 faces"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Les faces latérales",
+   "texte": "une pyramide a des faces latérales <u>triangulaires</u> ✓, un prisme droit des faces <u>rectangulaires</u> ✓ ; ne pas les confondre."
+  },
+  {
+   "titre": "Le cône",
+   "texte": "il a une pointe, mais dire <s>« c'est une pyramide »</s> ✗ est faux : il <u>n'est pas un polyèdre</u> ✓, sa surface est courbe."
+  }
+ ],
+ "parents": "Identifier polyèdres et non-polyèdres, cube, parallélépipède rectangle, cylindre, sphère, cône, pyramide, prisme ; faces, arêtes, sommets ; associer à un prisme droit son développement ; figures correspondant aux faces d'un assemblage d'au plus trois cubes (bloc 1.2, p. 79-80)."
+}

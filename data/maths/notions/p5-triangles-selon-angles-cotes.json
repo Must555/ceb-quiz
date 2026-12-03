@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P5, Géométrie, notion 3. Rédigé le 03/12/2026 (lot P5 Géométrie, Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "triangles-selon-angles-cotes",
+ "titre": "Les triangles selon leurs angles et leurs côtés",
+ "emoji": "1f53a",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Les triangles : angles et côtés – Maths 5e",
+  "description": "Triangles acutangle, rectangle, obtusangle ; scalène, isocèle, équilatéral ; la hauteur. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "nommer un triangle selon ses angles : acutangle, rectangle, obtusangle ;",
+  "nommer un triangle selon ses côtés : scalène, isocèle, équilatéral ;",
+  "donner les deux noms à la fois et dire si un triangle est possible ;",
+  "reconnaitre la hauteur d'un triangle."
+ ],
+ "decouvrir": {
+  "consigne": "Déplace un sommet du triangle. Les angles et les côtés égaux s'affichent, avec les deux noms du triangle.",
+  "manip": "triangle5",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Selon ses angles</b> : <b>acutangle</b> (3 angles aigus), <b>rectangle</b> (un angle droit), <b>obtusangle</b> (un angle obtus).",
+   "<b>Selon ses côtés</b> : <b>scalène</b> (3 côtés de longueurs différentes), <b>isocèle</b> (au moins 2 côtés de même longueur), <b>équilatéral</b> (3 côtés de même longueur).",
+   "Un triangle a toujours <b>deux noms</b> : par exemple « rectangle isocèle ».",
+   "Un triangle ne peut avoir qu'<b>un seul</b> angle droit ou obtus. Un triangle équilatéral a 3 angles égaux : il est toujours acutangle.",
+   "La <b>hauteur</b> d'un triangle part d'un sommet et tombe <b>perpendiculairement</b> sur le côté opposé."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Deux noms",
+   "etapes": [
+    "un triangle a un angle droit et deux côtés de 4 cm."
+   ],
+   "resultat": "Rectangle isocèle"
+  },
+  {
+   "titre": "Possible ?",
+   "etapes": [
+    "un triangle avec deux angles droits."
+   ],
+   "resultat": "Impossible"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Rectangle",
+   "texte": "le mot « rectangle » parle ici d'un <u>angle droit</u> ✓, pas d'une <s>figure à 4 côtés</s> ✗."
+  },
+  {
+   "titre": "Équilatéral et isocèle",
+   "texte": "un triangle équilatéral est <u>aussi</u> isocèle ✓ (il a au moins 2 côtés égaux)."
+  }
+ ],
+ "parents": "Identifier les triangles selon les angles (acutangles, rectangles, obtusangles) et selon les côtés (scalènes, isocèles, équilatéraux) ; hauteur d'un triangle ; comparer deux triangles (bloc 1.2, p. 79-80)."
+}

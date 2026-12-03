@@ -60,14 +60,14 @@ export function enfant(vue, { cheveux = '#6b4423', pull = '#2f6fe0', sens = 1 } 
 //  ticks : nombre de petits traits sur chaque côté (côtés égaux) ; droits : indices des sommets à angle droit ;
 //  traits : [[A, B, classe]] segments (diagonale, médiane, hauteur, axe…) ; marques : [[point, a, b]] angles droits ;
 //  lettres : noms des sommets ; rot : rotation (degrés) ; L : largeur maximale.
-export function polygone4(points, { ticks = [], droits = [], traits = [], marques = [], lettres = null, rot = 0, L = 230, Hm = 160, remplir = true } = {}) {
+export function polygone4(points, { ticks = [], droits = [], traits = [], marques = [], lettres = null, rot = 0, L = 230, Hm = 160, remplir = true, textes = [] } = {}) {
   const r = (rot * Math.PI) / 180, R = ([x, y]) => [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)];
   const tous = [...points, ...traits.flatMap((t) => [t[0], t[1]])].map(R);
   const xs = tous.map((p) => p[0]), ys = tous.map((p) => p[1]);
   const e = Math.min((L - 50) / (Math.max(...xs) - Math.min(...xs) || 1), (Hm - 40) / (Math.max(...ys) - Math.min(...ys) || 1));
   const T = (p) => { const [x, y] = R(p); return [f1(25 + (x - Math.min(...xs)) * e), f1(20 + (Math.max(...ys) - y) * e)]; };
   const P = points.map(T), n = P.length;
-  const w = Math.ceil((Math.max(...xs) - Math.min(...xs)) * e + 50), h = Math.ceil((Math.max(...ys) - Math.min(...ys)) * e + 40);
+  const w = Math.ceil((Math.max(...xs) - Math.min(...xs)) * e + 50), h = Math.ceil((Math.max(...ys) - Math.min(...ys)) * e + 40 + (textes.length ? 16 : 0));
   let s = `<path d="M${P.map((p) => p.join(' ')).join(' L')} Z" class="${remplir ? 'g4-fig' : 'g4-fig vide'}"/>`;
   const angleDroit = (V, A, B) => { const u = [A[0] - V[0], A[1] - V[1]], v = [B[0] - V[0], B[1] - V[1]], nu = Math.hypot(...u), nv = Math.hypot(...v), k = 11; const a = [V[0] + (u[0] / nu) * k, V[1] + (u[1] / nu) * k], b = [V[0] + (v[0] / nv) * k, V[1] + (v[1] / nv) * k]; return `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(a[0] + b[0] - V[0])} ${f1(a[1] + b[1] - V[1])} L${f1(b[0])} ${f1(b[1])}" class="g4-droit"/>`; };
   for (const i of droits) s += angleDroit(P[i], P[(i + n - 1) % n], P[(i + 1) % n]);
@@ -78,6 +78,7 @@ export function polygone4(points, { ticks = [], droits = [], traits = [], marque
   });
   for (const [a, b, cls] of traits) { const A = T(a), B = T(b); s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="${cls}"/>`; }
   for (const [v, a, b] of marques) s += angleDroit(T(v), T(a), T(b));
+  for (const [p, t, cls = 'g4-lettre'] of textes) { const [x, y] = T(p); s += `<text x="${x}" y="${f1(y + 18)}" class="${cls}" text-anchor="middle">${t}</text>`; }
   if (lettres) {
     const cx = P.reduce((t, p) => t + p[0], 0) / n, cy = P.reduce((t, p) => t + p[1], 0) / n;
     P.forEach((p, i) => { const dx = p[0] - cx, dy = p[1] - cy, d = Math.hypot(dx, dy) || 1; s += `<text x="${f1(p[0] + (dx / d) * 14)}" y="${f1(p[1] + (dy / d) * 14 + 5)}" class="g4-lettre" text-anchor="middle">${lettres[i]}</text>`; });

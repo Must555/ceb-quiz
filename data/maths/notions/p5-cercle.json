@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P5, Géométrie, notion 4. Rédigé le 03/12/2026 (lot P5 Géométrie, Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "cercle",
+ "titre": "Le cercle ; tracer au compas",
+ "emoji": "2b55",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Le cercle et le compas – Maths 5e primaire",
+  "description": "Centre, rayon, diamètre ; tracer un cercle et des triangles isocèles ou équilatéraux au compas. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre le centre, le rayon et le diamètre d'un cercle ;",
+  "utiliser : diamètre = 2 × rayon ;",
+  "tracer un cercle au compas ;",
+  "tracer au compas un triangle isocèle ou équilatéral."
+ ],
+ "decouvrir": {
+  "consigne": "Ouvre le compas : l'écart entre la pointe et la mine, c'est le rayon. Fais tourner le compas : il trace un cercle.",
+  "manip": "compas",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Tous les points du <b>cercle</b> sont à la même distance du <b>centre</b>.",
+   "Le <b>rayon</b> va du centre au cercle. Le <b>diamètre</b> traverse le cercle en passant par le centre : <b>diamètre = 2 × rayon</b>.",
+   "Pour tracer un cercle de 3 cm de rayon, j'<b>ouvre le compas de 3 cm</b>, je pique la pointe au centre et je tourne.",
+   "<b>Triangle équilatéral</b> au compas : je trace [AB] ; j'ouvre le compas de la longueur AB ; je trace un arc depuis A, puis depuis B ; les arcs se croisent en C.",
+   "<b>Triangle isocèle</b> : même méthode, mais j'ouvre le compas d'une <b>autre longueur</b> que AB (par exemple 5 cm), et je garde <b>la même ouverture</b> pour les deux arcs : AC = BC = 5 cm."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Diamètre",
+   "etapes": [
+    "le rayon mesure 4 cm.",
+    "Diamètre = 2 × 4."
+   ],
+   "resultat": "8 cm"
+  },
+  {
+   "titre": "Ouverture",
+   "etapes": [
+    "je veux un cercle de 10 cm de diamètre.",
+    "Rayon = 10 : 2."
+   ],
+   "resultat": "J'ouvre le compas de 5 cm"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "L'ouverture du compas",
+   "texte": "pour un cercle de 10 cm de diamètre, j'ouvre de <u>5 cm</u> ✓ (le rayon), pas de <s>10 cm</s> ✗."
+  },
+  {
+   "titre": "Le diamètre passe par le centre",
+   "texte": "un segment qui relie deux points du cercle <s>sans passer par le centre</s> ✗ n'est pas un diamètre."
+  }
+ ],
+ "parents": "Cercle : centre, rayon, diamètre ; tracés au compas : cercle, triangle isocèle, triangle équilatéral, avec et sans contraintes (bloc 1.2, p. 79-80)."
+}

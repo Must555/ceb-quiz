@@ -507,3 +507,17 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .m-deux { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:flex-end; }
 .m-col { display:inline-flex; flex-direction:column; gap:2px; } .m-col .btn-l { padding:2px 8px; min-width:0; }
 .ech-ch { fill:none; stroke:var(--txt); stroke-width:3; } .ech-m { fill:#cfe3fb; stroke:var(--txt); stroke-width:1.5; } .ech-m.on { fill:#f6c445; } .ech-l { stroke:#e0533f; stroke-width:4; } .ech-latte { fill:#f6e3b0; stroke:var(--txt); stroke-width:1; } .ech-g { stroke:#1d2333; stroke-width:1.5; } .ech-n { font:700 11px/1 var(--titre); fill:#1d2333; }
+
+/* ---------- P5 Géométrie et données ---------- */
+.h-tr { stroke-width:2.5; stroke-dasharray:6 4; } .h-tr1 { stroke:#e0533f; } .h-tr2 { stroke:#2f6fe0; } .h-tr3 { stroke:#2e9b57; }
+.c5-pt { fill:var(--txt); } .c5-nom { font:800 16px/1 var(--titre); fill:var(--txt); font-style:italic; } .c5-num { font:800 13px/1 var(--titre); fill:var(--txt); }
+.c5-r { stroke:#e0533f; stroke-width:3.5; stroke-linecap:round; } .c5-b { stroke:#2f6fe0; stroke-width:3.5; stroke-linecap:round; } .c5-v { stroke:#2e9b57; stroke-width:3.5; stroke-linecap:round; }
+.s5-f { fill:#cfe3fb; stroke:none; } .s5-haut { fill:#a9cdf5; } .s5-a { fill:none; stroke:var(--txt); stroke-width:2.2; stroke-linejoin:round; } .s5-c { fill:none; stroke:var(--txt); stroke-width:1.5; stroke-dasharray:5 4; opacity:.7; }
+.cb-av { fill:#cfe3fb; stroke:#123; stroke-width:1.5; } .cb-de { fill:#eef5fe; stroke:#123; stroke-width:1.5; } .cb-co { fill:#9fc4ee; stroke:#123; stroke-width:1.5; }
+.ro-m { fill:#cfe3fb; stroke:var(--txt); stroke-width:2.5; stroke-linejoin:round; } .ro-1 { fill:#ffd9a8; }
+.v3-cadre { fill:none; stroke:var(--ligne); stroke-width:2; stroke-dasharray:6 4; } .v3 { fill-opacity:.12; stroke-width:3; } .v3-a { fill:#2f6fe0; stroke:#2f6fe0; } .v3-b { fill:#e0533f; stroke:#e0533f; } .v3-c { fill:#2e9b57; stroke:#2e9b57; }
+.v3-t { font:800 15px/1 var(--titre); } .v3-ta { fill:#2f6fe0; } .v3-tb { fill:#e0533f; } .v3-tc { fill:#2e9b57; } .v3-n { font:800 15px/1 var(--titre); fill:var(--txt); }
+.ci-p { stroke:var(--carte, #fff); stroke-width:2; }
+.tri2 { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:10px 0; } .tri2 span { border:2px solid var(--ligne); border-radius:12px; padding:8px 12px; font:700 17px/1.4 var(--titre); } .tri2 b { display:block; font-size:13px; color:var(--doux, inherit); }
+.c5-gros { stroke:#e0533f; stroke-width:16; stroke-linecap:round; } .m-nb .rouge { color:#e0533f; } .m-nb .bleu { color:#2f6fe0; }
+@media (max-width:440px) { .tab2 { font-size:14px; } .tab2 th, .tab2 td { padding:4px 3px; min-width:38px; } }

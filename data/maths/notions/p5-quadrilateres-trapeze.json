@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P5, Géométrie, notion 2. Rédigé le 03/12/2026 (lot P5 Géométrie, Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p5",
+ "id": "quadrilateres-trapeze",
+ "titre": "Les quadrilatères, dont le trapèze",
+ "emoji": "1f537",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Les quadrilatères et le trapèze – Maths 5e",
+  "description": "Trapèze, trapèze isocèle, trapèze rectangle, parallélogramme, losange : nommer et comparer. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre le trapèze, le trapèze isocèle et le trapèze rectangle ;",
+  "ranger les quadrilatères en famille : carré, rectangle, losange, parallélogramme, trapèze ;",
+  "dire les axes de symétrie et les diagonales de chaque quadrilatère ;",
+  "comparer deux quadrilatères (côtés et angles)."
+ ],
+ "decouvrir": {
+  "consigne": "Touche « Changer la figure » : un ou plusieurs sommets bougent. Regarde ses côtés parallèles, ses côtés égaux, ses angles droits : son nom change.",
+  "manip": "quadri5",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Un <b>trapèze</b> a <b>deux côtés parallèles</b> : ce sont ses <b>bases</b>. Ses deux autres côtés ne sont pas parallèles.",
+   "<b>Trapèze isocèle</b> : les deux côtés non parallèles ont la même longueur ; il a un axe de symétrie. <b>Trapèze rectangle</b> : c'est un trapèze qui a deux angles droits (un de ses côtés est perpendiculaire aux deux bases) ; il n'a pas d'axe de symétrie.",
+   "Un <b>parallélogramme</b> a ses côtés opposés parallèles deux à deux. Un <b>rectangle</b> est un parallélogramme avec 4 angles droits ; un <b>losange</b>, un parallélogramme avec 4 côtés égaux ; un <b>carré</b> est à la fois un rectangle et un losange.",
+   "<b>Axes de symétrie</b> : carré 4 (2 diagonales, 2 médianes) ; rectangle 2 (les médianes) ; losange 2 (les diagonales) ; parallélogramme : aucun.",
+   "Les <b>diagonales</b> se coupent en leur milieu dans le parallélogramme, le rectangle, le losange et le carré ; elles ont la même longueur dans le rectangle et le carré ; elles sont perpendiculaires dans le losange et le carré."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Qui suis-je ?",
+   "etapes": [
+    "j'ai deux côtés parallèles, et les deux autres ont la même longueur."
+   ],
+   "resultat": "Le trapèze isocèle"
+  },
+  {
+   "titre": "La famille",
+   "etapes": [
+    "un carré a 4 angles droits et 4 côtés égaux."
+   ],
+   "resultat": "C'est aussi un rectangle et un losange"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le carré et le rectangle",
+   "texte": "un carré <u>est</u> un rectangle particulier ✓ (il a 4 angles droits) ; « un carré <s>n'est pas</s> un rectangle » ✗ est faux."
+  },
+  {
+   "titre": "Les diagonales du losange",
+   "texte": "elles ne sont <s>pas de même longueur</s> en général ✗ ; elles sont <u>perpendiculaires</u> ✓."
+  }
+ ],
+ "parents": "Identifier carré, rectangle, losange, parallélogramme, trapèze, trapèze isocèle, trapèze rectangle ; énoncer les propriétés des diagonales et des médianes ; reconnaitre les quadrilatères dont les diagonales ou les médianes sont des axes de symétrie ; comparer deux quadrilatères (bloc 1.2, p. 79-80)."
+}
