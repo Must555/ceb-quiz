@@ -39,8 +39,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (sorte === ':') { const d = choisir(rnd, [3, 4, 5, 6]), q = entre(rnd, 3, 10), n = d * q; if (q === d) return null; return { type, sorte, id: `v-d-${n}-${d}`, enonce: `${n} : ${d} = ${q}. Quel calcul permet de vérifier ?`, choix: melanger([`${q} × ${d} = ${n}`, `${q} + ${d} = ${q + d}`, `${n} − ${d} = ${n - d}`], rnd), bonne: `${q} × ${d} = ${n}`, n, d, q }; }
       const p = deux(rnd, sorte === '+'); if (!p) return null;
       const [a, b] = p;
-      if (sorte === '+') return { type, sorte, a, b, id: `v-a-${a}-${b}`, enonce: `${a} + ${b} = ${a + b}. Quel calcul permet de vérifier ?`, choix: melanger([`${a + b} − ${b} = ${a}`, `${a + b} + ${b} = ${a + 2 * b}`, `${a} − ${b} = ${a - b}`].filter((x) => !/= -|= \d{4}/.test(x)), rnd), bonne: `${a + b} − ${b} = ${a}` };
-      return { type, sorte, a, b, id: `v-s-${a}-${b}`, enonce: `${a} − ${b} = ${a - b}. Quel calcul permet de vérifier ?`, choix: melanger([`${a - b} + ${b} = ${a}`, `${a} + ${b} = ${a + b}`, `${a - b} − ${b} = ${a - 2 * b}`].filter((x) => !/= -|= \d{4}/.test(x)), rnd), bonne: `${a - b} + ${b} = ${a}` };
+      // Les propositions sont des calculs à faire (sans résultat) : un seul est l'opération inverse.
+      if (sorte === '+') return { type, sorte, a, b, id: `v-a-${a}-${b}`, enonce: `${a} + ${b} = ${a + b}. Quel calcul permet de vérifier ?`, choix: melanger([`${a + b} − ${b}`, `${a + b} + ${b}`, `${a} + ${b} + ${b}`], rnd), bonne: `${a + b} − ${b}`, attendu: a };
+      return { type, sorte, a, b, id: `v-s-${a}-${b}`, enonce: `${a} − ${b} = ${a - b}. Quel calcul permet de vérifier ?`, choix: melanger([`${a - b} + ${b}`, `${a} + ${b}`, `${a} − ${a - b} − ${b}`], rnd), bonne: `${a - b} + ${b}`, attendu: a };
     }
     if (type === 'question') {
       const [p1, p2] = deuxPrenoms(rnd), a = entre(rnd, 120, 480), b = entre(rnd, 110, 400);
@@ -69,6 +70,6 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'estimer') return `<p>J'arrondis à la centaine : ${q.a} → ${arr(q.a)} et ${q.b} → ${arr(q.b)}. ${arr(q.a)} ${q.plus ? '+' : '−'} ${arr(q.b)} = <b>${esp(q.e)}</b>. (Le calcul exact donne ${esp(q.plus ? q.a + q.b : q.a - q.b)}.)</p>`;
-  return `<p>${q.sorte === ':' ? 'Une division se vérifie par une multiplication' : q.sorte === '+' ? 'Une addition se vérifie par une soustraction' : 'Une soustraction se vérifie par une addition'} : l'opération inverse doit redonner le nombre du départ. <b>${q.bonne}</b>.</p>`;
+  return `<p>${q.sorte === ':' ? 'Une division se vérifie par une multiplication' : q.sorte === '+' ? 'Une addition se vérifie par une soustraction' : 'Une soustraction se vérifie par une addition'} : l'opération inverse doit redonner le nombre du départ. <b>${q.bonne}</b>${q.attendu !== undefined ? ` = ${q.attendu}` : ''}.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');
