@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P2, Grandeurs et mesures, notion 7. Rédigé le 03/12/2026 (lot P2 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "acheter-100",
+ "titre": "Acheter jusqu'à 100 €",
+ "emoji": "1f4b6",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Acheter jusqu'à 100 € – Maths 2e primaire",
+  "description": "Compter l'argent, payer avec des billets et des pièces, calculer le total et la monnaie rendue. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "calculer le prix de un, deux ou trois articles ;",
+  "savoir si j'ai assez d'argent et combien on me rend ;",
+  "payer avec des billets et des pièces ;",
+  "trouver un prix « pour » plusieurs objets (2 € pour 1 cahier, combien pour 3 ?)."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis des articles. Paie avec les billets et les pièces du porte-monnaie. Regarde la monnaie qu'on te rend.",
+  "manip": "achats2",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Les mots : le <b>prix</b>, c'est ce que coute un article. <b>Payer</b>, c'est donner l'argent. La <b>monnaie</b> qu'on me <b>rend</b>, c'est l'argent qui revient quand je donne trop.",
+   "Pour le <b>prix total</b>, j'additionne les prix : 12 € + 25 € = 37 €.",
+   "Pour savoir <b>ce qu'on me rend</b>, je calcule la différence entre ce que je donne et le prix : je donne 50 € pour 37 € → 50 − 37 = <b>13 €</b>.",
+   "« <b>2 € pour 1 cahier</b> » : pour 3 cahiers, c'est 3 fois 2 €, donc 6 €."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le total",
+   "etapes": [
+    "un livre à 15 € et un jeu à 32 €.",
+    "15 + 32."
+   ],
+   "resultat": "47 €"
+  },
+  {
+   "titre": "La monnaie",
+   "etapes": [
+    "je paie 20 € avec un billet de 50 €.",
+    "50 − 20."
+   ],
+   "resultat": "On me rend 30 €"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Assez d'argent ?",
+   "texte": "avec 40 €, je <u>ne peux pas</u> ✓ acheter un jeu à 45 € (il manque 5 €). Je vérifie que mon argent est plus grand que le prix ; « <s>c'est presque pareil</s> » ✗ ne suffit pas."
+  },
+  {
+   "titre": "Le rendu",
+   "texte": "on me rend la <u>différence</u> ✓ (50 − 37), pas <s>le prix</s> ✗."
+  }
+ ],
+ "parents": "Utiliser l'euro ; résoudre des problèmes d'achats (3 articles au plus, prix entiers jusqu'à 100 €) ; déterminer une quantité dans une situation « nombre de … pour … » (blocs 2.2, p. 41 et 2.5, p. 42)."
+}

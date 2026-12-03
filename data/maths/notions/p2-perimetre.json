@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P2, Grandeurs et mesures, notion 8. Rédigé le 03/12/2026 (lot P2 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "perimetre",
+ "titre": "Le périmètre : la longueur du contour",
+ "emoji": "1f4d0",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Le périmètre – Maths 2e primaire",
+  "description": "Le périmètre, c'est la longueur du contour : compter les carreaux, additionner les côtés. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "montrer le contour et la surface d'une figure ;",
+  "trouver le périmètre d'une figure en comptant ;",
+  "tracer le contour déplié d'un rectangle ou d'un carré ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Touche « Déplier » : le contour du rectangle se déroule et devient une ligne droite. Compte les carreaux.",
+  "manip": "deplier2",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Les mots : le <b>contour</b>, c'est le <b>bord</b> d'une figure, comme la clôture autour d'un jardin. La <b>surface</b>, c'est tout <b>l'intérieur</b>, comme la pelouse du jardin.",
+   "Le <b>périmètre</b>, c'est la <b>longueur du contour</b> : je fais le tour et j'additionne la longueur de tous les côtés.",
+   "Un rectangle de 4 carreaux sur 2 : 4 + 2 + 4 + 2 = <b>12</b> carreaux de contour."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Un carré",
+   "etapes": [
+    "chaque côté mesure 3 cm.",
+    "3 + 3 + 3 + 3."
+   ],
+   "resultat": "12 cm"
+  },
+  {
+   "titre": "Un rectangle",
+   "etapes": [
+    "5 carreaux de long et 2 de large.",
+    "5 + 2 + 5 + 2."
+   ],
+   "resultat": "14 carreaux"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Contour ou surface",
+   "texte": "le périmètre se mesure <u>sur le bord</u> ✓, pas en comptant <s>les carreaux de l'intérieur</s> ✗."
+  },
+  {
+   "titre": "Tous les côtés",
+   "texte": "un rectangle a <u>4 côtés</u> ✓ ; je n'additionne pas <s>seulement 2 côtés</s> ✗."
+  }
+ ],
+ "parents": "Savoir que le périmètre est la longueur du contour ; montrer la surface d'une figure ; tracer dans un quadrillage le contour déplié d'un rectangle ou d'un carré en identifiant chaque côté (bloc 2.3, p. 41)."
+}

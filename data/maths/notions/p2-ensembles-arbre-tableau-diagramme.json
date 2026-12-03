@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P2, Données et logique, notion 15. Rédigé le 03/12/2026 (lot P2 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "ensembles-arbre-tableau-diagramme",
+ "titre": "Ensembles, arbre, tableau, diagramme à bandes",
+ "emoji": "1f4ca",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Trier, arbre, tableau, diagramme – Maths 2e",
+  "description": "Trier selon un critère, lire un arbre, un tableau à double entrée et un diagramme à bandes. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "trier des objets : ils ont ou ils n'ont pas un caractère ;",
+  "trouver le critère d'un tri ;",
+  "lire un arbre, un tableau à double entrée et un diagramme à bandes ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Range chaque objet : dans l'ensemble « rouge » ou en dehors. Puis range-les dans le tableau : couleur et forme.",
+  "manip": "trier2",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Les mots : <b>trier</b>, c'est séparer en deux groupes : ceux qui <b>ont</b> un caractère et ceux qui <b>ne l'ont pas</b> (rouge / pas rouge). <b>Classer</b>, c'est ranger en plusieurs groupes (rouge, bleu, jaune). Le <b>critère</b>, c'est la question qu'on se pose pour trier (« est-il rouge ? »). Un <b>ensemble</b>, c'est un groupe entouré d'un trait.",
+   "Dans un <b>arbre</b>, je suis le chemin des réponses : oui d'un côté, non de l'autre.",
+   "Dans un <b>tableau à double entrée</b>, chaque case est au croisement d'une <b>ligne</b> et d'une <b>colonne</b> : je lis les deux.",
+   "Dans un <b>diagramme à bandes</b>, plus la bande est longue, plus il y en a. Je lis le nombre au bout de la bande."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le critère",
+   "etapes": [
+    "d'un côté pomme, fraise, tomate ; de l'autre, banane, citron."
+   ],
+   "resultat": "Le critère est la couleur : rouge ou pas rouge"
+  },
+  {
+   "titre": "Le diagramme",
+   "etapes": [
+    "la bande « chat » arrive au 6."
+   ],
+   "resultat": "6 enfants ont un chat"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Un seul critère",
+   "texte": "pour trier, je me pose <u>une seule question</u> ✓ à la fois ; je ne mélange <s>pas couleur et forme</s> ✗."
+  },
+  {
+   "titre": "Le tableau",
+   "texte": "je lis la case au croisement de <u>la ligne et la colonne</u> ✓, pas <s>la première case venue</s> ✗."
+  }
+ ],
+ "parents": "Utiliser les mots trier et classer ; reconnaitre et compléter ensembles disjoints, arbre dichotomique (un critère), tableau à double entrée, diagramme à bandes ; déterminer le critère d'un tri ; prélever des informations (bloc 4.1, p. 47)."
+}

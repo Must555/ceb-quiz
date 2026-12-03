@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P2, Grandeurs et mesures, notion 4. Rédigé le 03/12/2026 (lot P2 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "lire-heure",
+ "titre": "Lire l'heure",
+ "emoji": "1f570",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Lire l'heure – Maths 2e primaire",
+  "description": "Lire l'heure sur une horloge à aiguilles et sur un écran, les heures de l'après-midi (14 h, 15 h). Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "lire l'heure pile sur une horloge à aiguilles ;",
+  "lire l'heure et les minutes sur un écran (montre digitale, four, téléphone) ;",
+  "trouver la même heure sur l'horloge et sur l'écran ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Tourne la petite aiguille de l'horloge. Regarde l'écran : il affiche la même heure.",
+  "manip": "horloge2",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Les mots : sur l'horloge, la <b>petite aiguille</b> montre les <b>heures</b> ; la <b>grande aiguille</b> montre les <b>minutes</b>. Sur un <b>écran</b>, l'heure s'écrit avec des chiffres : 9:30.",
+   "<b>Heure pile</b> : la grande aiguille est sur le <b>12</b>. La petite aiguille montre l'heure : sur le 3, il est <b>3 heures</b>.",
+   "Sur l'écran, le nombre <b>avant</b> les deux points, ce sont les <b>heures</b> ; le nombre <b>après</b>, ce sont les <b>minutes</b> : 7:45 se lit « 7 heures 45 ».",
+   "Une journée a deux fois 12 heures : 3 heures de l'après-midi s'écrit <b>15:00</b> sur l'écran."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "L'horloge",
+   "etapes": [
+    "la grande aiguille est sur le 12, la petite sur le 8."
+   ],
+   "resultat": "Il est 8 heures"
+  },
+  {
+   "titre": "L'écran",
+   "etapes": [
+    "10:15.",
+    "10 avant les deux points, 15 après."
+   ],
+   "resultat": "10 heures 15"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Les deux aiguilles",
+   "texte": "c'est la <u>petite</u> ✓ qui donne l'heure ; la <s>grande</s> ✗ sur le 12 ne veut pas dire 12 heures."
+  },
+  {
+   "titre": "L'ordre sur l'écran",
+   "texte": "6:30, c'est <u>6 heures 30</u> ✓, pas <s>30 heures 6</s> ✗."
+  }
+ ],
+ "parents": "Lire l'heure en heures sur un support analogique, en heures et minutes sur un support digital ; utiliser et symboliser h et min (bloc 2.2, p. 40-41)."
+}

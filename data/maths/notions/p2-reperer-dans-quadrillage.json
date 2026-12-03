@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P2, Géométrie, notion 11. Rédigé le 03/12/2026 (lot P2 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "reperer-dans-quadrillage",
+ "titre": "Se repérer dans un quadrillage",
+ "emoji": "1f5fa",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Se repérer dans un quadrillage – Maths 2e primaire",
+  "description": "Lignes, colonnes et cases : trouver un objet, suivre un trajet, reproduire un modèle vu du dessus. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre les lignes, les colonnes et les cases d'un quadrillage ;",
+  "placer un objet comme sur un modèle ;",
+  "suivre un trajet avec des repères ;",
+  "placer des objets vus du dessus."
+ ],
+ "decouvrir": {
+  "consigne": "Déplace le jeton avec les flèches. Regarde sa ligne et sa colonne s'allumer.",
+  "manip": "jeton2",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Les mots : un <b>quadrillage</b>, ce sont des <b>cases</b> rangées comme sur un damier. Une <b>ligne</b>, ce sont les cases <b>côte à côte</b>, de gauche à droite (comme une ligne d'écriture). Une <b>colonne</b>, ce sont les cases <b>les unes au-dessus des autres</b> (comme une colonne de bâtiment).",
+   "Pour dire où est un objet, je compte : « 3e colonne en partant de la gauche, 2e ligne en partant du bas ».",
+   "Un <b>repère</b>, c'est un objet qu'on voit bien et qui aide à se retrouver : « je passe devant l'arbre, puis je tourne à la fontaine ».",
+   "<b>Vu du dessus</b>, c'est comme un oiseau qui regarde d'en haut : on voit le dessus des objets."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Compter les cases",
+   "etapes": [
+    "l'étoile est 2 cases à droite et 1 case au-dessus de la maison."
+   ],
+   "resultat": "Je pars de la maison, j'avance de 2 vers la droite, puis 1 vers le haut"
+  },
+  {
+   "titre": "Ligne ou colonne",
+   "etapes": [
+    "5 cases côte à côte, de gauche à droite."
+   ],
+   "resultat": "C'est une ligne"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Ligne ou colonne",
+   "texte": "une <u>colonne</u> ✓ monte de bas en haut ; une <s>ligne</s> ✗ va de gauche à droite."
+  },
+  {
+   "titre": "Compter depuis le bon côté",
+   "texte": "je compte les colonnes <u>depuis la gauche</u> ✓ et les lignes <u>depuis le bas</u> ✓, comme le dit la consigne."
+  }
+ ],
+ "parents": "Termes liés aux quadrillages (lignes, colonnes, cases) ; situer et placer dans un quadrillage non codé selon des consignes ou un modèle ; expliquer un trajet avec au moins trois repères ; reproduire l'agencement d'au moins six objets à partir d'une vue du dessus (bloc 1.1, p. 36-37)."
+}
