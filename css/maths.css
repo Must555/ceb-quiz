@@ -530,3 +530,12 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .m-deux-tas { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:flex-end; }
 .m-tas { display:flex; flex-direction:column; align-items:center; gap:4px; border:2px dashed var(--ligne); border-radius:12px; padding:6px 10px; }
 .m-tas > b { font:800 14px/1 var(--titre); }
+
+/* ---------- Les mots de la leçon (Je retiens) ---------- */
+.mots { border:2px solid color-mix(in srgb, #2f6fe0 35%, transparent); background:color-mix(in srgb, #2f6fe0 6%, transparent); border-radius:14px; padding:10px 14px; margin:0 0 14px; }
+.mots-t { font:800 15px/1.2 var(--titre); margin:0 0 6px; }
+.mots dl { margin:0; display:grid; gap:6px; }
+.mots dl > div { display:block; }
+.mots dt { display:inline; font-weight:800; color:#2f6fe0; }
+.mots dt::after { content:" : "; color:var(--txt); font-weight:400; }
+.mots dd { display:inline; margin:0; }

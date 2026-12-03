@@ -151,6 +151,7 @@ function pageNotion(plan, annee, n, c, niveauxModule = null, menuTypes = []) {
 <h2 id="t2"><span class="num">2</span>Je retiens</h2>
 <div class="retiens">
 ${c.retiens.schema?.type === 'classes' ? schemaClasses(c.retiens.schema.nombre) : ''}
+${c.retiens.mots ? `<div class="mots"><p class="mots-t">Les mots de la leçon</p><dl>${c.retiens.mots.map(([m, d]) => `<div><dt>${esc(m)}</dt><dd>${T(esc(d))}</dd></div>`).join('')}</dl></div>` : ''}
 <ul>${c.retiens.points.map((p) => `<li>${T(p)}</li>`).join('')}</ul>
 </div>
 </section>
@@ -284,10 +285,26 @@ function pageFiche() {
 `;
 }
 
+// ------------------------------------------------------------------ les mots de la leçon (audit de compréhension)
+// data/maths/mots.json : mots définis en tête de « Je retiens », et remplacements de texte appliqués à toute la leçon.
+export function avecMots(c, m) {
+  if (!m) return c;
+  let t = JSON.stringify(c);
+  for (const [a, b] of m.remplacer ?? []) {
+    const ja = JSON.stringify(a).slice(1, -1), jb = JSON.stringify(b).slice(1, -1);
+    if (!t.includes(ja)) throw new Error(`mots.json : « ${a} » introuvable dans ${c.annee}-${c.id}`);
+    t = t.split(ja).join(jb);
+  }
+  const r = JSON.parse(t);
+  if (m.mots?.length) r.retiens = { ...r.retiens, mots: m.mots };
+  return r;
+}
+
 // ------------------------------------------------------------------ point d'entrée
 export async function genererMaths(lireJson) {
   const plan = await lireJson('data/maths/plan.json');
   const nomsTypes = await lireJson('data/maths/types-exercices.json');
+  const mots = await lireJson('data/maths/mots.json');
   const out = { 'maths/index.html': pageEntree(plan), 'maths/fiche.html': pageFiche() };
   const urls = [`${SITE}maths/`];
   const dates = {};
@@ -295,7 +312,7 @@ export async function genererMaths(lireJson) {
     out[`maths/${annee.id}/index.html`] = pageAnnee(plan, annee);
     urls.push(`${SITE}maths/${annee.id}/`);
     for (const n of notionsDe(annee).filter((x) => x.statut === 'pret')) {
-      const c = await lireJson(`data/maths/notions/${annee.id}-${n.id}.json`);
+      const c = avecMots(await lireJson(`data/maths/notions/${annee.id}-${n.id}.json`), mots[`${annee.id}/${n.id}`]);
       const mod = await import(new URL(`../js/maths/notions/${annee.id}/${n.id}.js`, import.meta.url));
       const { menu } = typesExercices(mod, nomsTypes[`${annee.id}/${n.id}`]);
       out[`maths/${annee.id}/${n.id}.html`] = pageNotion(plan, annee, n, c, mod.NIVEAUX, menu);
