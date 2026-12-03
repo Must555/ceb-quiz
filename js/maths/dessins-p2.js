@@ -52,3 +52,11 @@ export function bandeOrientee(n, c) {
   const w = 30 + (n + 1) * U;
   return `<svg class="bande" viewBox="0 0 ${w} 56" width="${w}" role="img" aria-label="Une bande orientée de 0 à ${n}"><defs><marker id="bo-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="bo-pt"/></marker></defs>${s}</svg>`;
 }
+
+// Quadrillage non codé W × H ; items : [[colonne, ligne, nom d'objet]] (colonne 1 = à gauche, ligne 1 = en bas).
+export function grilleNC(W, H, items, { marque = [], c = 46 } = {}) {
+  let s = '';
+  for (let i = 0; i < W; i++) for (let j = 0; j < H; j++) s += `<rect x="${4 + i * c}" y="${4 + j * c}" width="${c}" height="${c}" class="gq${marque.some(([a, b]) => a === i + 1 && b === H - j) ? ' gq-m' : ''}"/>`;
+  for (const [col, lig, n] of items) s += img(OBJETS2[n][0], 4 + (col - 1) * c + 6, 4 + (H - lig) * c + 6, c - 12);
+  return `<svg class="grille-nc" viewBox="0 0 ${8 + W * c} ${8 + H * c}" width="${8 + W * c}" role="img" aria-label="Un quadrillage de ${W} colonnes et ${H} lignes">${s}</svg>`;
+}
