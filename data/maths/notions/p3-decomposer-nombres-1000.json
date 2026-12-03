@@ -1,0 +1,57 @@
+{
+ "_doc": "Mission Maths, P2, Nombres et calculs, notion 5. Rédigé le 03/12/2026 (lot P3 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "decomposer-nombres-1000",
+ "titre": "Décomposer les nombres ; 1 000 et 100",
+ "emoji": "1f528",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Décomposer les nombres ; 1 000 et 100 – Maths 3e",
+  "description": "347 = 300 + 40 + 7 ; 1 000 = 4 × 250 ; 100 = 25 + 75 : décomposer et recomposer les nombres. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "décomposer un nombre en centaines, dizaines et unités ;",
+  "décomposer 1 000 et 100 en additions et en multiplications ;",
+  "retrouver le morceau qui manque ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Casse le nombre en plaques, barres et cubes. Puis casse 1 000 (ou 100) en deux paquets, ou en paquets pareils : regarde les calculs qui s'écrivent.",
+  "manip": "casser3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "347 = 300 + 40 + 7 = 3 centaines + 4 dizaines + 7 unités = 34 dizaines + 7 unités.",
+   "<b>100</b> en deux termes : 50 + 50, 25 + 75, 40 + 60… En deux facteurs : 2 × 50, 4 × 25, 5 × 20, 10 × 10.",
+   "<b>1 000</b> : 500 + 500, 250 + 750, 2 × 500, 4 × 250, 5 × 200, 10 × 100."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le morceau qui manque",
+   "etapes": [
+    "1 000 = 650 + … Pour aller de 650 à 1 000 : 50 jusqu'à 700, puis 300."
+   ],
+   "resultat": "350"
+  },
+  {
+   "titre": "En facteurs",
+   "etapes": [
+    "1 000 = 4 × … Quatre sauts de 250 font 1 000."
+   ],
+   "resultat": "250"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Compléter jusqu'à 100",
+   "texte": "100 = 35 + <u>65</u> ✓, pas <s>75</s> ✗ : je vérifie 35 + 65 = 100."
+  },
+  {
+   "titre": "Le rang du chiffre",
+   "texte": "3 centaines + 5 unités = <u>305</u> ✓, pas <s>35</s> ✗."
+  }
+ ],
+ "parents": "Décomposer et recomposer des nombres jusqu'à 1 000, et 1 000 (additivement et multiplicativement) ; décompositions de 100 en deux termes ou deux facteurs, de mémoire (blocs 3.1, p. 59 et 3.2, p. 60)."
+}

@@ -1,0 +1,57 @@
+{
+ "_doc": "Mission Maths, P2, Nombres et calculs, notion 9. Rédigé le 03/12/2026 (lot P3 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "suites-nombres",
+ "titre": "Les suites de nombres",
+ "emoji": "1f501",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Les suites de nombres – Maths 3e primaire",
+  "description": "Trouver la règle d'une suite de nombres, la continuer, trouver le nombre qui manque ou l'erreur. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "trouver la règle d'une suite de nombres ;",
+  "continuer une suite d'au moins trois nombres ;",
+  "trouver un nombre qui manque ou une erreur ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis un nombre de départ et une règle (+ 3, − 10, + 25, × 2…). Regarde la suite se construire.",
+  "manip": "suite3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Pour trouver la règle, je compare <b>deux nombres qui se suivent</b> : de 14 à 21, on ajoute 7.",
+   "Je vérifie la règle sur <b>toute</b> la suite, pas seulement sur les deux premiers nombres.",
+   "La règle peut ajouter (+), enlever (−) ou doubler (× 2) : 3, 6, 12, 24…"
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Continuer",
+   "etapes": [
+    "980, 970, 960, … La règle : − 10."
+   ],
+   "resultat": "950, 940, 930"
+  },
+  {
+   "titre": "Doubler",
+   "etapes": [
+    "5, 10, 20, 40, … La règle : × 2."
+   ],
+   "resultat": "80, 160, 320"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Vérifier partout",
+   "texte": "2, 4, 8, 16 : ce n'est pas « + 2 » partout (4 → 8 fait + 4) ; la règle est <u>× 2</u> ✓, pas <s>+ 2</s> ✗."
+  },
+  {
+   "titre": "Les suites qui descendent",
+   "texte": "75, 70, 65 : la règle est <u>− 5</u> ✓, pas <s>+ 5</s> ✗."
+  }
+ ],
+ "parents": "Identifier une régularité dans une suite de nombres et ajouter au moins trois éléments (bloc 3.1, p. 59)."
+}

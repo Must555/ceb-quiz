@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P2, Nombres et calculs, notion 11. Rédigé le 03/12/2026 (lot P3 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "calcul-mental",
+ "titre": "Calcul mental : décomposer, compenser",
+ "emoji": "1f9e0",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Calcul mental : décomposer, compenser – Maths 3e",
+  "description": "Calculer de tête en décomposant, en compensant (+ 9, − 19, + 99) et en découpant (6 × 12). Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "calculer de tête en décomposant les nombres ;",
+  "calculer en compensant (avec un nombre rond) ;",
+  "multiplier en découpant un nombre (6 × 12 = 6 × 10 + 6 × 2) ;",
+  "additionner trois nombres en commençant par les plus faciles."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis un calcul. Découpe-le en petits calculs faciles, étape par étape : la machine montre chaque étape.",
+  "manip": "decoupe3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Décomposer</b> : 46 + 38 = 46 + 30 + 8 = 76 + 8 = <b>84</b>.",
+   "<b>Compenser</b> : 63 − 19 : j'enlève 20 (63 − 20 = 43), puis je rajoute 1 → <b>44</b>. 57 + 29 : j'ajoute 30 (87), puis j'enlève 1 → <b>86</b>.",
+   "<b>Multiplier en découpant</b> : 6 × 12 = 6 × 10 + 6 × 2 = 60 + 12 = <b>72</b>.",
+   "<b>Trois nombres</b> : je cherche les amis de 10 (ou de 100) : 7 + 18 + 3 = (7 + 3) + 18 = <b>28</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Compenser",
+   "etapes": [
+    "245 + 99.",
+    "245 + 100 = 345 ; − 1."
+   ],
+   "resultat": "344"
+  },
+  {
+   "titre": "Découper",
+   "etapes": [
+    "4 × 15.",
+    "4 × 10 = 40 ; 4 × 5 = 20 ; 40 + 20."
+   ],
+   "resultat": "60"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Corriger dans le bon sens",
+   "texte": "63 − 19 : j'ai enlevé 20, donc 1 de trop : je <u>rajoute 1</u> ✓, je n'<s>enlève</s> ✗ pas 1."
+  },
+  {
+   "titre": "Découper les deux morceaux",
+   "texte": "6 × 12 = 60 + <u>12</u> ✓ (6 × 2), pas <s>60 + 2</s> ✗."
+  }
+ ],
+ "parents": "Calcul mental : commutativité, associativité ; décomposition, distributivité, compensation ; additions de trois termes ; soustractions avec emprunt ou compensation (bloc 3.2, p. 61)."
+}

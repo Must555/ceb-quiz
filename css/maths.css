@@ -582,3 +582,6 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .dr-l, .dr-t { stroke:var(--txt); stroke-width:2; } .dr-p { fill:var(--txt); } .dr-n { font:700 13px/1 var(--titre); fill:var(--txt); } .dr-f { fill:#e0533f; }
 .jt { fill:#2f6fe0; } .jt-r { fill:#e0533f; }
 .b-100 { fill:#8fd19e; } .b-200 { fill:#f2d16b; }
+.kg-fl { stroke:var(--txt); stroke-width:5; stroke-linecap:round; } .kg-pl { fill:var(--panel); stroke:var(--txt); stroke-width:2; } .kg-pied { fill:var(--txt); opacity:.8; }
+.m-signe { font-size:44px; align-self:center; } .m-suite { font-size:22px; line-height:1.5; }
+.m-parts { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; } .m-part { display:grid; justify-items:center; gap:4px; padding:8px; border:2px dashed var(--ligne); border-radius:12px; min-width:80px; }
