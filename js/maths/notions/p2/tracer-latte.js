@@ -45,8 +45,13 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     // sommet : le 4e sommet du rectangle
     const r = choisir(rnd, RECTS), k = choisir(rnd, [0, 1, 2, 3]), vrai = r[k], donnes = [1, 2, 3].map((d) => r[(k + d) % 4]);
-    const faux = [[vrai[0] + 1, vrai[1]], [vrai[0], vrai[1] + 1], [vrai[0] - 1, vrai[1]], [vrai[0], vrai[1] - 1], [vrai[0] + 1, vrai[1] + 1]].filter(([i, j]) => i >= 0 && i <= 5 && j >= 0 && j <= 3 && !r.some((p) => p[0] === i && p[1] === j));
-    const pts = melanger([vrai, ...melanger(faux, rnd).slice(0, 2)], rnd), lettres = ['A', 'B', 'C'], cand = Object.fromEntries(pts.map((p, i) => [lettres[i], p]));
+    // Leurres : d'autres points du papier, hors du rectangle, bien séparés (au moins 2 pas) les uns des autres.
+    const dist = (p, q) => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]);
+    const surBord = ([i, j]) => donnes.some((p, m) => m < 2 && ((p[0] === donnes[m + 1][0] && i === p[0] && j >= Math.min(p[1], donnes[m + 1][1]) && j <= Math.max(p[1], donnes[m + 1][1])) || (p[1] === donnes[m + 1][1] && j === p[1] && i >= Math.min(p[0], donnes[m + 1][0]) && i <= Math.max(p[0], donnes[m + 1][0]))));
+    const faux = [];
+    for (const p of melanger(Array.from({ length: 24 }, (_, n) => [n % 6, Math.floor(n / 6)]), rnd)) if (!surBord(p) && dist(p, vrai) >= 2 && faux.every((f) => dist(f, p) >= 2) && dist(p, vrai) <= 4) faux.push(p);
+    if (faux.length < 2) return null;
+    const pts = melanger([vrai, ...faux.slice(0, 2)], rnd), lettres = ['A', 'B', 'C'], cand = Object.fromEntries(pts.map((p, i) => [lettres[i], p]));
     const bonne = lettres[pts.indexOf(vrai)], carre = Math.abs(r[1][0] - r[0][0]) === Math.abs(r[2][1] - r[1][1]);
     return { type: 'sommet', r, k, carre, id: `p-${r.flat().join('')}-${k}-${pts.flat().join('')}`, enonce: `On trace ${carre ? 'un carré' : 'un rectangle'} sur du papier pointé. 3 sommets sont déjà reliés. Quel point est le 4e sommet ?${dessin(papierPointe(6, 4, donnes, cand))}`, choix: lettres, bonne };
   });

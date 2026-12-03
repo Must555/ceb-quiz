@@ -43,7 +43,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     // autre : la droite de quelqu'un qui me fait face
     const qui = prenom(rnd), main = choisir(rnd, ['droite', 'gauche']), face = rnd() < 0.6;
-    return situation({ id: `a-${main}-${face}`, histoire: face ? `${qui} est face à toi. ${il(qui) === 'elle' ? 'Elle' : 'Il'} lève sa main ${main}.${dessin(enfant('face'))}` : `${qui} te tourne le dos. ${il(qui) === 'elle' ? 'Elle' : 'Il'} lève sa main ${main}.${dessin(enfant('dos'))}`, question: 'De quel côté vois-tu cette main ?', choix: ['à ma droite', 'à ma gauche'], bonne: face ? (main === 'droite' ? 'à ma gauche' : 'à ma droite') : `à ma ${main}`, pourquoi: face ? `Quand quelqu'un te fait face, sa droite est à ta gauche, et sa gauche à ta droite.` : `Quand quelqu'un te tourne le dos, il regarde comme toi : sa ${main} est à ta ${main}.` });
+    return situation({ id: `a-${main}-${face}`, histoire: face ? `${qui} est face à toi. ${il(qui) === 'elle' ? 'Elle' : 'Il'} lève sa main ${main}.` : `${qui} te tourne le dos. ${il(qui) === 'elle' ? 'Elle' : 'Il'} lève sa main ${main}.`, question: 'De quel côté vois-tu cette main ?', choix: ['à ma droite', 'à ma gauche'], bonne: face ? (main === 'droite' ? 'à ma gauche' : 'à ma droite') : `à ma ${main}`, pourquoi: face ? `Quand quelqu'un te fait face, sa droite est à ta gauche, et sa gauche à ta droite.` : `Quand quelqu'un te tourne le dos, il regarde comme toi : sa ${main} est à ta ${main}.` });
   });
 }
 

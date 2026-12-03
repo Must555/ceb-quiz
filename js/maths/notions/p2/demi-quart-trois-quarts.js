@@ -11,7 +11,7 @@ export { estJuste };
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Parts égales, un demi, un quart', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'Trois quarts, refaire le tout', emoji: '1f680' },
-  { nom: 'Défi', detail: '2 quarts = 1 demi, la moitié de 8 billes', emoji: '1f3c6' },
+  { nom: 'Défi', detail: '2 quarts = 1 demi, la moitié de 8 pommes', emoji: '1f3c6' },
 ];
 const FORMES = ['disque', 'rectangle', 'carre'];
 const NOMS = { 1: 'un quart', 2: 'deux quarts', 3: 'trois quarts', 4: 'le tout' };

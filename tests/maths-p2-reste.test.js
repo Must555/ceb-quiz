@@ -93,7 +93,7 @@ test('déplacements : bande orientée, quadrillage, papier pointé', () => {
       assert.deepEqual(diff, [q.bonne]); assert.equal(a.length, 6); continue;
     }
     if (!['colonne', 'ligne', 'ou', 'trajet'].includes(g)) continue;
-    const items = lireGrille(q.enonce.match(/<svg class="grille-nc"[\s\S]*?<\/svg>/)[0]), nom = t.match(/(?:est|de) (l[ea]s? [a-zéè]+|l'[a-zéè]+)\s?[?.]/)?.[1];
+    const items = lireGrille(q.enonce.match(/<svg class="grille-nc"[\s\S]*?<\/svg>/)[0]), nom = t.match(/(?:est|sont|de) (l[ea]s? [a-zéè]+|l'[a-zéè]+)\s?[?.]/)?.[1];
     if (g === 'trajet') {
       const deO = (n) => n.replace(/^le /, 'du ').replace(/^les /, 'des ').replace(/^la /, 'de la '), dep = items.find((x) => t.startsWith(`Je pars ${deO(x[2])}.`)), dx = t.match(/(\d+) cases? vers la (droite|gauche)/), dy = t.match(/(\d+) cases? vers le (haut|bas)/);
       const c = dep[0] + (dx[2] === 'droite' ? 1 : -1) * Number(dx[1]), l = dep[1] + (dy[2] === 'haut' ? 1 : -1) * Number(dy[1]);

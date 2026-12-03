@@ -558,7 +558,7 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .bx-f { fill:color-mix(in srgb, var(--soleil) 45%, var(--panel)); stroke:var(--txt); stroke-width:1.5; } .bx-h { fill:color-mix(in srgb, var(--soleil) 25%, var(--panel)); } .bx-c { fill:color-mix(in srgb, var(--soleil) 65%, var(--panel)); }
 .bx-L { stroke:#e0533f; stroke-width:5; stroke-linecap:round; } .bx-l { stroke:#2f6fe0; stroke-width:5; stroke-linecap:round; } .bx-ht { stroke:#2e8b57; stroke-width:5; stroke-linecap:round; }
 .t-L { color:#e0533f; } .t-l { color:#2f6fe0; } .t-h { color:#2e8b57; }
-[data-theme="tableau"] .t-L { color:#ff8a78; } [data-theme="tableau"] .t-l { color:#8fb6ff; } [data-theme="tableau"] .t-h { color:#6fd39a; }
+@media (prefers-color-scheme: dark) { .t-L { color:#ff8a78; } .t-l { color:#8fb6ff; } .t-h { color:#6fd39a; } }
 .boite-m, .seau { max-width:100%; height:auto; }
 .mt-a { fill:#f6c445; stroke:var(--txt); } .mt-b { fill:#fff3c4; stroke:var(--txt); }
 .se-b { fill:var(--panel); stroke:var(--txt); stroke-width:2.5; } .se-eau { fill:#7fb8f0; opacity:.85; }
@@ -571,3 +571,5 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .so-a { stroke:var(--txt); stroke-width:2.2; stroke-linecap:round; } .so-a.cache { stroke-dasharray:5 5; opacity:.55; } .so-a.on { stroke:#e0533f; stroke-width:4; } .so-s { fill:#e0533f; stroke:var(--panel); stroke-width:2; } .so-s.cache { opacity:.4; }
 .pl-f { fill:#7fb8f0; stroke:var(--txt); stroke-width:2.5; } .pl-r { fill:#e0533f; fill-opacity:.55; stroke:#e0533f; stroke-width:2.5; }
 .dehors2 { display:grid; justify-items:center; gap:4px; padding:8px 12px; border:3px dashed var(--ligne); border-radius:12px; min-width:120px; } .dehors2 > span { display:flex; flex-wrap:wrap; gap:2px; justify-content:center; max-width:160px; }
+.m-msg { font:700 18px/1.35 var(--titre); text-align:center; margin:10px 4px; color:var(--txt); }
+.rc-c { fill:color-mix(in srgb, #7fb8f0 35%, var(--panel)); stroke:color-mix(in srgb, var(--txt) 45%, transparent); stroke-width:1.2; } .rc-b { fill:none; stroke:#e0533f; stroke-width:4; stroke-linejoin:round; }

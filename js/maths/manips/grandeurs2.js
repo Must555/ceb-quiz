@@ -42,7 +42,7 @@ export function latte(el) {
       ? `<svg class="latte" viewBox="0 0 330 70" width="330" role="img" aria-label="Un mètre de 100 centimètres">${Array.from({ length: 10 }, (_, k) => `<rect x="${10 + k * 31}" y="14" width="31" height="28" class="${k % 2 ? 'mt-a' : 'mt-b'}"/><text x="${10 + (k + 1) * 31}" y="60" class="lt-n" text-anchor="middle">${(k + 1) * 10}</text>`).join('')}<text x="10" y="60" class="lt-n" text-anchor="middle">0</text></svg>`
       : dessinLatte(depart, depart + n, { objet, max: 16 });
     el.innerHTML = `<div class="m-centre m-defile">${vue}</div>
-<p class="m-nb" aria-live="polite">${metre ? '1 m = 100 cm' : depart === 0 ? `${nom} mesure ${n} cm.` : `Le bout est au ${depart + n}… mais l'objet ne commence pas au 0 !`}</p>
+<p class="m-msg" aria-live="polite">${metre ? '1 m = 100 cm' : depart === 0 ? `${nom} mesure ${n} cm.` : `Le bout est au ${depart + n}… mais l'objet ne commence pas au 0 !`}</p>
 <div class="actions">${metre ? btn('data-a="latte"', 'Revenir à la latte') : `${depart ? btn('data-a="zero"', 'Poser au 0') : btn('data-a="decaler"', 'Décaler l\'objet')}${btn('data-a="autre"', '🎲 Un autre objet')}${btn('data-a="metre"', 'Voir le mètre')}`}</div>
 <p class="bulle">${metre ? 'Le mètre est fait de 10 morceaux de 10 cm : 10 + 10 + … = 100 cm. On mesure en mètres les grandes longueurs (une classe, un couloir).' : 'Je pose l\'objet au 0, puis je lis le nombre au bout de l\'objet.'}</p>`;
   };
@@ -58,7 +58,7 @@ export function kiloLitre(el) {
     const [nom, m] = OBJ[i], penche = n < m ? 'g' : n > m ? 'd' : '=';
     const plein = Math.round((verse / SEAU) * 70);
     el.innerHTML = `<div class="m-centre m-deux"><div>${balanceKg(n, penche, { etiquette: nom })}</div><div><svg class="seau" viewBox="0 0 100 100" width="100" role="img" aria-label="Un seau"><path d="M15 20 L85 20 L75 95 L25 95 Z" class="se-b"/><clipPath id="se-c"><path d="M15 20 L85 20 L75 95 L25 95 Z"/></clipPath><rect x="0" y="${95 - plein}" width="100" height="${plein}" class="se-eau" clip-path="url(#se-c)"/></svg>${bouteilles(1)}</div></div>
-<p class="m-nb" aria-live="polite">${penche === '=' ? `La balance est droite : ${nom} = ${m} kg.` : `${n} kg : la balance penche du côté le plus lourd.`} · Seau : ${verse} litre${verse > 1 ? 's' : ''}${verse === SEAU ? ' : il est plein !' : ''}</p>
+<p class="m-msg" aria-live="polite">${penche === '=' ? `La balance est droite : ${nom} = ${m} kg.` : `${n} kg : la balance penche du côté le plus lourd.`} · Seau : ${verse} litre${verse > 1 ? 's' : ''}${verse === SEAU ? ' : il est plein !' : ''}</p>
 <div class="actions"><span>Poids de 1 kg : ${reglage('n', 'Poids')}</span>${btn('data-a="autre"', '🎲 Un autre objet')}${btn('data-a="verser"', 'Verser 1 litre')}${btn('data-a="vider"', 'Vider le seau')}</div>
 <p class="bulle">Le <b>kilogramme</b> (kg) mesure si c'est lourd. Le <b>litre</b> (l) mesure ce qu'un récipient peut contenir : ici, ${SEAU} bouteilles de 1 litre remplissent le seau.</p>`;
   };
@@ -113,7 +113,7 @@ export function estimer2(el) {
     const [nom, bonne, props] = OBJ[i];
     el.innerHTML = `<p class="m-q">Combien pour <b>${nom}</b> ?</p>
 <div class="actions">${props.map((p) => btn(`data-p="${p}" aria-pressed="${p === choix}"`, p)).join('')}</div>
-<p class="m-nb" aria-live="polite">${choix === null ? 'Touche la mesure possible.' : choix === bonne ? `Oui ! ${nom[0].toUpperCase() + nom.slice(1)} : environ ${bonne}.` : `Vérifie : ${choix}, ce n'est pas possible. C'est environ ${bonne}.`}</p>
+<p class="m-msg" aria-live="polite">${choix === null ? 'Touche la mesure possible.' : choix === bonne ? `Oui ! ${nom[0].toUpperCase() + nom.slice(1)} : environ ${bonne}.` : `Vérifie : ${choix}, ce n'est pas possible. C'est environ ${bonne}.`}</p>
 <div class="actions">${btn('data-a="autre"', '🎲 Un autre objet')}</div>
 <p class="bulle">Pour estimer, je compare avec ce que je connais : 1 cm, c'est la largeur d'un doigt ; 1 m, un grand pas ; 1 kg, un paquet de farine ; 1 litre, une bouteille d'eau.</p>`;
   };
@@ -131,7 +131,7 @@ export function achats2(el) {
 <p class="m-q">À payer : <b class="m-prix">${total} €</b></p>
 <div class="actions">${VAL.map((v) => btn(`data-v="${v}"`, `+ ${v} €`, `Donner ${v} euros`)).join('')}${btn('data-a="reprendre"', 'Reprendre l\'argent')}</div>
 <div class="m-centre">${paye.length ? argent(paye) : ''}</div>
-<p class="m-nb" aria-live="polite">${!donne ? 'Paie avec les billets et les pièces.' : donne < total ? `Tu as donné ${donne} €. Il manque ${total - donne} €.` : donne === total ? `Tu as donné ${donne} € : le compte est juste !` : `Tu as donné ${donne} €. On te rend ${donne - total} € (${total} + ${donne - total} = ${donne}).`}</p>`;
+<p class="m-msg" aria-live="polite">${!donne ? 'Paie avec les billets et les pièces.' : donne < total ? `Tu as donné ${donne} €. Il manque ${total - donne} €.` : donne === total ? `Tu as donné ${donne} € : le compte est juste !` : `Tu as donné ${donne} €. On te rend ${donne - total} € (${total} + ${donne - total} = ${donne}).`}</p>`;
   };
   clics(el, (d) => {
     if (d.art) { const k = Number(d.art); if (pris.has(k)) pris.delete(k); else pris.add(k); }
@@ -161,7 +161,7 @@ export function deplier2(el) {
       fig = `<svg class="poly-s" viewBox="0 0 ${tot * 14 + 20} 40" width="${tot * 14 + 20}" role="img" aria-label="Le contour déplié en ligne droite">${g}</svg>`;
     }
     el.innerHTML = `<div class="m-centre m-defile">${fig}</div>
-<p class="m-nb" aria-live="polite">${deplie ? `Périmètre : ${cotes.join(' + ')} = ${tot} carreaux` : 'Chaque côté a sa couleur.'}</p>
+<p class="m-msg" aria-live="polite">${deplie ? `Périmètre : ${cotes.join(' + ')} = ${tot} carreaux` : 'Chaque côté a sa couleur.'}</p>
 <div class="actions">${btn('data-a="deplier"', deplie ? 'Replier' : 'Déplier')}${btn('data-a="autre"', '🎲 Un autre rectangle')}</div>
 <p class="bulle">Le <b>périmètre</b>, c'est la longueur du contour : j'additionne la longueur de tous les côtés.</p>`;
   };
@@ -175,7 +175,7 @@ export function pizza(el) {
   const NOM = { '1-0': 'rien', '1-1': 'la pizza entière', '2-0': 'rien', '2-1': 'un demi (la moitié)', '2-2': 'deux demis : la pizza entière', '4-0': 'rien', '4-1': 'un quart', '4-2': 'deux quarts : la moitié', '4-3': 'trois quarts', '4-4': 'quatre quarts : la pizza entière' };
   const afficher = () => {
     el.innerHTML = `<div class="m-centre">${disqueFraction(n, k)}</div>
-<p class="m-nb" aria-live="polite">${n === 1 ? 'La pizza n\'est pas encore coupée.' : `Coupée en ${n} parts égales. Colorié : ${NOM[`${n}-${k}`]}.`}</p>
+<p class="m-msg" aria-live="polite">${n === 1 ? 'La pizza n\'est pas encore coupée.' : `Coupée en ${n} parts égales. Colorié : ${NOM[`${n}-${k}`]}.`}</p>
 <div class="actions">${choixBtns('n', [[1, 'Pizza entière'], [2, 'Couper en 2'], [4, 'Couper en 4']], n)}<span>Colorier : ${reglage('k', 'Parts coloriées')}</span></div>
 <p class="bulle">Les parts doivent être <b>égales</b>. En 2 parts égales : des <b>demis</b>. En 4 parts égales : des <b>quarts</b>.</p>`;
   };

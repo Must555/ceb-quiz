@@ -15,6 +15,7 @@ export const NIVEAUX = [
 ];
 const nomO = (n) => OBJETS2[n][1];
 const deO = (n) => nomO(n).replace(/^le /, 'du ').replace(/^les /, 'des ').replace(/^la /, 'de la ').replace(/^l'/, 'de l\'');
+const est = (n) => (n === 'livres' ? 'sont' : 'est');
 const rang = (k) => (k === 1 ? '1re' : `${k}e`);
 // k objets à des cases différentes d'une grille W × H.
 function placer(rnd, W, H, k) {
@@ -34,8 +35,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const type = choisirType(rnd, types), W = niveau === 0 ? 4 : 5, H = niveau === 0 ? 3 : 4;
     if (type === 'voc') { const [question, bonne, pourquoi] = choisir(rnd, VOC), autres = { 'une ligne': ['une colonne', 'une case'], 'une colonne': ['une ligne', 'une case'], 12: ['7', '10'], 'un oiseau qui regarde d\'en haut': ['regarder de côté', 'regarder par en dessous'] }[bonne]; return situation({ id: `v-${question}`, question, choix: melanger([bonne, ...autres], rnd), bonne, pourquoi }); }
     const items = placer(rnd, W, H, niveau === 2 ? 6 : 3), [col, lig, n] = items[0];
-    if (type === 'colonne' || type === 'ligne') { const k = type === 'colonne' ? col : lig; return { type, items, n, k, W, H, id: `${type}-${items.flat().join('')}`, enonce: `Dans quelle ${type} est ${nomO(n)} ? (Les colonnes se comptent depuis la gauche, les lignes depuis le bas.)${dessin(grilleNC(W, H, items))}`, choix: Array.from({ length: type === 'colonne' ? W : H }, (_, i) => rang(i + 1)), bonne: rang(k) }; }
-    if (type === 'ou') { const vrai = `${rang(col)} colonne, ${rang(lig)} ligne`, f1 = `${rang(lig)} colonne, ${rang(col)} ligne`, f2 = `${rang(col === W ? col - 1 : col + 1)} colonne, ${rang(lig)} ligne`; return { type, items, n, id: `o-${items.flat().join('')}`, enonce: `Où est ${nomO(n)} ?${dessin(grilleNC(W, H, items))}`, choix: melanger([...new Set([vrai, f1, f2])], rnd), bonne: vrai }; }
+    if (type === 'colonne' || type === 'ligne') { const k = type === 'colonne' ? col : lig; return { type, items, n, k, W, H, id: `${type}-${items.flat().join('')}`, enonce: `Dans quelle ${type} ${est(n)} ${nomO(n)} ? (Les colonnes se comptent depuis la gauche, les lignes depuis le bas.)${dessin(grilleNC(W, H, items))}`, choix: Array.from({ length: type === 'colonne' ? W : H }, (_, i) => rang(i + 1)), bonne: rang(k) }; }
+    if (type === 'ou') { const vrai = `${rang(col)} colonne, ${rang(lig)} ligne`, f1 = `${rang(lig)} colonne, ${rang(col)} ligne`, f2 = `${rang(col === W ? col - 1 : col + 1)} colonne, ${rang(lig)} ligne`; return { type, items, n, id: `o-${items.flat().join('')}`, enonce: `Où ${est(n)} ${nomO(n)} ?${dessin(grilleNC(W, H, items))}`, choix: melanger([...new Set([vrai, f1, f2])], rnd), bonne: vrai }; }
     if (type === 'trajet') {
       const [c2, l2, n2] = items[1], dx = c2 - col, dy = l2 - lig; if (!dx || !dy) return null;
       const txt = `${Math.abs(dx)} case${Math.abs(dx) > 1 ? 's' : ''} vers la ${dx > 0 ? 'droite' : 'gauche'}, puis ${Math.abs(dy)} case${Math.abs(dy) > 1 ? 's' : ''} vers le ${dy > 0 ? 'haut' : 'bas'}`;
@@ -50,7 +51,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
-  if (q.type === 'colonne' || q.type === 'ligne') return `<p>Je compte les ${q.type}s depuis ${q.type === 'colonne' ? 'la gauche' : 'le bas'} : ${nomO(q.n)} est dans la <b>${q.bonne}</b> ${q.type}.</p>`;
+  if (q.type === 'colonne' || q.type === 'ligne') return `<p>Je compte les ${q.type}s depuis ${q.type === 'colonne' ? 'la gauche' : 'le bas'} : ${nomO(q.n)} ${est(q.n)} dans la <b>${q.bonne}</b> ${q.type}.</p>`;
   if (q.type === 'ou') return `<p>Je compte les colonnes depuis la gauche, puis les lignes depuis le bas : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'trajet') return `<p>Depuis ${nomO(q.n)}, je me déplace de ${q.txt} : j'arrive sur <b>${q.bonne}</b>.</p>`;
   return `<p>Je compare chaque objet case par case avec le modèle : <b>${q.bonne}</b> n'est pas à la même place.</p>`;
