@@ -411,5 +411,619 @@
     "sinon, je laisse la case vide et je cherche un autre indice ; je ne mets <s>rien au hasard</s> ✗."
    ]
   ]
+ },
+ "p4/nombres-100000": {
+  "mots": [
+   [
+    "rang",
+    "la place d'un chiffre dans le nombre (unités, dizaines, centaines…). Chaque rang a sa colonne dans le tableau."
+   ],
+   [
+    "classe",
+    "un groupe de 3 rangs : la classe des unités simples (les 3 chiffres de droite) et la classe des mille."
+   ],
+   [
+    "U, D, C, UM, DM, CM",
+    "unités, dizaines, centaines, unités de mille, dizaines de mille, centaines de mille."
+   ]
+  ]
+ },
+ "p4/decomposer": {
+  "mots": [
+   [
+    "décomposer",
+    "casser un nombre en morceaux qui, ensemble, refont le nombre."
+   ],
+   [
+    "somme",
+    "le résultat d'une addition ; écrire « comme une somme », c'est écrire avec des +."
+   ],
+   [
+    "rang",
+    "la place d'un chiffre dans le nombre (unités, dizaines, centaines…). Chaque rang a sa colonne dans le tableau."
+   ],
+   [
+    "U, D, C, UM, DM",
+    "unités, dizaines, centaines, unités de mille, dizaines de mille."
+   ]
+  ]
+ },
+ "p4/comparer-ranger": {
+  "mots": [
+   [
+    "rang",
+    "la place d'un chiffre dans le nombre (unités, dizaines, centaines…). Chaque rang a sa colonne dans le tableau."
+   ],
+   [
+    "suite",
+    "une liste de nombres qui avancent toujours du même saut."
+   ],
+   [
+    "encadrer",
+    "trouver le nombre rond juste avant et juste après, comme un cadre autour d'une photo."
+   ]
+  ]
+ },
+ "p4/decimaux": {
+  "mots": [
+   [
+    "nombre entier",
+    "un nombre sans virgule (3, 25, 100)."
+   ],
+   [
+    "nombre décimal",
+    "un nombre avec une virgule : à gauche, les unités entières ; à droite, des morceaux d'unité (dixièmes, centièmes…)."
+   ],
+   [
+    "droite graduée",
+    "une ligne avec des petits traits bien espacés, comme une latte."
+   ],
+   [
+    "1/10",
+    "se lit « un dixième » : une part quand on coupe l'unité en 10 parts égales."
+   ]
+  ]
+ },
+ "p4/calcul-mental": {
+  "mots": [
+   [
+    "rang",
+    "la place d'un chiffre dans le nombre (unités, dizaines, centaines…). Chaque rang a sa colonne dans le tableau."
+   ],
+   [
+    "compenser",
+    "arrondir pour calculer facilement, puis corriger : + 99, c'est + 100, puis − 1."
+   ],
+   [
+    "distribuer",
+    "multiplier chaque morceau, puis additionner : 6 × 23, c'est 6 paquets de 20 et 6 paquets de 3."
+   ],
+   [
+    "parenthèses",
+    "( ) : on calcule d'abord ce qui est dedans."
+   ]
+  ]
+ },
+ "p4/calcul-ecrit": {
+  "mots": [
+   [
+    "retenue",
+    "quand une colonne fait 10 ou plus, la dizaine en trop part dans la colonne de gauche ; je l'écris en petit au-dessus."
+   ],
+   [
+    "emprunter",
+    "quand le chiffre du haut est trop petit, je prends 1 dans la colonne de gauche ; il vaut 10 dans ma colonne."
+   ],
+   [
+    "estimer",
+    "trouver le résultat à peu près, avec des nombres ronds."
+   ],
+   [
+    "arrondir",
+    "remplacer un nombre par un nombre rond tout proche : 1 571 → 1 600."
+   ]
+  ]
+ },
+ "p4/longueurs-mm-km": {
+  "mots": [
+   [
+    "abaque",
+    "un tableau avec une colonne par unité (km, hm, dam, m, dm, cm, mm) et un seul chiffre par colonne."
+   ],
+   [
+    "convertir",
+    "écrire la même longueur avec une autre unité, comme 1 € = 100 centimes."
+   ],
+   [
+    "hecto, déca",
+    "hecto veut dire 100 (1 hm = 100 m) ; déca veut dire 10 (1 dam = 10 m)."
+   ]
+  ]
+ },
+ "p4/capacites-masses": {
+  "mots": [
+   [
+    "récipient",
+    "un objet qui contient quelque chose : un verre, une bouteille, un seau."
+   ],
+   [
+    "≈",
+    "se lit « environ »."
+   ],
+   [
+    "dl, cl, ml",
+    "décilitre, centilitre, millilitre."
+   ],
+   [
+    "g, mg",
+    "gramme, milligramme."
+   ]
+  ]
+ },
+ "p4/aire": {
+  "mots": [
+   [
+    "surface",
+    "la partie plate qu'on peut colorier, comme le dessus d'une table."
+   ],
+   [
+    "aire",
+    "la place que prend une surface : le nombre de carrés qu'il faut pour la couvrir, comme les dalles d'une cuisine."
+   ]
+  ],
+  "remplacer": [
+   [
+    "l'étendue d'une surface : la place qu'elle occupe sur la feuille",
+    "la place que prend une surface : le nombre de carrés qu'il faut pour la couvrir"
+   ]
+  ]
+ },
+ "p4/perimetre-polygone": {
+  "mots": [
+   [
+    "polygone",
+    "une figure plate fermée dont tous les bords sont des traits droits (triangle, carré…). Le disque n'en est pas un."
+   ],
+   [
+    "contour",
+    "le bord de la figure, comme la clôture autour d'un jardin."
+   ]
+  ]
+ },
+ "p4/fractions": {
+  "mots": [
+   [
+    "fraction",
+    "un nombre qui dit quelle part on prend d'une chose coupée en parts égales : 3/4, c'est 3 parts d'une pizza coupée en 4."
+   ],
+   [
+    "l'unité",
+    "ici, la chose entière : la pizza, la barre, la tablette."
+   ],
+   [
+    "numérateur",
+    "le nombre du haut : combien de parts on prend."
+   ],
+   [
+    "dénominateur",
+    "le nombre du bas : en combien de parts égales on coupe."
+   ]
+  ]
+ },
+ "p4/additionner-fractions-multiplier-nombre": {
+  "mots": [
+   [
+    "simplifier",
+    "écrire la même part avec moins de morceaux, plus grands : 2/4 de pizza = 1/2 pizza."
+   ]
+  ],
+  "remplacer": [
+   [
+    "écrire la même grandeur avec des parts plus grandes",
+    "écrire la même quantité avec des parts plus grandes"
+   ]
+  ]
+ },
+ "p4/tableaux-proportionnalite": {
+  "mots": [
+   [
+    "proportionnel",
+    "quand l'un est 2 fois plus grand, l'autre aussi ; 3 fois plus grand, l'autre aussi : si j'achète 2 fois plus, je paie 2 fois plus."
+   ]
+  ],
+  "remplacer": [
+   [
+    "quand doubler l'une double l'autre",
+    "quand, si l'une devient 2 fois (ou 3 fois) plus grande, l'autre aussi"
+   ]
+  ]
+ },
+ "p4/parallelogramme-losange": {
+  "mots": [
+   [
+    "quadrilatère",
+    "une figure à 4 côtés droits (quadri veut dire 4)."
+   ],
+   [
+    "côtés opposés",
+    "deux côtés qui se font face et ne se touchent pas."
+   ],
+   [
+    "parallèles",
+    "deux traits qui vont dans la même direction sans jamais se croiser, comme les rails d'un train."
+   ],
+   [
+    "angle droit",
+    "un coin bien carré, comme le coin d'une feuille ou de l'équerre."
+   ]
+  ]
+ },
+ "p4/angles-droits-aigus-obtus": {
+  "mots": [
+   [
+    "angle",
+    "l'ouverture entre deux traits qui partent du même point, comme une paire de ciseaux ouverte."
+   ],
+   [
+    "sommet",
+    "le point d'où partent les deux traits de l'angle."
+   ],
+   [
+    "équerre",
+    "l'outil en forme de triangle qui a un coin droit."
+   ]
+  ]
+ },
+ "p4/paralleles-perpendiculaires": {
+  "mots": [
+   [
+    "droite",
+    "un trait tout droit qu'on imagine sans fin des deux côtés ; on n'en dessine qu'un morceau."
+   ],
+   [
+    "d1, d2",
+    "les noms des droites : la droite 1, la droite 2."
+   ],
+   [
+    "parallèles",
+    "deux traits qui vont dans la même direction sans jamais se croiser, comme les rails d'un train."
+   ],
+   [
+    "perpendiculaires",
+    "deux droites qui se croisent en formant un angle droit, comme le coin d'une feuille."
+   ]
+  ]
+ },
+ "p4/hauteurs-medianes-diagonales-axes": {
+  "mots": [
+   [
+    "quadrilatère",
+    "une figure à 4 côtés droits (quadri veut dire 4)."
+   ],
+   [
+    "sommet",
+    "un coin de la figure, là où deux côtés se rejoignent."
+   ],
+   [
+    "milieu",
+    "le point à mi-chemin entre les deux bouts d'un côté."
+   ],
+   [
+    "côté opposé",
+    "le côté en face, celui qui ne touche pas."
+   ],
+   [
+    "se superposer",
+    "tomber exactement l'un sur l'autre, sans rien qui dépasse."
+   ],
+   [
+    "axe de symétrie",
+    "une ligne de pliage qui partage la figure en deux moitiés qui se superposent, comme les ailes d'un papillon."
+   ]
+  ]
+ },
+ "p4/developpements-cube-pave": {
+  "mots": [
+   [
+    "face",
+    "une surface plate d'un solide, comme le dessus d'une boite."
+   ],
+   [
+    "arête",
+    "le bord où deux faces se touchent, comme le bord d'une table."
+   ],
+   [
+    "sommet",
+    "une pointe, un coin où plusieurs arêtes se rejoignent, comme le coin d'une boite."
+   ],
+   [
+    "pavé",
+    "une boite à chaussures ; son nom savant est parallélépipède rectangle."
+   ],
+   [
+    "faces opposées",
+    "les faces qui se regardent, comme le dessus et le dessous."
+   ],
+   [
+    "développement",
+    "le solide déplié à plat, comme une boite en carton qu'on ouvre et qu'on aplatit."
+   ]
+  ]
+ },
+ "p4/glisser-retourner-pivoter": {
+  "mots": [
+   [
+    "motif",
+    "la petite figure qu'on déplace."
+   ],
+   [
+    "image",
+    "la figure qu'on obtient après le mouvement."
+   ],
+   [
+    "axe",
+    "la ligne du miroir."
+   ]
+  ],
+  "remplacer": [
+   [
+    "Un motif retourné, lui, <s>revient à sa place en tournant</s> ✗ : il faut le retourner encore.",
+    "Un motif retourné ne revient pas à sa place en tournant : il faut le <u>retourner encore</u> ✓."
+   ]
+  ]
+ },
+ "p4/frises-pavages": {
+  "mots": [
+   [
+    "motif",
+    "le petit dessin qu'on répète."
+   ],
+   [
+    "paver",
+    "recouvrir une surface sans trou et sans chevauchement, comme un carrelage."
+   ],
+   [
+    "chevauchement",
+    "deux pièces qui passent l'une sur l'autre."
+   ],
+   [
+    "pentagone, hexagone, octogone",
+    "des figures à 5, 6 et 8 côtés."
+   ]
+  ]
+ },
+ "p4/poser-question-recolter-donnees": {
+  "mots": [
+   [
+    "données",
+    "les réponses qu'on récolte, puis qu'on compte."
+   ],
+   [
+    "bâtonnet",
+    "un petit trait qu'on trace pour chaque réponse."
+   ],
+   [
+    "diagramme à bandes",
+    "un dessin où chaque réponse a une bande : plus la bande est longue, plus il y a de réponses."
+   ]
+  ]
+ },
+ "p4/trier-trois-criteres": {
+  "mots": [
+   [
+    "critère",
+    "la question qu'on se pose pour ranger : la couleur ? la taille ?"
+   ],
+   [
+    "propriété",
+    "ce qu'un objet a ou n'a pas : être rouge, être grand."
+   ],
+   [
+    "ensemble",
+    "un groupe d'objets entouré d'une ligne fermée, comme un lasso."
+   ],
+   [
+    "embranchement",
+    "l'endroit où le chemin se sépare en deux, comme une branche."
+   ],
+   [
+    "échelle",
+    "ce que vaut un trait (un carreau) du diagramme."
+   ]
+  ],
+  "remplacer": [
+   [
+    "selon les valeurs d'un critère",
+    "selon les réponses possibles à une question (le critère)"
+   ]
+  ]
+ },
+ "p4/annees-decennies-siecles": {
+  "mots": [
+   [
+    "année bissextile",
+    "une année où février a 29 jours au lieu de 28 (tous les 4 ans)."
+   ],
+   [
+    "décennie",
+    "10 ans."
+   ],
+   [
+    "siècle",
+    "100 ans."
+   ]
+  ]
+ },
+ "p4/enigmes-logiques": {
+  "remplacer": [
+   [
+    "Deux ✓ dans la même ligne <s>sont possibles</s> ✗ : c'est impossible. Chaque enfant a <u>une seule</u> chose ✓.",
+    "Deux ✓ dans la même ligne, c'est <u>impossible</u> ✓ : chaque enfant a une seule chose."
+   ]
+  ]
+ },
+ "p1/cube-pave-cylindre-boule": {
+  "mots": [
+   [
+    "solide",
+    "un objet qu'on peut prendre en main et qui n'est pas plat : un dé, une boite, un ballon."
+   ],
+   [
+    "face",
+    "un côté plat du solide, sur lequel il peut se poser sans rouler."
+   ]
+  ]
+ },
+ "p1/carre-rectangle-triangle-disque": {
+  "mots": [
+   [
+    "figure",
+    "une forme plate, dessinée sur la feuille."
+   ],
+   [
+    "côté",
+    "un bord tout droit de la figure."
+   ]
+  ]
+ },
+ "p1/lire-ecrire-nombres-20": {
+  "mots": [
+   [
+    "chiffres",
+    "0, 1, 2, 3, 4, 5, 6, 7, 8, 9 : ils sont comme les lettres."
+   ],
+   [
+    "nombre",
+    "avec les chiffres, j'écris des nombres, comme on écrit des mots avec des lettres : 14 est un nombre écrit avec 2 chiffres."
+   ]
+  ]
+ },
+ "p1/quantites-coup-oeil": {
+  "mots": [
+   [
+    "cadre de 10",
+    "une boite de 10 cases, sur 2 lignes de 5, comme une boite de 10 œufs."
+   ]
+  ]
+ },
+ "p1/trier-classer": {
+  "mots": [
+   [
+    "ensemble",
+    "un groupe d'objets entourés d'une ficelle parce qu'ils vont ensemble."
+   ],
+   [
+    "ligne",
+    "les cases côte à côte, de gauche à droite (→)."
+   ],
+   [
+    "colonne",
+    "les cases les unes sous les autres, de haut en bas (↓)."
+   ]
+  ]
+ },
+ "p1/durees": {
+  "mots": [
+   [
+    "durée",
+    "le temps que prend une action."
+   ],
+   [
+    "durée de référence",
+    "toujours le même sablier (ou la même chanson), pour pouvoir comparer."
+   ]
+  ]
+ },
+ "p2/comparer-ranger-encadrer": {
+  "mots": [
+   [
+    "comparer",
+    "dire lequel est le plus grand, le plus petit, ou s'ils sont égaux."
+   ],
+   [
+    "ranger",
+    "mettre dans l'ordre, du plus petit au plus grand (ou l'inverse)."
+   ],
+   [
+    "encadrer",
+    "trouver le nombre juste avant et le nombre juste après, comme un cadre autour d'une photo : 39 < 40 < 41."
+   ]
+  ]
+ },
+ "p2/decomposer-nombres": {
+  "mots": [
+   [
+    "décomposer",
+    "casser un nombre en morceaux qui, ensemble, refont le nombre."
+   ],
+   [
+    "2 × 50",
+    "se lit « 2 fois 50 » : 2 paquets de 50 (on l'apprend dans la leçon de la multiplication)."
+   ]
+  ]
+ },
+ "p2/egalites-operation-inverse": {
+  "mots": [
+   [
+    "égalité",
+    "un calcul avec = dont les deux côtés valent autant, comme une balance bien droite."
+   ],
+   [
+    "opération inverse",
+    "l'opération qui défait la première : j'ajoute 5, puis j'enlève 5, et je reviens au départ."
+   ]
+  ],
+  "remplacer": [
+   [
+    "Mets des écritures sur les deux plateaux",
+    "Mets des calculs sur les deux plateaux"
+   ],
+   [
+    "Équivalence",
+    "Même valeur"
+   ]
+  ]
+ },
+ "p2/problemes": {
+  "mots": [
+   [
+    "énoncé",
+    "le texte du problème, l'histoire que je lis."
+   ],
+   [
+    "opération",
+    "le calcul que je choisis : +, − ou ×."
+   ]
+  ],
+  "remplacer": [
+   [
+    "Je réponds avec une <b>phrase</b> et l'<b>unité</b>",
+    "Je réponds avec une <b>phrase</b> et le <b>nom de ce que je compte</b> (billes, €, cm)"
+   ]
+  ]
+ },
+ "p2/tables-2-5-10": {
+  "mots": [
+   [
+    "table de 5",
+    "la liste des résultats quand je multiplie par 5 : 1 × 5, 2 × 5, 3 × 5… (5, 10, 15…)."
+   ],
+   [
+    "régularité",
+    "quelque chose qui revient toujours pareil, comme « ça finit par 0 ou par 5 »."
+   ]
+  ]
+ },
+ "p2/tables-addition": {
+  "mots": [
+   [
+    "les amis de 10",
+    "deux nombres qui, ensemble, font 10 : 3 et 7, 4 et 6 (en 1re, on les appelait les maisons du 10)."
+   ],
+   [
+    "≠",
+    "se lit « n'est pas égal à »."
+   ]
+  ]
  }
 }
