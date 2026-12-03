@@ -57,7 +57,7 @@ export function bandeOrientee(n, c) {
 export function grilleNC(W, H, items, { marque = [], c = 46 } = {}) {
   let s = '';
   for (let i = 0; i < W; i++) for (let j = 0; j < H; j++) s += `<rect x="${4 + i * c}" y="${4 + j * c}" width="${c}" height="${c}" class="gq${marque.some(([a, b]) => a === i + 1 && b === H - j) ? ' gq-m' : ''}"/>`;
-  for (const [col, lig, n] of items) s += img(OBJETS2[n][0], 4 + (col - 1) * c + 6, 4 + (H - lig) * c + 6, c - 12);
+  for (const [col, lig, n] of items) s += img(OBJETS2[n]?.[0] ?? n, 4 + (col - 1) * c + 6, 4 + (H - lig) * c + 6, c - 12);
   return `<svg class="grille-nc" viewBox="0 0 ${8 + W * c} ${8 + H * c}" width="${8 + W * c}" role="img" aria-label="Un quadrillage de ${W} colonnes et ${H} lignes">${s}</svg>`;
 }
 

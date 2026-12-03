@@ -8,7 +8,7 @@ export { voixDisponible, taire };
 export function aDire(html) {
   return String(html ?? '')
     .replace(/<(svg|noscript)[\s\S]*?<\/\1>/g, ' ')
-    .replace(/<s>[\s\S]*?<\/s>/g, ' ') // réponses barrées : non lues
+    // Le texte barré (la mauvaise réponse d'un piège) est lu : sans lui, la phrase n'a plus de sens.
     .replace(/<[^>]+>/g, ' ')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')
     .replace(/[\p{Extended_Pictographic}✔✖✓✗️]/gu, ' ')
