@@ -43,12 +43,12 @@ function probleme3(niveau, rnd) {
   if (r > 1000) return null;
   const H = {
     double: [`${qui} a ${n} images. Sa sœur en a le double.`, 'Combien d\'images a sa sœur ?', `${n} × 2`, `Sa sœur a ${esp(r)} images.`],
-    quadruple: [`Un cahier coute ${n} €. Un classeur coute le quadruple.`, 'Combien coute le classeur ?', `${n} × 4`, `Le classeur coute ${esp(r)} €.`],
+    quadruple: [`Une bille coute ${n} cents. Une toupie coute le quadruple.`, 'Combien de cents coute la toupie ?', `${n} × 4`, `La toupie coute ${esp(r)} cents.`],
     moitie: [`${qui} a ${n} billes. ${elle ? 'Elle' : 'Il'} en donne la moitié à son frère.`, 'Combien de billes donne-t-' + il(qui) + ' ?', `${n} : 2`, `${qui} donne ${esp(r)} billes.`],
-    quart: [`Un rouleau de ${n} cm de ruban est coupé en 4 morceaux égaux.`, 'Combien mesure un morceau ?', `${n} : 4`, `Un morceau mesure ${esp(r)} cm.`],
+    quart: [`Un rouleau de ${esp(n)} cm de ruban est coupé en 4 morceaux égaux.`, 'Combien mesure un morceau ?', `${n} : 4`, `Un morceau mesure ${esp(r)} cm.`],
   }[sorte];
   const etapes = sorte === 'quadruple' ? [`Le double de ${n} : ${n * 2}`, `Le double de ${n * 2} : ${esp(r)}`] : sorte === 'quart' ? [`La moitié de ${n} : ${n / 2}`, `La moitié de ${n / 2} : ${esp(r)}`] : [`${H[2]} = ${esp(r)}`];
-  return probleme({ id: `pb-${sorte}-${n}`, histoire: H[0], question: H[1], calcul: H[2], implicites: [2, 4], bonne: String(r), cherche: `${MOTS[sorte][0]} de ${n}.`, etapes, phrase: H[3] });
+  return probleme({ id: `pb-${sorte}-${n}`, histoire: H[0], question: H[1], calcul: H[2], implicites: [2, 4], bonne: String(r), cherche: `${MOTS[sorte][0]} de ${esp(n)}.`, etapes, phrase: H[3] });
 }
 
 export function explication(q) {

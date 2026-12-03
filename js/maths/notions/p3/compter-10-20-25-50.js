@@ -4,7 +4,7 @@
 import { entre, choisir, melanger, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { argent } from '../../dessins-mesures.js';
-import { estJuste, esp, dessin, propositions } from './commun.js';
+import { estJuste, esp, dessin, propositions, de } from './commun.js';
 
 export { estJuste };
 export const NIVEAUX = [
@@ -27,7 +27,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'manque') { const l = suite(rnd, k, recule), t = entre(rnd, 1, 3); return { type, k, l, t, recule, id: `m-${l.join('.')}-${t}`, enonce: `Quel nombre manque ?${grand(l.map((x, i) => (i === t ? '…' : esp(x))).join(' ; '))}`, saisie: true, bonne: String(l[t]) }; }
     if (type === 'pas') { const l = suite(rnd, k, recule); return { type, k, l, recule, id: `p-${l.join('.')}`, enonce: `De combien en combien compte-t-on ?${grand(l.slice(0, 4).map(esp).join(' ; '))}`, choix: [k, ...melanger([10, 20, 25, 50, 100, 200, 250].filter((x) => x !== k), rnd).slice(0, 3)].sort((a, b) => a - b).map(String), bonne: String(k) }; }
     if (type === 'sauts') {
-      const a = choisir(rnd, [0, 0, k * entre(rnd, 1, 3)]), n = entre(rnd, 2, Math.min(10, Math.floor((1000 - a) / k))), b = a + n * k;
+      const a = choisir(rnd, [0, 0, k * entre(rnd, 1, 3)]), m = Math.min(10, Math.floor((1000 - a) / k));
+      if (m < 2) return null;
+      const n = entre(rnd, 2, m), b = a + n * k;
       return { type, k, a, b, n, id: `j-${k}-${a}-${b}`, enonce: `La grenouille part de ${esp(a)} et fait des sauts de ${k}. Combien de sauts faut-il pour arriver à ${esp(b)} ?`, saisie: true, bonne: String(n) };
     }
     if (type === 'billets') {
@@ -36,7 +38,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     // probleme : des paquets de 25 ou de 250
     const qui = prenom(rnd), v = choisir(rnd, [25, 250, 50]), n = entre(rnd, 2, v === 250 ? 4 : 9), t = n * v, objet = v === 250 ? 'feuilles' : 'images';
-    return probleme({ id: `pb-${v}-${n}`, histoire: `${qui} achète ${n} paquets de ${v} ${objet}.`, question: `Combien de ${objet} a-t-${il(qui)} en tout ?`, calcul: `${n} × ${v}`, bonne: String(t),
+    return probleme({ id: `pb-${v}-${n}`, histoire: `${qui} achète ${n} paquets de ${v} ${objet}.`, question: `Combien ${de(objet)} a-t-${il(qui)} en tout ?`, calcul: `${n} × ${v}`, bonne: String(t),
       cherche: `combien font ${n} sauts de ${v}.`, etapes: [`Je compte par ${v} : ${Array.from({ length: n }, (_, i) => esp((i + 1) * v)).join(', ')}`], phrase: `${qui} a ${esp(t)} ${objet}.` });
   });
 }

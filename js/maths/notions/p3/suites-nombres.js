@@ -36,7 +36,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'suivant') return { type, s, id: `s-${l.join('.')}`, enonce: `Quel nombre vient ensuite ?${grand(`${l.slice(0, 4).map(esp).join(' ; ')} ; …`)}`, saisie: true, bonne: String(l[4]) };
     if (type === 'manque') { const t = entre(rnd, 1, 4); return { type, s, t, id: `m-${l.join('.')}-${t}`, enonce: `Quel nombre manque ?${grand(l.slice(0, 6).map((x, i) => (i === t ? '…' : esp(x))).join(' ; '))}`, saisie: true, bonne: String(l[t]) }; }
     if (type === 'regle') {
-      const faux = s.op === '×' ? [`+ ${l[1] - l[0]}`, '× 3', `+ ${l[0]}`] : [`${s.op === '+' ? '−' : '+'} ${s.k}`, `${s.op} ${s.k + 1}`, `${s.op} ${s.k * 10}`, '× 2'];
+      const faux = s.op === '×' ? [`+ ${l[1] - l[0]}`, '× 3', `+ ${l[0]}`] : [`${s.op === '+' ? '−' : '+'} ${s.k}`, `${s.op} ${s.k + 1}`, `${s.op} ${s.k === 100 ? 50 : s.k * 10}`, '× 2'];
       return { type, s, id: `r-${l.join('.')}`, enonce: `Quelle est la règle de cette suite ?${grand(l.slice(0, 5).map(esp).join(' ; '))}`, choix: melanger([...new Set([s.regle, ...faux])].slice(0, 4), rnd), bonne: s.regle };
     }
     if (type === 'trois') {

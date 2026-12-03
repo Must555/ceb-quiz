@@ -3,7 +3,7 @@
 // tables T2 à T6 et T10 de mémoire).
 import { entre, choisir, sansDoublon, grand, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
-import { estJuste, propositions } from './commun.js';
+import { estJuste, propositions, de } from './commun.js';
 
 export { estJuste };
 export const NIVEAUX = [
@@ -27,7 +27,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     // probleme
     const [quoi, k, unite] = choisir(rnd, OBJ.filter((o) => T[niveau].includes(o[1]))), n = entre(rnd, 2, 10), qui = prenom(rnd);
-    return probleme({ id: `pb-${quoi}-${n}`, histoire: `${qui} a ${n} ${quoi}.`, question: `Combien de ${unite} y a-t-il en tout ?`, calcul: `${n} × ${k}`, implicites: [k], bonne: String(n * k),
+    return probleme({ id: `pb-${quoi}-${n}`, histoire: `${qui} a ${n} ${quoi}.`, question: `Combien ${de(unite)} y a-t-il en tout ?`, calcul: `${n} × ${k}`, implicites: [k], bonne: String(n * k),
       cherche: `combien font ${n} fois ${k} ${unite}.`, etapes: [`${n} × ${k} = ${n * k}`], phrase: `Il y a ${n * k} ${unite} en tout.`, quiDit: il(qui) });
   });
 }

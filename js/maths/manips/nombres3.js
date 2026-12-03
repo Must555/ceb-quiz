@@ -5,7 +5,8 @@
 // Chaque fichier js/maths/manips/<nom>.js en réexporte une sous le nom monter(el, options).
 import { enLettres, espacer as esp } from '../lettres.js';
 import { blocs, droite, rangees } from '../dessins-p3.js';
-import { colonnes, etapesSoustraction } from '../notions/p4/calcul-ecrit.js';
+import { colonnes } from '../notions/p4/calcul-ecrit.js';
+import { etapes3 } from '../notions/p3/additions-soustractions-ecrites.js';
 
 const borne = (x, a, b) => Math.max(a, Math.min(b, x));
 const hasard = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -14,6 +15,8 @@ const btn = (attrs, txt, label = '') => `<button type="button" class="btn-l" ${a
 const choixBtns = (cle, liste, actuel) => liste.map(([v, t]) => btn(`data-${cle}="${v}" aria-pressed="${String(v) === String(actuel)}"`, t)).join('');
 const reglage = (cle, etiquette, pas = 1) => `<span class="m-reglage">${btn(`data-c="${cle}" data-d="-${pas}"`, '−', `${etiquette} : moins`)}${btn(`data-c="${cle}" data-d="${pas}"`, '+', `${etiquette} : plus`)}</span>`;
 const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+// Réglage − / + dont les boutons se désactivent aux bornes.
+const reglageB = (cle, etiquette, v, min, max, pas = 1) => `<span class="m-reglage">${btn(`data-c="${cle}" data-d="-${pas}" ${v - pas < min ? 'disabled' : ''}`, '−', `${etiquette} : moins`)}${btn(`data-c="${cle}" data-d="${pas}" ${v + pas > max ? 'disabled' : ''}`, '+', `${etiquette} : plus`)}</span>`;
 
 // ------------------------------------------------------------ 1. plaques, barres, cubes
 export function blocs3(el) {
@@ -22,8 +25,8 @@ export function blocs3(el) {
     const n = c * 100 + d * 10 + u;
     el.innerHTML = `<div class="m-centre">${blocs(c, d, u)}</div>
 <p class="m-nb" aria-live="polite">${esp(n)}<small>${enLettres(n)}</small></p>
-<div class="actions"><span>Plaques de 100 : ${reglage('c', 'Plaques')}</span><span>Barres de 10 : ${reglage('d', 'Barres')}</span><span>Cubes : ${reglage('u', 'Cubes')}</span></div>
-<p class="bulle">${pl(c, 'centaine')}, ${pl(d, 'dizaine')} et ${pl(u, 'unité')} : ${esp(n)} = ${[c * 100, d * 10, u].filter(Boolean).join(' + ') || 0}.${d === 0 && c && u ? ' Pas de barre : le 0 garde la place des dizaines.' : ''}</p>`;
+<div class="actions"><span>Plaques de 100 : ${reglageB('c', 'Plaques', c, 0, 10)}</span><span>Barres de 10 : ${reglageB('d', 'Barres', d, 0, c === 10 ? 0 : 9)}</span><span>Cubes : ${reglageB('u', 'Cubes', u, 0, c === 10 ? 0 : 9)}</span></div>
+<p class="bulle">${pl(c, 'centaine')}, ${pl(d, 'dizaine')} et ${pl(u, 'unité')} : ${esp(n)} = ${[c * 100, d * 10, u].filter(Boolean).map(esp).join(' + ') || 0}.${d === 0 && c && u ? ' Pas de barre : le 0 garde la place des dizaines.' : ''}</p>`;
   };
   clics(el, (x) => { if (x.c) { const v = { c, d, u }; v[x.c] = borne(v[x.c] + Number(x.d), 0, x.c === 'c' ? 10 : 9); ({ c, d, u } = v); if (c === 10) { d = 0; u = 0; } afficher(); } });
   afficher();
@@ -38,7 +41,7 @@ export function grenouille(el) {
 <div class="m-centre m-defile">${droite(0, 1000, pas, { ecrits: [0, 250, 500, 750, 1000], fleche: pos })}</div>
 <p class="m-nb" aria-live="polite">${esp(pos)}<small>${pl(n, 'saut')} de ${k}</small></p>
 <div class="actions">${btn(`data-a="saut" ${pos + k > 1000 ? 'disabled' : ''}`, '🐸 Sauter')}${btn('data-a="zero"', 'Revenir à 0')}</div>
-<p class="bulle">${n ? Array.from({ length: n }, (_, i) => esp((i + 1) * k)).join(', ') : `Compte par ${k} : chaque saut ajoute ${k}.`}${pos === 1000 ? ` : 1 000 en ${n} sauts !` : ''}</p>`;
+<p class="bulle">${n ? `${n > 6 ? '…, ' : ''}${Array.from({ length: n }, (_, i) => esp((i + 1) * k)).slice(-6).join(', ')}` : `Compte par ${k} : chaque saut ajoute ${k}.`}${pos === 1000 ? ` : 1 000 en ${n} sauts !` : ''}</p>`;
   };
   clics(el, (x) => { if (x.k) { k = Number(x.k); n = 0; } if (x.a === 'saut') n++; if (x.a === 'zero') n = 0; afficher(); });
   afficher();
@@ -123,11 +126,11 @@ ${mode === 'nombre' ? '' : `<div class="actions" role="group" aria-label="Nombre
 // ------------------------------------------------------------ 6. le tas qui double, qu'on partage
 export function tas3(el) {
   let depart = 12, n = 12;
-  const nom = () => ({ 1: 'le nombre de départ', 2: 'le double', 4: 'le quadruple', 0.5: 'la moitié', 0.25: 'le quart', 8: 'huit fois le nombre', 0.125: 'le huitième' })[n / depart] ?? '';
+  const nom = () => ({ 1: 'le nombre de départ', 2: `le double de ${depart}`, 4: `le quadruple de ${depart}`, 0.5: `la moitié de ${depart}`, 0.25: `le quart de ${depart}`, 8: `8 fois ${depart}` })[n / depart] ?? '';
   const afficher = () => {
-    el.innerHTML = `<div class="m-centre">${n <= 60 ? rangees(n, Math.min(n, 12)) : ''}</div>
-<p class="m-nb" aria-live="polite">${n}<small>${nom()} de ${depart}</small></p>
-<div class="actions">${btn(`data-a="double" ${n * 2 > 96 ? 'disabled' : ''}`, '× 2 Doubler')}${btn(`data-a="moitie" ${n % 2 ? 'disabled' : ''}`, ': 2 Partager en 2')}${btn('data-a="autre"', '🎲 Un autre tas')}</div>
+    el.innerHTML = `<div class="m-centre m-tas">${rangees(n, Math.min(n, 12))}</div>
+<p class="m-nb" aria-live="polite">${n}<small>${nom()}</small></p>
+<div class="actions">${btn(`data-a="double" ${n * 2 > 96 ? 'disabled' : ''}`, '× 2 Doubler')}${btn(`data-a="moitie" ${n % 2 || n < 2 ? 'disabled' : ''}`, ': 2 Partager en 2')}${btn('data-a="autre"', '🎲 Un autre tas')}</div>
 <p class="bulle">Doubler deux fois, c'est le <b>quadruple</b> (× 4). Partager deux fois en 2, c'est le <b>quart</b> (: 4).</p>`;
   };
   clics(el, (x) => { if (x.a === 'double') n *= 2; if (x.a === 'moitie') n /= 2; if (x.a === 'autre') { depart = 4 * hasard(2, 6); n = depart; } afficher(); });
@@ -140,7 +143,7 @@ export function rangees3(el) {
   const afficher = () => {
     const reste = n % k;
     el.innerHTML = `<div class="m-centre">${rangees(n, k)}</div>
-<div class="actions"><span>Jetons : ${reglage('n', 'Jetons')}</span>${choixBtns('k', [2, 3, 4, 5, 6, 10].map((v) => [v, `Rangées de ${v}`]), k)}</div>
+<div class="actions"><span>Jetons : ${reglageB('n', 'Jetons', n, 2, 40)}</span>${choixBtns('k', [2, 3, 4, 5, 6, 10].map((v) => [v, `Rangées de ${v}`]), k)}</div>
 <p class="bulle" aria-live="polite">${n} jetons en rangées de ${k} : ${Math.floor(n / k)} rangée${Math.floor(n / k) > 1 ? 's' : ''} complète${Math.floor(n / k) > 1 ? 's' : ''}${reste ? ` et ${reste} jeton${reste > 1 ? 's' : ''} de reste (en rouge). ${n} n'est pas un multiple de ${k}.` : `, rien ne reste. ${n} est un multiple de ${k}, et ${k} est un diviseur de ${n}.`}</p>`;
   };
   clics(el, (x) => { if (x.c === 'n') n = borne(n + Number(x.d), 2, 40); if (x.k) k = Number(x.k); afficher(); });
@@ -166,15 +169,17 @@ export function tables3(el) {
 export function suite3(el) {
   let depart = 5, regle = '+ 3';
   const REGLES = ['+ 3', '+ 10', '+ 25', '− 10', '× 2'];
+  const bornes = () => (regle === '− 10' ? [80, 200] : regle === '× 2' ? [1, 30] : [1, 200]);
   const afficher = () => {
+    const [mn, mx] = bornes(); depart = borne(depart, mn, mx);
     const l = [depart];
     for (let i = 0; i < 7; i++) { const x = l[l.length - 1], y = regle === '× 2' ? x * 2 : regle.startsWith('−') ? x - Number(regle.slice(2)) : x + Number(regle.slice(2)); if (y < 0 || y > 1000) break; l.push(y); }
     el.innerHTML = `<div class="actions" role="group" aria-label="Règle">${choixBtns('r', REGLES.map((r) => [r, r]), regle)}</div>
-<div class="actions"><span>Départ : ${reglage('dep', 'Départ')}</span></div>
+<div class="actions"><span>Départ : ${reglageB('dep', 'Départ', depart, mn, mx)}</span></div>
 <p class="m-nb m-suite" aria-live="polite">${l.map(esp).join(' ; ')}</p>
 <p class="bulle">La règle <b>${regle}</b> fait passer d'un nombre au suivant. Pour la retrouver, je compare deux nombres qui se suivent.</p>`;
   };
-  clics(el, (x) => { if (x.r) regle = x.r; if (x.c === 'dep') depart = borne(depart + Number(x.d) * (regle === '− 10' ? 10 : 1), regle === '− 10' ? 80 : 1, regle === '× 2' ? 30 : 200); if (regle === '− 10' && depart < 80) depart = 100; afficher(); });
+  clics(el, (x) => { if (x.r) regle = x.r; if (x.c === 'dep') depart += Number(x.d); afficher(); });
   afficher();
 }
 
@@ -242,11 +247,12 @@ export function machine3(el) {
 // ------------------------------------------------------------ 13. l'opération posée, colonne par colonne
 export function posee3(el) {
   let op = '+', a, b, e;
-  const nouveau = () => { if (op === '+') { a = hasard(150, 650); b = hasard(150, 999 - a); } else { a = hasard(300, 999); b = hasard(110, a - 50); } e = 0; };
+  // Toujours au moins une retenue (addition) ou un emprunt (soustraction) : c'est ce que la manipulation montre.
+  const nouveau = () => { do { if (op === '+') { a = hasard(150, 650); b = hasard(150, 999 - a); } else { a = hasard(300, 999); b = hasard(110, a - 50); } } while (op === '+' ? (a % 10) + (b % 10) < 10 && (Math.floor(a / 10) % 10) + (Math.floor(b / 10) % 10) < 10 : a % 10 >= b % 10 && Math.floor(a / 10) % 10 >= Math.floor(b / 10) % 10); e = 0; };
   const afficher = () => {
     const r = op === '+' ? a + b : a - b, n = String(a).length, ch = (x, i) => Math.floor(x / 10 ** i) % 10;
     const partiel = Array.from({ length: n }, (_, i) => (i < e ? String(ch(r, i)) : '·')).reverse().join('');
-    const etapes = op === '−' ? etapesSoustraction(a, b, 0) : Array.from({ length: n }, (_, i) => { let ret = 0; for (let j = 0; j < i; j++) ret = Math.floor((ch(a, j) + ch(b, j) + ret) / 10); const s = ch(a, i) + ch(b, i) + ret; return `${['Unités', 'Dizaines', 'Centaines'][i]} : ${ch(a, i)} + ${ch(b, i)}${ret ? ' + 1 (retenue)' : ''} = ${s}${s >= 10 && i < n - 1 ? ` : j'écris ${s % 10}, je retiens 1` : ''}`; });
+    const COL = ['Unités', 'Dizaines', 'Centaines'], etapes = op === '−' ? COL.slice(0, n).map((c, i) => etapes3(a, b).filter((x) => x.startsWith(c) || (i === 0 && x.startsWith('Pas assez'))).join(' ; ')) : Array.from({ length: n }, (_, i) => { let ret = 0; for (let j = 0; j < i; j++) ret = Math.floor((ch(a, j) + ch(b, j) + ret) / 10); const s = ch(a, i) + ch(b, i) + ret; return `${['Unités', 'Dizaines', 'Centaines'][i]} : ${ch(a, i)} + ${ch(b, i)}${ret ? ' + 1 (retenue)' : ''} = ${s}${s >= 10 && i < n - 1 ? ` : j'écris ${s % 10}, je retiens 1` : ''}`; });
     const vue = e >= n ? (op === '+' ? colonnes('+', [a, b], r, 0) : `<pre class="pose">  ${String(a).padStart(4)}\n− ${String(b).padStart(4)}\n${'─'.repeat(6)}\n  ${String(r).padStart(4)}</pre>`) : `<pre class="pose">  ${String(a).padStart(4)}\n${op} ${String(b).padStart(4)}\n${'─'.repeat(6)}\n  ${partiel.padStart(4)}</pre>`;
     el.innerHTML = `<div class="actions" role="group" aria-label="Opération">${choixBtns('o', [['+', 'Addition'], ['−', 'Soustraction']], op)}</div>
 <div class="m-centre">${vue}</div>

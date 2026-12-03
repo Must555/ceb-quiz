@@ -51,7 +51,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'blocs') return { type, n, id: `b-${n}`, enonce: `Quel nombre est représenté ? (une plaque = 100, une barre = 10, un cube = 1)${dessin(blocs(ch(n, 2), ch(n, 1), ch(n, 0)))}`, saisie: true, bonne: String(n) };
     if (type === 'zero') {
       const c = ch(n, 2), d = ch(n, 1), u = ch(n, 0), parts = [`${c} centaine${c > 1 ? 's' : ''}`, d ? `${d} dizaine${d > 1 ? 's' : ''}` : null, u ? `${u} unité${u > 1 ? 's' : ''}` : null].filter(Boolean);
-      return { type, n, id: `z-${n}`, enonce: `Écris le nombre :${grand(parts.join(' et '))}`, saisie: true, bonne: String(n) };
+      return { type, n, id: `z-${n}`, enonce: `Écris le nombre :${grand(parts.length > 2 ? `${parts.slice(0, -1).join(', ')} et ${parts[parts.length - 1]}` : parts.join(' et '))}`, saisie: true, bonne: String(n) };
     }
     if (type === 'valeur') {
       const r = entre(rnd, 0, 2), c = ch(n, r);

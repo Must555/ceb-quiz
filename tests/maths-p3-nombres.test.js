@@ -38,7 +38,8 @@ test('textes sans trou ; propositions sans doublon ; bonne réponse acceptée ; 
     const t = brut(q.enonce) + ' ' + brut(mods[id].explication(q));
     assert.ok(!/undefined|NaN|null|\[object|\$\{/.test(t), `${id} : ${t}`);
     assert.ok(!/ de le | de les | à le | à les | je [aeéiou]| de [AEIOUÉH][a-zé]/.test(` ${t} `), `${id} : ${t}`);
-    for (const x of t.match(/\d+(?: \d{3})*/g) ?? []) assert.ok(nb(x) <= 1000 || /\d{4}/.test(x) === false, `${id} : ${x} dans ${t}`);
+    for (const x of (brut(q.enonce).replace(/(\d) (?=\d)/g, '$1 ') + ' | ' + (q.choix ?? []).map((c) => (typeof c === 'object' ? c.v : c)).join(' | ')).match(/\d+(?: \d{3})*/g) ?? []) assert.ok(nb(x) <= 1000, `${id} : ${x} dans ${t}`);
+    assert.ok(!/(?<!\p{L})(de|que) [aeiouéèœ]/u.test(t.replace(/de (huit|onze)/g, '')), `${id} : élision : ${t}`);
     if (/^[\d ]+$/.test(String(q.bonne))) assert.ok(nb(q.bonne) <= 1000, `${id} : ${q.bonne}`);
     if (q.choix) { const v = q.choix.map((c) => (typeof c === 'object' ? c.v : c)); assert.ok(v.includes(String(q.bonne)), `${id} : ${q.bonne} ∉ ${v}`); assert.equal(new Set(v).size, v.length, `${id} : ${v}`); assert.ok(v.length >= 2); }
     assert.ok(mods[id].estJuste(q, q.bonne), `${id} : ${q.id}`);
@@ -58,9 +59,10 @@ test('nombres : plaques/barres/cubes comptés, noms relus, rangs', () => {
 
 test('droite graduée : la valeur de la flèche et des points relue sur le dessin', () => {
   for (const q of qs('droite-graduee-1000')) {
+    if (genre(q) === 'proche') { const x = nb(brut(q.enonce).match(/marché ([\d ]+) m/)[1]); assert.equal(nb(q.bonne.match(/\d[\d\s]*/)[0]), Math.round(x / 100) * 100); continue; }
     const svg = q.enonce.match(/<svg class="droite3"[\s\S]*?<\/svg>/)[0];
     const ticks = [...svg.matchAll(/<line x1="([\d.]+)" y1="\d+" x2="[\d.]+" y2="\d+" class="dr-t"\/>/g)].map((m) => Number(m[1]));
-    const labels = [...svg.matchAll(/<text x="([\d.]+)" y="66" class="dr-n" text-anchor="middle">(\d+)<\/text>/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    const labels = [...svg.matchAll(/<text x="([\d.]+)" y="66" class="dr-n" text-anchor="middle">([\d\s]+)<\/text>/g)].map((m) => [Number(m[1]), nb(m[2])]);
     const [[x0, v0], [x1, v1]] = [labels[0], labels[labels.length - 1]], val = (x) => v0 + ((x - x0) * (v1 - v0)) / (x1 - x0);
     const pas = (v1 - v0) / (ticks.length - 1);
     const g = genre(q);
@@ -141,7 +143,7 @@ test('opérations posées, égalités, estimations : recalculées', () => {
   }
   for (const q of qs('estimer-verifier-resoudre-problemes')) {
     const g = genre(q);
-    if (g === 'estimer') { const [a, op, b] = grandTxt(q).split(' '), r = (x) => Math.round(nb(x) / 100) * 100; assert.equal(nb(q.bonne), op === '+' ? r(a) + r(b) : r(a) - r(b)); }
-    if (g === 'verifier') { const [, gauche, res] = brut(q.enonce).match(/^(.+?) = (\d+)\./); const depart = nb(gauche.split(/ [+−:] /)[0]); if (q.attendu !== undefined) assert.equal(evaluer(q.bonne), depart); assert.equal(evaluer(gauche), nb(res)); }
+    if (g === 'estimer') { const [a, op, b] = grandTxt(q).split(' '), r = (x) => Math.round(nb(x) / 100) * 100, exact = op === '+' ? nb(a) + nb(b) : nb(a) - nb(b); assert.equal(nb(q.bonne), op === '+' ? r(a) + r(b) : r(a) - r(b)); assert.equal(nb(q.bonne), r(exact), 'le résultat exact doit aussi être le plus près de cette centaine'); }
+    if (g === 'verifier') { const [, gauche, res] = brut(q.enonce).match(/^(.+?) = (\d+)\./); const depart = nb(gauche.split(/ [+−:] /)[0]); if (q.attendu !== undefined) { assert.equal(evaluer(q.bonne), depart); assert.equal(q.choix.filter((c) => evaluer(c) === depart).length, 1); } assert.equal(evaluer(gauche), nb(res)); }
   }
 });

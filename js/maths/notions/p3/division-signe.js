@@ -19,7 +19,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types), d = choisir(rnd, T[niveau]), q = entre(rnd, 2, 10), n = d * q;
     if (type === 'calcul') return { type, d, q, n, id: `c-${n}-${d}`, enonce: `Calcule :${grand(`${n} : ${d}`)}`, saisie: true, bonne: String(q) };
-    if (type === 'dessin') return { type, d, q, n, id: `g-${n}-${d}`, enonce: `${n} jetons rangés en rangées de ${d}. Combien de rangées ? Complète : ${n} : ${d} = …${dessin(rangees(n, d))}`, saisie: true, bonne: String(q) };
+    if (type === 'dessin') return { type, d, q, n, id: `g-${n}-${d}`, enonce: `On range ${n} jetons en rangées de ${d}. Combien de rangées ? Complète : ${n} : ${d} = …${dessin(rangees(n, d))}`, saisie: true, bonne: String(q) };
     if (type === 'lien') { const [a, b] = rnd() < 0.5 ? [d, q] : [q, d]; return { type, d, q, n, a, b, id: `l-${a}-${b}`, enonce: `${a} × ${b} = ${n}. Alors, combien font ${n} : ${a} ?`, choix: melanger([...new Set([b, a, n - a, b + 1])].filter((x) => x > 0), rnd).map(String), bonne: String(b) }; }
     if (type === 'cache') {
       const sorte = choisir(rnd, ['dividende', 'diviseur']);
@@ -30,7 +30,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'sens') {
       const qui = prenom(rnd), part = rnd() < 0.5;
       const h = part ? `${qui} partage ${n} cartes entre ${d} amis : chacun en reçoit autant.` : `${qui} range ${n} cartes en paquets de ${d}.`;
-      return situation({ id: `s-${part}-${n}-${d}`, histoire: h, question: 'Que fait-on ici ?', choix: ['on partage en parts égales', 'on fait des paquets pareils'], bonne: part ? 'on partage en parts égales' : 'on fait des paquets pareils', pourquoi: `${part ? `On partage entre ${d} amis : chacun reçoit ${q} cartes` : `On fait des paquets de ${d} : il y a ${q} paquets`}. Dans les deux cas, on divise : ${n} : ${d} = ${q}.` });
+      return situation({ id: `s-${part}-${n}-${d}`, histoire: h, question: 'Que fait-on ici ?', choix: ['On partage en parts égales', 'On fait des paquets pareils'], bonne: part ? 'On partage en parts égales' : 'On fait des paquets pareils', pourquoi: `${part ? `On partage entre ${d} amis : chacun reçoit ${q} cartes` : `On fait des paquets de ${d} : il y a ${q} paquets`}. Dans les deux cas, on divise : ${n} : ${d} = ${q}.` });
     }
     const qui = prenom(rnd), part = niveau === 0 || rnd() < 0.5;
     return part

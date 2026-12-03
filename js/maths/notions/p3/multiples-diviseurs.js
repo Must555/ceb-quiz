@@ -19,7 +19,7 @@ function nombre(rnd, k, oui) {
   const n = entre(rnd, 2 * k + 1, Math.min(10 * k, 99)); // entre deux nombres de la table : l'enfant peut vérifier
   return n % k ? n : null;
 }
-const OBJETS = [['œufs', 'boites de 6', 6], ['crayons', 'paquets de 4', 4], ['élèves', 'équipes de 5', 5], ['chaises', 'rangées de 3', 3], ['biscuits', 'sachets de 10', 10], ['chaussettes', 'paires', 2]];
+const OBJETS = [['œufs', 'boites de 6', 6], ['crayons', 'paquets de 4', 4], ['cartes', 'tas de 5', 5], ['chaises', 'rangées de 3', 3], ['biscuits', 'sachets de 10', 10], ['chaussettes', 'paires', 2]];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['multiple', 'jetons', 'multiple', 'situation'], ['multiple', 'diviseur', 'jetons', 'situation'], ['intrus', 'mot', 'diviseur', 'multiple', 'situation']][niveau];

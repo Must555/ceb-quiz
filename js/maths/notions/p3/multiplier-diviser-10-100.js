@@ -26,7 +26,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const op = choisir(rnd, ops), n = tirer(op, rnd), r = calc(op, n);
     if (r > 1000 || !Number.isInteger(r)) return null;
     if (type === 'piege') {
-      const faux = { x10: [n * 100, n + 10, n], x100: [n * 10, n * 1000, n + 100], x20: [n * 2, n * 200, n + 20], x4: [n * 2, n + 4, n * 8], x8: [n * 4, n + 8, n * 6], d10: [n / 100, n - 10, n * 10], d4: [n / 2, n - 4, n / 8] }[op];
+      const faux = { x10: [n * 100, n + 10, n], x100: [n * 10, n * 1000, n + 100], x20: [n * 2, n * 200, n + 20], x4: [n * 2, n + 4, n * 8], x8: [n * 4, n + 8, n * 6], d10: [n / 100, n - 10, n * 10, n / 10 + 10, n / 10 - 1], d4: [n / 2, n - 4, n / 8, n / 4 + 4] }[op];
       return { type, op, n, r, id: `p-${op}-${n}`, enonce: `Combien font ${grand(`${esp(n)} ${ecr(op)}`)} ?`, choix: propositions(rnd, r, faux.filter((x) => Number.isInteger(x) && x > 0)), bonne: esp(r) };
     }
     return { type, op, n, r, id: `c-${op}-${n}`, enonce: `Calcule :${grand(`${esp(n)} ${ecr(op)}`)}`, saisie: true, bonne: String(r) };
@@ -35,7 +35,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 function probleme3(niveau, rnd) {
   const qui = prenom(rnd);
-  if (niveau === 0) { const n = entre(rnd, 3, 9) * (rnd() < 0.5 ? 1 : 10); return probleme({ id: `pb-10-${n}`, histoire: `Un paquet contient 10 cartes. ${qui} achète ${n} paquets.`, question: 'Combien de cartes a-t-' + il(qui) + ' ?', calcul: `${n} × 10`, bonne: String(n * 10), cherche: `${n} × 10.`, etapes: [`${n} × 10 = ${esp(n * 10)} (les chiffres glissent d'un rang vers la gauche)`], phrase: `${qui} a ${esp(n * 10)} cartes.` }); }
+  if (niveau === 0) { const n = entre(rnd, 3, 9); return probleme({ id: `pb-10-${n}`, histoire: `Un paquet contient 10 cartes. ${qui} achète ${n} paquets.`, question: 'Combien de cartes a-t-' + il(qui) + ' ?', calcul: `${n} × 10`, bonne: String(n * 10), cherche: `${n} × 10.`, etapes: [`${n} × 10 = ${esp(n * 10)} (les chiffres glissent d'un rang vers la gauche)`], phrase: `${qui} a ${esp(n * 10)} cartes.` }); }
   if (niveau === 1) { const n = entre(rnd, 6, 24); return probleme({ id: `pb-4-${n}`, histoire: `Une table a 4 pieds. Dans la classe, il y a ${n} tables.`, question: 'Combien de pieds de table y a-t-il en tout ?', calcul: `${n} × 4`, bonne: String(n * 4), cherche: `${n} × 4 : le double du double.`, etapes: [`Le double de ${n} : ${n * 2}`, `Le double de ${n * 2} : ${n * 4}`], phrase: `Il y a ${n * 4} pieds de table.` }); }
   const n = 4 * entre(rnd, 5, 25);
   return probleme({ id: `pb-d4-${n}`, histoire: `${qui} partage ${n} autocollants en 4 tas égaux.`, question: 'Combien d\'autocollants y a-t-il dans un tas ?', calcul: `${n} : 4`, bonne: String(n / 4), cherche: `${n} : 4 : la moitié de la moitié.`, etapes: [`La moitié de ${n} : ${n / 2}`, `La moitié de ${n / 2} : ${n / 4}`], phrase: `Il y a ${n / 4} autocollants dans un tas.` });
@@ -46,10 +46,10 @@ export function explication(q) {
   const n = q.n, r = q.r;
   const comment = {
     x10: `× 10 : chaque chiffre glisse d'un rang vers la gauche, un 0 prend la place des unités`,
-    x100: `× 100 : chaque chiffre glisse de deux rangs vers la gauche, deux 0 prennent la place`,
+    x100: `× 100 : chaque chiffre glisse de deux rangs vers la gauche, deux 0 prennent la place des dizaines et des unités`,
     x20: `× 20, c'est × 2 puis × 10 : ${esp(n)} × 2 = ${esp(n * 2)}, puis ${esp(n * 2)} × 10`,
     x4: `× 4, c'est le double du double : ${esp(n)} → ${esp(n * 2)} → ${esp(n * 4)}`,
-    x8: `× 8, c'est trois fois le double : ${esp(n)} → ${esp(n * 2)} → ${esp(n * 4)} → ${esp(n * 8)}`,
+    x8: `× 8 : je double trois fois : ${esp(n)} → ${esp(n * 2)} → ${esp(n * 4)} → ${esp(n * 8)}`,
     d10: `: 10 : chaque chiffre glisse d'un rang vers la droite, le 0 des unités disparait`,
     d4: `: 4, c'est la moitié de la moitié : ${esp(n)} → ${esp(n / 2)} → ${esp(n / 4)}`,
   }[q.op];

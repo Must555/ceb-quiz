@@ -3,10 +3,11 @@
 // avant, après, entre, juste avant, juste après).
 import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { droite } from '../../dessins-p3.js';
-import { estJuste, esp, dessin } from './commun.js';
+import { prenom, il } from '../../contextes.js';
+import { estJuste, esp, dessin, situation } from './commun.js';
 
 export { estJuste };
-export const SANS_PROBLEME = true; // lecture de graduations : pas d'histoire à calculer
+export const SANS_PROBLEME = true; // des situations de tous les jours (bornes, thermomètre) à la place
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'De 100 en 100, de 50 en 50', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'De 10 en 10 ; placer un nombre', emoji: '1f680' },
@@ -21,9 +22,17 @@ function morceau(niveau, rnd) {
 }
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['lire', 'lire', 'avant'], ['lire', 'placer', 'avant', 'lire'], ['lire', 'pas', 'placer', 'avant']][niveau];
+  const types = [['lire', 'lire', 'avant', 'proche'], ['lire', 'placer', 'avant', 'proche'], ['lire', 'pas', 'placer', 'avant', 'proche']][niveau];
   return sansDoublon(deja, () => {
-    const type = choisirType(rnd, types), [de, p, n] = morceau(niveau, rnd), a = de + p * n;
+    const type = choisirType(rnd, types);
+    if (type === 'proche') {
+      // Une route de 1 000 m avec une borne tous les 100 m : la borne la plus proche (la centaine la plus proche).
+      const qui = prenom(rnd), x = entre(rnd, 1, 99) * 10 + (niveau ? entre(rnd, 0, 9) : 0);
+      if (x % 100 === 50 || x % 100 === 0 || x > 990) return null;
+      const bas = Math.floor(x / 100) * 100, r = x % 100 < 50 ? bas : bas + 100;
+      return situation({ id: `pr-${x}`, histoire: `Le long d'un chemin de 1 000 m, il y a une borne tous les 100 m. ${qui} a marché ${esp(x)} m depuis le départ.${dessin(droite(0, 1000, 100, { ecrits: [0, 500, 1000], }))}`, question: `De quelle borne ${qui} est-${il(qui)} le plus près ?`, choix: [bas, bas + 100].map((v) => `la borne ${esp(v)} m`), bonne: `la borne ${esp(r)} m`, pourquoi: `${esp(x)} est entre ${esp(bas)} et ${esp(bas + 100)} : à ${x - bas} m de la borne ${esp(bas)} et à ${bas + 100 - x} m de la borne ${esp(bas + 100)}. La plus proche est la borne ${esp(r)} m.` });
+    }
+    const [de, p, n] = morceau(niveau, rnd), a = de + p * n;
     if (a > 1000) return null;
     // Nombres écrits : les deux bouts (et le milieu au niveau Découverte).
     const ecrits = niveau === 0 && n === 10 ? [de, de + 5 * p, a] : [de, a];
@@ -48,10 +57,11 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 }
 
 export function explication(q) {
-  const regle = `De ${esp(q.de)} à ${esp(q.de + q.p * q.n)}, il y a ${q.n} intervalles pareils pour faire ${esp(q.p * q.n)} : ${q.n} × ${q.p} = ${esp(q.p * q.n)}, donc chaque intervalle vaut <b>${q.p}</b>.`;
+  if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
+  const regle = `De ${esp(q.de)} à ${esp(q.de + q.p * q.n)}, il y a ${q.n} intervalles. En comptant par ${q.p} : ${Array.from({ length: q.n }, (_, i) => esp(q.de + q.p * (i + 1))).join(', ')} : j'arrive bien à ${esp(q.de + q.p * q.n)} en ${q.n} intervalles. Chaque intervalle vaut <b>${q.p}</b>.`;
   if (q.type === 'lire') { const k = (q.v - q.de) / q.p; return `<p>${regle} La flèche est ${k} intervalle${k > 1 ? 's' : ''} après ${esp(q.de)} : ${esp(q.de)} + ${k} × ${q.p} = <b>${esp(q.v)}</b>.</p>`; }
   if (q.type === 'placer') { const k = (q.v - q.de) / q.p; return `<p>${regle} ${esp(q.v)} est ${k} intervalle${k > 1 ? 's' : ''} après ${esp(q.de)} : c'est le point <b>${q.bonne}</b>.</p>`; }
   if (q.type === 'pas') return `<p>${regle}</p>`;
   return `<p>${regle} Juste ${q.apres ? 'après' : 'avant'} ${esp(q.v)}, ${q.apres ? 'j\'ajoute' : 'j\'enlève'} ${q.p} : <b>${esp(Number(q.bonne))}</b>.</p>`;
 }
-export const bravo = () => '';
+export const bravo = (q) => (q.type === 'situation' ? q.pourquoi : '');

@@ -25,3 +25,6 @@ export const CDU = (n) => {
   const c = Math.floor(n / 100), d = Math.floor(n / 10) % 10, u = n % 10, p = (k, mot) => `${k} ${mot}${k > 1 ? 's' : ''}`;
   return `${p(c, 'centaine')}, ${p(d, 'dizaine')} et ${p(u, 'unité')}`;
 };
+
+// « de images » → « d'images », « de œufs » → « d'œufs ».
+export const de = (mot) => (/^[aeiouéèêœ]/i.test(mot) ? `d'${mot}` : `de ${mot}`);

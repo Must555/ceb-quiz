@@ -1,5 +1,7 @@
 // Dessins de 3e primaire : plaques de 100, barres de 10 et cubes ; droite graduée jusqu'à 1 000 ; jetons en rangées.
 
+import { espacer } from './lettres.js';
+
 // Plaques (100), barres (10) et cubes (1). Les plaques sont des carrés quadrillés 10 × 10.
 export function blocs(c, d, u, { t = 4.4 } = {}) {
   const P = 10 * t, E = 8;
@@ -29,7 +31,7 @@ export function droite(de, a, pas, { ecrits = [de, a], fleche = null, cache = []
   for (let i = 0; i <= n; i++) {
     const v = de + i * pas, grand = ecrits.includes(v) || cache.includes(v);
     s += `<line x1="${x(v)}" y1="${grand ? 31 : 34}" x2="${x(v)}" y2="${grand ? 49 : 46}" class="dr-t"/>`;
-    if (grand) s += `<text x="${x(v)}" y="66" class="dr-n" text-anchor="middle">${cache.includes(v) ? '?' : v}</text>`;
+    if (grand) s += `<text x="${x(v)}" y="66" class="dr-n" text-anchor="middle">${cache.includes(v) ? '?' : espacer(v)}</text>`;
   }
   if (fleche !== null) s += `<path d="M${x(fleche)} 28 l-6 -12 h12 z" class="dr-f"/>`;
   for (const [l, v] of Object.entries(points)) s += `<circle cx="${x(v)}" cy="40" r="5" class="dr-f"/><text x="${x(v)}" y="20" class="dr-n" text-anchor="middle">${l}</text>`;

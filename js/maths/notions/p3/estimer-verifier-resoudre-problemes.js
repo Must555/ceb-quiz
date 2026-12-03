@@ -26,6 +26,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'estimer') {
       const plus = rnd() < 0.6, p = deux(rnd, plus); if (!p) return null;
       const [a, b] = p, e = plus ? arr(a) + arr(b) : arr(a) - arr(b), op = plus ? '+' : '−';
+      if (arr(plus ? a + b : a - b) !== e) return null; // sinon, le résultat exact serait plus près d'une autre centaine
       return { type, a, b, plus, e, id: `e-${a}-${op}-${b}`, enonce: `Sans calculer exactement, le résultat est à peu près…${grand(`${a} ${op} ${b}`)}`, choix: [...new Set([e, e + 100, e - 100, e + 200, e - 200].filter((x) => x > 0 && x <= 1000))].slice(0, 4).sort((x, y) => x - y).map(esp), bonne: esp(e) };
     }
     if (type === 'plausible') {
@@ -44,10 +45,11 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, sorte, a, b, id: `v-s-${a}-${b}`, enonce: `${a} − ${b} = ${a - b}. Quel calcul permet de vérifier ?`, choix: melanger([`${a - b} + ${b}`, `${a} + ${b}`, `${a} − ${a - b} − ${b}`], rnd), bonne: `${a - b} + ${b}`, attendu: a };
     }
     if (type === 'question') {
-      const [p1, p2] = deuxPrenoms(rnd), a = entre(rnd, 120, 480), b = entre(rnd, 110, 400);
-      const bonnes = [[`${a} + ${b}`, `Combien de pages ont-ils lues à eux deux ?`], [`${Math.max(a, b)} − ${Math.min(a, b)}`, `Combien de pages ${a > b ? p1 : p2} a-t-${il(a > b ? p1 : p2)} lues de plus que ${a > b ? p2 : p1} ?`]];
+      const [p1, p2] = deuxPrenoms(rnd), a = entre(rnd, 120, 480), b = entre(rnd, 110, 400), filles = il(p1) === 'elle' && il(p2) === 'elle';
+      if (a === b) return null;
+      const bonnes = [[`${a} + ${b}`, `Combien de pages ont-${filles ? 'elles' : 'ils'} lues à ${filles ? 'elles' : 'eux'} deux ?`], [`${Math.max(a, b)} − ${Math.min(a, b)}`, `Combien de pages ${a > b ? p1 : p2} a-t-${il(a > b ? p1 : p2)} lues de plus que ${a > b ? p2 : p1} ?`]];
       const [calc, bonne] = choisir(rnd, bonnes), autre = bonnes.find((x) => x[1] !== bonne)[1];
-      return situation({ id: `q-${a}-${b}-${calc}`, histoire: `${p1} a lu ${a} pages. ${p2} a lu ${b} pages.`, question: `Quelle question va avec le calcul ${calc} ?`, choix: melanger([bonne, autre, `Combien de livres ont-ils lus ?`], rnd), bonne, pourquoi: calc.includes('+') ? `${calc} : on assemble les pages des deux enfants.` : `${calc} : on cherche l'écart entre les deux.` });
+      return situation({ id: `q-${a}-${b}-${calc}`, histoire: `${p1} a lu ${a} pages. ${p2} a lu ${b} pages.`, question: `Quelle question va avec le calcul ${calc} ?`, choix: melanger([bonne, autre, `Combien de livres ont-${filles ? 'elles' : 'ils'} lus ?`], rnd), bonne, pourquoi: calc.includes('+') ? `${calc} : on assemble les pages des deux enfants.` : `${calc} : on cherche l'écart entre les deux.` });
     }
     const qui = prenom(rnd);
     if (type === 'probleme2') {

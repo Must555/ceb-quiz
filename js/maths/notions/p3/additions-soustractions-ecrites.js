@@ -3,7 +3,7 @@
 // emprunt ; vérifier par l'opération réciproque).
 import { entre, choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
-import { colonnes, etapesSoustraction } from '../p4/calcul-ecrit.js';
+import { colonnes } from '../p4/calcul-ecrit.js';
 import { estJuste, esp } from './commun.js';
 
 export { estJuste };
@@ -22,6 +22,18 @@ function sous(niveau, rnd) {
   return ch(a, 0) < ch(b, 0) || ch(a, 1) < ch(b, 1) ? [a, b] : null;
 }
 const retenueDizaines = (a, b) => ((a % 10) + (b % 10) >= 10 ? 1 : 0);
+// Étapes d'une soustraction posée (3 chiffres), comme dans la leçon : quand il faut emprunter à une colonne vide (0),
+// je casse d'abord la centaine : 700 = 6 centaines, 9 dizaines et 10 unités.
+export function etapes3(a, b) {
+  const h = [a % 10, Math.floor(a / 10) % 10, Math.floor(a / 100)], bas = [b % 10, Math.floor(b / 10) % 10, Math.floor(b / 100)], et = [];
+  if (h[0] < bas[0] && h[1] === 0) { et.push(`Pas assez d'unités et pas de dizaine : je casse 1 centaine. ${a} = ${h[2] - 1} centaine${h[2] - 1 > 1 ? 's' : ''}, 9 dizaines et ${h[0] + 10} unités`); h[2] -= 1; h[1] = 9; h[0] += 10; }
+  else if (h[0] < bas[0]) { et.push(`Unités : ${h[0]} − ${bas[0]}, trop petit : j'emprunte 1 dizaine (il reste ${h[1] - 1} dizaine${h[1] - 1 > 1 ? 's' : ''})`); h[1] -= 1; h[0] += 10; }
+  et.push(`Unités : ${h[0]} − ${bas[0]} = ${h[0] - bas[0]}`);
+  if (h[1] < bas[1]) { et.push(`Dizaines : ${h[1]} − ${bas[1]}, trop petit : j'emprunte 1 centaine (il reste ${h[2] - 1} centaine${h[2] - 1 > 1 ? 's' : ''})`); h[2] -= 1; h[1] += 10; }
+  et.push(`Dizaines : ${h[1]} − ${bas[1]} = ${h[1] - bas[1]}`);
+  et.push(`Centaines : ${h[2]} − ${bas[2]} = ${h[2] - bas[2]}`);
+  return et;
+}
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['add', 'add', 'retenue', 'probleme'], ['sous', 'sous', 'add', 'probleme'], ['cache', 'sous', 'verifier', 'add', 'probleme']][niveau];
@@ -39,7 +51,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'verifier') {
       const p = sous(1, rnd); if (!p) return null;
       const [a, b] = p, r = a - b;
-      return { type, a, b, r, id: `v-${a}-${b}`, enonce: `${a} − ${b} = ${r}. Quel calcul permet de vérifier ?`, choix: melanger([`${r} + ${b} = ${a}`, `${a} + ${b} = ${a + b}`, `${r} + ${a} = ${r + a}`], rnd), bonne: `${r} + ${b} = ${a}` };
+      return { type, a, b, r, id: `v-${a}-${b}`, enonce: `${a} − ${b} = ${r}. Quel calcul permet de vérifier ?`, choix: melanger([`${r} + ${b}`, `${a} + ${b}`, `${r} + ${a}`], rnd), bonne: `${r} + ${b}` };
     }
     // probleme
     const qui = prenom(rnd);
@@ -50,7 +62,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     const p = sous(1, rnd); if (!p) return null; const [a, b] = p;
     return probleme({ id: `pb-s-${a}-${b}`, histoire: `${qui} veut acheter un vélo à ${a} €. ${il(qui) === 'elle' ? 'Elle' : 'Il'} a déjà ${b} €.`, question: 'Combien d\'euros lui manque-t-il ?', calcul: `${a} − ${b}`, bonne: String(a - b),
-      cherche: `${a} − ${b} (je pose la soustraction).`, etapes: [...etapesSoustraction(a, b, 0), `Je vérifie : ${a - b} + ${b} = ${a}`], phrase: `Il lui manque ${a - b} €.` });
+      cherche: `${a} − ${b} (je pose la soustraction).`, etapes: [...etapes3(a, b), `Je vérifie : ${a - b} + ${b} = ${a}`], phrase: `Il lui manque ${a - b} €.` });
   });
 }
 // Opération posée, sans le résultat.
@@ -58,10 +70,10 @@ const pose = (op, a, b) => `<pre class="pose">  ${String(a).padStart(4)}\n${op} 
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'retenue') return `<p>${ch(q.a, 0) + ch(q.b, 0)}, c'est 1 dizaine et ${(ch(q.a, 0) + ch(q.b, 0)) % 10} unités : j'écris <b>${(ch(q.a, 0) + ch(q.b, 0)) % 10}</b> dans la colonne des unités et je <b>retiens 1</b> dans la colonne des dizaines.</p>${colonnes('+', [q.a, q.b], q.a + q.b, 0)}`;
-  if (q.type === 'verifier') return `<p>Une soustraction se vérifie par une addition : le résultat plus ce que j'ai enlevé redonne le nombre du départ. <b>${q.r} + ${q.b} = ${q.a}</b>.</p>`;
+  if (q.type === 'retenue') return `<p>${ch(q.a, 0) + ch(q.b, 0)}, c'est 1 dizaine et ${(ch(q.a, 0) + ch(q.b, 0)) % 10} unité${(ch(q.a, 0) + ch(q.b, 0)) % 10 > 1 ? 's' : ''} : j'écris <b>${(ch(q.a, 0) + ch(q.b, 0)) % 10}</b> dans la colonne des unités et je <b>retiens 1</b> dans la colonne des dizaines.</p>${colonnes('+', [q.a, q.b], q.a + q.b, 0)}`;
+  if (q.type === 'verifier') return `<p>Une soustraction se vérifie par une addition : le résultat plus ce que j'ai enlevé redonne le nombre du départ. <b>${q.r} + ${q.b}</b> = ${q.a}.</p>`;
   if (q.type === 'cache') return `<p>${q.plus ? `Le nombre caché, c'est ce qu'il faut ajouter à ${q.a} pour faire ${q.r} : ${q.r} − ${q.a} = ${q.b}` : `Le nombre caché, c'est ce qu'on a enlevé de ${q.a} pour arriver à ${q.r} : ${q.a} − ${q.r} = ${q.b} (je vérifie : ${q.r} + ${q.b} = ${q.a})`}. Le chiffre caché (rang des ${RANG[q.k]}) est <b>${q.bonne}</b>.</p>`;
-  if (q.type === 'sous') return `<ol class="etapes-calc">${etapesSoustraction(q.a, q.b, 0).map((e) => `<li>${e}</li>`).join('')}</ol><p>${q.a} − ${q.b} = <b>${esp(q.a - q.b)}</b>. Je vérifie : ${q.a - q.b} + ${q.b} = ${q.a}.</p>`;
+  if (q.type === 'sous') return `<ol class="etapes-calc">${etapes3(q.a, q.b).map((e) => `<li>${e}</li>`).join('')}</ol><p>${q.a} − ${q.b} = <b>${esp(q.a - q.b)}</b>. Je vérifie : ${q.a - q.b} + ${q.b} = ${q.a}.</p>`;
   return `<p>Unités sous unités, de droite à gauche, avec les retenues :</p>${colonnes('+', [q.a, q.b], q.a + q.b, 0)}<p>${q.a} + ${q.b} = <b>${esp(q.a + q.b)}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

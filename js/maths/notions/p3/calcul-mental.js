@@ -28,7 +28,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (ordre[1] !== z && rnd() < 0.7) return null; // le plus souvent, les amis ne sont pas côte à côte
       return { type, x, y, z, ami, ordre, id: `t-${ordre.join('.')}`, enonce: `Calcule de tête, en commençant par les plus faciles :${grand(ordre.join(' + '))}`, saisie: true, bonne: String(x + y + z) };
     }
-    if (type === 'distrib') { const k = entre(rnd, 2, 6), n = entre(rnd, 11, 19); return { type, k, n, id: `x-${k}-${n}`, enonce: `Calcule en découpant :${grand(`${k} × ${n}`)}`, saisie: true, bonne: String(k * n) }; }
+    if (type === 'distrib') { const k = entre(rnd, 2, 6), n = entre(rnd, 11, Math.min(19, Math.floor(100 / k))); /* produit jusqu'à 100 */ return { type, k, n, id: `x-${k}-${n}`, enonce: `Calcule en découpant :${grand(`${k} × ${n}`)}`, saisie: true, bonne: String(k * n) }; }
     // probleme
     const qui = prenom(rnd);
     if (niveau === 0 || rnd() < 0.5) {

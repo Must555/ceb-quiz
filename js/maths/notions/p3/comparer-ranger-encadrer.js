@@ -28,7 +28,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const type = choisirType(rnd, types);
     if (type === 'signe') { const p = paire(niveau, rnd); if (!p) return null; const [a, b] = melanger(p, rnd); return { type, a, b, id: `s-${a}-${b}`, enonce: `Quel signe faut-il ?${grand(`${esp(a)} … ${esp(b)}`)}`, choix: ['<', '=', '>'], bonne: signe(a, b) }; }
     if (type === 'extreme' || type === 'ranger') {
-      const c = entre(rnd, 1, 8), l = [...new Set([c * 100 + entre(rnd, 0, 99), c * 100 + entre(rnd, 0, 99), (c + 1) * 100 + entre(rnd, 0, 99), entre(rnd, 10, 99) * (niveau ? 1 : 10) % 1000 || 50])];
+      const c = entre(rnd, 1, 8), l = [...new Set([c * 100 + entre(rnd, 0, 99), c * 100 + entre(rnd, 0, 99), (c + 1) * 100 + entre(rnd, 0, 99), niveau && rnd() < 0.5 ? entre(rnd, 10, 99) : choisir(rnd, [c * 10 + entre(rnd, 0, 9), (c - 1) * 100 + entre(rnd, 10, 99), c * 100 + entre(rnd, 0, 99)])])].filter((x) => x > 0);
       if (l.length < 4 || new Set(l.map(String)).size < 4) return null;
       const tri = [...l].sort((x, y) => x - y);
       if (type === 'extreme') { const g = rnd() < 0.5; return { type, l, g, id: `x-${l.join('.')}-${g}`, enonce: `Quel est le plus ${g ? 'grand' : 'petit'} nombre ?`, choix: l.map(esp), bonne: esp(g ? tri[3] : tri[0]) }; }
@@ -45,7 +45,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const n = entre(rnd, 101, 989);
       if (n % 100 === 50 || n % 100 === 0) return null;
       const bas = Math.floor(n / 100) * 100, r = n % 100 < 50 ? bas : bas + 100;
-      return { type, n, bas, id: `a-${n}`, enonce: `Quelle est la centaine la plus proche de ${esp(n)} ?`, choix: [...new Set([bas, bas + 100, Math.floor(n / 10) * 10])].map(esp), bonne: esp(r) };
+      return { type, n, bas, id: `a-${n}`, enonce: `Quelle est la centaine la plus proche de ${esp(n)} ?`, choix: [...new Set([bas, bas + 100, Math.floor(n / 10) * 10, n % 100 < 10 ? (bas >= 100 ? bas - 100 : bas + 200) : bas + 100])].map(esp), bonne: esp(r) };
     }
     // situation : qui en a le plus / le moins ?
     const [p1, p2] = deuxPrenoms(rnd), p = paire(1, rnd);
