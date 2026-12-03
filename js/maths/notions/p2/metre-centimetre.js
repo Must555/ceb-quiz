@@ -15,12 +15,13 @@ export const NIVEAUX = [
 export function estJuste(q, r) {
   if (q.choix || !q.unite) return estJusteBase(q, r);
   const t = String(r ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
-  const m = t.match(/^(\d+)\s*(cm|m)?$/);
-  return Boolean(m) && Number(m[1]) === Number(q.bonne) && (!m[2] || m[2] === q.unite);
+  const m = t.match(/^(\d+)\s*(cm|m)$/);
+  // « 14 cm » : l'unité doit être la bonne ; sinon (« 14 », « 14 centimètres »), la règle commune.
+  return m ? Number(m[1]) === Number(q.bonne) && m[2] === q.unite : estJusteBase(q, r);
 }
 const CONV = [
-  ['Combien de centimètres y a-t-il dans 1 mètre ?', ['100', '10', '1 000'], '100', '1 m = 100 cm.'],
-  ['100 cm, c\'est…', ['1 m', '10 m', '1 cm'], '1 m', '100 cm = 1 m.'],
+  ['Combien de centimètres y a-t-il dans 1 mètre ?', ['100', '10', '50'], '100', '1 mètre, c\'est 100 centimètres : 1 m = 100 cm.'],
+  ['100 cm, c\'est…', ['1 m', '10 m', '1 cm'], '1 m', '100 centimètres font 1 mètre : 100 cm = 1 m.'],
   ['Qu\'est-ce qui est le plus long : 1 m ou 10 cm ?', ['1 m', '10 cm'], '1 m', '1 m = 100 cm : c\'est bien plus que 10 cm.'],
   ['Une latte de 30 cm est-elle plus longue qu\'un mètre ?', ['Non', 'Oui'], 'Non', '1 m = 100 cm : 30 cm, c\'est moins.'],
   ['Combien de lattes de 50 cm faut-il mettre bout à bout pour faire 1 m ?', ['2', '5', '50'], '2', '50 cm + 50 cm = 100 cm = 1 m.'],

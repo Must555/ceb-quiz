@@ -13,8 +13,8 @@ export const NIVEAUX = [
 ];
 export function estJuste(q, r) {
   if (q.choix) return estJusteBase(q, r);
-  const m = String(r ?? '').trim().match(/^(\d+)\s*(€|euros?)?$/i);
-  return Boolean(m) && Number(m[1]) === Number(q.bonne);
+  const m = String(r ?? '').trim().match(/^(\d+)\s*(€|euros?)$/i);
+  return m ? Number(m[1]) === Number(q.bonne) : estJusteBase(q, r);
 }
 const ARTICLES = [['un livre', 12], ['un ballon', 15], ['une trousse', 8], ['un jeu de cartes', 6], ['une peluche', 23], ['un puzzle', 18], ['une boite de crayons', 9], ['un cahier', 3], ['une lampe de poche', 14], ['un sac à dos', 35], ['une voiture téléguidée', 42], ['un tablier de peinture', 11]];
 // Décompose une somme en billets (50, 20, 10, 5) et pièces (2, 1).

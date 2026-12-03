@@ -13,8 +13,9 @@ export const NIVEAUX = [
 ];
 export function estJuste(q, r) {
   if (q.choix || !q.unite) return estJusteBase(q, r);
-  const m = String(r ?? '').trim().toLowerCase().match(/^(\d+)\s*(kg|kilos?|l|litres?)?$/);
-  return Boolean(m) && Number(m[1]) === Number(q.bonne) && (!m[2] || m[2][0] === q.unite[0]);
+  const m = String(r ?? '').trim().toLowerCase().match(/^(\d+)\s*(kg|kilos?|l|litres?)$/);
+  // « 5 kg » : l'unité doit être la bonne ; sinon (« 5 », « 5 sacs »), la règle commune.
+  return m ? Number(m[1]) === Number(q.bonne) && m[2][0] === q.unite[0] : estJusteBase(q, r);
 }
 const QUOI = [
   ['le lait dans un pot', 'l'], ['des pommes de terre', 'kg'], ['l\'eau d\'un seau', 'l'], ['un sac de farine', 'kg'],
