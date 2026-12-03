@@ -25,7 +25,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['compter', 'total', 'compter', 'probleme'], ['rendu', 'assez', 'total', 'compter', 'probleme'], ['total3', 'pour', 'rendu', 'assez', 'probleme']][niveau];
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types), qui = prenom(rnd);
-    if (type === 'compter') { const v = entre(rnd, niveau ? 21 : 8, niveau ? 100 : 40), l = enArgent(v); if (l.length > 7) return null; return { type, v, l, id: `c-${v}`, enonce: `Combien d'euros y a-t-il ?${dessin(argent(melanger(l, rnd)))}`, saisie: true, bonne: String(v) }; }
+    if (type === 'compter') { const v = entre(rnd, niveau ? 21 : 8, niveau ? 100 : 40), l = enArgent(v); if (l.length > 7) return null; return { type, v, l, id: `c-${v}`, enonce: `Combien d'euros y a-t-il ?${dessin(argent(melanger([...l], rnd)))}`, saisie: true, bonne: String(v) }; }
     if (type === 'total' || type === 'total3') {
       const k = type === 'total3' ? 3 : 2, art = melanger([...ARTICLES], rnd).slice(0, k), t = art.reduce((s, a) => s + a[1], 0);
       if (t > 100) return null;
