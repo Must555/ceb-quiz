@@ -15,10 +15,12 @@ const pauseLecteur = commande.pauseLecteur ?? 600; // ms entre deux personnes
 const essai = commande.mode === 'essai';
 
 const echap = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-async function synthese(texte, voix) {
+async function synthese(texte, voix, debut = 0) {
   const langue = voix.slice(0, 5);
-  const ssml = `<speak version="1.0" xml:lang="${langue}"><voice name="${voix}"><prosody rate="${vitesse}">${echap(texte)}</prosody></voice></speak>`;
-  for (let essaiN = 1; essaiN <= (commande.mode === 'comparer' ? 2 : 4); essaiN++) {
+  // debut : silence en tête (ms). Un haut-parleur ou un casque en veille met un instant à s'allumer et mangeait la
+  // première syllabe au premier appui sur 🔊.
+  const ssml = `<speak version="1.0" xml:lang="${langue}"><voice name="${voix}">${debut ? `<break time="${debut}ms"/>` : ''}<prosody rate="${vitesse}">${echap(texte)}</prosody></voice></speak>`;
+  for (let essaiN = 1; essaiN <= (commande.mode === 'comparer' ? 2 : commande.mode === 'maths' ? 8 : 4); essaiN++) {
     const r = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: 'POST',
       headers: { 'Ocp-Apim-Subscription-Key': cle, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3', 'User-Agent': 'mission-ceb' },
@@ -26,7 +28,7 @@ async function synthese(texte, voix) {
     });
     if (r.ok) return Buffer.from(await r.arrayBuffer());
     console.log(`  ${voix} : HTTP ${r.status} ${await r.text().catch(() => '')} (essai ${essaiN})`);
-    await new Promise((ok) => setTimeout(ok, 3000 * essaiN));
+    await new Promise((ok) => setTimeout(ok, (r.status === 429 ? 15000 : 3000) * essaiN)); // 429 : trop de demandes (offre gratuite : 20 par minute)
   }
   throw new Error('Synthèse impossible');
 }
@@ -69,17 +71,23 @@ if (commande.mode === 'maths') {
   await mkdir('assets/audio/maths', { recursive: true });
   const idx = JSON.parse(await readFile('assets/audio/maths/index.json', 'utf8').catch(() => '{"fichiers":{}}'));
   const voix = commande.voix?.[1] ?? VOIX[1];
+  const debut = commande.debut ?? 400;
   let n = 0, car = 0;
   for (const [cle, { h, t }] of Object.entries(textes)) {
     if (commande.notions && !commande.notions.some((x) => cle.startsWith(`${x}/`))) continue;
-    if (idx.fichiers[cle]?.h === h && idx.voix === voix && idx.vitesse === vitesse) continue;
+    if (idx.fichiers[cle]?.h === h && idx.voix === voix && idx.vitesse === vitesse && idx.debut === debut) continue;
     const nom = `${cle.replace(/\//g, '-')}.mp3`;
-    await writeFile(`assets/audio/maths/${nom}`, await synthese(t, voix));
+    const t0 = Date.now();
+    await writeFile(`assets/audio/maths/${nom}`, await synthese(t, voix, debut));
     idx.fichiers[cle] = { h, f: nom };
     n++; car += t.length;
     console.log(`${cle} : ok (${t.length} caractères)`);
+    // Index enregistré à chaque fichier : si la génération s'arrête, ce qui est fait est gardé.
+    idx.voix = voix; idx.vitesse = vitesse; idx.debut = debut;
+    await writeFile('assets/audio/maths/index.json', JSON.stringify(idx, null, 1) + '\n');
+    await new Promise((ok) => setTimeout(ok, Math.max(0, 3200 - (Date.now() - t0)))); // au plus ~19 demandes par minute
   }
-  idx.voix = voix; idx.vitesse = vitesse;
+  idx.voix = voix; idx.vitesse = vitesse; idx.debut = debut;
   await writeFile('assets/audio/maths/index.json', JSON.stringify(idx, null, 1) + '\n');
   console.log(`Terminé : ${n} fichiers, ${car} caractères.`);
   process.exit(0);
