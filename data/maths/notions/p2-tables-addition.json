@@ -1,0 +1,62 @@
+{
+ "_doc": "Mission Maths, P2, Nombres et calculs, notion 9. Rédigé le 03/12/2026 (lot P2 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "tables-addition",
+ "titre": "Les tables d'addition",
+ "emoji": "1f9ee",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Les tables d'addition – Maths 2e primaire",
+  "description": "Les additions jusqu'à 10 + 10, les amis de 10, passer 10, = et ≠, l'ordre ne change rien. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "connaitre par cœur les additions jusqu'à 10 + 10 ;",
+  "trouver les amis de 10 (les deux nombres qui font 10) ;",
+  "savoir que l'ordre ne change pas le résultat d'une addition ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Mets des jetons rouges et des jetons bleus dans le cadre de 10. Regarde l'addition. Échange les couleurs : le total ne change pas.",
+  "manip": "cadre10",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Les <b>amis de 10</b> : 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5.",
+   "<b>L'ordre ne change pas</b> le résultat : 3 + 8 = 8 + 3 = 11. Je commence par le plus grand.",
+   "Pour <b>passer 10</b>, je complète d'abord jusqu'à 10 : 8 + 5 = 8 + 2 + 3 = 10 + 3 = <b>13</b>.",
+   "<b>≠</b> se lit « n'est pas égal à » : 6 + 3 ≠ 10."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Passer 10",
+   "etapes": [
+    "7 + 6.",
+    "7 + 3 = 10, il reste 3.",
+    "10 + 3."
+   ],
+   "resultat": "13"
+  },
+  {
+   "titre": "Le nombre caché",
+   "etapes": [
+    "9 + … = 15.",
+    "De 9 à 10 : 1 ; de 10 à 15 : 5.",
+    "1 + 5."
+   ],
+   "resultat": "9 + 6 = 15"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Compter le premier nombre",
+   "texte": "8 + 3, je compte 9, 10, 11 → <u>11</u> ✓ ; si je dis « 8, 9, 10 », je trouve <s>10</s> ✗."
+  },
+  {
+   "titre": "= ou ≠",
+   "texte": "4 + 5 et 3 + 6, c'est pareil (9) : 4 + 5 <u>=</u> 3 + 6 ✓."
+  }
+ ],
+ "parents": "Associer +, = et ≠ à leurs expressions ; connaitre de mémoire les tables d'addition des dix premiers nombres ; utiliser la commutativité et l'associativité de l'addition (bloc 3.2, p. 45)."
+}

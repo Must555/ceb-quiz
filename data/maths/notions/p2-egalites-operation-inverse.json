@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P2, Nombres et calculs, notion 13. Rédigé le 03/12/2026 (lot P2 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "egalites-operation-inverse",
+ "titre": "Les égalités ; vérifier par l'opération inverse",
+ "emoji": "2696",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Les égalités et l'opération inverse – Maths 2e",
+  "description": "= et ≠, compléter 15 + 5 = 4 × …, vérifier une soustraction avec une addition. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "dire si deux écritures sont égales (=) ou non (≠) ;",
+  "compléter une égalité (12 + … = 19 ; 15 + 5 = 4 × …) ;",
+  "vérifier une addition par une soustraction, et l'inverse ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Mets des écritures sur les deux plateaux de la balance. Si elles valent la même chose, la balance est droite : =.",
+  "manip": "balance2",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>=</b> veut dire « <b>vaut autant que</b> » : 15 + 5 = 20 et 4 × 5 = 20, donc <b>15 + 5 = 4 × 5</b>.",
+   "Pour trouver le nombre qui manque, je me demande <b>combien il manque</b> : 12 + … = 19 → de 12 à 19, il manque <b>7</b>.",
+   "<b>L'addition et la soustraction se défont</b> : si 34 + 18 = 52, alors 52 − 18 = 34.",
+   "Pour <b>vérifier</b> 52 − 18 = 34, je calcule <b>34 + 18</b> : si je retrouve 52, c'est juste."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Équivalence",
+   "etapes": [
+    "6 + 4 = 2 × … 6 + 4 = 10 ; 2 × 5 = 10."
+   ],
+   "resultat": "6 + 4 = 2 × 5"
+  },
+  {
+   "titre": "Vérifier",
+   "etapes": [
+    "45 − 12 = 33 ?",
+    "33 + 12 = 45."
+   ],
+   "resultat": "C'est juste"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le signe = n'est pas « la réponse »",
+   "texte": "dans 9 = 4 + …, il manque <u>5</u> ✓, pas <s>13</s> ✗."
+  },
+  {
+   "titre": "Vérifier avec la même opération",
+   "texte": "pour vérifier 52 − 18 = 34, je fais <u>34 + 18</u> ✓, pas <s>52 − 18</s> ✗ une deuxième fois."
+  }
+ ],
+ "parents": "Utiliser l'égalité en termes d'équivalence (nombres jusqu'à 20) ; associer = et ≠ ; vérifier la plausibilité d'un résultat en utilisant les opérations réciproques (+ et −) (bloc 3.2, p. 45-46)."
+}
