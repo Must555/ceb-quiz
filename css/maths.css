@@ -279,7 +279,7 @@ button.btn-jouer { border:0; cursor:pointer; display:inline-flex; align-items:ce
 .objets.en-rangs .rangee { display:flex; gap:4px; }
 .objets.vrac { grid-template-columns:repeat(var(--cols), 36px); }
 .objets.vrac span { width:36px; height:36px; }
-.objets.groupes { display:inline-flex; flex-wrap:wrap; gap:8px; max-width:340px; }
+.objets.groupes { display:inline-flex; flex-wrap:wrap; gap:8px; max-width:min(340px, 100%); }
 .objets .groupe { display:flex; gap:2px; padding:4px; border:2px dashed var(--ligne); border-radius:12px; }
 .obj.barre { opacity:.45; filter:grayscale(.6); }
 .obj-b { position:relative; display:block; }
@@ -289,7 +289,7 @@ button.btn-jouer { border:0; cursor:pointer; display:inline-flex; align-items:ce
 .cadre .case-c { fill:var(--panel); stroke:var(--txt); stroke-width:1.6; }
 .j-a { fill:#e0533f; } .j-b { fill:#2f6fe0; }
 .de .de-f { fill:var(--panel); stroke:var(--txt); stroke-width:2.5; } .de .de-p { fill:var(--txt); }
-.mains { display:inline-flex; gap:6px; vertical-align:middle; }
+.mains { display:inline-flex; flex-wrap:wrap; justify-content:center; max-width:100%; gap:6px; vertical-align:middle; }
 .main .doigt, .main .paume { fill:#f2bf8a; stroke:#9a6233; stroke-width:1.6; }
 .main .doigt.plie { fill:#e3a96f; }
 .barres .cube-d { fill:#2f6fe0; stroke:#173d86; stroke-width:1; } .barres .cube-u { fill:#f6c445; stroke:#9a7410; stroke-width:1; }
@@ -320,7 +320,7 @@ body:not(.voix-ok) .avec-voix { display:none; }
 .m-nb .r, .actions .r { color:#e0533f; } .m-nb .b, .actions .b { color:#2f6fe0; }
 .m-reglage { display:inline-flex; gap:6px; }
 .m-reglage .btn-l { min-width:52px; font-size:24px; }
-.m-ligne { display:flex; align-items:center; justify-content:center; gap:16px; }
+.m-ligne { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:16px; } @media (max-width:440px) { .m-ligne { gap:6px; } }
 .m-fleche { font-size:24px; min-width:56px; }
 .m-q { text-align:center; font-weight:700; margin:8px 0; }
 .m-choix { max-width:520px; margin:0 auto; }
@@ -522,3 +522,11 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .c5-gros { stroke:#e0533f; stroke-width:16; stroke-linecap:round; } .m-nb .rouge { color:#e0533f; } .m-nb .bleu { color:#2f6fe0; }
 @media (max-width:440px) { .tab2 { font-size:14px; } .tab2 th, .tab2 td { padding:4px 3px; min-width:38px; } }
 .manip-barre { display:flex; justify-content:flex-end; margin:0 0 6px; } .manip-raz { font-size:14px; padding:6px 12px; }
+
+/* ---------- P2 Nombres ---------- */
+.paquets { display:inline-flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:100%; }
+.paquet { display:inline-flex; flex-wrap:wrap; gap:2px; max-width:120px; justify-content:center; padding:6px; border:3px solid #2f6fe0; border-radius:14px; background:color-mix(in srgb, #2f6fe0 8%, transparent); }
+.paquet .obj { width:28px; height:28px; }
+.m-deux-tas { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:flex-end; }
+.m-tas { display:flex; flex-direction:column; align-items:center; gap:4px; border:2px dashed var(--ligne); border-radius:12px; padding:6px 10px; }
+.m-tas > b { font:800 14px/1 var(--titre); }

@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P2, Nombres et calculs, notion 4. Rédigé le 03/12/2026 (lot P2 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "compter-2-5-10",
+ "titre": "Compter par 2, par 5, par 10",
+ "emoji": "1f438",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Compter par 2, par 5, par 10 – Maths 2e primaire",
+  "description": "Compter de 2 en 2, de 5 en 5, de 10 en 10, et compter des objets par paquets. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "compter par 2 jusqu'à 20, par 5 jusqu'à 50 et par 10 jusqu'à 100 ;",
+  "compter des objets plus vite, par paquets ;",
+  "trouver le nombre qui manque dans une suite ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis des paires, des mains ou des barres de 10. Touche « Encore un paquet » et compte avec moi.",
+  "manip": "paquets",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Par <b>2</b> : 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.",
+   "Par <b>5</b> : 5, 10, 15, 20, 25, 30, 35, 40, 45, 50 (ça finit toujours par <b>5</b> ou par <b>0</b>).",
+   "Par <b>10</b> : 10, 20, 30… 90, 100 (ça finit toujours par <b>0</b>).",
+   "Pour compter beaucoup d'objets, je fais des <b>paquets</b> et je compte les paquets."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Des mains",
+   "etapes": [
+    "6 mains.",
+    "5, 10, 15, 20, 25, 30."
+   ],
+   "resultat": "30 doigts"
+  },
+  {
+   "titre": "Des barres et des cubes",
+   "etapes": [
+    "4 barres de 10 et 3 cubes.",
+    "10, 20, 30, 40, puis 41, 42, 43."
+   ],
+   "resultat": "43 cubes"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Changer de pas en route",
+   "texte": "par 5, après 25 vient <u>30</u> ✓, pas <s>26</s> ✗."
+  },
+  {
+   "titre": "Oublier les cubes seuls",
+   "texte": "3 barres et 4 cubes font <u>34</u> ✓, pas <s>30</s> ✗."
+  }
+ ],
+ "parents": "Dire les nombres dans l'ordre jusqu'à 100, compter de 2 en 2 jusqu'à 20, de 5 en 5 jusqu'à 50, de 10 en 10 jusqu'à 100 ; dénombrer des collections jusqu'à 100 en comptant par 1, 2, 5 ou 10 (bloc 3.1, p. 43-44)."
+}

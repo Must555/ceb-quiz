@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P2, Nombres et calculs, notion 11. Rédigé le 03/12/2026 (lot P2 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "multiplication",
+ "titre": "La multiplication : des paquets de…",
+ "emoji": "1f95a",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "La multiplication : des paquets – Maths 2e",
+  "description": "Des paquets pareils : 4 × 3 = 3 + 3 + 3 + 3, l'ordre ne change rien, + ou × ? Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre des paquets pareils et les écrire avec × ;",
+  "passer d'une addition répétée à une multiplication ;",
+  "savoir que 3 × 4 = 4 × 3 ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis le nombre de paquets et le nombre d'objets par paquet. Regarde l'addition et la multiplication s'écrire.",
+  "manip": "fois",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>4 paquets de 3</b>, c'est 3 + 3 + 3 + 3 = 12. Je l'écris <b>4 × 3 = 12</b> (« 4 fois 3 »).",
+   "× se lit « <b>fois</b> ». Le premier nombre dit <b>combien de paquets</b>, le second <b>combien dans chaque paquet</b>.",
+   "<b>L'ordre ne change pas</b> le résultat : 4 × 3 = 3 × 4 = 12 (des lignes ou des colonnes, c'est le même nombre de points)."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Des boites d'œufs",
+   "etapes": [
+    "3 boites de 6 œufs.",
+    "6 + 6 + 6."
+   ],
+   "resultat": "3 × 6 = 18 œufs"
+  },
+  {
+   "titre": "Un tableau de points",
+   "etapes": [
+    "2 lignes de 5 points.",
+    "5 + 5."
+   ],
+   "resultat": "2 × 5 = 10 points"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "+ ou ×",
+   "texte": "4 paquets de 3, ce n'est pas <s>4 + 3 = 7</s> ✗ mais <u>4 × 3 = 12</u> ✓."
+  },
+  {
+   "titre": "Des paquets pas pareils",
+   "texte": "2 + 5 + 3 ne s'écrit <s>pas avec ×</s> ✗ : les paquets doivent être <u>pareils</u> ✓."
+  }
+ ],
+ "parents": "Associer × à son expression ; donner du sens à la multiplication (faire des tas, des paquets) ; utiliser la commutativité de la multiplication (bloc 3.2, p. 45)."
+}

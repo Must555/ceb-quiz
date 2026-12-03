@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P2, Nombres et calculs, notion 6. Rédigé le 03/12/2026 (lot P2 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "comparer-ranger-encadrer",
+ "titre": "Comparer, ranger, encadrer",
+ "emoji": "1f4c8",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Comparer, ranger, encadrer – Maths 2e primaire",
+  "description": "Comparer avec <, > et =, ranger du plus petit au plus grand, trouver un nombre entre deux autres. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "comparer deux nombres avec <, &gt; ou = ;",
+  "ranger des nombres du plus petit au plus grand ;",
+  "trouver un nombre entre deux autres ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis deux nombres. Le signe <, > ou = s'ouvre vers le plus grand. Quand ils sont proches, ils se placent aussi sur la bande.",
+  "manip": "crocodile",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b><</b> se lit « est plus petit que » ; <b>></b> « est plus grand que » ; <b>=</b> « est égal à ».",
+   "La pointe du signe est toujours tournée vers le <b>plus petit</b> nombre : 3 &lt; 8 ; 8 &gt; 3.",
+   "Pour comparer, je regarde d'abord les <b>dizaines</b>. Si elles sont pareilles, je regarde les <b>unités</b> : 47 &lt; 52 ; 63 &gt; 61.",
+   "<b>Ranger</b> dans l'ordre <b>croissant</b>, c'est du plus petit au plus grand."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Comparer",
+   "etapes": [
+    "58 et 85.",
+    "5 dizaines, c'est moins que 8 dizaines."
+   ],
+   "resultat": "58 < 85"
+  },
+  {
+   "titre": "Entre deux nombres",
+   "etapes": [
+    "un nombre entre 39 et 41.",
+    "39, 40, 41."
+   ],
+   "resultat": "40"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Les mêmes chiffres",
+   "texte": "entre 27 et 72, le plus grand est <u>72</u> ✓ (7 dizaines), pas <s>27</s> ✗ : je compare d'abord les dizaines."
+  },
+  {
+   "titre": "Le sens du signe",
+   "texte": "« 15 est plus grand que 12 » s'écrit <u>15 &gt; 12</u> ✓, pas <s>15 &lt; 12</s> ✗."
+  }
+ ],
+ "parents": "Utiliser les termes de comparaison et d'ordre ; associer les signes <, > et = aux expressions ; comparer, ordonner et placer des nombres jusqu'à 100 sur une bande numérique (bloc 3.1, p. 43-44)."
+}

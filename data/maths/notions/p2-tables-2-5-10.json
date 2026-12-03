@@ -1,0 +1,62 @@
+{
+ "_doc": "Mission Maths, P2, Nombres et calculs, notion 12. Rédigé le 03/12/2026 (lot P2 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p2",
+ "id": "tables-2-5-10",
+ "titre": "Les tables de 2, 5 et 10 ; × 10 et × 20",
+ "emoji": "2b50",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Tables de 2, 5 et 10 ; × 10 et × 20 – Maths 2e",
+  "description": "Les tables de 2, de 5 et de 10, leurs régularités, multiplier par 10 et par 20. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "connaitre par cœur les tables de 2, de 5 et de 10 ;",
+  "voir leurs régularités ;",
+  "multiplier par 10 et par 20 ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis une table. Ses nombres s'allument dans le tableau des nombres. Que remarques-tu ?",
+  "manip": "tableau100",
+  "options": {
+   "tables": true
+  }
+ },
+ "retiens": {
+  "points": [
+   "Table de <b>2</b> : 2, 4, 6… 20 — ce sont les <b>nombres pairs</b>. 7 × 2 = le double de 7 = 14.",
+   "Table de <b>5</b> : 5, 10, 15… 50 — ils finissent par <b>5 ou 0</b>.",
+   "Table de <b>10</b> : 10, 20, 30… 100 — ils finissent par <b>0</b> : 6 × 10 = <b>60</b> (6 dizaines).",
+   "<b>× 20</b>, c'est <b>le double de × 10</b> : 3 × 20 = 2 × 30 = <b>60</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Table de 5",
+   "etapes": [
+    "7 × 5.",
+    "5, 10, 15, 20, 25, 30, 35."
+   ],
+   "resultat": "35"
+  },
+  {
+   "titre": "× 20",
+   "etapes": [
+    "4 × 20.",
+    "4 × 10 = 40 ; le double de 40."
+   ],
+   "resultat": "80"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "× 10",
+   "texte": "8 × 10 = <u>80</u> ✓, pas <s>18</s> ✗ (8 + 10)."
+  },
+  {
+   "titre": "Table de 5 et chiffre des unités",
+   "texte": "6 × 5 = <u>30</u> ✓ ; un nombre de la table de 5 ne finit jamais par <s>2</s> ✗."
+  }
+ ],
+ "parents": "Représenter les tables T2, T5 et T10 et en exprimer les régularités ; connaitre ces tables de mémoire ; effectuer des multiplications spécifiques par 10 et par 20 (bloc 3.1 p. 44 et 3.2 p. 45-46)."
+}
