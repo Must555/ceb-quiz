@@ -14,6 +14,7 @@ export const NIVEAUX = [
   { nom: 'Défi', detail: 'Comme le modèle, six objets vus du dessus', emoji: '1f3c6' },
 ];
 const nomO = (n) => OBJETS2[n][1];
+const deO = (n) => nomO(n).replace(/^le /, 'du ').replace(/^les /, 'des ').replace(/^la /, 'de la ').replace(/^l'/, 'de l\'');
 const rang = (k) => (k === 1 ? '1re' : `${k}e`);
 // k objets à des cases différentes d'une grille W × H.
 function placer(rnd, W, H, k) {
@@ -38,7 +39,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'trajet') {
       const [c2, l2, n2] = items[1], dx = c2 - col, dy = l2 - lig; if (!dx || !dy) return null;
       const txt = `${Math.abs(dx)} case${Math.abs(dx) > 1 ? 's' : ''} vers la ${dx > 0 ? 'droite' : 'gauche'}, puis ${Math.abs(dy)} case${Math.abs(dy) > 1 ? 's' : ''} vers le ${dy > 0 ? 'haut' : 'bas'}`;
-      return { type, items, n, n2, txt, id: `t-${items.flat().join('')}`, enonce: `Je pars de ${nomO(n)}. Je me déplace de ${txt}. Sur quoi j'arrive ?${dessin(grilleNC(W, H, items))}`, choix: melanger(items.slice(1).map((x) => nomO(x[2])), rnd), bonne: nomO(n2) };
+      return { type, items, n, n2, txt, id: `t-${items.flat().join('')}`, enonce: `Je pars ${deO(n)}. Je me déplace de ${txt}. Sur quoi j'arrive ?${dessin(grilleNC(W, H, items))}`, choix: melanger(items.slice(1).map((x) => nomO(x[2])), rnd), bonne: nomO(n2) };
     }
     // modele : un objet n'est pas à la même place sur la copie
     const k = entre(rnd, 0, items.length - 1), libres = Array.from({ length: W * H }, (_, i) => [(i % W) + 1, Math.floor(i / W) + 1]).filter(([a, b]) => !items.some((x) => x[0] === a && x[1] === b)), [na, nb] = choisir(rnd, libres);
