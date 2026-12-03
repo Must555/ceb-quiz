@@ -72,10 +72,11 @@ if (commande.mode === 'maths') {
   const idx = JSON.parse(await readFile('assets/audio/maths/index.json', 'utf8').catch(() => '{"fichiers":{}}'));
   const voix = commande.voix?.[1] ?? VOIX[1];
   const debut = commande.debut ?? 400;
+  const avant = { voix: idx.voix, vitesse: idx.vitesse, debut: idx.debut }; // réglages des fichiers déjà faits
   let n = 0, car = 0;
   for (const [cle, { h, t }] of Object.entries(textes)) {
     if (commande.notions && !commande.notions.some((x) => cle.startsWith(`${x}/`))) continue;
-    if (idx.fichiers[cle]?.h === h && idx.voix === voix && idx.vitesse === vitesse && idx.debut === debut) continue;
+    if (idx.fichiers[cle]?.h === h && avant.voix === voix && avant.vitesse === vitesse && avant.debut === debut) continue;
     const nom = `${cle.replace(/\//g, '-')}.mp3`;
     const t0 = Date.now();
     await writeFile(`assets/audio/maths/${nom}`, await synthese(t, voix, debut));
