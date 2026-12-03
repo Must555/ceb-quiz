@@ -34,7 +34,7 @@ export function bouteilles(n) {
 
 const BASE = new URL('../../assets/emoji/', import.meta.url).href;
 const img = (code, x, y, t) => `<image href="${BASE}${code}.webp" x="${x}" y="${y}" width="${t}" height="${t}"/>`;
-export const OBJETS2 = { pomme: ['1f34e', 'la pomme'], fleur: ['1f338', 'la fleur'], reveil: ['23f0', 'le réveil'], livres: ['1f4da', 'les livres'], puzzle: ['1f9e9', 'le puzzle'], cadeau: ['1f381', 'le cadeau'], ballon: ['1f388', 'le ballon'], lion: ['1f981', 'le lion'] };
+export const OBJETS2 = { pomme: ['1f34e', 'la pomme'], fleur: ['1f338', 'la fleur'], reveil: ['23f0', 'le réveil'], livres: ['1f4da', 'les livres'], puzzle: ['1f9e9', 'le puzzle'], cadeau: ['1f381', 'le cadeau'], lion: ['1f981', 'le lion'], chat: ['1f408', 'le chat'], ballon: ['26bd', 'le ballon'], boite: ['1f4e6', 'la boite'] };
 // Une rangée d'objets posés sur une étagère, vus de face (gauche → droite comme on les voit).
 export function rangee(noms) {
   const s = noms.map((n, i) => img(OBJETS2[n][0], 14 + i * 62, 14, 48)).join(''), w = 28 + noms.length * 62;
@@ -73,7 +73,7 @@ export function coin(deg, rot = 0) {
 
 // Figures avec un trait pointillé (axe proposé). forme : rectangle, carre, triangle (isocèle), disque, maison, coeur ;
 // axe : 'v' (vertical au milieu), 'h' (horizontal au milieu), 'd' (diagonale), 'x' (vertical décalé).
-const FORMES_S = {
+export const FORMES_S = {
   rectangle: '<rect x="20" y="40" width="120" height="70"/>', carre: '<rect x="35" y="25" width="90" height="90"/>',
   triangle: '<path d="M80 18 L135 118 L25 118 Z"/>', disque: '<circle cx="80" cy="70" r="50"/>',
   maison: '<path d="M35 118 V62 L80 22 L125 62 V118 Z"/>', coeur: '<path d="M80 118 C30 85 20 60 35 42 C50 25 72 32 80 48 C88 32 110 25 125 42 C140 60 130 85 80 118 Z"/>',
@@ -81,7 +81,7 @@ const FORMES_S = {
   // Non symétriques
   bateau: '<path d="M25 85 H135 L115 115 H55 Z M70 85 V20 L120 75 H70"/>', l: '<path d="M30 20 H70 V85 H130 V118 H30 Z"/>', quelconque: '<path d="M30 110 L50 30 L120 45 L135 115 Z"/>', eclair: '<path d="M90 15 L45 75 H80 L60 125 L120 55 H85 Z"/>',
 };
-const AXES_S = {
+export const AXES_S = {
   rectangle: { v: 'M80 30 V120', h: 'M10 75 H150', d: 'M20 40 L140 110', x: 'M55 30 V120' }, carre: { v: 'M80 15 V125', h: 'M25 70 H135', d: 'M35 25 L125 115', x: 'M55 15 V125' },
   triangle: { v: 'M80 8 V128', h: 'M15 75 H145', x: 'M60 8 V128' }, disque: { v: 'M80 10 V130', h: 'M20 70 H140', d: 'M45 35 L115 105', x: 'M55 15 V125' },
   maison: { v: 'M80 12 V128', h: 'M25 85 H135', x: 'M60 12 V128' }, coeur: { v: 'M80 20 V128', h: 'M20 70 H140', x: 'M60 20 V128' },

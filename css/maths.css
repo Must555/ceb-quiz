@@ -554,3 +554,20 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .axe-s { stroke:#e0533f; stroke-width:3.5; stroke-dasharray:8 5; fill:none; }
 .pp { fill:var(--txt); opacity:.55; } .pp-m { fill:#2f6fe0; } .pp-c { fill:none; stroke:#e0533f; stroke-width:2.5; } .pp-t { stroke:#2f6fe0; stroke-width:3; }
 .pp-l { font:800 16px/1 var(--titre); fill:#e0533f; } .papier-p { max-width:100%; height:auto; }
+/* P2 grandeurs (manipulations) */
+.bx-f { fill:color-mix(in srgb, var(--soleil) 45%, var(--panel)); stroke:var(--txt); stroke-width:1.5; } .bx-h { fill:color-mix(in srgb, var(--soleil) 25%, var(--panel)); } .bx-c { fill:color-mix(in srgb, var(--soleil) 65%, var(--panel)); }
+.bx-L { stroke:#e0533f; stroke-width:5; stroke-linecap:round; } .bx-l { stroke:#2f6fe0; stroke-width:5; stroke-linecap:round; } .bx-ht { stroke:#2e8b57; stroke-width:5; stroke-linecap:round; }
+.t-L { color:#e0533f; } .t-l { color:#2f6fe0; } .t-h { color:#2e8b57; }
+[data-theme="tableau"] .t-L { color:#ff8a78; } [data-theme="tableau"] .t-l { color:#8fb6ff; } [data-theme="tableau"] .t-h { color:#6fd39a; }
+.boite-m, .seau { max-width:100%; height:auto; }
+.mt-a { fill:#f6c445; stroke:var(--txt); } .mt-b { fill:#fff3c4; stroke:var(--txt); }
+.se-b { fill:var(--panel); stroke:var(--txt); stroke-width:2.5; } .se-eau { fill:#7fb8f0; opacity:.85; }
+.pp-g { fill:none; stroke:color-mix(in srgb, var(--txt) 25%, transparent); }
+.m-cache { visibility:hidden; }
+/* P2 géométrie (manipulations) */
+.sc2 { display:flex; align-items:flex-end; justify-content:center; gap:10px; } .sc2-c { display:flex; gap:4px; min-width:96px; min-height:50px; justify-content:center; align-items:flex-end; padding:6px; border-bottom:3px solid var(--ligne); }
+.f2-f { fill:color-mix(in srgb, #7fb8f0 55%, var(--panel)); stroke:var(--txt); stroke-width:2; } .f2-on { stroke:#e0533f; stroke-width:6; stroke-linecap:round; } .f2-pt { fill:#e0533f; stroke:var(--panel); stroke-width:2; } .f2-dr { fill:none; stroke:#e0533f; stroke-width:3.5; }
+.solide2 { max-width:100%; height:auto; } .so-f { fill:color-mix(in srgb, var(--soleil) 40%, var(--panel)); stroke:none; } .so-f.on { fill:color-mix(in srgb, #e0533f 45%, var(--panel)); }
+.so-a { stroke:var(--txt); stroke-width:2.2; stroke-linecap:round; } .so-a.cache { stroke-dasharray:5 5; opacity:.55; } .so-a.on { stroke:#e0533f; stroke-width:4; } .so-s { fill:#e0533f; stroke:var(--panel); stroke-width:2; } .so-s.cache { opacity:.4; }
+.pl-f { fill:#7fb8f0; stroke:var(--txt); stroke-width:2.5; } .pl-r { fill:#e0533f; fill-opacity:.55; stroke:#e0533f; stroke-width:2.5; }
+.dehors2 { display:grid; justify-items:center; gap:4px; padding:8px 12px; border:3px dashed var(--ligne); border-radius:12px; min-width:120px; } .dehors2 > span { display:flex; flex-wrap:wrap; gap:2px; justify-content:center; max-width:160px; }
