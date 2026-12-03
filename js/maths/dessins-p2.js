@@ -103,3 +103,18 @@ export function papierPointe(W, H, marques, candidats = {}) {
   s += Object.entries(candidats).map(([l, [i, j]]) => `<circle cx="${X(i)}" cy="${Y(j)}" r="6" class="pp-c"/><text x="${X(i) + 9}" y="${Y(j) - 7}" class="pp-l">${l}</text>`).join('');
   return `<svg class="papier-p" viewBox="0 0 ${32 + (W - 1) * P} ${32 + (H - 1) * P}" width="${32 + (W - 1) * P}" role="img" aria-label="Du papier pointé">${s}</svg>`;
 }
+
+// Arbre à 2 questions : [q1, q2] ; 4 cases numérotées (oui à gauche, non à droite).
+export function arbre2(questions) {
+  const W = 300, Y = [16, 76, 136], xs = (n) => Array.from({ length: 2 ** n }, (_, i) => ((i + 0.5) * W) / 2 ** n);
+  let s = '';
+  for (let niv = 0; niv < 2; niv++) xs(niv).forEach((x, i) => {
+    for (const [j, mot] of [[0, 'oui'], [1, 'non']]) {
+      const x2 = xs(niv + 1)[2 * i + j];
+      s += `<line x1="${x}" y1="${Y[niv] + 8}" x2="${x2}" y2="${Y[niv + 1] - 12}" class="ar-l"/><text x="${((x + x2) / 2 + (j ? 8 : -8)).toFixed(1)}" y="${(Y[niv] + Y[niv + 1]) / 2 + 2}" class="ar-m" text-anchor="${j ? 'start' : 'end'}">${mot}</text>`;
+    }
+    s += `<text x="${x}" y="${Y[niv] + 4}" class="ar-q" text-anchor="middle">${questions[niv]}</text>`;
+  });
+  xs(2).forEach((x, i) => { s += `<rect x="${x - 15}" y="${Y[2] - 12}" width="30" height="28" rx="5" class="ar-f"/><text x="${x}" y="${Y[2] + 7}" class="ar-n" text-anchor="middle">${i + 1}</text>`; });
+  return `<svg class="g4 arbre" viewBox="0 0 ${W} 170" width="${W}" role="img" aria-label="Un arbre à deux questions">${s}</svg>`;
+}
