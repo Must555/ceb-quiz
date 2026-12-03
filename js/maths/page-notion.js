@@ -219,8 +219,11 @@ for (const h of document.querySelectorAll('.bloc > h2')) {
 }
 bandeauJoueur();
 majEtoiles();
-// Premier niveau non encore réussi.
-const e = etoiles();
-choisirNiveau(Math.max(0, e.findIndex((x) => !x)));
+// Au chargement, rien ne démarre tout seul : on propose le premier niveau non encore réussi, et l'enfant choisit.
+const e = etoiles(), propose = Math.max(0, e.findIndex((x) => !x)), boutonsNiv = [...document.querySelectorAll('.niveau')];
+boutonsNiv.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+const nomNiv = boutonsNiv[propose]?.querySelector('b')?.textContent ?? '';
+exo.innerHTML = `<div class="bilan depart"><p>Quand tu as lu la leçon, choisis un niveau ou un type d'exercice pour commencer.</p><div class="actions"><button type="button" class="btn-p" data-a="commencer">▶ Commencer${nomNiv ? ` : ${esc(nomNiv)}` : ''}</button></div></div>`;
+$('[data-a="commencer"]', exo).addEventListener('click', () => { choisirNiveau(propose); exo.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 // Retour sur la page par le bouton « précédent » : on relit le profil (l'enfant a pu changer de joueur).
 addEventListener('pageshow', (ev) => { if (ev.persisted) location.reload(); });
