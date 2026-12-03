@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P3, Nombres et calculs, notion 12. Rédigé le 03/12/2026 (lot P3 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "multiplier-diviser-10-100",
+ "titre": "× 10, × 100, × 20, × 4, × 8 ; : 10 et : 4",
+ "emoji": "2699",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "× 10, × 100, × 4, × 8 ; : 10 et : 4 – Maths 3e",
+  "description": "Multiplier par 10, 100, 20, 4 et 8, diviser par 10 et par 4 : les chiffres qui glissent, le double du double. Exercices corrigés."
+ },
+ "objectifs": [
+  "multiplier par 10 et par 100, diviser par 10 ;",
+  "multiplier par 20 (× 2 puis × 10) ;",
+  "multiplier par 4 et par 8 en doublant, diviser par 4 en prenant deux fois la moitié ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Mets un nombre dans la machine. Touche « × 2 » une fois, deux fois, trois fois : c'est × 2, × 4, × 8. Touche « × 10 » : les chiffres glissent d'un rang vers la gauche.",
+  "manip": "machine3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>× 10</b> : chaque chiffre glisse d'un rang vers la gauche, un <b>0</b> prend la place des unités : 34 × 10 = <b>340</b>. <b>× 100</b> : deux rangs : 7 × 100 = <b>700</b>.",
+   "<b>: 10</b> : chaque chiffre glisse d'un rang vers la droite : 560 : 10 = <b>56</b>.",
+   "<b>× 20</b> = × 2, puis × 10 : 15 × 20 → 30 → <b>300</b>.",
+   "<b>× 4</b> = double du double ; <b>× 8</b> = double, double, double : 12 × 8 → 24 → 48 → <b>96</b>. <b>: 4</b> = moitié de la moitié : 84 : 4 → 42 → <b>21</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "× 4",
+   "etapes": [
+    "23 × 4.",
+    "Double : 46 ; double : 92."
+   ],
+   "resultat": "92"
+  },
+  {
+   "titre": "× 20",
+   "etapes": [
+    "35 × 20.",
+    "35 × 2 = 70 ; 70 × 10."
+   ],
+   "resultat": "700"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "× 100",
+   "texte": "6 × 100 = <u>600</u> ✓ (deux zéros), pas <s>60</s> ✗."
+  },
+  {
+   "titre": "× 8 = trois doubles",
+   "texte": "7 × 8 : 14, 28, <u>56</u> ✓ ; s'arrêter après deux doubles donne <s>28</s> ✗ (c'est × 4)."
+  }
+ ],
+ "parents": "Multiplications par 10, 100, 20, 4 et 8 ; divisions par 10 et par 4 (bloc 3.2, p. 61)."
+}

@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P3, Nombres et calculs, notion 3. Rédigé le 03/12/2026 (lot P3 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "droite-graduee-1000",
+ "titre": "La droite graduée jusqu'à 1 000",
+ "emoji": "1f4cf",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "La droite graduée jusqu'à 1 000 – Maths 3e primaire",
+  "description": "Lire et placer des nombres sur une droite graduée jusqu'à 1 000, trouver de combien en combien elle est graduée. Cours et exercices."
+ },
+ "objectifs": [
+  "lire le nombre montré sur une droite graduée ;",
+  "placer un nombre sur la droite ;",
+  "trouver de combien en combien la droite est graduée ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Déplace la flèche sur la droite de 0 à 1 000. Change la graduation : de 100 en 100, de 50 en 50, de 10 en 10 (la loupe montre un morceau de la droite).",
+  "manip": "droite3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Pour savoir de combien en combien elle est graduée : je prends deux nombres écrits, je fais la différence et je compte les intervalles (les petits espaces) entre eux.",
+   "Entre 300 et 400, il y a 10 intervalles : chaque petit trait vaut <b>10</b> de plus (310, 320, 330…).",
+   "Plus on va vers la droite, plus les nombres sont grands."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Lire",
+   "etapes": [
+    "la flèche est 3 traits après 500 ; la droite va de 10 en 10.",
+    "500 + 30."
+   ],
+   "resultat": "530"
+  },
+  {
+   "titre": "Graduation",
+   "etapes": [
+    "0 et 200 sont écrits, avec 4 intervalles entre eux.",
+    "4 sauts pareils font 200 : 4 × 50 = 200."
+   ],
+   "resultat": "chaque intervalle vaut 50"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Compter les intervalles",
+   "texte": "je compte les <u>espaces entre les traits</u> ✓, pas <s>les traits</s> ✗ (de 0 à 100 avec 10 espaces, il y a 11 traits)."
+  },
+  {
+   "titre": "Un petit trait ne vaut pas toujours 1",
+   "texte": "il vaut <u>ce que dit la graduation</u> ✓ (10, 25, 50…), pas <s>toujours 1</s> ✗."
+  }
+ ],
+ "parents": "Situer, placer des nombres sur une droite graduée ou dans un tableau ; ordonner ; ordinalité (avant, après, entre) (bloc 3.1, p. 59)."
+}

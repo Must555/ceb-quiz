@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P3, Nombres et calculs, notion 4. Rédigé le 03/12/2026 (lot P3 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "comparer-ranger-encadrer",
+ "titre": "Comparer, ranger, encadrer",
+ "emoji": "1f40a",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Comparer, ranger, encadrer – Maths 3e primaire",
+  "description": "Comparer avec < et >, ranger, encadrer entre deux dizaines ou deux centaines, la centaine la plus proche. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "comparer deux nombres jusqu'à 1 000 avec <, &gt; ou = ;",
+  "ranger des nombres du plus petit au plus grand, ou l'inverse ;",
+  "encadrer un nombre entre deux dizaines ou deux centaines ;",
+  "trouver la centaine la plus proche d'un nombre."
+ ],
+ "decouvrir": {
+  "consigne": "Deux nombres en plaques, barres et cubes. Compare d'abord les plaques (les centaines), puis les barres, puis les cubes. Le crocodile ouvre la bouche vers le plus grand.",
+  "manip": "comparer3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Pour comparer, je regarde d'abord les <b>centaines</b> ; si elles sont pareilles, les <b>dizaines</b> ; puis les <b>unités</b>. 528 &gt; 485, car 5 centaines &gt; 4 centaines.",
+   "<b>Encadrer</b> 347 : entre deux dizaines, 340 &lt; 347 &lt; 350 ; entre deux centaines, 300 &lt; 347 &lt; 400.",
+   "La <b>centaine la plus proche</b> de 347 est <b>300</b> (347 est plus près de 300 que de 400)."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Comparer",
+   "etapes": [
+    "706 et 760.",
+    "Même centaine (7) ; dizaines : 0 < 6."
+   ],
+   "resultat": "706 < 760"
+  },
+  {
+   "titre": "Encadrer",
+   "etapes": [
+    "581 entre deux centaines."
+   ],
+   "resultat": "500 < 581 < 600"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le nombre de chiffres",
+   "texte": "98 &lt; 102 : un nombre de <u>3 chiffres</u> ✓ est plus grand qu'un nombre de 2 chiffres, même si <s>9 est plus grand que 1</s> ✗."
+  },
+  {
+   "titre": "Le sens du signe",
+   "texte": "la pointe va vers le <u>plus petit</u> ✓ : 300 &lt; 450 se lit « 300 est plus petit que 450 »."
+  }
+ ],
+ "parents": "Symboles <, >, = ; ordonner ; encadrer et approximer ; avant, après, entre, juste avant, juste après (bloc 3.1, p. 59)."
+}

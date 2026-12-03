@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P3, Nombres et calculs, notion 8. Rédigé le 03/12/2026 (lot P3 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "tables-3-4-6",
+ "titre": "Les tables de 3, 4 et 6",
+ "emoji": "1f4ca",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Les tables de 3, 4 et 6 – Maths 3e primaire",
+  "description": "Apprendre les tables de 3, 4 et 6 avec les doubles : la table de 4 double celle de 2, la table de 6 celle de 3. Exercices corrigés."
+ },
+ "objectifs": [
+  "connaitre les tables de 3, 4 et 6 ;",
+  "utiliser la table de 2 pour trouver la table de 4 (le double) ;",
+  "utiliser la table de 3 pour trouver la table de 6 (le double) ;",
+  "retrouver un facteur caché."
+ ],
+ "decouvrir": {
+  "consigne": "Allume la table de 2 sur le tableau des nombres, puis sa voisine, la table de 4 : chaque nombre est le double. Fais pareil avec les tables de 3 et de 6.",
+  "manip": "tables3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Table de 4 = double de la table de 2</b> : 4 × 7 = 28, car 2 × 7 = 14 et le double de 14 est 28.",
+   "<b>Table de 6 = double de la table de 3</b> : 6 × 8 = 48, car 3 × 8 = 24 et le double de 24 est 48.",
+   "On peut changer l'ordre : 6 × 4 = 4 × 6 = 24."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Par le double",
+   "etapes": [
+    "4 × 9.",
+    "2 × 9 = 18 ; le double de 18."
+   ],
+   "resultat": "36"
+  },
+  {
+   "titre": "Le facteur caché",
+   "etapes": [
+    "6 × … = 42.",
+    "Dans la table de 6 : 6 × 7 = 42."
+   ],
+   "resultat": "7"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le bon double",
+   "texte": "6 × 7, c'est le double de <u>3 × 7</u> ✓ (21 → 42), pas de <s>2 × 7</s> ✗."
+  },
+  {
+   "titre": "Ne pas additionner",
+   "texte": "4 × 6 = <u>24</u> ✓, pas <s>10</s> ✗ (4 + 6)."
+  }
+ ],
+ "parents": "Représenter T3, T4 et T6 ; exprimer les régularités T2-T4 et T3-T6 ; tables de multiplication T2 à T6 et T10 de mémoire (blocs 3.1, p. 59 et 3.2, p. 60)."
+}

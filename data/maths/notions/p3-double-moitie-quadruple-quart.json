@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P3, Nombres et calculs, notion 6. Rédigé le 03/12/2026 (lot P3 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "double-moitie-quadruple-quart",
+ "titre": "Double, moitié, quadruple, quart",
+ "emoji": "1f46f",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Double, moitié, quadruple, quart – Maths 3e",
+  "description": "Le double, la moitié, le quadruple (double du double) et le quart (moitié de la moitié). Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "trouver le double et la moitié d'un nombre ;",
+  "trouver le quadruple et le quart d'un nombre ;",
+  "utiliser « vaut le double de », « vaut le quart de » ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Double le tas de jetons, puis double-le encore : c'est le quadruple. Partage-le en 2 tas pareils, puis encore en 2 : c'est le quart.",
+  "manip": "tas3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le <b>quadruple</b>, c'est le <b>double du double</b> : quadruple de 15 → double 30 → double <b>60</b>.",
+   "Le <b>quart</b>, c'est la <b>moitié de la moitié</b> : quart de 80 → moitié 40 → moitié <b>20</b>.",
+   "La moitié et le double sont des <b>opérations inverses</b> : la moitié de 70 est 35, et le double de 35 est 70."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le quadruple",
+   "etapes": [
+    "de 25.",
+    "Double : 50 ; encore le double : 100."
+   ],
+   "resultat": "100"
+  },
+  {
+   "titre": "Le quart",
+   "etapes": [
+    "de 200.",
+    "Moitié : 100 ; encore la moitié : 50."
+   ],
+   "resultat": "50"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Quadruple ou quart",
+   "texte": "le quadruple de 20 est <u>80</u> ✓ (× 4) et le quart de 20 est <u>5</u> ✓ (: 4) ; le quart n'est <s>pas plus grand</s> ✗ que le nombre."
+  },
+  {
+   "titre": "« Vaut le double »",
+   "texte": "« 40 vaut le double de 20 » : c'est <u>40</u> ✓ le plus grand, pas <s>20</s> ✗."
+  }
+ ],
+ "parents": "Utiliser « vaut le double, la moitié, le quadruple, le quart » ; × 4 et : 4 par doublements et moitiés successifs (blocs 3.1, p. 58 et 3.2, p. 61)."
+}

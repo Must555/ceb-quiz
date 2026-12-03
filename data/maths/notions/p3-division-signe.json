@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P3, Nombres et calculs, notion 10. Rédigé le 03/12/2026 (lot P3 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "division-signe",
+ "titre": "La division et le signe « : »",
+ "emoji": "1f370",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "La division et le signe « : » – Maths 3e primaire",
+  "description": "Partager en parts égales ou faire des paquets pareils, écrire une division avec « : », le lien avec la multiplication. Exercices corrigés."
+ },
+ "objectifs": [
+  "partager en parts égales ou faire des paquets pareils ;",
+  "écrire une division avec le signe « : » ;",
+  "trouver une division à partir d'une multiplication ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Partage les 12 jetons entre 3 enfants, un par un. Puis range 12 jetons en paquets de 3. Dans les deux cas : 12 : 3 = 4.",
+  "manip": "partage3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "12 : 3 = 4 se lit « 12 divisé par 3 égale 4 ».",
+   "La division est l'<b>opération inverse</b> de la multiplication : 4 × 3 = 12, donc 12 : 3 = 4 et 12 : 4 = 3.",
+   "Pour diviser, je cherche dans la table : 35 : 5 → 5 × <b>7</b> = 35 → 35 : 5 = <b>7</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Partager",
+   "etapes": [
+    "24 billes pour 4 enfants.",
+    "4 × 6 = 24."
+   ],
+   "resultat": "24 : 4 = 6 billes chacun"
+  },
+  {
+   "titre": "Des paquets",
+   "etapes": [
+    "30 crayons en paquets de 5.",
+    "5 × 6 = 30."
+   ],
+   "resultat": "30 : 5 = 6 paquets"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "L'ordre compte",
+   "texte": "20 : 4 = <u>5</u> ✓ ; on ne peut pas écrire <s>4 : 20 = 5</s> ✗ : le nombre qu'on partage vient en premier."
+  },
+  {
+   "titre": "Diviser n'est pas soustraire",
+   "texte": "18 : 3 = <u>6</u> ✓, pas <s>15</s> ✗ (18 − 3)."
+  }
+ ],
+ "parents": "La division et son symbole ; égalité en résultat pour la multiplication et la division jusqu'à 100 ; sens de la division (partage, groupement) ; lien avec la multiplication (bloc 3.2, p. 60-61)."
+}

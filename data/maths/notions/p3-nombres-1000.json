@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P3, Nombres et calculs, notion 1. Rédigé le 03/12/2026 (lot P3 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "nombres-1000",
+ "titre": "Les nombres jusqu'à 1 000 : centaines, dizaines, unités",
+ "emoji": "1f522",
+ "miseAJour": "2026-12-03",
+ "seo": {
+  "titre": "Les nombres jusqu'à 1 000 – Maths 3e primaire",
+  "description": "Centaines, dizaines, unités : lire, écrire et dire les nombres jusqu'à 1 000, la valeur d'un chiffre, le zéro. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "dire, lire et écrire les nombres jusqu'à 1 000 ;",
+  "trouver les centaines, les dizaines et les unités d'un nombre ;",
+  "dire ce que vaut un chiffre selon sa place ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Ajoute ou enlève des plaques de 100, des barres de 10 et des cubes. Regarde le nombre s'écrire en chiffres et en lettres.",
+  "manip": "blocs3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Dans <b>347</b> : 3 centaines, 4 dizaines, 7 unités. 347 = 300 + 40 + 7.",
+   "La <b>valeur d'un chiffre</b> dépend de sa place : dans 347, le 3 vaut 300, le 4 vaut 40, le 7 vaut 7.",
+   "Le <b>zéro</b> garde la place vide : 305 (3 centaines, 0 dizaine, 5 unités) n'est pas 35. <b>10 centaines font 1 000</b> (mille).",
+   "Je dis les centaines, puis le reste : 347 se dit <b>trois-cent-quarante-sept</b> ; 200 se dit <b>deux-cents</b> ; 280 se dit <b>deux-cent-quatre-vingts</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Écrire",
+   "etapes": [
+    "six-cent-septante-deux.",
+    "6 centaines, 7 dizaines, 2 unités."
+   ],
+   "resultat": "672"
+  },
+  {
+   "titre": "Le zéro",
+   "etapes": [
+    "4 centaines et 9 unités, sans dizaine."
+   ],
+   "resultat": "409"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "La place vide",
+   "texte": "5 centaines et 8 unités s'écrit <u>508</u> ✓, pas <s>58</s> ✗ : le 0 garde la place des dizaines."
+  },
+  {
+   "titre": "Chiffre ou nombre",
+   "texte": "dans 462, le chiffre des dizaines est <u>6</u> ✓ ; le nombre de dizaines est <u>46</u> ✓ (4 centaines = 40 dizaines, plus 6)."
+  }
+ ],
+ "parents": "Dire, lire et écrire les nombres jusqu'à 1 000 ; unité, dizaine, centaine ; valeur de position ; expliquer le rôle du zéro ; représenter des nombres de trois chiffres (bloc 3.1, p. 58-59)."
+}
