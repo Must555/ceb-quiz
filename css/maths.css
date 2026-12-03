@@ -575,3 +575,10 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .rc-c { fill:color-mix(in srgb, #7fb8f0 35%, var(--panel)); stroke:color-mix(in srgb, var(--txt) 45%, transparent); stroke-width:1.2; } .rc-b { fill:none; stroke:#e0533f; stroke-width:4; stroke-linejoin:round; }
 .m-ecran-l { display:inline-grid; justify-items:center; gap:2px; } .m-ecran-l small { font:700 13px/1 'Atkinson Hyperlegible',sans-serif; color:var(--mute); }
 .ex-dessin { display:flex; justify-content:center; margin:8px 0; overflow-x:auto; } .ex-dessin svg, .ex-dessin table { max-width:100%; height:auto; }
+/* P3 : plaques, barres, cubes ; droite graduée ; jetons en rangées */
+.blocs, .droite3, .rangees { max-width:100%; height:auto; }
+.bl-p { fill:#f6c445; stroke:#8a6200; stroke-width:1; } .bl-d { fill:#7fb8f0; stroke:#1f4f8a; stroke-width:1; } .bl-u { fill:#9bd88f; stroke:#2e6b24; stroke-width:1; }
+.bl-q { stroke:rgba(0,0,0,.25); stroke-width:.5; }
+.dr-l, .dr-t { stroke:var(--txt); stroke-width:2; } .dr-p { fill:var(--txt); } .dr-n { font:700 13px/1 var(--titre); fill:var(--txt); } .dr-f { fill:#e0533f; }
+.jt { fill:#2f6fe0; } .jt-r { fill:#e0533f; }
+.b-100 { fill:#8fd19e; } .b-200 { fill:#f2d16b; }
