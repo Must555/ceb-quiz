@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = '47e0b5d746aa';
+const VERSION = 'b5225562eb53';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -294,6 +294,7 @@ const FICHIERS = [
  "data/fiches-ma.json",
  "data/fiches-sc.json",
  "data/fiches.json",
+ "data/maths/audio-textes.json",
  "data/maths/mots.json",
  "data/maths/notions/p1-additionner-soustraire-20.json",
  "data/maths/notions/p1-additions-10.json",
