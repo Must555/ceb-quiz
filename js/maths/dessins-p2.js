@@ -70,3 +70,36 @@ export function coin(deg, rot = 0) {
   const r = (a) => [50 + 58 * Math.cos(a * Math.PI / 180), 88 - 58 * Math.sin(a * Math.PI / 180)].map((v) => v.toFixed(1)).join(' ');
   return `<svg class="figure-g" viewBox="0 0 120 120" width="90" height="90" role="img" aria-label="Un coin"><path d="M${r(0)} L50 88 L${r(deg)}" fill="none" stroke="var(--txt)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(${rot} 60 60)"/></svg>`;
 }
+
+// Figures avec un trait pointillé (axe proposé). forme : rectangle, carre, triangle (isocèle), disque, maison, coeur ;
+// axe : 'v' (vertical au milieu), 'h' (horizontal au milieu), 'd' (diagonale), 'x' (vertical décalé).
+const FORMES_S = {
+  rectangle: '<rect x="20" y="40" width="120" height="70"/>', carre: '<rect x="35" y="25" width="90" height="90"/>',
+  triangle: '<path d="M80 18 L135 118 L25 118 Z"/>', disque: '<circle cx="80" cy="70" r="50"/>',
+  maison: '<path d="M35 118 V62 L80 22 L125 62 V118 Z"/>', coeur: '<path d="M80 118 C30 85 20 60 35 42 C50 25 72 32 80 48 C88 32 110 25 125 42 C140 60 130 85 80 118 Z"/>',
+  drapeau: '<path d="M30 25 H130 L105 70 L130 115 H30 Z"/>', fleche: '<path d="M20 55 H95 V30 L140 70 L95 110 V85 H20 Z"/>',
+  // Non symétriques
+  bateau: '<path d="M25 85 H135 L115 115 H55 Z M70 85 V20 L120 75 H70"/>', l: '<path d="M30 20 H70 V85 H130 V118 H30 Z"/>', quelconque: '<path d="M30 110 L50 30 L120 45 L135 115 Z"/>', eclair: '<path d="M90 15 L45 75 H80 L60 125 L120 55 H85 Z"/>',
+};
+const AXES_S = {
+  rectangle: { v: 'M80 30 V120', h: 'M10 75 H150', d: 'M20 40 L140 110', x: 'M55 30 V120' }, carre: { v: 'M80 15 V125', h: 'M25 70 H135', d: 'M35 25 L125 115', x: 'M55 15 V125' },
+  triangle: { v: 'M80 8 V128', h: 'M15 75 H145', x: 'M60 8 V128' }, disque: { v: 'M80 10 V130', h: 'M20 70 H140', d: 'M45 35 L115 105', x: 'M55 15 V125' },
+  maison: { v: 'M80 12 V128', h: 'M25 85 H135', x: 'M60 12 V128' }, coeur: { v: 'M80 20 V128', h: 'M20 70 H140', x: 'M60 20 V128' },
+  drapeau: { h: 'M20 70 H140', v: 'M80 15 V125' }, fleche: { h: 'M10 70 H150', v: 'M80 20 V120' },
+};
+export const AXE_OK = { rectangle: ['v', 'h'], carre: ['v', 'h', 'd'], triangle: ['v'], disque: ['v', 'h', 'd'], maison: ['v'], coeur: ['v'], drapeau: ['h'], fleche: ['h'] };
+export const SYMETRIQUES = ['rectangle', 'carre', 'triangle', 'disque', 'maison', 'coeur', 'drapeau', 'fleche'];
+export const NON_SYM = ['bateau', 'l', 'quelconque', 'eclair'];
+export function formeAxe(forme, axe, couleur = '#7fb8f0') {
+  return `<svg class="figure-g" viewBox="0 0 160 140" width="130" height="114" role="img" aria-label="Une figure"><g fill="${couleur}" stroke="var(--txt)" stroke-width="2.5" stroke-linejoin="round">${FORMES_S[forme]}</g>${axe ? `<path d="${AXES_S[forme][axe]}" class="axe-s"/>` : ''}</svg>`;
+}
+// Papier pointé W × H ; sommets marqués [[i, j]] (points pleins) et candidats lettrés {A: [i, j]}.
+export function papierPointe(W, H, marques, candidats = {}) {
+  const P = 30, X = (i) => 16 + i * P, Y = (j) => 16 + j * P;
+  let s = '';
+  for (let i = 0; i < W; i++) for (let j = 0; j < H; j++) s += `<circle cx="${X(i)}" cy="${Y(j)}" r="2.5" class="pp"/>`;
+  for (let k = 0; k < marques.length - 1; k++) s += `<path d="M${X(marques[k][0])} ${Y(marques[k][1])} L${X(marques[k + 1][0])} ${Y(marques[k + 1][1])}" class="pp-t"/>`;
+  s += marques.map(([i, j]) => `<circle cx="${X(i)}" cy="${Y(j)}" r="6" class="pp-m"/>`).join('');
+  s += Object.entries(candidats).map(([l, [i, j]]) => `<circle cx="${X(i)}" cy="${Y(j)}" r="6" class="pp-c"/><text x="${X(i) + 9}" y="${Y(j) - 7}" class="pp-l">${l}</text>`).join('');
+  return `<svg class="papier-p" viewBox="0 0 ${32 + (W - 1) * P} ${32 + (H - 1) * P}" width="${32 + (W - 1) * P}" role="img" aria-label="Du papier pointé">${s}</svg>`;
+}
