@@ -45,7 +45,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     // modele : un objet n'est pas à la même place sur la copie
     const k = entre(rnd, 0, items.length - 1), libres = Array.from({ length: W * H }, (_, i) => [(i % W) + 1, Math.floor(i / W) + 1]).filter(([a, b]) => !items.some((x) => x[0] === a && x[1] === b)), [na, nb] = choisir(rnd, libres);
     const copie = items.map((x, i) => (i === k ? [na, nb, x[2]] : x));
-    return { type: 'modele', items, k, id: `m-${items.flat().join('')}-${k}-${na}${nb}`, enonce: `Six objets vus du dessus. À droite, on a voulu refaire le modèle. Quel objet n'est pas à sa place ?${dessin(grilleNC(W, H, items, { c: 34 }), grilleNC(W, H, copie, { c: 34 }))}`, choix: melanger(items.map((x) => nomO(x[2])), rnd).slice(0, 6), bonne: nomO(items[k][2]) };
+    return { type: 'modele', items, k, id: `m-${items.flat().join('')}-${k}-${na}${nb}`, enonce: `Six objets vus du dessus. On a voulu refaire le modèle sur la copie. Sur la copie, quel objet n'est pas à sa place ?${dessin(`<div class="fig-ab"><b>Modèle</b>${grilleNC(W, H, items, { c: 34 })}</div>`, `<div class="fig-ab"><b>Copie</b>${grilleNC(W, H, copie, { c: 34 })}</div>`)}`, choix: melanger(items.map((x) => nomO(x[2])), rnd).slice(0, 6), bonne: nomO(items[k][2]) };
   });
 }
 

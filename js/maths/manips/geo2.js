@@ -28,7 +28,7 @@ export function scene2(el) {
 <div class="m-centre sc2"><span class="sc2-c">${cote('g')}</span>${enfant(dos ? 'dos' : 'face')}<span class="sc2-c">${cote('d')}</span></div>
 <div class="actions">${choixBtns('o', OBJ.map((o) => [o, OBJETS2[o][1]]), actif)}</div>
 <div class="actions">${btn('data-p="g"', '← Poser à gauche')}${btn('data-p="d"', 'Poser à droite →')}${btn('data-a="tourner"', '🔄 L\'enfant se retourne')}${btn('data-a="suite"', 'Consigne suivante')}</div>
-<p class="m-msg" aria-live="polite">${place[actif] ? `Pour toi, ${OBJETS2[actif][1]} est ${mot(place[actif])}. Pour l'enfant ${dos ? 'qui te tourne le dos' : 'qui te fait face'}, il est à sa ${pourLui(place[actif]) === 'g' ? 'gauche' : 'droite'}.` : 'Choisis un objet, puis pose-le.'}</p>
+<p class="m-msg" aria-live="polite">${place[actif] ? `Pour toi, ${OBJETS2[actif][1]} est ${mot(place[actif])}. Pour l'enfant ${dos ? 'qui te tourne le dos' : 'qui te fait face'}, ${OBJETS2[actif][1].startsWith('la ') ? 'elle' : 'il'} est à sa ${pourLui(place[actif]) === 'g' ? 'gauche' : 'droite'}.` : 'Choisis un objet, puis pose-le.'}</p>
 <p class="bulle">Quand l'enfant te fait face, sa droite est à ta gauche. Quand il te tourne le dos, il regarde comme toi : sa droite est à ta droite.</p>`;
   };
   clics(el, (d) => {
@@ -70,7 +70,7 @@ export function figures2(el) {
     el.innerHTML = `<div class="actions">${choixBtns('f', Object.entries(FIG).map(([k, v]) => [k, v[0]]), f)}</div>
 <div class="m-centre"><svg class="figure-g" viewBox="0 0 160 140" width="160" role="img" aria-label="${nom}">${s}</svg></div>
 <div class="actions">${choixBtns('v', [['cotes', 'Les côtés'], ['sommets', 'Les sommets'], ['droits', 'Les angles droits']], vue)}</div>
-<p class="m-msg" aria-live="polite">${nom} a ${nb[0] || 'aucun'} ${nb[1]}${nb[0] > 1 ? 's' : ''}.</p>
+<p class="m-msg" aria-live="polite">${nb[0] ? `${nom} a ${nb[0]} ${nb[1]}${nb[0] > 1 ? 's' : ''}` : `${nom} n'a aucun ${nb[1]}`}.</p>
 <p class="bulle">Un <b>côté</b> est un trait droit du bord. Un <b>sommet</b> est un coin. Un <b>angle droit</b> est un coin bien carré, comme le coin d'une feuille.</p>`;
   };
   clics(el, (d) => { if (d.f) f = d.f; if (d.v) vue = d.v; afficher(); });

@@ -10,7 +10,7 @@
   "description": "Compter l'argent, payer avec des billets et des pièces, calculer le total et la monnaie rendue. Cours simple et exercices corrigés."
  },
  "objectifs": [
-  "calculer le prix de un, deux ou trois articles ;",
+  "calculer le prix d'un, de deux ou de trois articles ;",
   "savoir si j'ai assez d'argent et combien on me rend ;",
   "payer avec des billets et des pièces ;",
   "trouver un prix « pour » plusieurs objets (2 € pour 1 cahier, combien pour 3 ?)."
@@ -48,7 +48,7 @@
  "pieges": [
   {
    "titre": "Assez d'argent ?",
-   "texte": "avec 40 €, je <u>ne peux pas</u> ✓ acheter un jeu à 45 € (il manque 5 €). Je vérifie que mon argent est plus grand que le prix ; « <s>c'est presque pareil</s> » ✗ ne suffit pas."
+   "texte": "avec 40 €, je <u>ne peux pas</u> ✓ acheter un jeu à 45 € (il manque 5 €). Je vérifie que mon argent est égal au prix ou plus grand ; « <s>c'est presque pareil</s> » ✗ ne suffit pas."
   },
   {
    "titre": "Le rendu",

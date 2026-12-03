@@ -135,7 +135,8 @@ test('données : jetons, arbre, critère, tableau et diagramme relus', () => {
     if (g === 'arbre') { const [q1, q2] = [...q.enonce.matchAll(/class="ar-q" text-anchor="middle">([^<]+)</g)].map((m) => m[1]).filter((x, i, l) => l.indexOf(x) === i); assert.equal(Number(q.bonne), (Q[q1](jetons[0]) ? 0 : 2) + (Q[q2](jetons[0]) ? 1 : 2), t); }
     if (g === 'critere') {
       const [A, B] = [...q.enonce.matchAll(/<span class="ensemble"><b>[^<]*<\/b><span>([\s\S]*?)<\/span><\/span>/g)].map((m) => [...m[1].matchAll(/<svg class="jeton-t"[\s\S]*?<\/svg>/g)].map((x) => lireJ(x[0])));
-      const ok = Object.entries(Q).filter(([, f]) => (A.every(f) && !B.some(f)) || (!A.some(f) && B.every(f))).map(([k]) => CRITERE[k]);
+      const T = [...['rouge', 'bleu', 'jaune'].map((x) => [(j) => j.couleur === x, 'la couleur']), ...['carre', 'disque', 'triangle'].map((x) => [(j) => j.forme === x, 'la forme']), [(j) => j.grand, 'la taille']];
+      const ok = T.filter(([f]) => (A.every(f) && !B.some(f)) || (!A.some(f) && B.every(f))).map(([, n]) => n);
       assert.deepEqual([...new Set(ok)], [q.bonne], t); vus++;
     }
     if (g === 'tableau') {

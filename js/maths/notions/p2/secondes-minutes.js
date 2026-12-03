@@ -55,7 +55,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'soixante') return `<p>${q.s ? '1 minute = <b>60</b> secondes.' : '1 heure = <b>60</b> minutes.'}</p>`;
-  if (q.type === 'trotteuse') return `<p>Entre deux chiffres de l'horloge, la trotteuse met 5 secondes. Je compte par 5 depuis le 12 : ${Array.from({ length: q.s / 5 }, (_, i) => 5 * (i + 1)).join(', ')}. Il a passé <b>${q.s} secondes</b>.</p>`;
+  if (q.type === 'trotteuse') return `<p>Entre deux chiffres de l'horloge, la trotteuse met 5 secondes. Je compte par 5 depuis le 12 : ${Array.from({ length: q.s / 5 }, (_, i) => 5 * (i + 1)).join(', ')}. <b>${q.s} secondes</b> ont passé.</p>`;
   return q.sens ? `<p>1 min = 60 s, donc 1 min ${q.x} s = 60 + ${q.x} = <b>${60 + q.x} s</b>.</p>` : `<p>1 min = 60 s. ${60 + q.x} − 60 = ${q.x} : ${60 + q.x} s = 1 min et <b>${q.x} s</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

@@ -9,7 +9,7 @@ import { estJuste as estJusteBase, dessin, situation } from './commun.js';
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Lire la latte depuis le 0, m ou cm ?', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'L\'objet ne part pas du 0 ; 1 m = 100 cm', emoji: '1f680' },
-  { nom: 'Défi', detail: '1 m 20 cm, comparer, problèmes', emoji: '1f3c6' },
+  { nom: 'Défi', detail: '1 m = … cm + … cm, comparer, problèmes', emoji: '1f3c6' },
 ];
 // « 14 », « 14 cm » : on accepte l'unité écrite si c'est la bonne.
 export function estJuste(q, r) {

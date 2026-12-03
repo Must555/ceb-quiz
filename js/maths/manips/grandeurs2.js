@@ -52,13 +52,13 @@ export function latte(el) {
 
 // ------------------------------------------------------------ 3. la balance (kg) et les litres
 export function kiloLitre(el) {
-  const OBJ = [['pommes', 3], ['pastèque', 5], ['cartable', 2], ['farine', 4]], SEAU = 6;
+  const OBJ = [['pommes', 2, 'Les pommes pèsent'], ['pastèque', 3, 'La pastèque pèse'], ['cartable', 3, 'Le cartable pèse'], ['farine', 1, 'Le paquet de farine pèse']], SEAU = 6;
   let i = 0, n = 0, verse = 0;
   const afficher = () => {
-    const [nom, m] = OBJ[i], penche = n < m ? 'g' : n > m ? 'd' : '=';
+    const [nom, m, pese] = OBJ[i], penche = n < m ? 'g' : n > m ? 'd' : '=';
     const plein = Math.round((verse / SEAU) * 70);
     el.innerHTML = `<div class="m-centre m-deux"><div>${balanceKg(n, penche, { etiquette: nom })}</div><div><svg class="seau" viewBox="0 0 100 100" width="100" role="img" aria-label="Un seau"><path d="M15 20 L85 20 L75 95 L25 95 Z" class="se-b"/><clipPath id="se-c"><path d="M15 20 L85 20 L75 95 L25 95 Z"/></clipPath><rect x="0" y="${95 - plein}" width="100" height="${plein}" class="se-eau" clip-path="url(#se-c)"/></svg>${bouteilles(1)}</div></div>
-<p class="m-msg" aria-live="polite">${penche === '=' ? `La balance est droite : ${nom} = ${m} kg.` : `${n} kg : la balance penche du côté le plus lourd.`} · Seau : ${verse} litre${verse > 1 ? 's' : ''}${verse === SEAU ? ' : il est plein !' : ''}</p>
+<p class="m-msg" aria-live="polite">${penche === '=' ? `La balance est droite : ${pese.toLowerCase()} ${m} kg.` : `${n} kg : la balance penche du côté le plus lourd.`} · Seau : ${verse} litre${verse > 1 ? 's' : ''}${verse === SEAU ? ' : il est plein !' : ''}</p>
 <div class="actions"><span>Poids de 1 kg : ${reglage('n', 'Poids')}</span>${btn('data-a="autre"', '🎲 Un autre objet')}${btn('data-a="verser"', 'Verser 1 litre')}${btn('data-a="vider"', 'Vider le seau')}</div>
 <p class="bulle">Le <b>kilogramme</b> (kg) mesure si c'est lourd. Le <b>litre</b> (l) mesure ce qu'un récipient peut contenir : ici, ${SEAU} bouteilles de 1 litre remplissent le seau.</p>`;
   };
@@ -72,7 +72,7 @@ export function horloge2(el) {
   const afficher = () => {
     const h = Math.floor(t / 60) % 24, m = t % 60;
     el.innerHTML = `<div class="m-centre">${dessinHorloge(h, m)}${ecran(h, m)}</div>
-<p class="m-nb" aria-live="polite">${h} h ${m ? String(m).padStart(2, '0') : ''}${h >= 12 ? ' (l\'après-midi ou le soir)' : ' (le matin)'}</p>
+<p class="m-nb" aria-live="polite">${h} h ${m ? String(m).padStart(2, '0') : ''}${h === 12 && !m ? ' (midi)' : h === 0 && !m ? ' (minuit)' : h >= 18 ? ' (le soir)' : h >= 12 ? ' (l\'après-midi)' : h < 6 ? ' (la nuit)' : ' (le matin)'}</p>
 <div class="actions">${btn('data-t="-60"', '−1 heure')}${btn('data-t="60"', '+1 heure')}${btn('data-t="5"', '+5 min')}${btn('data-t="30"', '+30 min')}</div>
 <p class="bulle">La <b>petite aiguille</b> montre les heures, la <b>grande aiguille</b> les minutes. Quand la grande est sur le 12, c'est une heure pile. Après midi, on continue : 13 h, 14 h…</p>`;
   };
@@ -85,16 +85,20 @@ export function chrono2(el) {
   let debut = null, ecoule = 0, defi = false, minuterie = null;
   const temps = () => (debut === null ? ecoule : ecoule + (Date.now() - debut) / 1000);
   const arreter = () => { if (debut !== null) { ecoule = temps(); debut = null; } clearInterval(minuterie); minuterie = null; };
-  const afficher = () => {
+  const afficher = (seulementTemps = false) => {
     if (!el.isConnected && minuterie) return arreter();
     const t = temps(), s = Math.floor(t) % 60, mn = Math.floor(t / 60), marche = debut !== null;
-    el.innerHTML = `<div class="m-centre">${dessinHorloge(12, mn, s)}${ecran(mn, s)}</div>
-<p class="m-nb" aria-live="polite">${marche ? (defi ? 'Tape dans tes mains… et arrête à 10 secondes, sans regarder !' : `${Math.floor(t)} s`) : defi && t ? `Tu as arrêté à ${t.toFixed(1).replace('.', ',')} s ${Math.abs(t - 10) < 1 ? ': bravo, presque 10 secondes !' : t < 10 ? ': un peu trop tôt.' : ': un peu trop tard.'}` : `${mn} min ${s} s`}</p>
+    const centre = `${dessinHorloge(12, mn, s)}<span class="m-ecran-l">${ecran(mn, s)}<small>min:s</small></span>`;
+    const msg = `${marche ? (defi ? 'Tape dans tes mains… et arrête à 10 secondes, sans regarder !' : `${Math.floor(t)} s`) : defi && t ? `Tu as arrêté à ${t.toFixed(1).replace('.', ',')} s ${Math.abs(t - 10) < 1 ? ': bravo, presque 10 secondes !' : t < 10 ? ': un peu trop tôt.' : ': un peu trop tard.'}` : `${mn} min ${s} s`}`;
+    // Pendant la marche, on ne refait que l'horloge et le message : les boutons restent en place (un toucher n'est jamais perdu).
+    if (seulementTemps && el.querySelector('.m-centre')) { el.querySelector('.m-centre').innerHTML = centre; el.querySelector('.m-nb').innerHTML = msg; return; }
+    el.innerHTML = `<div class="m-centre">${centre}</div>
+<p class="m-nb" aria-live="polite">${msg}</p>
 <div class="actions">${marche ? btn('data-a="stop"', '⏸ Arrêter') : btn('data-a="go"', '▶ Lancer')}${btn('data-a="zero"', 'Remettre à 0')}${marche ? '' : btn('data-a="defi"', '👏 Défi des 10 secondes')}</div>
 <p class="bulle">La <b>trotteuse</b> (l'aiguille fine) fait un tour complet en <b>60 secondes</b> : c'est <b>1 minute</b>.</p>`;
     if (marche && defi) el.querySelector('.m-centre')?.classList.add('m-cache');
   };
-  const lancer = () => { debut = Date.now(); minuterie = setInterval(afficher, 250); };
+  const lancer = () => { debut = Date.now(); minuterie = setInterval(() => afficher(true), 250); };
   clics(el, (d) => {
     if (d.a === 'go') { defi = false; lancer(); }
     if (d.a === 'stop') arreter();
@@ -107,23 +111,23 @@ export function chrono2(el) {
 
 // ------------------------------------------------------------ 6. estimer une mesure
 export function estimer2(el) {
-  const OBJ = [['un crayon', '15 cm', ['15 cm', '1 cm', '15 m']], ['une porte (en hauteur)', '2 m', ['2 cm', '2 m', '20 m']], ['un cartable', '3 kg', ['3 kg', '30 kg', '300 kg']], ['un enfant de 7 ans', '25 kg', ['2 kg', '25 kg', '250 kg']], ['un brossage de dents', '2 minutes', ['2 secondes', '2 minutes', '2 heures']], ['une nuit de sommeil', '10 heures', ['10 minutes', '10 heures', '10 secondes']], ['une baignoire pleine', '150 litres', ['1 litre', '15 litres', '150 litres']]];
+  const OBJ = [['un crayon', '15 cm', ['15 cm', '1 cm', '15 m']], ['une porte (en hauteur)', '2 m', ['2 cm', '2 m', '20 m']], ['un cartable', '3 kg', ['3 kg', '30 kg', '90 kg']], ['un enfant de 7 ans', '25 kg', ['2 kg', '25 kg', '90 kg']], ['un brossage de dents', '2 minutes', ['2 secondes', '2 minutes', '2 heures']], ['une nuit de sommeil', '10 heures', ['10 minutes', '10 heures', '10 secondes']], ['un seau plein', '10 litres', ['1 litre', '10 litres', '90 litres']]];
   let i = 0, choix = null;
   const afficher = () => {
     const [nom, bonne, props] = OBJ[i];
-    el.innerHTML = `<p class="m-q">Combien pour <b>${nom}</b> ?</p>
+    el.innerHTML = `<div class="actions">${OBJ.map((o, k) => btn(`data-o="${k}" aria-pressed="${k === i}"`, o[0])).join('')}</div>
+<p class="m-q">Combien pour <b>${nom}</b> ?</p>
 <div class="actions">${props.map((p) => btn(`data-p="${p}" aria-pressed="${p === choix}"`, p)).join('')}</div>
 <p class="m-msg" aria-live="polite">${choix === null ? 'Touche la mesure possible.' : choix === bonne ? `Oui ! ${nom[0].toUpperCase() + nom.slice(1)} : environ ${bonne}.` : `Vérifie : ${choix}, ce n'est pas possible. C'est environ ${bonne}.`}</p>
-<div class="actions">${btn('data-a="autre"', '🎲 Un autre objet')}</div>
-<p class="bulle">Pour estimer, je compare avec ce que je connais : 1 cm, c'est la largeur d'un doigt ; 1 m, un grand pas ; 1 kg, un paquet de farine ; 1 litre, une bouteille d'eau.</p>`;
+<p class="bulle">Pour estimer, je compare avec ce que je connais : 1 cm, c'est la largeur d'un doigt ; 1 m, un grand pas ; 1 kg, un paquet de farine ; 1 litre, une brique de lait.</p>`;
   };
-  clics(el, (d) => { if (d.p) choix = d.p; if (d.a === 'autre') { i = (i + 1) % OBJ.length; choix = null; } afficher(); });
+  clics(el, (d) => { if (d.p) choix = d.p; if (d.o) { i = Number(d.o); choix = null; } afficher(); });
   afficher();
 }
 
 // ------------------------------------------------------------ 7. acheter avec le porte-monnaie
 export function achats2(el) {
-  const ART = [['un livre', 12], ['un ballon', 9], ['une gourde', 7], ['un jeu', 25], ['un puzzle', 18]], VAL = [1, 2, 5, 10, 20, 50];
+  const ART = [['un livre', 12], ['un ballon', 15], ['une gourde', 7], ['un jeu', 25], ['un puzzle', 18]], VAL = [1, 2, 5, 10, 20, 50];
   let pris = new Set([0]), paye = [];
   const afficher = () => {
     const total = [...pris].reduce((a, k) => a + ART[k][1], 0), donne = paye.reduce((a, b) => a + b, 0);
@@ -175,7 +179,7 @@ export function pizza(el) {
   const NOM = { '1-0': 'rien', '1-1': 'la pizza entière', '2-0': 'rien', '2-1': 'un demi (la moitié)', '2-2': 'deux demis : la pizza entière', '4-0': 'rien', '4-1': 'un quart', '4-2': 'deux quarts : la moitié', '4-3': 'trois quarts', '4-4': 'quatre quarts : la pizza entière' };
   const afficher = () => {
     el.innerHTML = `<div class="m-centre">${disqueFraction(n, k)}</div>
-<p class="m-msg" aria-live="polite">${n === 1 ? 'La pizza n\'est pas encore coupée.' : `Coupée en ${n} parts égales. Colorié : ${NOM[`${n}-${k}`]}.`}</p>
+<p class="m-msg" aria-live="polite">${n === 1 ? (k ? 'La pizza entière, pas encore coupée.' : 'La pizza n\'est pas encore coupée.') : `Coupée en ${n} parts égales. Colorié : ${NOM[`${n}-${k}`]}.`}</p>
 <div class="actions">${choixBtns('n', [[1, 'Pizza entière'], [2, 'Couper en 2'], [4, 'Couper en 4']], n)}<span>Colorier : ${reglage('k', 'Parts coloriées')}</span></div>
 <p class="bulle">Les parts doivent être <b>égales</b>. En 2 parts égales : des <b>demis</b>. En 4 parts égales : des <b>quarts</b>.</p>`;
   };

@@ -2,7 +2,7 @@
 // (référentiel FWB, 2e primaire, p. 47 : résoudre des problèmes de logique déductive en complétant un tableau à
 // double entrée limité à neuf cases ; mettre ✓ quand c'est sûr, ✗ quand c'est impossible).
 import { choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
-import { PRENOMS } from '../../contextes.js';
+import { PRENOMS, elider } from '../../contextes.js';
 import { tableau2 } from '../../dessins-geo.js';
 import { estJuste, dessin } from './commun.js';
 
@@ -37,7 +37,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'derniere') {
       // Une ligne avec deux ✗ : la dernière case est ✓.
       const e = choisir(rnd, [0, 1, 2]), c = sol[e], cases = enfants.map((_, i) => th.titres.map((__, j) => (i === e && j !== c ? '✗' : '&nbsp;')));
-      return { type, t, enfants, e, c, id: `d-${t}-${enfants.join('')}-${e}-${c}`, enonce: `Dans la ligne de ${enfants[e]}, il y a deux ✗. Complète : « ${enfants[e]} ${th.v} … »${dessin(tableau2(enfants, th.titres, cases))}`, choix: [...th.choses], bonne: th.choses[c] };
+      return { type, t, enfants, e, c, id: `d-${t}-${enfants.join('')}-${e}-${c}`, enonce: `${elider(`Dans la ligne de ${enfants[e]}, il y a deux ✗.`)} Complète : « ${enfants[e]} ${th.v} … »${dessin(tableau2(enfants, th.titres, cases))}`, choix: [...th.choses], bonne: th.choses[c] };
     }
     // Une énigme complète : les indices mènent à une seule solution.
     const tous = [];

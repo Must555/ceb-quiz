@@ -23,8 +23,8 @@ const QUOI = [
 ];
 const REF = [
   ['Qu\'est-ce qui pèse environ 1 kg ?', ['un paquet de sucre', 'une plume', 'une voiture'], 'un paquet de sucre', 'Un paquet de sucre pèse à peu près 1 kg.'],
-  ['Qu\'est-ce qui contient environ 1 litre ?', ['une grande bouteille d\'eau', 'une cuillère', 'une baignoire'], 'une grande bouteille d\'eau', 'Une grande bouteille d\'eau contient à peu près 1 litre.'],
-  ['Un enfant de 7 ans pèse environ…', ['25 kg', '2 kg', '250 kg'], '25 kg', 'Un enfant de 7 ans pèse à peu près 25 kg.'],
+  ['Qu\'est-ce qui contient environ 1 litre ?', ['une brique de lait', 'une cuillère', 'une baignoire'], 'une brique de lait', 'Une brique de lait contient 1 litre.'],
+  ['Un enfant de 7 ans pèse environ…', ['25 kg', '2 kg', '90 kg'], '25 kg', 'Un enfant de 7 ans pèse à peu près 25 kg.'],
   ['Un seau d\'eau contient environ…', ['10 litres', '1 litre', '100 litres'], '10 litres', 'Un seau contient à peu près 10 bouteilles de 1 litre.'],
   ['Un verre contient…', ['moins d\'un litre', 'plus d\'un litre', '10 litres'], 'moins d\'un litre', 'Il faut plusieurs verres pour remplir une bouteille de 1 litre.'],
   ['Une pomme pèse…', ['moins d\'un kilo', 'plus d\'un kilo', '10 kilos'], 'moins d\'un kilo', 'Il faut plusieurs pommes pour faire 1 kg.'],
@@ -34,7 +34,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['unite', 'peser', 'unite', 'peser', 'probleme'], ['plusmoins', 'litres', 'peser', 'unite', 'probleme'], ['reference', 'plusmoins', 'litres', 'reference', 'probleme']][niveau];
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types);
-    if (type === 'unite') { const [o, u] = choisir(rnd, QUOI); return situation({ id: `u-${o}`, question: `Pour mesurer ${o}, j'utilise…`, choix: ['le kilogramme (kg)', 'le litre (l)'], bonne: u === 'kg' ? 'le kilogramme (kg)' : 'le litre (l)', pourquoi: u === 'kg' ? `On pèse ${o} : en kilogrammes.` : `On verse ${o} : en litres.` }); }
+    if (type === 'unite') { const [o, u] = choisir(rnd, QUOI); return situation({ id: `u-${o}`, question: `Pour ${o}, quelle unité j'utilise ?`, choix: ['le kilogramme (kg)', 'le litre (l)'], bonne: u === 'kg' ? 'le kilogramme (kg)' : 'le litre (l)', pourquoi: u === 'kg' ? `On pèse ${o} : en kilogrammes.` : `On verse ${o} : en litres.` }); }
     if (type === 'peser') { const n = entre(rnd, 1, niveau ? 8 : 5), e = choisir(rnd, ['sac', 'colis', 'panier']); return { type, n, e, id: `p-${n}-${e}`, enonce: `La balance est droite. Combien pèse le ${e} ? (en kg)${dessin(balanceKg(n, '=', { etiquette: e }))}`, saisie: true, unite: 'kg', bonne: String(n) }; }
     if (type === 'plusmoins') { const n = entre(rnd, 1, 6), p = choisir(rnd, ['g', 'd', '=']), e = choisir(rnd, ['sac', 'colis', 'panier']); return { type, n, p, e, id: `m-${n}-${p}-${e}`, enonce: `Regarde la balance. Le ${e} pèse…${dessin(balanceKg(n, p, { etiquette: e }))}`, choix: [`plus de ${n} kg`, `moins de ${n} kg`, `exactement ${n} kg`], bonne: p === 'g' ? `plus de ${n} kg` : p === 'd' ? `moins de ${n} kg` : `exactement ${n} kg` }; }
     if (type === 'litres') { const n = entre(rnd, 2, 8), r = choisir(rnd, ['le seau', 'l\'arrosoir', 'la casserole', 'la bassine']); return { type, n, r, id: `l-${n}-${r}`, enonce: `Pour remplir ${r}, il faut verser toutes ces bouteilles de 1 litre. Combien de litres contient ${r} ?${dessin(bouteilles(n))}`, saisie: true, unite: 'l', bonne: String(n) }; }

@@ -573,3 +573,4 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .dehors2 { display:grid; justify-items:center; gap:4px; padding:8px 12px; border:3px dashed var(--ligne); border-radius:12px; min-width:120px; } .dehors2 > span { display:flex; flex-wrap:wrap; gap:2px; justify-content:center; max-width:160px; }
 .m-msg { font:700 18px/1.35 var(--titre); text-align:center; margin:10px 4px; color:var(--txt); }
 .rc-c { fill:color-mix(in srgb, #7fb8f0 35%, var(--panel)); stroke:color-mix(in srgb, var(--txt) 45%, transparent); stroke-width:1.2; } .rc-b { fill:none; stroke:#e0533f; stroke-width:4; stroke-linejoin:round; }
+.m-ecran-l { display:inline-grid; justify-items:center; gap:2px; } .m-ecran-l small { font:700 13px/1 'Atkinson Hyperlegible',sans-serif; color:var(--mute); }

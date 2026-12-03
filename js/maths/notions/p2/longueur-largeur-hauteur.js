@@ -9,8 +9,8 @@ export { estJuste };
 export const SANS_PROBLEME = true; // des situations de la vie à la place
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Les mots, le plus long, la balance', emoji: '1f331' },
-  { nom: 'Entrainement', detail: 'Ranger, les verres, le plus lourd', emoji: '1f680' },
-  { nom: 'Défi', detail: 'Rubans décalés, trois balances', emoji: '1f3c6' },
+  { nom: 'Entrainement', detail: 'Ranger, les verres, deux pesées', emoji: '1f680' },
+  { nom: 'Défi', detail: 'Rubans décalés, trois paquets à ranger', emoji: '1f3c6' },
 ];
 const L = ['A', 'B', 'C'];
 const MOTS = [

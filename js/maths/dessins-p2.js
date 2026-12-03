@@ -22,7 +22,7 @@ export function balanceKg(n, penche, { etiquette = 'sac' } = {}) {
   s += `<path d="M${r1(gx - 30)} ${r1(gy + 34)} q-5 -26 12 -32 h36 q17 6 12 32 z" class="kg-sac"/><text x="${r1(gx)}" y="${r1(gy + 24)}" class="kg-t" text-anchor="middle">${etiquette}</text>`;
   const par = Math.min(n, 4);
   for (let i = 0; i < n; i++) { const col = i % par, lig = Math.floor(i / par), w = 20, x = dx - (par * (w + 2)) / 2 + col * (w + 2), y = dy + 34 - (lig + 1) * 18; s += `<rect x="${r1(x)}" y="${r1(y)}" width="${w}" height="17" rx="3" class="kg-poids"/><text x="${r1(x + w / 2)}" y="${r1(y + 12)}" class="kg-p" text-anchor="middle">1 kg</text>`; }
-  return `<svg class="balance" viewBox="0 0 280 165" width="280" role="img" aria-label="Une balance : le ${etiquette} et ${n} poids de 1 kg">${s}</svg>`;
+  return `<svg class="balance" viewBox="0 0 280 165" width="280" role="img" aria-label="Une balance : ${etiquette} d'un côté, ${n} poids de 1 kg de l'autre">${s}</svg>`;
 }
 // n bouteilles de 1 litre.
 export function bouteilles(n) {

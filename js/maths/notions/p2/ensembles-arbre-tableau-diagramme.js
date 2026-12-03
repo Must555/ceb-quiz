@@ -48,12 +48,14 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const c = choisir(rnd, Object.keys(CRIT)), l = Array.from({ length: 7 }, () => unJeton(rnd)), A = l.filter(CRIT[c][1]), B = l.filter((j) => !CRIT[c][1](j));
       if (A.length < 2 || B.length < 2) return null;
       // Le tri ne doit pas pouvoir s'expliquer par un autre critère (sinon deux réponses justes).
-      for (const [k, [, f, nom]] of Object.entries(CRIT)) if (nom !== CRIT[c][2] && (A.every(f) && !B.some(f) || !A.some(f) && B.every(f))) return null;
+      // Toutes les questions possibles : chaque couleur, chaque forme, la taille.
+      const TOUS = [...COULEURS.map((x) => [(j) => j.couleur === x, 'la couleur']), ...FORMES.map((x) => [(j) => j.forme === x, 'la forme']), [(j) => j.grand, 'la taille']];
+      for (const [f, nom] of TOUS) if (nom !== CRIT[c][2] && ((A.every(f) && !B.some(f)) || (!A.some(f) && B.every(f)))) return null;
       return { type, c, id: `c-${c}-${l.map(decrire).join('.')}`, enonce: `On a trié ces jetons en deux ensembles. Quel est le critère du tri ?${dessin(ensembles([['Groupe 1', A], ['Groupe 2', B]]))}`, choix: ['la couleur', 'la forme', 'la taille'], bonne: CRIT[c][2] };
     }
     if (type === 'vie') { const [txt, bonne, autres] = choisir(rnd, VIE); return situation({ id: `v-${txt}`, histoire: `${prenom(rnd)} a trié. ${txt}`, question: 'Quel est le critère du tri ?', choix: melanger([bonne, ...autres], rnd), bonne, pourquoi: `Chaque groupe répond à une seule question : ${bonne}.` }); }
     if (type === 'arbre') {
-      const [c1, c2] = melanger(['rouge', 'carre', 'grand', 'disque'], rnd).slice(0, 2); if (CRIT[c1][2] === CRIT[c2][2]) return null;
+      const [c1, c2] = melanger(['rouge', 'carre', 'bleu', 'disque'], rnd).slice(0, 2); // pas « grand » : un jeton seul, rien pour comparer if (CRIT[c1][2] === CRIT[c2][2]) return null;
       const j = unJeton(rnd), r1 = CRIT[c1][1](j), r2 = CRIT[c2][1](j), n = (r1 ? 0 : 2) + (r2 ? 1 : 2);
       return { type, c1, c2, j, r1, r2, id: `a-${c1}-${c2}-${decrire(j)}`, enonce: `Je suis le chemin de l'arbre avec ce jeton. Dans quelle case arrive-t-il ?${dessin(jeton(j), arbre2([CRIT[c1][0], CRIT[c2][0]]))}`, choix: ['1', '2', '3', '4'], bonne: String(n) };
     }
