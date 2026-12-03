@@ -574,3 +574,4 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .m-msg { font:700 18px/1.35 var(--titre); text-align:center; margin:10px 4px; color:var(--txt); }
 .rc-c { fill:color-mix(in srgb, #7fb8f0 35%, var(--panel)); stroke:color-mix(in srgb, var(--txt) 45%, transparent); stroke-width:1.2; } .rc-b { fill:none; stroke:#e0533f; stroke-width:4; stroke-linejoin:round; }
 .m-ecran-l { display:inline-grid; justify-items:center; gap:2px; } .m-ecran-l small { font:700 13px/1 'Atkinson Hyperlegible',sans-serif; color:var(--mute); }
+.ex-dessin { display:flex; justify-content:center; margin:8px 0; overflow-x:auto; } .ex-dessin svg, .ex-dessin table { max-width:100%; height:auto; }

@@ -148,7 +148,7 @@ export function trier2(el) {
     const fini = k >= liste.length;
     el.innerHTML = `${etape === 'ensemble' ? ens : tableau}
 <p class="m-q">${fini ? (etape === 'ensemble' ? 'Tous les jetons sont rangés !' : 'Le tableau est rempli !') : `Range ce jeton : ${jeton(j)}`}</p>
-<div class="actions">${etape === 'ensemble' && !fini ? `${btn('data-e="1"', 'Dans « rouge »')}${btn('data-e="0"', 'En dehors')}` : ''}${etape === 'ensemble' && fini ? btn('data-a="tableau"', 'Maintenant, le tableau →') : ''}${btn('data-a="recommencer"', 'Recommencer')}</div>
+<div class="actions">${etape === 'ensemble' && !fini ? `${btn('data-e="1"', 'Dans « rouge »')}${btn('data-e="0"', 'En dehors')}` : ''}${etape === 'ensemble' && fini ? btn('data-a="tableau"', 'Maintenant, le tableau →') : ''}</div>
 <p class="m-msg" aria-live="polite">${msg || (etape === 'tableau' && !fini ? 'Touche la case de sa ligne (la forme) et de sa colonne (la couleur).' : 'Le critère : « Est-il rouge ? »')}</p>`;
   };
   clics(el, (d) => {
@@ -156,7 +156,6 @@ export function trier2(el) {
     if (d.e !== undefined && j) { const rouge = j.couleur === 'rouge'; if ((d.e === '1') === rouge) { (rouge ? dans : dehors).push(j); k += 1; msg = ''; } else msg = `Regarde sa couleur : il est ${j.couleur}${rouge ? ', il va dans « rouge »' : ', il ne va pas dans « rouge »'}.`; }
     if (d.t !== undefined && j) { const a = Math.floor(d.t / 3), b = d.t % 3; if (FORMES[a] === j.forme && COUL[b] === j.couleur) { tab[a][b] = jeton(j); k += 1; msg = ''; } else msg = `Pas tout à fait : c'est un ${NOMF[j.forme]} ${j.couleur}. Ligne « ${NOMF[j.forme]} », colonne « ${j.couleur} ».`; }
     if (d.a === 'tableau') { etape = 'tableau'; k = 0; msg = ''; }
-    if (d.a === 'recommencer') { etape = 'ensemble'; k = 0; msg = ''; dans.length = 0; dehors.length = 0; tab.forEach((l) => l.fill('')); }
     afficher();
   });
   afficher();

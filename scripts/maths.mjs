@@ -5,6 +5,11 @@
 //   js/maths/notions/<annee>/<id>.js     : exercices générés de la notion
 import { readFileSync } from 'node:fs';
 import { cleTexte } from '../js/maths/outils.js';
+import DESSINS_EXEMPLES from './maths-exemples.mjs';
+// Une étape d'exemple commence par une majuscule (« un livre à 15 € » → « Un livre à 15 € »).
+const majuscule = (x) => String(x).replace(/^\p{Ll}/u, (l) => l.toUpperCase());
+// Dessins des exemples : chemins d'images rendus relatifs à la page (maths/<annee>/<id>.html).
+const dessinExemple = (c, i) => { const d = DESSINS_EXEMPLES[`${c.annee}/${c.id}`]?.[i]; return d ? `<div class="ex-dessin">${d.replaceAll(new URL('../', import.meta.url).href, '../../')}</div>` : ''; };
 
 const SITE = 'https://missionceb.be/';
 export const MAX_TITRE = 60;
@@ -158,7 +163,7 @@ ${c.retiens.mots ? `<div class="mots"><p class="mots-t">Les mots de la leçon</p
 
 <section class="bloc" aria-labelledby="t3">
 <h2 id="t3"><span class="num">3</span>Exemples expliqués</h2>
-<ol class="pas">${c.exemples.map((e) => `<li><b>${T(esc(e.titre))}</b><ol>${e.etapes.map((x) => `<li>${T(esc(x))}</li>`).join('')}</ol><span class="res">${T(esc(e.resultat))}</span></li>`).join('\n')}</ol>
+<ol class="pas">${c.exemples.map((e, i) => `<li><b>${T(esc(e.titre))}</b>${dessinExemple(c, i)}<ol>${e.etapes.map((x) => `<li>${T(esc(majuscule(x)))}</li>`).join('')}</ol><span class="res">${T(esc(e.resultat))}</span></li>`).join('\n')}</ol>
 </section>
 
 <section class="bloc" aria-labelledby="t4">

@@ -16,7 +16,7 @@
   "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
  ],
  "decouvrir": {
-  "consigne": "Range chaque objet : dans l'ensemble « rouge » ou en dehors. Puis range-les dans le tableau : couleur et forme.",
+  "consigne": "Un jeton apparait. Pose-toi la question « Est-il rouge ? ». Si oui, range-le dans l'ensemble « rouge » ; si non, en dehors. Quand tous les jetons sont rangés, place-les dans le tableau : sur la ligne de leur forme et dans la colonne de leur couleur.",
   "manip": "trier2",
   "options": {}
  },
@@ -29,16 +29,21 @@
  },
  "exemples": [
   {
-   "titre": "Le critère",
+   "titre": "Trouver le critère",
    "etapes": [
-    "d'un côté pomme, fraise, tomate ; de l'autre, banane, citron."
+    "Dans le groupe 1 : la pomme, la fraise, la tomate.",
+    "Elles sont toutes rouges.",
+    "Dans le groupe 2 : la banane, le citron.",
+    "Aucun n'est rouge."
    ],
-   "resultat": "Le critère est la couleur : rouge ou pas rouge"
+   "resultat": "Le critère : « Est-il rouge ? »"
   },
   {
-   "titre": "Le diagramme",
+   "titre": "Lire le diagramme",
    "etapes": [
-    "la bande « chat » arrive au 6."
+    "On a demandé aux enfants quel animal ils ont.",
+    "Je suis la bande « chat » jusqu'à son bout.",
+    "Elle s'arrête au 6."
    ],
    "resultat": "6 enfants ont un chat"
   }

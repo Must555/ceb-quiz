@@ -29,16 +29,19 @@
  },
  "exemples": [
   {
-   "titre": "Compter les cases",
+   "titre": "Aller de la maison à l'étoile",
    "etapes": [
-    "l'étoile est 2 cases à droite et 1 case au-dessus de la maison."
+    "Je pars de la maison.",
+    "Je compte 2 cases vers la droite (les cases colorées).",
+    "Puis 1 case vers le haut."
    ],
-   "resultat": "Je pars de la maison, j'avance de 2 vers la droite, puis 1 vers le haut"
+   "resultat": "2 cases vers la droite, puis 1 case vers le haut"
   },
   {
    "titre": "Ligne ou colonne",
    "etapes": [
-    "5 cases côte à côte, de gauche à droite."
+    "Les 5 cases colorées sont côte à côte.",
+    "Elles vont de gauche à droite."
    ],
    "resultat": "C'est une ligne"
   }
