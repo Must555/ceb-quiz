@@ -585,3 +585,4 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .kg-fl { stroke:var(--txt); stroke-width:5; stroke-linecap:round; } .kg-pl { fill:var(--panel); stroke:var(--txt); stroke-width:2; } .kg-pied { fill:var(--txt); opacity:.8; }
 .m-signe { font-size:44px; align-self:center; } .m-suite { font-size:22px; line-height:1.5; }
 .m-parts { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; } .m-part { display:grid; justify-items:center; gap:4px; padding:8px; border:2px dashed var(--ligne); border-radius:12px; min-width:80px; }
+.tab3 { width:100%; max-width:324px; height:auto; }

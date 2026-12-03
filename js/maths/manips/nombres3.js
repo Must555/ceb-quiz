@@ -155,7 +155,7 @@ export function tables3(el) {
     let s = '';
     for (let i = 0; i < 60; i++) { const v = i + 1, x = 2 + (i % 10) * 32, y = 2 + Math.floor(i / 10) * 32; s += `<rect x="${x}" y="${y}" width="32" height="32" class="case-b${l.includes(v) ? ' marque' : ''}"/><text x="${x + 16}" y="${y + 21}" class="nb-b">${v}</text>`; }
     el.innerHTML = `<div class="actions" role="group" aria-label="Table">${choixBtns('t', [[2, 'Table de 2'], [4, 'Table de 4'], [3, 'Table de 3'], [6, 'Table de 6']], t)}</div>
-<div class="m-centre m-defile"><svg class="bande tab100" viewBox="0 0 324 196" width="324" role="img" aria-label="Le tableau des nombres de 1 à 60">${s}</svg></div>
+<div class="m-centre m-defile"><svg class="bande tab3" viewBox="0 0 324 196" width="324" role="img" aria-label="Le tableau des nombres de 1 à 60">${s}</svg></div>
 <p class="bulle" aria-live="polite">Table de ${t} : ${l.join(', ')}.${base ? ` Chaque nombre est le <b>double</b> de la table de ${base} : ${Array.from({ length: 5 }, (_, i) => `${base * (i + 1)} → ${t * (i + 1)}`).join(', ')}…` : ''}</p>`;
   };
   clics(el, (x) => { if (x.t) { t = Number(x.t); afficher(); } });

@@ -18,7 +18,7 @@ export function blocs(c, d, u, { t = 4.4 } = {}) {
   if (d && u) x += 6;
   for (let i = 0; i < u; i++) s += `<rect x="${x + (i % 3) * (t + 4)}" y="${2 + P - t - Math.floor(i / 3) * (t + 4)}" width="${t}" height="${t}" class="bl-u"/>`;
   const w = x + (u ? Math.min(u, 3) * (t + 4) : 0) + 2;
-  return `<svg class="blocs" viewBox="0 0 ${w} ${P + 4}" width="${Math.round(w * 1.5)}" height="${Math.round((P + 4) * 1.5)}" role="img" aria-label="${c} plaque${c > 1 ? 's' : ''} de 100, ${d} barre${d > 1 ? 's' : ''} de 10 et ${u} cube${u > 1 ? 's' : ''}">${s}</svg>`;
+  return `<svg class="blocs" viewBox="0 0 ${w} ${P + 4}" width="${Math.round(w * 1.8)}" height="${Math.round((P + 4) * 1.8)}" role="img" aria-label="${c} plaque${c > 1 ? 's' : ''} de 100, ${d} barre${d > 1 ? 's' : ''} de 10 et ${u} cube${u > 1 ? 's' : ''}">${s}</svg>`;
 }
 
 // Droite graduée de « de » à « a », un trait tous les « pas » ; « ecrits » : valeurs écrites ; « fleche » : valeur montrée ;
