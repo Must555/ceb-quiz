@@ -58,6 +58,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'verifier') {
       let Q; do Q = entre(rnd, 11, 199); while (Q % 10 === 0);
       const D = Q * d, bon = `${dx(Q)} × ${d}`;
+      if (Q + 10 * d === D) return null; // « quotient + diviseur » serait juste aussi (7,2 : 6 = 1,2 et 1,2 + 6 = 7,2)
       const choix = [bon, `${dx(D)} × ${d}`, `${dx(Q)} + ${d}`];
       return { type, D, d, Q, id: `w-${D}-${d}`, enonce: `${prenom(rnd)} a trouvé ${grand(`${dx(D)} : ${d} = ${dx(Q)}`)}Quel calcul permet de le vérifier ?`, choix: melanger(choix, rnd), bonne: bon };
     }
@@ -68,7 +69,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 function pb(rnd, niveau) {
   const qui = prenom(rnd), s = choisir(rnd, ['argent', 'corde', 'classe']);
   if (s === 'argent') { // partager des euros : le quotient finit en 50 c
-    const n = choisir(rnd, [2, 4, 6, 8]), e = n * entre(rnd, 3, 25) + n / 2;
+    const n = choisir(rnd, [4, 6, 8]), e = n * entre(rnd, 3, 25) + n / 2;
     return probleme({ id: `pb-a-${e}-${n}`, histoire: `${qui} et ses amis gagnent ${e} € en vendant des gâteaux. Ils sont ${n} et partagent l'argent en parts égales.`, question: 'Combien chacun reçoit-il, en euros ?', calcul: `${e} : ${n}`, bonne: dx((e * 10) / n), cherche: 'la part de chacun : je partage en ' + n + ' parts égales.', etapes: [...etapes(e * 10, n).lignes], phrase: `Chacun reçoit ${fmt((e * 100) / n, 2)} €.` });
   }
   if (s === 'corde') {
@@ -78,7 +79,7 @@ function pb(rnd, niveau) {
     if (D % 10) return null;
     return probleme({ id: `pb-c-${D}-${n}`, histoire: `${qui} coupe une corde de ${dx(D)} m en ${n} morceaux de même longueur.`, question: 'Quelle est la longueur de chaque morceau, en mètres ?', calcul: `${dx(D)} : ${n}`, bonne: dx(Q), cherche: 'la longueur d\'un morceau : je divise par ' + n + '.', etapes: etapes(D, n).lignes, phrase: `Chaque morceau mesure ${dx(Q)} m.` });
   }
-  const n = entre(rnd, 12, 20), Q = entre(rnd, 51, 189);
+  const n = niveau ? entre(rnd, 12, 20) : entre(rnd, 4, 9), Q = entre(rnd, 51, 189);
   if (Q % 10 === 0) return null;
   const D = Q * n;
   return probleme({ id: `pb-k-${D}-${n}`, histoire: `Une classe de ${n} élèves paie ${fmt(D * 10, 2)} € pour une sortie. Chaque élève paie la même somme.`, question: 'Combien paie chaque élève, en euros ?', calcul: `${dx(D)} : ${n}`, bonne: dx(Q), cherche: 'la part d\'un élève : je divise le prix par ' + n + '.', etapes: etapes(D, n).lignes, phrase: `Chaque élève paie ${fmt(Q * 10, 2)} €.` });

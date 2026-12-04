@@ -52,7 +52,9 @@ export function monter(el, { max = 100000, rangs = 6, affichage = 'lettres' } = 
       valeur = res.valeur;
       bulle.textContent = res.message;
     } else if (b.dataset.a === 'hasard') {
-      valeur = Math.min(max, 1000 + Math.floor(Math.random() * (max - 1000)));
+      // Au-delà du million (6e) : quelques chiffres et des zéros, pour voir le rôle du zéro.
+      valeur = rangs > 6 ? Array.from({ length: 3 }, (_, i) => (1 + Math.floor(Math.random() * 9)) * 10 ** (rangs - 1 - i - Math.floor(Math.random() * 3) * (i ? 1 : 0))).reduce((s, x) => s + x, 0) % (max + 1)
+        : Math.min(max, 1000 + Math.floor(Math.random() * (max - 1000)));
       bulle.textContent = 'Lis ce nombre à voix haute, puis vérifie avec la ligne en dessous.';
     } else if (b.dataset.a === 'zero') { valeur = 0; bulle.textContent = ''; }
     afficher();

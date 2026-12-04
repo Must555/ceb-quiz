@@ -17,7 +17,9 @@ const c2 = (v) => fmt(v, 2).replace(/,?0+$/, ''); // centièmes → « 12,5 »
 function operation(rnd) {
   const op = choisir(rnd, ['×', '+', '−', '×']);
   if (op === '×') { const a = entre(rnd, 21, 499) * 10, b = entre(rnd, 2, 9) * 100 + choisir(rnd, [1, 2, 3, 7, 8, 9]) * 10; // 19,8 × 4,1 (un chiffre après la virgule)
-    const ra = Math.round(a / 100), rb = Math.round(b / 100); if (Math.abs(a / 100 - ra) >= 0.45 || Math.abs(b / 100 - rb) >= 0.45 || ra < 2) return null;
+    // Nombres faciles : le grand facteur à la dizaine (42,7 ≈ 40), le petit à l'unité (4,1 ≈ 4).
+    const A = a / 100, ra = A >= 10 ? Math.round(A / 10) * 10 : Math.round(A), rb = Math.round(b / 100);
+    if (Math.abs(A - ra) >= (A >= 10 ? 3.5 : 0.45) || Math.abs(b / 100 - rb) >= 0.45 || ra < 2) return null;
     return { op, a, b, exact: (a * b) / 100, est: ra * rb * 100, calc: `${c2(a)} × ${c2(b)}`, estTxt: `${ra} × ${rb}` }; }
   const a = entre(rnd, 1100, 9800) * 10 + entre(rnd, 1, 9), b = entre(rnd, 110, 980) * 10 + entre(rnd, 1, 9); // 112,35 + 45,67
   const ra = Math.round(a / 1000) * 10, rb = Math.round(b / 1000) * 10;
@@ -45,7 +47,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'affichage') { // le point de la calculatrice
       const e = entre(rnd, 1, 99), d = choisir(rnd, [entre(rnd, 1, 9), entre(rnd, 11, 99)]), s = d < 10 ? `0${d}` : String(d);
-      const bon = `${e},${s}`, choix = [...new Set([bon, `${e},${Number(s)}`, espacer(Number(`${e}${s}`))])];
+      // Pièges : le zéro oublié (7,05 → 7,5), la virgule déplacée (12,45 → 1,245), le point lu comme un séparateur de milliers.
+      const bon = `${e},${s}`, choix = [...new Set([bon, d < 10 ? `${e},${d}` : `${Math.floor(e / 10) || 0},${e % 10 + (e >= 10 ? '' : '')}${s}`.replace(/^0,(\d)/, '0,$1'), espacer(Number(`${e}${s}`))])];
       if (choix.length < 3) return null;
       return { type, e, s, id: `a-${e}-${s}`, enonce: `La calculatrice affiche <b class="ecran-calc">${e}.${s}</b> Quel nombre est-ce ?`, choix: melanger(choix, rnd), bonne: bon };
     }
@@ -61,7 +64,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, sorte, a, b, id: `i-a-${a}-${b}`, enonce: `Pour vérifier ${grand(`${c2(a)} + ${c2(b)} = ${c2(a + b)},`)}quel calcul faut-il faire ?`, choix: melanger([bon, `${c2(a + b)} + ${c2(b)}`, `${c2(a)} − ${c2(b)}`], rnd), bonne: bon };
     }
     if (type === 'arrondir') { // un partage qui ne tombe pas juste : arrondir au centime
-      const [t, n] = choisir(rnd, [[10, 3], [20, 3], [25, 3], [10, 6], [50, 6], [100, 7], [10, 7], [25, 7]]), v = t / n;
+      const [t, n] = choisir(rnd, [[10, 3], [20, 3], [25, 3], [10, 6], [100, 7], [10, 7], [25, 7], [50, 7], [20, 6]]), v = t / n;
       const aff = v.toFixed(7), r = Math.round(v * 100), qui = prenom(rnd);
       const choix = [...new Set([fmt(r, 2), fmt(Math.floor(v * 100) === r ? r + 1 : Math.floor(v * 100), 2), aff.replace('.', ',')])];
       if (choix.length < 3) return null;

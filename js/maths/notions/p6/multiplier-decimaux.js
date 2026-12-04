@@ -38,11 +38,11 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'estimer') { // arrondir chaque facteur à l'unité (ou à la dizaine) la plus proche
       const ra = Math.max(1, Math.round(val(a))), rb = Math.max(1, Math.round(val(b))), est = ra * rb;
       if (val(a) < 1 || val(b) < 1 || Math.abs(val(a) - ra) === 0.5 || Math.abs(val(b) - rb) === 0.5 || est < 2) return null;
-      const choix = [String(est), espacer(est * 10), fmt(est, 1)];
+      const choix = [String(est), espacer(est * 10), fmt(est, 1).replace(/,0$/, '')];
       return { type, a, b, p, ra, rb, est, id: `e-${ecr(a)}-${ecr(b)}`, enonce: `Sans calculer exactement, quel est le résultat le plus proche de ${grand(`${ecr(a)} × ${ecr(b)} ?`)}`, choix: melanger(choix, rnd), bonne: String(est) };
     }
-    if (type === 'chiffres') { // combien de chiffres après la virgule dans le produit (avant de supprimer les zéros) ?
-      if (p[1] === 0) return null;
+    if (type === 'chiffres') { // combien de chiffres après la virgule dans le produit ?
+      if (p[1] === 0 || p[0] % 10 === 0) return null; // pas de zéro final qui disparaitrait
       return { type, a, b, p, id: `k-${ecr(a)}-${ecr(b)}`, enonce: `On calcule ${grand(`${ecr(a)} × ${ecr(b)}`)}d'abord sans les virgules. Combien de chiffres faut-il mettre après la virgule dans le produit ?`, choix: ['1', '2', '3'], bonne: String(p[1]) };
     }
     if (type === 'moins1') { // multiplier par un nombre plus petit que 1 donne un résultat plus petit
@@ -81,6 +81,6 @@ export function explication(q) {
   if (q.type === 'calcul' || q.type === 'virgule') return `<p>${sans(q)} ${q.p[1] ? `Je place la virgule : ${fmt(q.p[0], q.p[1])}${ecr(q.p) !== fmt(q.p[0], q.p[1]) ? ` = ${ecr(q.p)}` : ''}.` : ''} Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'chiffres') return `<p>Je compte les chiffres après la virgule dans les deux facteurs : ${q.a[1]} + ${q.b[1]} = <b>${q.p[1]}</b>. (${ecr(q.a)} × ${ecr(q.b)} = ${ecr(q.p)}.)</p>`;
   if (q.type === 'estimer') return `<p>J'arrondis : ${ecr(q.a)} ≈ ${q.ra} et ${ecr(q.b)} ≈ ${q.rb} ; ${q.ra} × ${q.rb} = <b>${q.est}</b>. (Le calcul exact donne ${ecr(q.p)}.)</p>`;
-  return q.petit ? `<p>${ecr(q.f)} est plus petit que 1 : on prend seulement une partie de ${q.n}. ${q.n} × ${ecr(q.f)} = ${ecr(q.r)}, <b>plus petit que ${q.n}</b>.</p>` : `<p>${ecr(q.f)} est plus grand que 1 : on prend ${q.n} une fois, et encore un morceau. ${q.n} × ${ecr(q.f)} = ${ecr(q.r)}, <b>plus grand que ${q.n}</b>.</p>`;
+  return q.petit ? `<p>${ecr(q.f)} est plus petit que 1 : on prend seulement une partie de ${q.n}. ${q.n} × ${ecr(q.f)} = ${ecr(q.r)}, <b>plus petit que ${q.n}</b>.</p>` : `<p>${ecr(q.f)} est plus grand que 1 : on prend ${q.n} plus d'une fois. ${q.n} × ${ecr(q.f)} = ${ecr(q.r)}, <b>plus grand que ${q.n}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

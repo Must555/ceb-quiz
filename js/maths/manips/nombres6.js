@@ -17,10 +17,10 @@ export function tables6(el) {
   let t = 9;
   const somme = (n) => String(n).split('').reduce((s, c) => s + Number(c), 0);
   const dire = {
-    2: 'Une case sur deux : des nombres pairs, qui finissent par 0, 2, 4, 6 ou 8.',
+    2: 'Une colonne sur deux : des nombres pairs, qui finissent par 0, 2, 4, 6 ou 8.',
     3: 'Additionne les chiffres : ça fait toujours 3, 6 ou 9.',
     4: 'Les doubles de la table de 2 : un nombre pair sur deux.',
-    5: 'Une colonne sur deux… ils finissent par 0 ou par 5.',
+    5: 'Deux colonnes : les nombres qui finissent par 5 et ceux qui finissent par 0.',
     6: 'Les doubles de la table de 3.',
     7: 'La table de 7 se retient par cœur : 7, 14, 21, 28, 35, 42, 49, 56, 63, 70.',
     8: 'Les unités reviennent toujours dans le même ordre : 8, 6, 4, 2, 0.',
@@ -93,7 +93,7 @@ export function barres6(el) {
 <div class="actions" role="group" aria-label="Combien de fois">${choixBtns('k', [2, 3, 4, 5].map((v) => [v, `${v} fois`]), k)}</div>
 <div class="m-centre" style="flex-direction:column">${Array.from({ length: k }, () => barre(a)).join('')}</div>
 <p class="m-nb" aria-live="polite">${k} × ${d1(a)} = ${d1(k * a)}<small>${k} × ${a} dixièmes = ${k * a} dixièmes</small></p>
-<p class="bulle">Je calcule sans la virgule (${k} × ${a} = ${k * a}), puis je remets 1 chiffre après la virgule : ${d1(k * a)}. Bleu : une unité ; jaune : un dixième.</p>`;
+<p class="bulle">Je calcule sans la virgule (${k} × ${a} = ${k * a}), puis je remets 1 chiffre après la virgule : ${fmt(k * a, 1)}${(k * a) % 10 ? '' : ` = ${d1(k * a)}`}. Bleu : une unité ; jaune : un dixième.</p>`;
   };
   clics(el, (d) => { if (d.a) a = Number(d.a); if (d.k) k = Number(d.k); afficher(); });
   afficher();
@@ -119,7 +119,8 @@ export function partage6(el) {
 
 // ------------------------------------------------------------ 9. la calculatrice : estimer, calculer, vérifier
 export function calculatrice6(el) {
-  const CAS = [['19,8 × 4,1', 81.18, ['8', '80', '800'], '80', '81,18 : 4,1'], ['398 × 0,52', 206.96, ['20', '200', '2 000'], '200', '206,96 : 0,52'], ['25,3 + 9,8', 35.1, ['3,5', '35', '350'], '35', '35,1 − 9,8'], ['45,6 : 8', 5.7, ['0,6', '6', '60'], '6', '5,7 × 8'], ['612,4 − 89,7', 522.7, ['52', '520', '5 200'], '520', '522,7 + 89,7']];
+  // Sur la calculatrice, la division s'écrit ÷.
+  const CAS = [['19,8 × 4,1', 81.18, ['8', '80', '800'], '80', '81,18 ÷ 4,1'], ['398 × 0,52', 206.96, ['20', '200', '2 000'], '200', '206,96 ÷ 0,52'], ['25,3 + 9,8', 35.1, ['3,5', '35', '350'], '35', '35,1 − 9,8'], ['45,6 ÷ 8', 5.7, ['0,6', '6', '60'], '6', '5,7 × 8'], ['612,4 − 89,7', 522.7, ['52', '520', '5 200'], '520', '522,7 + 89,7']];
   let c = 0, choix = null, verifie = false;
   const afficher = () => {
     const [calc, res, est, bon, inv] = CAS[c], aff = String(res);
@@ -128,7 +129,7 @@ export function calculatrice6(el) {
 <p class="m-centre">Avant d'appuyer sur « = », le résultat le plus proche :</p>
 <div class="actions" role="group" aria-label="Estimation">${est.map((x) => btn(`data-e="${x}" aria-pressed="${choix === x}"`, `≈ ${x}`)).join('')}</div>
 ${choix !== null ? `<p class="bulle" aria-live="polite">${choix === bon ? `Oui, ≈ ${bon}.` : `Pas tout à fait : le plus proche est ${bon}.`} La calculatrice affiche ${aff} (le point, c'est la virgule : ${espacer(String(res).replace('.', ','))}).</p>
-<div class="actions">${btn('data-v="1"', 'Vérifier avec l\'opération inverse')}</div>${verifie ? `<p class="m-centre"><b>${inv} = ${calc.split(/ [×:+−] /)[0]}</b> ✓</p>` : ''}` : ''}`;
+<div class="actions">${btn('data-v="1"', 'Vérifier avec l\'opération inverse')}</div>${verifie ? `<p class="m-centre"><b>${inv} = ${calc.split(/ [×÷+−] /)[0]}</b> ✓</p>` : ''}` : ''}`;
   };
   clics(el, (d) => { if (d.c) { c = Number(d.c); choix = null; verifie = false; } if (d.e) choix = d.e; if (d.v) verifie = true; afficher(); });
   afficher();

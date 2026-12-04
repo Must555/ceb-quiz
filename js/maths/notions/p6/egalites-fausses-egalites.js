@@ -5,6 +5,7 @@
 // (aucune règle de priorité n'est demandée en 6e).
 import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType, fmt } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
+import { espacer } from '../../lettres.js';
 import { dec } from '../p5/decimaux-millieme.js';
 
 export const NIVEAUX = [
@@ -58,7 +59,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'ordre') { // changer l'ordre ou grouper autrement pour calculer vite
       const sorte = choisir(rnd, niveau === 0 ? ['+'] : ['+', '×', '×']);
-      if (sorte === '+') { const x = choisir(rnd, [[25, 75], [36, 64], [45, 55], [18, 82], [250, 750]]), m = entre(rnd, 13, 97); const t = melanger([x[0], x[1], m], rnd); if (t[1] === m) return null; return { type, sorte, t, id: `r-${t.join('+')}`, enonce: `Calcule vite, en changeant l'ordre :${grand(`${t.join(' + ')} = …`)}`, saisie: true, bonne: String(x[0] + x[1] + m), x, m }; }
+      if (sorte === '+') { const x = choisir(rnd, [[25, 75], [36, 64], [45, 55], [18, 82], [250, 750]]), m = entre(rnd, 13, 97); const t = melanger([x[0], x[1], m], rnd); if (t[1] !== m) return null; /* la paire est séparée : il faut changer l'ordre */ return { type, sorte, t, id: `r-${t.join('+')}`, enonce: `Calcule vite, en changeant l'ordre :${grand(`${t.join(' + ')} = …`)}`, saisie: true, bonne: espacer(x[0] + x[1] + m), x, m }; }
       const [p, q] = choisir(rnd, [['0,25', 4], ['0,5', 2], ['0,125', 8], ['25', 4], ['5', 2]]), m = entre(rnd, 13, 99);
       const t = rnd() < 0.5 ? [p, m, q] : [q, m, p], v = valeur(`${p} × ${q}`) / 1000 * m;
       return { type, sorte, t, p, q, m, id: `r-${t.join('x')}`, enonce: `Calcule vite, en changeant l'ordre :${grand(`${t.join(' × ')} = …`)}`, saisie: true, bonne: String(v) };
@@ -75,9 +76,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 // Problèmes : une même quantité de deux articles → parenthèses.
 function pb(rnd) {
-  const qui = prenom(rnd), n = entre(rnd, 2, 6), [x, x1, y, y1] = choisir(rnd, [['cahiers', 'cahier', 'stylos', 'stylo'], ['pains', 'pain', 'croissants', 'croissant'], ['livres', 'livre', 'marque-pages', 'marque-page']]);
+  const qui = prenom(rnd), n = entre(rnd, 2, 6), [x, x1, y, y1] = choisir(rnd, [['cahiers', 'cahier', 'stylos', 'stylo'], ['pains', 'pain', 'croissants', 'croissant'], ['cartes postales', 'carte postale', 'enveloppes', 'enveloppe']]);
   const px = 100 * entre(rnd, 8, 35), py = 100 * entre(rnd, 5, 20) + choisir(rnd, [0, 50]), t = px + py;
-  return probleme({ id: `pb-${x}-${n}-${px}-${py}`, histoire: `${qui} achète ${n} ${x} à ${eur(px)} € et ${n} ${y} à ${eur(py)} €.`, question: `Combien paie-t-${il(qui)} en tout ?`, calcul: `(${eur(px)} + ${eur(py)}) × ${n}`, bonne: dec(t * n), cherche: `le prix de tout : je calcule d'abord le prix d'un ${x1} et d'un ${y1} ensemble (entre parenthèses), puis je multiplie par ${n}.`, etapes: [`${eur(px)} + ${eur(py)} = ${eur(t)} €`, `${eur(t)} × ${n} = ${eur(t * n)} €`], phrase: `${qui} paie ${eur(t * n)} €.` });
+  return probleme({ id: `pb-${x}-${n}-${px}-${py}`, histoire: `${qui} achète ${n} ${x} à ${eur(px)} € et ${n} ${y} à ${eur(py)} €.`, question: `Combien paie-t-${il(qui)} en tout ?`, calcul: `(${eur(px)} + ${eur(py)}) × ${n}`, bonne: dec(t * n), cherche: `le prix de tout : je calcule d'abord le prix ${/^(carte|enveloppe)/.test(x1) ? 'd\'une' : 'd\'un'} ${x1} et ${/^(carte|enveloppe)/.test(y1) ? 'd\'une' : 'd\'un'} ${y1} ensemble (entre parenthèses), puis je multiplie par ${n}.`, etapes: [`${eur(px)} + ${eur(py)} = ${eur(t)} €`, `${eur(t)} × ${n} = ${eur(t * n)} €`], phrase: `${qui} paie ${eur(t * n)} €.` });
 }
 
 export function estJuste(q, r) {
@@ -91,7 +92,7 @@ export function explication(q) {
   if (q.type === 'corriger') return `<p>À gauche : ${q.g} = ${dec(q.v)}. À droite, il faut aussi ${dec(q.v)} : ${q.ecr.replace('…', `<b>${q.bonne}</b>`)} = ${dec(q.v)}.</p>`;
   if (q.type === 'parentheses') return `<p>Je calcule d'abord ce qui est entre parenthèses, puis le reste : ${q.t} = <b>${q.bonne}</b>.</p>`;
   if (q.type === 'ou') return `<p>${q.t1} = ${dec(valeur(q.t1))} ; ${q.t2} = ${dec(valeur(q.t2))}. Les parenthèses changent le résultat. Réponse : <b>${q.bonne}</b>.</p>`;
-  if (q.type === 'ordre') return q.sorte === '+' ? `<p>J'additionne d'abord ${q.x[0]} + ${q.x[1]} = ${q.x[0] + q.x[1]}, puis ${q.x[0] + q.x[1]} + ${q.m} = <b>${q.bonne}</b>. Dans une addition, je peux changer l'ordre.</p>`
+  if (q.type === 'ordre') return q.sorte === '+' ? `<p>J'additionne d'abord ${q.x[0]} + ${q.x[1]} = ${espacer(q.x[0] + q.x[1])}, puis ${espacer(q.x[0] + q.x[1])} + ${q.m} = <b>${q.bonne}</b>. Dans une addition, je peux changer l'ordre.</p>`
     : `<p>Je groupe ${q.p} × ${q.q} = ${dec(valeur(`${q.p} × ${q.q}`))}, puis ${dec(valeur(`${q.p} × ${q.q}`))} × ${q.m} = <b>${q.bonne}</b>. Dans une multiplication, je peux changer l'ordre.</p>`;
   return `<p>Dans une addition ou une multiplication, on peut changer l'ordre et grouper autrement. Pas dans une soustraction ni dans une division : <b>${q.bonne}</b> est faux.</p>`;
 }

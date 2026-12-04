@@ -17,6 +17,8 @@ function nombre(rnd, max, nd) { const d = nd === 1 ? entre(rnd, 1, 9) * 100 : nd
 const nd = (v) => (v % 10 ? 3 : v % 100 ? 2 : v % 1000 ? 1 : 0);
 const pose = (op, t, r) => colonnes(op, t, r, 3);
 const eur = (v) => fmt(v / 10, 2);
+// Un prix vraisemblable de a à b euros (en millièmes) : 12,50 € ; 4,99 € ; 7,95 €.
+const prix = (rnd, a, b) => 10 * (100 * entre(rnd, a, b) + choisir(rnd, [0, 20, 49, 50, 75, 90, 95, 99]));
 const maj = (s) => s[0].toUpperCase() + s.slice(1);
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
@@ -45,6 +47,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const qui = prenom(rnd), sorte = choisir(rnd, ['aligne', 'compense']);
       if (sorte === 'aligne') {
         const a = entre(rnd, 2, 9) * 1000 + entre(rnd, 1, 9) * 100, b = entre(rnd, 1, 9) * 1000 + entre(rnd, 11, 99) * 10, faux = a / 10 + b;
+        if (b % 100 === 0) return null; // 7,5 a un seul chiffre après la virgule : il n'y aurait pas d'erreur
         return { type, sorte, a, b, qui, id: `e-a-${a}-${b}`, enonce: `${qui} a posé ${dec(a)} + ${dec(b)} en mettant le dernier chiffre de ${dec(a)} sous le dernier chiffre de ${dec(b)}. ${maj(il(qui))} trouve ${dec(faux)}. <b>Quel est le bon résultat ?</b>`, choix: melanger([dec(a + b), dec(faux), dec(a + b + 1000)], rnd), bonne: dec(a + b) };
       }
       const b0 = entre(rnd, 2, 9) * 1000, b = b0 - 10, a = entre(rnd, 10, 40) * 1000 + entre(rnd, 11, 99) * 10;
@@ -52,19 +55,18 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, sorte, a, b, b0, qui, id: `e-c-${a}-${b}`, enonce: `${qui} veut calculer ${grand(`${dec(a)} − ${dec(b)}`)}par compensation. Quel calcul donne le même résultat ?`, choix: melanger([...choix], rnd), bonne: choix[0] };
     }
     // Problèmes : courses, monnaie, distances.
-    const qui = prenom(rnd), sorte = choisir(rnd, ['courses', 'monnaie', 'saut']);
+    const qui = prenom(rnd), sorte = choisir(rnd, ['courses', 'monnaie', 'colis']);
     if (sorte === 'courses') {
-      const p = [entre(rnd, 600, 2500), entre(rnd, 80, 450), entre(rnd, 120, 900)].map((x) => x * 10), r = p[0] + p[1] + p[2];
+      const p = [prix(rnd, 6, 24), prix(rnd, 1, 4), prix(rnd, 2, 8)], r = p[0] + p[1] + p[2]; // livre, cahier, trousse
       return probleme({ id: `pb-c-${p.join('-')}`, histoire: `${qui} achète un livre à ${eur(p[0])} €, un cahier à ${eur(p[1])} € et une trousse à ${eur(p[2])} €.`, question: `Combien paie-t-${il(qui)} en tout, en euros ?`, calcul: `${eur(p[0])} + ${eur(p[1])} + ${eur(p[2])}`, bonne: eur(r), cherche: 'le total : une addition de trois nombres, virgule sous virgule.', etapes: [`${eur(p[0])} + ${eur(p[1])} + ${eur(p[2])} = ${eur(r)} €`], phrase: `${qui} paie ${eur(r)} €.` });
     }
     if (sorte === 'monnaie') {
-      const billet = choisir(rnd, [20, 50]), p = entre(rnd, billet === 20 ? 500 : 2100, billet * 100 - 50) * 10, r = billet * 1000 - p;
+      const billet = choisir(rnd, [20, 50]), p = prix(rnd, billet === 20 ? 5 : 21, billet - 1), r = billet * 1000 - p;
       return probleme({ id: `pb-m-${billet}-${p}`, histoire: `${qui} achète un jeu à ${eur(p)} €. ${maj(il(qui))} paie avec un billet de ${billet} €.`, question: 'Combien lui rend-on, en euros ?', calcul: `${billet} − ${eur(p)}`, bonne: eur(r), cherche: 'ce qui reste quand on enlève le prix du billet : une soustraction.', etapes: [`${billet},00 − ${eur(p)} = ${eur(r)} €`], phrase: `On rend ${eur(r)} € à ${qui}.` });
     }
-    const a = 3000 + entre(rnd, 100, 999), b = 3000 + entre(rnd, 1, 99) * 10 + entre(rnd, 0, 9); // sauts en longueur, au millimètre
-    if (a === b) return null;
-    const [g, p] = a > b ? [a, b] : [b, a];
-    return probleme({ id: `pb-s-${a}-${b}`, histoire: `Au saut en longueur, ${qui} a sauté ${dec(a)} m au premier essai et ${dec(b)} m au deuxième.`, question: 'Quelle est la différence entre les deux sauts, en mètres ?', calcul: `${dec(g)} − ${dec(p)}`, bonne: dec(g - p), cherche: 'l\'écart entre les deux sauts : le plus long moins le plus court.', etapes: [`${dec(g)} − ${dec(p)} = ${dec(g - p)} m`], phrase: `La différence est de ${dec(g - p)} m.` });
+    const a = entre(rnd, 2, 9) * 1000 + entre(rnd, 1, 9) * 100, b = entre(rnd, 1, Math.floor(a / 1000) - 1 || 1) * 1000 + entre(rnd, 101, 999); // colis en kg, au gramme
+    if (b >= a || b % 10 === 0) return null;
+    return probleme({ id: `pb-k-${a}-${b}`, histoire: `${qui} envoie deux colis. Le premier pèse ${dec(a)} kg et le deuxième ${dec(b)} kg.`, question: 'Combien de kilogrammes le premier pèse-t-il de plus ?', calcul: `${dec(a)} − ${dec(b)}`, bonne: dec(a - b), cherche: 'l\'écart entre les deux masses : une soustraction, virgule sous virgule.', etapes: [`${fmt(a, 3)} − ${fmt(b, 3)} = ${fmt(a - b, 3)} kg`], phrase: `Le premier colis pèse ${dec(a - b)} kg de plus.` });
   });
 }
 

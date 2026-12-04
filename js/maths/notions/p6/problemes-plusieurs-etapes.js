@@ -3,7 +3,7 @@
 // estimer, calculer, communiquer le résultat avec précision, vérifier la plausibilité ; associer un énoncé à des
 // calculs, au maximum trois calculs consécutifs). Montants en centimes entiers.
 import { entre, choisir, melanger, sansDoublon, lireNombre, fmt, choisirType } from '../../outils.js';
-import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
+import { prenom, il, probleme, explicationProbleme, elider } from '../../contextes.js';
 import { espacer } from '../../lettres.js';
 
 export const NIVEAUX = [
@@ -12,27 +12,31 @@ export const NIVEAUX = [
   { nom: 'Défi', detail: 'Ranger les étapes, le bon calcul, l\'énoncé d\'un calcul', emoji: '1f3c6' },
 ];
 const eur = (c) => fmt(c, 2); // centimes → « 2,40 »
+const m = (c) => (c % 100 ? eur(c) : espacer(c / 100)); // un montant : « 2,40 » ou « 156 »
 const nb = (c) => fmt(c, 2).replace(/,?0+$/, ''); // centimes → « 2,4 » (dans les calculs)
 const maj = (s) => s[0].toUpperCase() + s.slice(1);
 
 // Scénarios : chacun donne l'énoncé, les étapes (question, calcul, résultat), le calcul en une ligne, une donnée inutile.
 function scenario(rnd, etapes3) {
-  const qui = prenom(rnd), s = choisir(rnd, etapes3 ? ['courses', 'sortie3', 'recette'] : ['bus', 'cartes', 'trajet']);
+  const qui = prenom(rnd), s = choisir(rnd, etapes3 ? ['courses', 'sortie3', 'recette'] : ['bus', 'cartes', 'trajet']), S = scenario0(rnd, s, qui);
+  return S && { ...S, histoire: elider(S.histoire) }; // « l'école d'Emma »
+}
+function scenario0(rnd, s, qui) {
   if (s === 'courses') { // 3 cahiers à 2,40 € et un stylo à 1,30 € ; billet de 20 €
     const n = entre(rnd, 2, 5), pc = 10 * entre(rnd, 12, 35), ps = 10 * entre(rnd, 6, 25), b = choisir(rnd, [2000, 5000]), t1 = n * pc, t = t1 + ps;
     if (t >= b) return null;
-    return { s, qui, histoire: `${qui} achète ${n} cahiers à ${eur(pc)} € et un stylo à ${eur(ps)} €. ${maj(il(qui))} paie avec un billet de ${b / 100} €. Sa sœur a 12 ans.`, inutile: '12', question: 'Combien lui rend-on, en euros ?',
-      etapes: [['Combien coutent les cahiers ?', `${n} × ${eur(pc)}`, t1], ['Combien coute tout l\'achat ?', `${eur(t1)} + ${eur(ps)}`, t], ['Combien lui rend-on ?', `${b / 100} − ${eur(t)}`, b - t]],
-      calcul: `${b / 100} − ((${n} × ${eur(pc)}) + ${eur(ps)})`, faux: [`((${b / 100} − ${n}) × ${eur(pc)}) + ${eur(ps)}`, `${b / 100} − (${n} × ${eur(pc)})`], r: b - t, unite: '€', phrase: `On rend ${eur(b - t)} € à ${qui}.` };
+    return { s, qui, histoire: `${qui} achète ${n} cahiers à ${m(pc)} € et un stylo à ${m(ps)} €. ${maj(il(qui))} paie avec un billet de ${b / 100} €. Sa sœur a 12 ans.`, inutile: '12', question: 'Combien lui rend-on, en euros ?',
+      etapes: [['Combien coutent les cahiers ?', `${n} × ${m(pc)}`, t1], ['Combien coute tout l\'achat ?', `${m(t1)} + ${m(ps)}`, t], ['Combien lui rend-on ?', `${b / 100} − ${m(t)}`, b - t]],
+      calcul: `${b / 100} − ((${n} × ${m(pc)}) + ${m(ps)})`, faux: [`((${b / 100} − ${n}) × ${m(pc)}) + ${m(ps)}`, `${b / 100} − (${n} × ${m(pc)})`], r: b - t, unite: '€', phrase: `On rend ${eur(b - t)} € à ${qui}.` };
   }
   if (s === 'sortie3') { // car + entrées + partage
     const e = choisir(rnd, [20, 24, 25]), car = 100 * choisir(rnd, [120, 150, 180, 200, 240]), ent = 50 * entre(rnd, 4, 12), adultes = 2;
     if ((car + ent * e) % e) return null;
     const t = car + ent * e, part = t / e;
     if (part % 10) return null;
-    return { s, qui, histoire: `Les ${e} élèves de la classe de ${qui} vont au zoo avec ${adultes} enseignants, qui entrent gratuitement. Le car coute ${car / 100} € en tout et l'entrée ${eur(ent)} € par élève. Les élèves partagent tous les frais.`, inutile: String(adultes), question: 'Combien chaque élève paie-t-il, en euros ?',
-      etapes: [['Combien coutent les entrées ?', `${e} × ${eur(ent)}`, ent * e], ['Combien coute toute la sortie ?', `${car / 100} + ${eur(ent * e)}`, t], ['Combien paie chaque élève ?', `${eur(t)} : ${e}`, part]],
-      calcul: `(${car / 100} + (${e} × ${eur(ent)})) : ${e}`, faux: [`${car / 100} + (${e} × ${eur(ent)})`, `(${car / 100} : ${e}) × ${eur(ent)}`], r: part, unite: '€', phrase: `Chaque élève paie ${eur(part)} €.` };
+    return { s, qui, histoire: `Les ${e} élèves de la classe de ${qui} vont au zoo avec ${adultes} enseignants, qui entrent gratuitement. Le car coute ${car / 100} € en tout et l'entrée ${m(ent)} € par élève. Les élèves partagent tous les frais.`, inutile: String(adultes), question: 'Combien chaque élève paie-t-il, en euros ?',
+      etapes: [['Combien coutent les entrées ?', `${e} × ${m(ent)}`, ent * e], ['Combien coute toute la sortie ?', `${car / 100} + ${m(ent * e)}`, t], ['Combien paie chaque élève ?', `${m(t)} : ${e}`, part]],
+      calcul: `(${car / 100} + (${e} × ${m(ent)})) : ${e}`, faux: [`${car / 100} + (${e} × ${m(ent)})`, `(${car / 100} : ${e}) × ${m(ent)}`], r: part, unite: '€', phrase: `Chaque élève paie ${eur(part)} €.` };
   }
   if (s === 'recette') { // une recette pour 4, pour n personnes, avec un paquet de farine
     const g = 50 * entre(rnd, 4, 8), n = choisir(rnd, [8, 12]), paquet = 1000;
@@ -44,9 +48,9 @@ function scenario(rnd, etapes3) {
   }
   if (s === 'bus') { // 2 étapes : partager le bus, ajouter l'entrée
     const e = choisir(rnd, [12, 15, 20, 24]), bus = e * 50 * entre(rnd, 8, 20), ent = 50 * entre(rnd, 4, 12), part = bus / e;
-    return { s, qui, histoire: `${e} élèves vont au musée. Le bus coute ${eur(bus)} € pour tout le groupe, et l'entrée ${eur(ent)} € par élève. Le musée ouvre à 9 h.`, inutile: '9', question: 'Combien chaque élève paie-t-il, en euros ?',
-      etapes: [['Combien coute le bus pour un élève ?', `${eur(bus)} : ${e}`, part], ['Combien paie chaque élève ?', `${eur(part)} + ${eur(ent)}`, part + ent]],
-      calcul: `(${eur(bus)} : ${e}) + ${eur(ent)}`, faux: [`${eur(bus)} : (${e} + ${eur(ent)})`, `(${eur(bus)} + ${eur(ent)}) × ${e}`], r: part + ent, unite: '€', phrase: `Chaque élève paie ${eur(part + ent)} €.` };
+    return { s, qui, histoire: `${e} élèves vont au musée. Le bus coute ${m(bus)} € pour tout le groupe, et l'entrée ${m(ent)} € par élève. Le musée ouvre à 9 h.`, inutile: '9', question: 'Combien chaque élève paie-t-il, en euros ?',
+      etapes: [['Combien coute le bus pour un élève ?', `${m(bus)} : ${e}`, part], ['Combien paie chaque élève ?', `${m(part)} + ${m(ent)}`, part + ent]],
+      calcul: `(${m(bus)} : ${e}) + ${m(ent)}`, faux: [`${m(bus)} : (${e} + ${m(ent)})`, `(${m(bus)} + ${m(ent)}) × ${e}`], r: part + ent, unite: '€', phrase: `Chaque élève paie ${eur(part + ent)} €.` };
   }
   if (s === 'cartes') { // 2 étapes : des paquets achetés, des cartes données
     const p = entre(rnd, 3, 8), c = choisir(rnd, [6, 8, 10, 12]), don = entre(rnd, 5, 15);
@@ -57,11 +61,12 @@ function scenario(rnd, etapes3) {
   }
   // trajet : aller-retour, kilomètres par jour
   const d = 10 * entre(rnd, 12, 48), j = entre(rnd, 3, 5);
+  if (d === 200) return null; // (2 + 2) × j = (2 × 2) × j : deux calculs justes
   return { s, qui, histoire: `L'école de ${qui} est à ${nb(d)} km de sa maison. ${maj(il(qui))} fait l'aller et le retour à vélo, ${j} jours par semaine. Son vélo a 7 vitesses.`, inutile: '7', question: 'Combien de kilomètres fait-' + il(qui) + ' en une semaine ?',
     etapes: [['Combien de kilomètres par jour ?', `${nb(d)} × 2`, 2 * d], ['Combien en une semaine ?', `${nb(2 * d)} × ${j}`, 2 * d * j]],
     calcul: `(${nb(d)} × 2) × ${j}`, faux: [`(${nb(d)} + 2) × ${j}`, `${nb(d)} × ${j}`], r: 2 * d * j, unite: 'km', phrase: `${maj(il(qui))} fait ${nb(2 * d * j)} km en une semaine.`, implicites: [2] };
 }
-const valeur = (S, c) => (S.entier ? String(c) : S.unite === '€' ? eur(c) : nb(c));
+const valeur = (S, c) => (S.entier ? String(c) : S.unite === '€' ? m(c) : nb(c));
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['probleme', 'intermediaire', 'probleme', 'inutile'], ['probleme', 'probleme', 'inutile', 'intermediaire', 'calcul'], ['probleme', 'ordre', 'calcul', 'enonce', 'probleme', 'inutile']][niveau];
@@ -94,7 +99,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, S, id: `c-${idS}`, enonce: `<span class="histoire">${S.histoire}</span> <b>${S.question}</b><br>Quel calcul donne la réponse ?`, choix: melanger(choix, rnd), bonne: S.calcul };
     }
     // L'énoncé d'un calcul : quel problème se résout avec ce calcul ?
-    const n = entre(rnd, 3, 6), p = 10 * entre(rnd, 12, 35), x = 10 * entre(rnd, 6, 25), qui = S.qui;
+    const n = entre(rnd, 3, 6), p = 10 * entre(rnd, 12, 35), x = 10 * entre(rnd, 6, 11), qui = S.qui; // boisson moins chère que le gâteau : un seul énoncé juste
     const bon = `${qui} achète ${n} gâteaux à ${eur(p)} € et une boisson à ${eur(x)} €. Combien paie-t-${il(qui)} ?`;
     const autres = [`${qui} achète un gâteau à ${eur(p)} € et ${n} boissons à ${eur(x)} €. Combien paie-t-${il(qui)} ?`, `${qui} a ${n} gâteaux. ${maj(il(qui))} en mange un. Combien lui en reste-t-il ?`];
     return { type, n, p, x, id: `e-${n}-${p}-${x}`, enonce: `Quel problème se résout avec ce calcul ?<span class="grand">(${n} × ${eur(p)}) + ${eur(x)}</span>`, choix: melanger([bon, ...autres], rnd), bonne: bon };

@@ -45,7 +45,7 @@ function suite(rnd, niveau) {
 }
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['table', 'phrase', 'suite', 'table', 'unites8'], ['table', 'table', 'phrase', 'suite', 'regle', 'unites8'], ['intrus', 'regle', 'trou', 'suite', 'table', 'probleme']][niveau];
+  const types = [['table', 'phrase', 'suite', 'table'], ['table', 'table', 'phrase', 'suite', 'regle', 'unites8'], ['intrus', 'regle', 'trou', 'suite', 'table', 'probleme']][niveau];
   const TABLES = niveau === 0 ? [2, 5, 9, 10] : niveau === 1 ? [3, 4, 6, 8] : [3, 4, 6, 8, 9];
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types);
@@ -63,6 +63,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (d === 4 && /pairs/.test(autre)) return null;
       if ((d === 8 || d === 4 || d === 6) && /pairs\.|0, 2, 4, 6 ou 8/.test(autre)) return null;
       if ((d === 6 || d === 9) && /3, 6 ou 9/.test(autre)) return null; // vrai aussi pour ces tables
+      if (/0 ou (par )?5/.test(faux) && /0 ou (par )?5/.test(autre)) return null; // deux propositions presque pareilles
       return { type, d, vrai, id: `ph-${d}-${vrai}-${autre}`, enonce: `Quelle phrase est vraie pour la <b>table de ${d}</b> ?`, choix: melanger([vrai, faux, autre], rnd), bonne: vrai };
     }
     if (type === 'unites8') {
@@ -80,7 +81,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (type === 'suite') return { type, ...S, id: `s-${S.s.join('.')}`, enonce: `Quel nombre vient ensuite ?${grand(`${S.s.slice(0, 4).map(dec).join(' ; ')} ; …`)}`, saisie: true, bonne: dec(S.s[4]) };
       if (type === 'trou') { const i = entre(rnd, 1, 3); return { type, ...S, i, id: `tr-${S.s.join('.')}-${i}`, enonce: `Quel nombre manque ?${grand(S.s.map((x, j) => (j === i ? '…' : dec(x))).join(' ; '))}`, saisie: true, bonne: dec(S.s[i]) }; }
       // La règle : le piège « + l'écart entre les deux premiers » pour une suite × 2.
-      const autres = S.sorte === '×' ? [`+ ${dec(S.s[1] - S.s[0])}`, `× ${S.k + 1}`] : [`× 2`, `${S.sorte} ${dec(S.p * 2)}`];
+      const autres = S.sorte === '×' ? [`+ ${dec(S.s[1] - S.s[0])}`, `× ${S.k + 1}`] : [choisir(rnd, ['× 2', `${S.sorte === '+' ? '−' : '+'} ${dec(S.p)}`]), `${S.sorte} ${dec(S.p * 2)}`];
       const choix = [...new Set([S.regle, ...autres])];
       if (choix.length < 3) return null;
       return { type, ...S, id: `rg-${S.s.join('.')}`, enonce: `Quelle est la règle de cette suite ?${grand(S.s.map(dec).join(' ; '))}`, choix: melanger(choix, rnd), bonne: S.regle };
@@ -89,10 +90,10 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const qui = prenom(rnd);
     if (rnd() < 0.5) {
       const a = entre(rnd, 2, 9), p = choisir(rnd, [500, 250, 1500]), n = entre(rnd, 3, 8);
-      return probleme({ id: `pb-p-${a}-${p}-${n}`, histoire: `La plante de ${qui} mesure ${a} cm aujourd'hui. Chaque jour, elle grandit de ${dec(p)} cm.`, question: `Combien mesurera-t-elle dans ${n} jours ?`, calcul: `${a} + ${n} × ${dec(p)}`, bonne: dec(a * 1000 + n * p), cherche: 'la taille de la plante : elle grandit de la même longueur chaque jour.', etapes: [`${n} × ${dec(p)} = ${dec(n * p)} cm`, `${a} + ${dec(n * p)} = ${dec(a * 1000 + n * p)} cm`], phrase: `Dans ${n} jours, la plante mesurera ${dec(a * 1000 + n * p)} cm.` });
+      return probleme({ id: `pb-p-${a}-${p}-${n}`, histoire: `La plante de ${qui} mesure ${a} cm aujourd'hui. Chaque jour, elle grandit de ${dec(p)} cm.`, question: `Combien mesurera-t-elle dans ${n} jours ?`, calcul: `${a} + (${n} × ${dec(p)})`, bonne: dec(a * 1000 + n * p), cherche: 'la taille de la plante : elle grandit de la même longueur chaque jour.', etapes: [`${n} × ${dec(p)} = ${dec(n * p)} cm`, `${a} + ${dec(n * p)} = ${dec(a * 1000 + n * p)} cm`], phrase: `Dans ${n} jours, la plante mesurera ${dec(a * 1000 + n * p)} cm.` });
     }
     const a = entre(rnd, 5, 30), p = choisir(rnd, [2, 5, 3]), n = entre(rnd, 4, 10);
-    return probleme({ id: `pb-t-${a}-${p}-${n}`, histoire: `${qui} a ${a} € dans sa tirelire. Chaque semaine, ${il(qui)} y met ${p} €.`, question: `Combien aura-t-${il(qui)} dans ${n} semaines ?`, calcul: `${a} + ${n} × ${p}`, bonne: String(a + n * p), cherche: 'l\'argent de la tirelire : la même somme s\'ajoute chaque semaine.', etapes: [`${n} × ${p} = ${n * p} €`, `${a} + ${n * p} = ${a + n * p} €`], phrase: `Dans ${n} semaines, ${qui} aura ${a + n * p} €.` });
+    return probleme({ id: `pb-t-${a}-${p}-${n}`, histoire: `${qui} a ${a} € dans sa tirelire. Chaque semaine, ${il(qui)} y met ${p} €.`, question: `Combien aura-t-${il(qui)} dans ${n} semaines ?`, calcul: `${a} + (${n} × ${p})`, bonne: String(a + n * p), cherche: 'l\'argent de la tirelire : la même somme s\'ajoute chaque semaine.', etapes: [`${n} × ${p} = ${n * p} €`, `${a} + ${n * p} = ${a + n * p} €`], phrase: `Dans ${n} semaines, ${qui} aura ${a + n * p} €.` });
   });
 }
 

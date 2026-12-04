@@ -82,7 +82,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'calcul' || q.type === 'piege') {
     const t = q.etapes.join(' ; ');
-    return `<p>${t[0].toUpperCase() + t.slice(1)}. Réponse : <b>${q.bonne}</b>.</p>${q.type === 'piege' && q.a !== 'd0,1' ? '<p>Diviser par un nombre plus petit que 1 donne un résultat <b>plus grand</b>.</p>' : ''}`;
+    return `<p>${t[0].toUpperCase() + t.slice(1)}. Réponse : <b>${q.bonne}</b>.</p>${q.type === 'piege' ? '<p>Diviser par un nombre plus petit que 1 donne un résultat <b>plus grand</b>.</p>' : ''}`;
   }
   if (q.type === 'astuce') return `<p>« ${NOM[q.a]} » : <b>${q.bonne}</b>. ${q.a.startsWith('d') ? `Diviser par ${NOM[q.a].slice(2)}, c'est chercher combien de fois ${NOM[q.a].slice(2)} il y a dans le nombre.` : q.a === 'x250' ? '250 = 1 000 : 4.' : `Multiplier par ${NOM[q.a].slice(2)}, c'est prendre une partie du nombre.`}</p>`;
   if (q.type === 'connu') return `<p>${q.pq} Réponse : <b>${q.bonne}</b>.</p>`;
