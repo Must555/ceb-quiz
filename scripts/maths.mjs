@@ -9,7 +9,7 @@ import DESSINS_EXEMPLES from './maths-exemples.mjs';
 // Une étape d'exemple commence par une majuscule (« un livre à 15 € » → « Un livre à 15 € »).
 const majuscule = (x) => String(x).replace(/^\p{Ll}/u, (l) => l.toUpperCase());
 // Dessins des exemples : chemins d'images rendus relatifs à la page (maths/<annee>/<id>.html).
-const dessinExemple = (c, i) => { const d = DESSINS_EXEMPLES[`${c.annee}/${c.id}`]?.[i]; return d ? `<div class="ex-dessin">${d.replaceAll(new URL('../', import.meta.url).href, '../../')}</div>` : ''; };
+const dessinExemple = (c, i) => { const d = DESSINS_EXEMPLES[`${c.annee}/${c.id}`]?.[i]; return d ? `<div class="ex-dessin">${d.replaceAll(new URL('../', import.meta.url).href, '../../')}<!--/ex--></div>` : ''; };
 
 const SITE = 'https://missionceb.be/';
 export const MAX_TITRE = 60;

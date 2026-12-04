@@ -587,3 +587,23 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .m-parts { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; } .m-part { display:grid; justify-items:center; gap:4px; padding:8px; border:2px dashed var(--ligne); border-radius:12px; min-width:80px; }
 .tab3 { width:100%; max-width:324px; height:auto; }
 .m-tas .rangees { max-width:100%; }
+
+/* Dessins des exemples : plusieurs dessins côte à côte, titres, flèches, tas d'images, ✓ et ✗ */
+.ex-cote { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; justify-content:center; }
+.ex-lot { display:grid; justify-items:center; gap:4px; }
+.ex-fl { font-size:1.6rem; font-weight:700; color:var(--bleu-v); }
+.ex-tas { display:inline-grid; gap:6px; } .ex-tas > span { display:flex; gap:2px; }
+.ex-v { color:#2e8b57; font-size:1.2rem; } .ex-x { color:#e0533f; font-size:1.2rem; }
+.ex-dessin .tab2 td, .ex-dessin .tab2 th { text-align:center; }
+.ex-img { position:relative; display:inline-block; } .ex-barre::after { content:""; position:absolute; left:2px; right:2px; top:50%; border-top:4px solid #e0533f; transform:rotate(-40deg); border-radius:2px; } .ex-barre img { opacity:.45; }
+.ex-dessin .ex-nom { font:600 15px system-ui, sans-serif; fill:var(--txt); }
+.ex-boites > span { border:2px solid var(--bleu-v); border-radius:8px; padding:3px 6px; }
+.ex-groupe { display:inline-block; border:2px dashed var(--bleu-v); border-radius:10px; padding:4px; } .ex-groupe svg { max-height:110px; width:auto; }
+.ex-pose { border-collapse:collapse; font:700 1.5rem/1.3 ui-monospace, monospace; } .ex-pose td { width:1.3em; text-align:center; padding:0 2px; }
+.ex-pose .r td { color:#e0533f; font-size:.85rem; line-height:1; } .ex-pose tr.t td { border-top:3px solid var(--txt); }
+.ex-raye { text-decoration:line-through; text-decoration-color:#e0533f; text-decoration-thickness:3px; }
+.ex-dessin .droite3 { width:min(100%, 360px); height:auto; }
+.ex-petits svg { width:96px; height:auto; }
+.ex-dessin .mini { display:inline-grid; gap:3px; font-size:18px; text-align:center; } .ex-dessin .mini span { padding:4px 10px; border-radius:6px; background:var(--panel); border:1px solid var(--ligne); font-weight:700; } .ex-dessin .mini span.t { font-weight:700; color:var(--mute); border:0; background:none; font-size:14px; }
+.ex-potence { display:inline-flex; align-items:flex-start; } .ex-div { display:grid; font:700 1.5rem/1.3 ui-monospace, monospace; border-left:3px solid var(--txt); } .ex-div b { padding:0 10px; } .ex-div b:first-child { border-bottom:3px solid var(--txt); }
+.ex-dessin table.ex-pose { width:auto; } .ex-dessin .ex-pose td { border:0; background:none; } .ex-dessin .ex-pose tr.t td { border-top:3px solid var(--txt); }
