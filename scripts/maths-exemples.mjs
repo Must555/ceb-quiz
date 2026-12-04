@@ -4,6 +4,7 @@
 import { grilleNC, latte, balanceKg, bouteilles, formeAxe, rectCarreaux } from '../js/maths/dessins-p2.js';
 import { horloge, ecran, rectangleQuadrille, quadrillage, polygone, cubes, barreFraction, disqueFraction } from '../js/maths/dessins-p4.js';
 import { tableau as numeration } from '../js/maths/outils.js';
+import { parallelogramme, carre100, echelleLineaire, chronometre, cercle, deuxDroites, solide5, cubes as cubes5, rosace, venn3, circulaire } from '../js/maths/dessins-p5.js';
 import { rangees, blocs, droite } from '../js/maths/dessins-p3.js';
 import { tableau } from '../js/maths/notions/p2/commun.js';
 import { diagramme, plan, polygone4, forme, dessinForme, patron, grilleMotifs, batonnets } from '../js/maths/dessins-geo4.js';
@@ -47,15 +48,39 @@ function bandesNommees(liste, U = 26) {
   const w = 76 + Math.max(...liste.map((x) => x[1])) * U;
   return `<svg viewBox="0 0 ${w} ${liste.length * 34}" width="${w}" aria-hidden="true"><line x1="70" y1="0" x2="70" y2="${liste.length * 34}" stroke="var(--txt)" stroke-dasharray="3 3"/>${s}</svg>`;
 }
-// Opération posée : haut, bas (chiffres alignés à droite), signe, résultat ; sur (petits chiffres rouges au-dessus de
-// chaque colonne : retenues ou chiffres après l'emprunt) ; raye : colonnes du haut barrées (emprunt).
-function posee(haut, bas, signe, res, { sur = [], raye = [] } = {}) {
-  const n = Math.max(String(haut).length, String(bas).length, String(res).length);
-  const cols = (v) => String(v).padStart(n, ' ').split('');
+// Opération posée, lignes [signe, texte, trait au-dessus ?] alignées à droite ; sur : petits chiffres rouges au-dessus
+// de la 1re ligne (retenues ou chiffres après l'emprunt) ; raye : colonnes de la 1re ligne barrées (emprunt).
+function poseeN(lignes, { sur = [], raye = [] } = {}) {
+  const n = Math.max(...lignes.map((l) => String(l[1]).length));
   const ligne = (cells, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
   const s = Array.from({ length: n }, (_, i) => sur[i - (n - sur.length)] ?? '');
-  return `<table class="ex-pose" aria-hidden="true">${ligne(['', ...s], 'r')}${ligne(['', ...cols(haut).map((c, i) => (raye.includes(i - (n - String(haut).length)) ? `<span class="ex-raye">${c}</span>` : c))])}${ligne([signe, ...cols(bas)])}${ligne(['', ...cols(res)], 't')}</table>`;
+  const corps = lignes.map(([signe, t, trait], k) => {
+    const cols = String(t).padStart(n, ' ').split('').map((c, i) => (k === 0 && raye.includes(i - (n - String(t).length)) ? `<span class="ex-raye">${c}</span>` : c));
+    return ligne([signe, ...cols], trait ? 't' : '');
+  }).join('');
+  return `<table class="ex-pose" aria-hidden="true">${sur.length ? ligne(['', ...s], 'r') : ''}${corps}</table>`;
 }
+const posee = (haut, bas, signe, res, o = {}) => poseeN([['', haut], [signe, bas], ['', res, true]], { sur: o.sur ?? [''], raye: o.raye });
+// Division posée en potence : étapes de gauche [signe, texte, trait ?], diviseur, quotient.
+const potence = (gauche, diviseur, quotient) => `<span class="ex-potence">${poseeN(gauche)}<span class="ex-div"><b>${diviseur}</b><b>${quotient}</b></span></span>`;
+// Droite graduée de nombres décimaux : de, a, pas ; écrits ; cachés (« ? ») ; flèche.
+function droiteDec(de, a, pas, { ecrits = [de, a], cache = [], fleche = null } = {}) {
+  const n = Math.round((a - de) / pas), W = Math.min(40, Math.floor(320 / n)), x = (v) => 24 + Math.round(((v - de) / pas) * W);
+  const egal = (u, v) => Math.abs(u - v) < pas / 2, ecrit = (v) => String(Math.round(v * 1000) / 1000).replace('.', ',');
+  let s = `<line x1="${x(de) - 6}" y1="40" x2="${x(a) + 10}" y2="40" class="dr-l"/><path d="M${x(a) + 10} 35 l8 5 l-8 5 z" class="dr-p"/>`;
+  for (let i = 0; i <= n; i++) {
+    const v = de + i * pas, c = cache.some((u) => egal(u, v)), e = ecrits.some((u) => egal(u, v));
+    s += `<line x1="${x(v)}" y1="${e || c ? 31 : 34}" x2="${x(v)}" y2="${e || c ? 49 : 46}" class="dr-t"/>`;
+    if (e || c) s += `<text x="${x(v)}" y="66" class="dr-n" text-anchor="middle">${c ? '?' : ecrit(v)}</text>`;
+  }
+  if (fleche !== null) s += `<path d="M${x(fleche)} 28 l-6 -12 h12 z" class="dr-f"/>`;
+  const w = x(a) + 30;
+  return `<svg class="droite3" viewBox="0 0 ${w} 74" width="${w}" aria-hidden="true">${s}</svg>`;
+}
+// Deux segments parallèles nommés [EF] et [GH].
+const segmentsParalleles = () => `<svg class="g4" viewBox="0 0 220 110" width="220" aria-hidden="true"><line x1="30" y1="30" x2="190" y2="20" class="g4-rouge"/><line x1="30" y1="85" x2="190" y2="75" class="g4-rouge"/>${[['E', 22, 34], ['F', 198, 22], ['G', 22, 92], ['H', 198, 80]].map(([l, x, y]) => `<text x="${x}" y="${y}" class="g4-lettre" text-anchor="middle">${l}</text>`).join('')}</svg>`;
+// Pavé de cubes L × l × h pour cubes() de P5 ([x, y, z], y vers le haut).
+const pave = (L, l, h) => { const out = []; for (let y = 0; y < h; y++) for (let z = l - 1; z >= 0; z--) for (let x = 0; x < L; x++) out.push([x, y, z]); return out; };
 // Drapeau sur son mât : sens 1 = flotte vers la droite, -1 = vers la gauche (vu dans un miroir).
 const drapeau = (sens = 1) => `<svg viewBox="0 0 60 70" width="48" height="56" aria-hidden="true"><g transform="${sens < 0 ? 'translate(60 0) scale(-1 1)' : ''}"><line x1="12" y1="4" x2="12" y2="66" stroke="var(--txt)" stroke-width="3"/><path d="M13 6 h34 l-8 10 l8 10 h-34 z" fill="#e0533f" stroke="var(--txt)" stroke-width="1.5"/></g></svg>`;
 // Disques posés les uns contre les autres : il reste des trous entre eux.
@@ -237,4 +262,42 @@ export default {
   'p4/tables-7-8-9': [cote(rangees(24, 6), fleche('+'), rangees(24, 6)), rangees(63, 7), rangees(72, 9)],
   'p4/trier-trois-criteres': [null, diagramme([['vélo', 6], ['à pied', 8], ['voiture', 4]], { echelle: 2 })],
   'p4/volume': [cubes([[3, 3, 3, 3, 3], [3, 3, 3, 3, 3]]), cubes([[4]])],
+  // ------------------------------------------------------------------ P5
+  'p5/achats': [avec('60 € en 10 parts : 10 % = 6 €', barreFraction(10, 2)), cote(...['8 €', '10 €', '12 €'].map((p) => avec(p, img('1f455', 44))))],
+  'p5/additions-soustractions-decimaux': [poseeN([['', '12,500'], ['+', '3,075'], ['+', '0,460'], ['', '16,035', true]], { sur: ['', '1', '', '1', '', ''] }), posee('8,00', '2,35', '−', '5,65', { sur: ['7', '', '9', '10'], raye: [0, 2, 3] })],
+  'p5/aires': [cote(...[1, 2, 3].map(() => carre100(100, { taille: 9 }))), null],
+  'p5/calcul-mental': [null, null],
+  'p5/cercle': [cercle({ traits: [[[-1, 0], [1, 0], 'g4-rouge'], [[0, 0], [0.7, 0.71], 'g4-axe']] }), cercle({ traits: [[[0, 0], [1, 0], 'g4-rouge']] })],
+  'p5/comparer-encadrer-dixieme': [pile('', numeration(['U', 'd', 'c'], ['3,', 4, 5]), numeration(['U', 'd', 'c'], ['3,', 5, ''])), droiteDec(8.7, 8.8, 0.01, { ecrits: [8.7, 8.8], fleche: 8.72 })],
+  'p5/compter-dixiemes': [droiteDec(1, 2.25, 0.25, { ecrits: [1, 1.25, 1.5, 1.75], cache: [2] }), droiteDec(0, 1, 0.2, { ecrits: [0, 0.2, 0.4, 0.6, 0.8, 1] })],
+  'p5/decimaux-millieme': [numeration(['U', 'd', 'c', 'm'], ['7,', 3, 0, 8]), droiteDec(2.4, 2.5, 0.01, { fleche: 2.43 })],
+  'p5/division-ecrite': [potence([['', '857'], ['−', '6  '], ['', '25 ', true], ['−', '24 '], ['', ' 17', true], ['−', ' 12'], ['', '  5', true]], 6, 142) /* espaces : chaque étape sous son chiffre */, posee(142, 6, '×', 852)],
+  'p5/durees': [petits(horloge(14, 50), fleche(), horloge(15, 15)), petits(horloge(18, 40), fleche(), horloge(19, 25))],
+  'p5/eau': [null, null],
+  'p5/echelles-cartes': [null, echelleLineaire('5 km', 7)],
+  'p5/enigmes-logiques': [
+    tableau2(['Hugo', 'Lucie', 'Emma'], ['guitare', 'violon', 'flûte', 'batterie', 'piano'], [[V, X, X, X, X], [X, '', '', '', ''], [X, '', '', '', '']]),
+    tableau2(['Hugo', 'Lucie', 'Emma'], ['guitare', 'violon', 'flûte', 'batterie', 'piano'], [[V, X, X, X, X], [X, X, X, X, V], [X, '', '', '', X]]),
+  ],
+  'p5/estimer-calculatrice': [null, null],
+  'p5/fraction-decimal-pourcentage': [carre100(40), cote(avec('0,3 = 30 %', carre100(30, { taille: 12 })), avec('1/4 = 25 %', carre100(25, { taille: 12 })))],
+  'p5/fractions-plus-grandes-1': [petits(disqueFraction(4, 4), disqueFraction(4, 4), disqueFraction(4, 1)), petits(disqueFraction(4, 3), fleche('+'), disqueFraction(4, 3))],
+  'p5/frises-pavages-rosaces': [rosace(6), pavageDisques()],
+  'p5/millenaire': [null, cote(avec('Léa', chronometre(982)), avec('Hugo', chronometre(1005)))],
+  'p5/multiplication-ecrite': [poseeN([['', '58'], ['×', '34'], ['', '232', true], ['+', '1740'], ['', '1972', true]]), null],
+  'p5/nombres-million': [numeration(['CM', 'DM', 'UM', 'C', 'D', 'U'], [6, 0, 7, 0, 4, 0]), numeration(['CM', 'DM', 'UM', 'C', 'D', 'U'], [3, 5, 2, 4, 0, 6])],
+  'p5/notations': [deuxDroites('perpendiculaires'), segmentsParalleles()],
+  'p5/perimetre-polygone': [parallelogramme(8, 5, 2, { cote: '6' }), cote(rectangleQuadrille(6, 4), rectangleQuadrille(12, 2))],
+  'p5/plans-itineraires': [plan({ D2: 'piscine' }, { W: 5, H: 4 }), null],
+  'p5/pourcentages': [carre100(25), carre100(20)],
+  'p5/prefixes-conversions': [numeration(['kg', 'hg', 'dag', 'g'], [2, 5, 0, 0]), numeration(['l', 'dl', 'cl', 'ml'], ['0,', 8, 0, 0])],
+  'p5/prismes-pyramides-developpements': [solide5('prisme-triangle'), solide5('pyramide-carree')],
+  'p5/proportionnalite': [tableau2(['Prix (€)'], ['3', '1', '5'], [['6', '2', '10']], { coin: 'Masse (kg)' }), null],
+  'p5/quadrilateres-trapeze': [polygone4([[0, 0], [5, 0], [3.8, 2.6], [1.2, 2.6]], { ticks: [0, 1, 0, 1] }), dessinForme('carre', { a: 3 })],
+  'p5/reconnaitre-mouvement': [grilleMotifs([[[[1, 1]], 'm-bleu'], [[[6, 1]], 'm-orange']], { W: 8, H: 3, axe: 4 }), pile('× 2', quadrillage(rect(3, 2, 1, 1), [], { W: 5, H: 4 }), quadrillage(rect(6, 4, 1, 1), [], { W: 8, H: 6 }))],
+  'p5/resoudre-problemes': [null, null],
+  'p5/triangles-selon-angles-cotes': [dessinForme('triangle-rectangle', { a: 4, b: 4 }, { ticks: [1, 0, 1] }), null],
+  'p5/trois-ensembles-croisent': [venn3(['Sport', 'Musique', 'Lecture'], { AB: 'Léa' }), circulaire([['vélo', 1], ['à pied', 2], ['voiture', 1]])],
+  'p5/volume-boite': [cubes5(pave(6, 4, 3), { c: 22 }), null],
+  'p5/volume': [cubes5(pave(3, 2, 2), { c: 30 }), cote(cubes5(pave(1, 1, 8), { c: 18 }), cubes5(pave(2, 2, 2), { c: 30 }))],
 };

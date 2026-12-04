@@ -605,3 +605,5 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .ex-dessin .droite3 { width:min(100%, 360px); height:auto; }
 .ex-petits svg { width:96px; height:auto; }
 .ex-dessin .mini { display:inline-grid; gap:3px; font-size:18px; text-align:center; } .ex-dessin .mini span { padding:4px 10px; border-radius:6px; background:var(--panel); border:1px solid var(--ligne); font-weight:700; } .ex-dessin .mini span.t { font-weight:700; color:var(--mute); border:0; background:none; font-size:14px; }
+.ex-potence { display:inline-flex; align-items:flex-start; } .ex-div { display:grid; font:700 1.5rem/1.3 ui-monospace, monospace; border-left:3px solid var(--txt); } .ex-div b { padding:0 10px; } .ex-div b:first-child { border-bottom:3px solid var(--txt); }
+.ex-dessin table.ex-pose { width:auto; } .ex-dessin .ex-pose td { border:0; background:none; } .ex-dessin .ex-pose tr.t td { border-top:3px solid var(--txt); }
