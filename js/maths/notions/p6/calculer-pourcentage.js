@@ -48,7 +48,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (!Number.isInteger(r * 100) || (p * n) % 10) return null;
       const art = choisir(rnd, ['un jeu', 'un ballon', 'une veste', 'un livre', 'un sac à dos']);
       if (type === 'remise') return { type, p, n, art, id: `r-${p}-${n}`, enonce: `${art[0].toUpperCase() + art.slice(1)} coute <b>${n} €</b>. Le magasin fait <b>${p} % de remise</b>. <b>De combien d'euros le prix baisse-t-il ?</b>`, saisie: true, bonne: eur(p * n) };
-      return { type, p, n, art, id: `y-${p}-${n}`, enonce: `${art[0].toUpperCase() + art.slice(1)} coute <b>${n} €</b>. Le magasin fait <b>${p} % de remise</b>. <b>Combien faut-il payer ?</b>`, choix: melanger([eur(n * 100 - p * n), eur(p * n), eur(n * 100 - p * 100)].filter((x, i, t) => t.indexOf(x) === i), rnd), bonne: eur(n * 100 - p * n) };
+      return { type, p, n, art, id: `y-${p}-${n}`, enonce: `${art[0].toUpperCase() + art.slice(1)} coute <b>${n} €</b>. Le magasin fait <b>${p} % de remise</b>. <b>Combien faut-il payer ?</b>`, choix: melanger([eur(n * 100 - p * n), eur(p * n), eur(n * 100 - p * 100), eur(n * 100 + p * n)].filter((x, i, t) => t.indexOf(x) === i).slice(0, 3), rnd), bonne: eur(n * 100 - p * n) };
     }
     return pb(rnd);
   });

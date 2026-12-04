@@ -24,7 +24,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       bon.push(s - bon[0]);
       if (bon[0] === L || bon[0] === l || bon[1] <= 0) return null;
       const f1 = [L + 1, l + 1], f2 = [L, l + 2], txt = ([a, b]) => `${Math.max(a, b)} ${u} sur ${Math.min(a, b)} ${u}`;
-      return { type, L, l, u, bon, id: `m-${L}-${l}-${bon.join('x')}`, enonce: `Un rectangle mesure <b>${L} ${u}</b> sur <b>${l} ${u}</b>. <b>Quel autre rectangle a le même périmètre ?</b>`, choix: melanger([txt(bon), txt(f1), txt(f2)], rnd), bonne: txt(bon) };
+      const choix = [txt(bon), txt(f1), txt(f2)];
+      if (new Set(choix).size < 3) return null;
+      return { type, L, l, u, bon, id: `m-${L}-${l}-${bon.join('x')}`, enonce: `Un rectangle mesure <b>${L} ${u}</b> sur <b>${l} ${u}</b>. <b>Quel autre rectangle a le même périmètre ?</b>`, choix: melanger(choix, rnd), bonne: txt(bon) };
     }
     if (type === 'plusGrande' || type === 'carre') { // pour un périmètre donné, le rectangle qui a la plus grande aire
       const demi = 2 * entre(rnd, 4, 10), dims = melanger([1, 2, 3, demi / 2 - 1, demi / 2].filter((x, i, t) => x >= 1 && x <= demi / 2 && t.indexOf(x) === i), rnd).slice(0, 3);
