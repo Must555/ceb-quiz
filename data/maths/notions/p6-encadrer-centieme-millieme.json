@@ -22,37 +22,40 @@
  },
  "retiens": {
   "points": [
-   "Pour comparer, je regarde d'abord la <b>partie entière</b>, puis les dixièmes, puis les centièmes, puis les millièmes : 0,7 &gt; 0,65, car 0,70 &gt; 0,65.",
-   "3,472 au centième près : <b>3,47 &lt; 3,472 &lt; 3,48</b>. Au dixième près : 3,4 &lt; 3,472 &lt; 3,5.",
-   "Sur une droite graduée, je cherche d'abord ce que vaut <b>un petit intervalle</b> : de 1,2 à 1,3 en 10 intervalles, chacun vaut 0,01."
+   "Pour comparer deux nombres décimaux, je compare d'abord la <b>partie entière</b> (avant la virgule). Si elle est pareille, je compare les dixièmes. Puis, si besoin, les centièmes, puis les millièmes.",
+   "Par exemple, 0,7 et 0,65 ont la même partie entière : 0. Je compare les dixièmes : 7 et 6. Donc 0,7 &gt; 0,65.",
+   "Pour encadrer 3,472 au centième près, je garde 2 chiffres après la virgule : 3,47. Le nombre suivant, au centième, est 3,48. Donc <b>3,47 &lt; 3,472 &lt; 3,48</b>.",
+   "Sur une droite graduée, je cherche d'abord ce que vaut <b>un petit intervalle</b>, l'espace entre deux traits. De 1,2 à 1,3, il y a 10 intervalles : chacun vaut 0,01."
   ]
  },
  "exemples": [
   {
-   "titre": "Ranger",
+   "titre": "Ranger du plus petit au plus grand : 0,8 ; 0,75 ; 0,805 ; 0,078",
    "etapes": [
-    "0,8 ; 0,75 ; 0,805 ; 0,078.",
-    "Je compare les dixièmes : 0 < 7 < 8 ; puis 0,8 = 0,800 < 0,805."
+    "Les parties entières valent toutes 0.",
+    "Je compare les dixièmes : 0,078 a 0 dixième, 0,75 en a 7, 0,8 et 0,805 en ont 8.",
+    "Pour 0,8 et 0,805, j'écris 0,8 avec 3 chiffres : 0,800 est plus petit que 0,805."
    ],
    "resultat": "0,078 < 0,75 < 0,8 < 0,805"
   },
   {
-   "titre": "Au millième près",
+   "titre": "Encadrer au millième près",
    "etapes": [
-    "la calculatrice affiche 1 ÷ 3 = 0.3333333, c'est-à-dire 0,3333333.",
-    "Je garde trois chiffres après la virgule."
+    "Pour 1 ÷ 3, la calculatrice affiche 0.3333333, c'est-à-dire 0,3333333.",
+    "Je garde 3 chiffres après la virgule : 0,333.",
+    "Le nombre suivant, au millième, est 0,334."
    ],
    "resultat": "0,333 < 0,3333333 < 0,334"
   }
  ],
  "pieges": [
   {
-   "titre": "Le plus long n'est pas le plus grand",
-   "texte": "0,125 est plus petit que <u>0,2</u> ✓ : je compare d'abord les dixièmes (1 &lt; 2)."
+   "titre": "Plus de chiffres ne veut pas dire plus grand",
+   "texte": "0,125 est plus petit que <u>0,2</u> ✓. Je compare d'abord les dixièmes : 1 dixième, c'est moins que 2 dixièmes."
   },
   {
    "titre": "Ce que vaut un petit trait",
-   "texte": "de 2 à 3 en 10 intervalles, un petit trait vaut <u>0,1</u> ✓, pas <s>1</s> ✗."
+   "texte": "de 2 à 3, il y a 10 intervalles. Un petit trait vaut donc <u>0,1</u> ✓, et pas <s>1</s> ✗."
   }
  ],
  "parents": "Comparer et ordonner des nombres de trois à six chiffres, avec ou sans virgule ; encadrer au centième ou au millième ; placer un nombre limité au millième sur une droite graduée, sous-graduée (bloc 3.1, p. 103-104)."

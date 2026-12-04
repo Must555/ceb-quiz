@@ -22,25 +22,37 @@
  },
  "retiens": {
   "points": [
-   "Quand il reste quelque chose après les unités, je mets une <b>virgule au quotient</b>, j'ajoute un <b>0</b> au reste (ce sont des dixièmes) et je continue.",
-   "Si le dividende a une virgule, je mets la virgule au quotient <b>quand j'abaisse le chiffre des dixièmes</b>.",
-   "Pour vérifier : <b>quotient × diviseur = dividende</b> (+ le reste s'il y en a un) : 6,2 × 15 = 93."
+   "Je pose la division comme en 5e. Je calcule d'abord la partie entière du quotient.",
+   "S'il reste quelque chose, je ne m'arrête pas. Je mets une <b>virgule au quotient</b>. Puis j'écris un <b>0</b> à côté du reste : le reste est changé en dixièmes. Je continue la division.",
+   "Si le dividende a une virgule, je mets la virgule au quotient <b>au moment où j'abaisse le chiffre des dixièmes</b>.",
+   "Pour vérifier, je multiplie le quotient par le diviseur. Je dois retrouver le dividende (en ajoutant le reste, s'il y en a un). Par exemple, 93 : 15 = 6,2, car 6,2 × 15 = 93."
   ]
  },
  "exemples": [
   {
-   "titre": "Continuer après la virgule",
+   "titre": "93 : 15",
    "etapes": [
-    "93 : 15.",
-    "93 : 15 = 6, il reste 3 ; 3 = 30 dixièmes ; 30 : 15 = 2."
+    "Dans 93, combien de fois 15 ?",
+    "6 fois, car 6 × 15 = 90.",
+    "Il reste 3.",
+    "Je mets une virgule au quotient.",
+    "Les 3 unités font 30 dixièmes.",
+    "Dans 30, combien de fois 15 ?",
+    "2 fois.",
+    "Il ne reste rien."
    ],
    "resultat": "6,2"
   },
   {
-   "titre": "Un dividende décimal",
+   "titre": "57,6 : 18",
    "etapes": [
-    "57,6 : 18.",
-    "57 : 18 = 3, il reste 3 ; j'abaisse le 6 : 36 dixièmes ; 36 : 18 = 2."
+    "Dans 57, combien de fois 18 ?",
+    "3 fois, car 3 × 18 = 54.",
+    "Il reste 3.",
+    "J'abaisse le 6, qui est le chiffre des dixièmes : je mets la virgule au quotient.",
+    "J'ai 36 dixièmes.",
+    "Dans 36, combien de fois 18 ?",
+    "2 fois."
    ],
    "resultat": "3,2"
   }
@@ -48,11 +60,11 @@
  "pieges": [
   {
    "titre": "La virgule du quotient",
-   "texte": "7,2 : 6 = <u>1,2</u> ✓, pas <s>12</s> ✗ : je mets la virgule quand j'abaisse les dixièmes."
+   "texte": "7,2 : 6 = <u>1,2</u> ✓, et pas <s>12</s> ✗. Je mets la virgule au quotient quand j'abaisse le chiffre des dixièmes."
   },
   {
    "titre": "Le zéro du quotient",
-   "texte": "61,2 : 6 = <u>10,2</u> ✓, pas <s>1,2</s> ✗ : dans 1, 6 ne va pas : j'écris 0 au quotient."
+   "texte": "61,2 : 6 = <u>10,2</u> ✓, et pas <s>1,2</s> ✗. Après le 6, j'abaisse le 1 : dans 1, il n'y a pas 6. J'écris donc 0 au quotient avant de continuer."
   }
  ],
  "parents": "Diviser lorsque le diviseur est un naturel limité à 20 et que le quotient a au plus un chiffre après la virgule ; vérifier par l'opération réciproque (bloc 3.2, p. 106)."

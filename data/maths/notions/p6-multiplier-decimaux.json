@@ -22,37 +22,41 @@
  },
  "retiens": {
   "points": [
-   "Je calcule <b>sans les virgules</b> : 24 × 35 = 840.",
-   "Je compte les chiffres <b>après la virgule</b> dans les deux facteurs : 1 + 1 = 2. Le produit en a autant : 8,40 = <b>8,4</b>.",
-   "J'estime pour vérifier : 2,4 × 3,5 ≈ 2 × 4 = 8. 8,4 est <b>plausible</b>."
+   "Pour calculer 2,4 × 3,5, je suis 4 étapes.",
+   "<b>D'abord</b>, je calcule comme s'il n'y avait pas de virgules : 24 × 35 = 840.",
+   "<b>Ensuite</b>, je compte les chiffres après la virgule dans les deux facteurs. 2,4 a 1 chiffre après la virgule. 3,5 a aussi 1 chiffre après la virgule. En tout, cela fait <b>2 chiffres</b>.",
+   "<b>Puis</b>, je place la virgule dans 840 pour qu'il y ait 2 chiffres après elle : 8,40. Le zéro à la fin ne change rien : 8,40, c'est <b>8,4</b>.",
+   "<b>Enfin</b>, je vérifie avec des nombres ronds. 2,4 est proche de 2, et 3,5 est proche de 4. Or, 2 × 4 = 8. Mon résultat, 8,4, est proche de 8 : il est sans doute juste."
   ]
  },
  "exemples": [
   {
-   "titre": "Un facteur décimal",
+   "titre": "1,35 × 6",
    "etapes": [
-    "1,35 × 6.",
-    "135 × 6 = 810 ; 2 chiffres après la virgule."
+    "Sans virgule : 135 × 6 = 810.",
+    "1,35 a 2 chiffres après la virgule, et 6 n'en a pas : en tout, 2 chiffres.",
+    "Je place la virgule : 8,10, c'est-à-dire 8,1."
    ],
-   "resultat": "8,10 = 8,1"
+   "resultat": "8,1"
   },
   {
-   "titre": "Deux facteurs décimaux",
+   "titre": "0,8 × 2,5",
    "etapes": [
-    "0,8 × 2,5.",
-    "8 × 25 = 200 ; 1 + 1 = 2 chiffres après la virgule."
+    "Sans virgule : 8 × 25 = 200.",
+    "0,8 a 1 chiffre après la virgule, et 2,5 aussi : en tout, 2 chiffres.",
+    "Je place la virgule : 2,00, c'est-à-dire 2."
    ],
-   "resultat": "2,00 = 2"
+   "resultat": "2"
   }
  ],
  "pieges": [
   {
    "titre": "La place de la virgule",
-   "texte": "1,2 × 1,3 = <u>1,56</u> ✓, pas <s>15,6</s> ✗ : le produit a 2 chiffres après la virgule."
+   "texte": "1,2 × 1,3 = <u>1,56</u> ✓, et pas <s>15,6</s> ✗. Il faut 2 chiffres après la virgule, car 1,2 et 1,3 en ont 1 chacun."
   },
   {
    "titre": "Multiplier peut rapetisser",
-   "texte": "20 × 0,5 = <u>10</u> ✓ : multiplier par un nombre plus petit que 1 donne un résultat plus petit."
+   "texte": "quand on multiplie par un nombre plus petit que 1, le résultat est plus petit que le nombre de départ. Par exemple, 20 × 0,5 = <u>10</u> ✓ : c'est la moitié de 20."
   }
  ],
  "parents": "Multiplier des nombres décimaux, produit limité à deux chiffres après la virgule ; estimer avant de calculer (bloc 3.2, p. 106)."
