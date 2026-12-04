@@ -587,3 +587,11 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .m-parts { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; } .m-part { display:grid; justify-items:center; gap:4px; padding:8px; border:2px dashed var(--ligne); border-radius:12px; min-width:80px; }
 .tab3 { width:100%; max-width:324px; height:auto; }
 .m-tas .rangees { max-width:100%; }
+
+/* Dessins des exemples : plusieurs dessins côte à côte, titres, flèches, tas d'images, ✓ et ✗ */
+.ex-cote { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; justify-content:center; }
+.ex-lot { display:grid; justify-items:center; gap:4px; }
+.ex-fl { font-size:1.6rem; font-weight:700; color:var(--bleu-v); }
+.ex-tas { display:inline-grid; gap:6px; } .ex-tas > span { display:flex; gap:2px; }
+.ex-v { color:#2e8b57; font-size:1.2rem; } .ex-x { color:#e0533f; font-size:1.2rem; }
+.ex-dessin .tab2 td, .ex-dessin .tab2 th { text-align:center; }

@@ -19,6 +19,7 @@ export function empreinte(s) {
 // HTML → texte à prononcer.
 export function aDire(html) {
   return String(html ?? '')
+    .replace(/<div class="ex-dessin">[\s\S]*?<!--\/ex-->/g, ' ') // dessin d'un exemple : on lit l'exemple, pas le dessin
     .replace(/<(svg|noscript)[\s\S]*?<\/\1>/g, ' ')
     // Le texte barré (la mauvaise réponse d'un piège) est lu : sans lui, la phrase n'a plus de sens. Une comparaison ou
     // une égalité barrée sans « pas » devant (« 8 < 3 » barré) est dite fausse, sinon l'oreille entend une règle.
