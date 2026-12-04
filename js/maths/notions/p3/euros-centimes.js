@@ -18,13 +18,28 @@ const prixDe = (rnd, a) => 10 * entre(rnd, a[1][0], a[1][1]);
 const PIECES = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['compter', 'compter', 'convertir', 'probleme'], ['total', 'total', 'compter', 'convertir', 'probleme'], ['monnaie', 'assez', 'total', 'probleme']][niveau];
+  const types = [['compter', 'compter', 'payer', 'convertir', 'probleme'], ['total', 'total', 'payer', 'compter', 'convertir', 'probleme'], ['monnaie', 'assez', 'total', 'probleme']][niveau];
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types);
     if (type === 'compter') {
       const n = entre(rnd, 3, niveau ? 6 : 4), liste = Array.from({ length: n }, () => choisir(rnd, niveau ? PIECES.slice(2) : [1000, 500, 200, 100, 50, 20, 10])).sort((a, b) => b - a);
       const t = liste.reduce((a, b) => a + b, 0);
       return { type, liste, t, id: `cp-${liste.join('-')}`, enonce: `Combien d'argent y a-t-il ?${dessin(monnaie(liste))}`, saisie: true, bonne: eu(t), c: t };
+    }
+    if (type === 'payer') { // payer le compte juste : une seule poignée de pièces donne exactement le prix
+      const p = 100 * entre(rnd, 1, niveau ? 6 : 3) + 10 * entre(rnd, 1, 9), bonne = [];
+      let r = p; for (const x of [200, 100, 50, 20, 10]) while (r >= x) { bonne.push(x); r -= x; }
+      const i10 = bonne.indexOf(10), i20 = bonne.indexOf(20), i50 = bonne.indexOf(50);
+      const moins = i20 >= 0 ? bonne.map((x, i) => (i === i20 ? 10 : x)) : i50 >= 0 ? bonne.map((x, i) => (i === i50 ? 20 : x)) : bonne.filter((_, i) => i !== i10);
+      moins.sort((a, b) => b - a);
+      const plus = [...bonne, choisir(rnd, [10, 20, 50])].sort((a, b) => b - a), autre = bonne.map((x) => (x === 100 ? 200 : x)).sort((a, b) => b - a);
+      const somme = (l) => l.reduce((a, b) => a + b, 0), txt = (l) => l.map(P).join(' + ');
+      const faux = [moins, plus, autre].filter((l) => l.length && somme(l) !== p);
+      const pris = [bonne, ...melanger(faux, rnd).slice(0, 2)], choix = [...new Set(pris.map(txt))];
+      if (choix.length < 3) return null;
+      // Le porte-monnaie contient toutes les pièces des propositions.
+      const porte = []; for (const x of [200, 100, 50, 20, 10]) porte.push(...Array(Math.max(...pris.map((l) => l.filter((y) => y === x).length))).fill(x));
+      return { type, p, liste: bonne, id: `pa-${p}`, enonce: `Tu dois payer <b>${eu(p)}</b> avec les pièces de ton porte-monnaie, sans qu'on te rende de monnaie. <b>Quelles pièces donnes-tu ?</b>${dessin(monnaie(porte))}`, choix: melanger(choix, rnd), bonne: txt(bonne) };
     }
     if (type === 'convertir') {
       if (rnd() < 0.5) { const e = entre(rnd, 1, 9), c = 10 * entre(rnd, 1, 9); return { type, sens: 'c', e, c, id: `cv-${e}-${c}`, enonce: `Écris en centimes :${grand(`${e} € ${c} c = … c`)}`, saisie: true, bonne: `${e * 100 + c} c`, cv: e * 100 + c }; }
@@ -74,6 +89,7 @@ const P = (x) => (x >= 100 ? eu(x) : `${x} c`);
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'compter') { const e = q.liste.filter((x) => x >= 100), c = q.liste.filter((x) => x < 100), se = e.reduce((a, b) => a + b, 0), sc = c.reduce((a, b) => a + b, 0); return `<p>J'ajoute d'abord les euros${e.length ? ` : ${e.map((x) => x / 100).join(' + ')} = ${se / 100} €` : ' : aucun'} ; puis les centimes${c.length ? ` : ${c.join(' + ')} = ${sc} c` : ' : aucun'}${sc >= 100 ? ` = ${eu(sc)}` : ''}. En tout : <b>${eu(q.t)}</b>.</p>`; }
+  if (q.type === 'payer') { const e = q.liste.filter((x) => x >= 100), c = q.liste.filter((x) => x < 100), se = e.reduce((a, b) => a + b, 0), sc = c.reduce((a, b) => a + b, 0); const s = (l, t) => (l.length > 1 ? `${l.map(P).join(' + ')} = ${t}` : t); return `<p>${e.length ? `Les euros : ${s(e, eu(se))}. ` : ''}Les centimes : ${s(c, `${sc} c`)}. Ensemble : <b>${eu(q.p)}</b>, juste le prix.</p>`; }
   if (q.type === 'convertir') return q.sens === 'c' ? `<p>1 € = 100 c, donc ${q.e} € = ${q.e * 100} c ; ${q.e * 100} + ${q.c} = <b>${q.cv} c</b>.</p>` : `<p>100 c = 1 €. Dans ${q.t} c, il y a ${Math.floor(q.t / 100)} fois 100 c et il reste ${q.t % 100} c : <b>${eu(q.t)}</b>.</p>`;
   if (q.type === 'total') { const se = q.prix.reduce((a, p) => a + Math.floor(p / 100), 0), sc = q.prix.reduce((a, p) => a + (p % 100), 0); return `<p>Les euros : ${q.prix.map((p) => Math.floor(p / 100)).join(' + ')} = ${se} €. Les centimes : ${q.prix.map((p) => p % 100).join(' + ')} = ${sc} c${sc >= 100 ? ` = ${eu(sc)}` : ''}. Total : <b>${eu(q.t)}</b>.</p>`; }
   if (q.type === 'monnaie') { const haut = Math.ceil(q.p / 100) * 100; return `<p>Je complète jusqu'au billet : ${eu(q.p)} + ${P(haut - q.p)} = ${eu(haut)}${haut < q.billet ? ` ; ${eu(haut)} + ${eu(q.billet - haut)} = ${eu(q.billet)}` : ''}. On me rend <b>${eu(q.billet - q.p)}</b>.</p>`; }

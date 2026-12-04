@@ -164,3 +164,48 @@ test('trier avec deux critères : la zone et les comptes recalculés depuis les 
     }
   }
 });
+
+test('P3 : exercices ajoutés le 04/12 (payer juste, décrire un itinéraire, triangles tracés, une case sûre), réponses recalculées', async () => {
+  // Payer juste : une seule proposition fait exactement le prix (pièces relues dans le texte).
+  const somme = (t) => t.split(' + ').reduce((s, x) => s + (x.endsWith(' €') ? 100 * nb(x.slice(0, -2)) : nb(x.slice(0, -2))), 0);
+  const pa = questions('euros-centimes').filter((q) => q.type === 'payer');
+  assert.ok(pa.length > 30, String(pa.length));
+  for (const q of pa) { const prix = q.p; assert.deepEqual(q.choix.filter((c) => somme(c) === prix), [q.bonne], q.enonce); }
+  // Décrire un itinéraire : la bonne description mène de la maison au parc, pas les autres.
+  const { lireCase } = await import('../js/maths/dessins-geo4.js');
+  const D = { droite: [1, 0], gauche: [-1, 0], haut: [0, 1], bas: [0, -1] };
+  const ch = questions('reperer-plan').filter((q) => genre(q) === 'chemin');
+  assert.ok(ch.length > 10, String(ch.length));
+  for (const q of ch) {
+    const [a, b] = [/la maison est en ([A-F]\d)/i, /le parc en ([A-F]\d)/i].map((re) => q.pourquoi.match(re)[1]);
+    const arrive = (t) => { let [c, l] = lireCase(a); for (const m of t.matchAll(/(\d+) cases? vers (?:la |le )(\w+)/g)) { c += D[m[2]][0] * Number(m[1]); l += D[m[2]][1] * Number(m[1]); } return `${c},${l}`; };
+    assert.deepEqual(q.choix.filter((c) => arrive(c) === lireCase(b).join(',')), [q.bonne], q.enonce);
+  }
+  // Triangles tracés : nature recalculée avec les coordonnées (angle droit, côtés égaux).
+  const nature = (A, B, P) => { const d2 = (U, V) => (U[0] - V[0]) ** 2 + (U[1] - V[1]) ** 2, [x, y, z] = [d2(A, B), d2(B, P), d2(A, P)].sort((m, n) => m - n); return { rectangle: x + y === z, isocele: x === y || y === z }; };
+  const tr = questions('triangles');
+  for (const q of tr.filter((x) => x.type === 'dansRect')) {
+    const n = nature([0, q.h], [q.L, q.h], [q.x, 0]), attendu = n.rectangle ? 'un triangle rectangle' : n.isocele ? 'un triangle isocèle' : 'aucun des trois';
+    assert.ok(!(n.rectangle && n.isocele)); assert.equal(q.bonne, attendu);
+  }
+  const po = tr.filter((x) => x.type === 'pointe');
+  assert.ok(po.length > 30);
+  for (const q of po) {
+    const cand = [...q.enonce.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="6" class="pp-c"\/><text[^>]*>([ABC])</g)].map((m) => [m[3], [(Number(m[1]) - 16) / 30, (Number(m[2]) - 26) / 30]]);
+    assert.equal(cand.length, 3);
+    const ok = cand.filter(([, P]) => nature(q.A, q.B, P)[q.sorte]).map(([l]) => l);
+    assert.deepEqual(ok, [q.bonne], q.enonce);
+  }
+  // Une case sûre : vraie dans toutes les solutions compatibles avec les indices ; les autres propositions ne le sont pas.
+  const P4 = await import('../js/maths/notions/p4/enigmes-logiques.js');
+  const su = questions('enigmes-logiques').filter((q) => q.type === 'sure');
+  assert.ok(su.length > 30);
+  for (const q of su) {
+    const th = P4.THEMES[q.t], indices = [...q.enonce.matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1]);
+    const phrases = []; q.enf.forEach((p, e) => th.choses.forEach((c, k) => { phrases.push([th.a(p, c), e, k, true], [th.na(p, c), e, k, false]); }));
+    const lire = (t) => { const x = phrases.find(([s]) => s === t); assert.ok(x, t); return x.slice(1); };
+    const sols = P4.compatibles(indices.map(lire));
+    const toujours = (t) => { const [e, k, oui] = lire(t); return sols.every((s) => (s[e] === k) === oui); };
+    assert.deepEqual(q.choix.filter(toujours), [q.bonne], q.enonce);
+  }
+});
