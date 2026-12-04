@@ -24,7 +24,7 @@
   "points": [
    "<b>1 m³ = 1 000 dm³</b>. <b>1 dm³ = 1 000 cm³</b>. <b>1 cm³ = 1 000 mm³</b>.",
    "D'une unité de volume à la suivante, je multiplie par 1 000. Dans l'autre sens, je divise par 1 000.",
-   "Pourquoi 1 000 ? Un cube de 1 dm contient 10 rangées de 10 petits cubes de 1 cm, sur 10 couches : 10 × 10 × 10 = 1 000.",
+   "Pourquoi 1 000 ? Un cube de 1 dm contient 10 rangées de 10 petits cubes de 1 cm, sur 10 couches : 10 × 10 × 10 = 1 000.",
    "<b>1 dm³ = 1 l</b> : un cube de 1 dm³ rempli d'eau contient 1 litre. Donc 1 m³ = 1 000 l, et 1 cm³ = 1 ml.",
    "Pour estimer un volume, je le compare à un objet connu. Par exemple, un sac à dos d'école fait environ 20 litres, donc 20 dm³."
   ]
@@ -34,14 +34,14 @@
    "titre": "2,5 dm³, combien de cm³ ?",
    "etapes": [
     "1 dm³, c'est 1 000 cm³.",
-    "Pour 2,5 dm³, je multiplie par 1 000 : 2,5 × 1 000 = 2 500."
+    "Pour 2,5 dm³, je multiplie par 1 000 : 2,5 × 1 000 = 2 500."
    ],
    "resultat": "2 500 cm³"
   },
   {
    "titre": "Un aquarium de 0,06 m³, combien de litres ?",
    "etapes": [
-    "D'abord, je passe en dm³ : 0,06 × 1 000 = 60 dm³.",
+    "D'abord, je passe en dm³ : 0,06 × 1 000 = 60 dm³.",
     "Ensuite, 1 dm³, c'est 1 litre : 60 dm³, c'est 60 litres."
    ],
    "resultat": "60 l"
@@ -50,7 +50,7 @@
  "pieges": [
   {
    "titre": "1 000, et pas 10 ni 100",
-   "texte": "1 m³ = <u>1 000 dm³</u> ✓, et pas <s>10 dm³</s> ✗. Un cube de 1 m contient 10 × 10 × 10 cubes de 1 dm."
+   "texte": "1 m³ = <u>1 000 dm³</u> ✓, et pas <s>10 dm³</s> ✗. Un cube de 1 m contient 10 × 10 × 10 cubes de 1 dm."
   },
   {
    "titre": "Volume et capacité",

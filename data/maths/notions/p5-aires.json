@@ -4,7 +4,7 @@
  "id": "aires",
  "titre": "Les aires : m², dm², cm², mm²",
  "emoji": "1f7e9",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Les aires : m², dm², cm², mm² – Maths 5e primaire",
   "description": "Les unités d'aire m², dm², cm², mm², choisir l'unité, estimer et convertir une aire. Cours simple et exercices corrigés."
@@ -24,37 +24,40 @@
  },
  "retiens": {
   "points": [
-   "L'<b>aire</b>, c'est la place qu'occupe une surface. On la mesure avec des carrés : 1 <b>cm²</b> est un carré de 1 cm de côté.",
-   "Les unités d'aire, de la plus grande à la plus petite : <b>m², dm², cm², mm²</b>.",
-   "Un carré de 1 dm de côté contient 10 rangées de 10 carrés de 1 cm : <b>1 dm² = 100 cm²</b>. De même, <b>1 m² = 100 dm²</b> et <b>1 cm² = 100 mm²</b>.",
-   "Pour passer à l'unité d'aire juste plus petite, je <b>multiplie par 100</b> (pas par 10).",
-   "Je choisis l'unité qui convient : un timbre se mesure en cm², une feuille en dm², le sol d'une classe en m²."
+   "L'<b>aire</b>, c'est la place que prend une surface. On la mesure avec des carrés. <b>1 cm²</b> est l'aire d'un carré de 1 cm de côté.",
+   "Les unités d'aire, de la plus grande à la plus petite, sont <b>m², dm², cm², mm²</b>.",
+   "Un carré de 1 dm de côté contient 10 rangées de 10 carrés de 1 cm. Cela fait 100 carrés : <b>1 dm² = 100 cm²</b>.",
+   "De la même façon, <b>1 m² = 100 dm²</b> et <b>1 cm² = 100 mm²</b>.",
+   "Pour passer à l'unité d'aire juste plus petite, je <b>multiplie par 100</b>, et pas par 10.",
+   "Je choisis l'unité qui convient. Un timbre se mesure en cm², une feuille en dm², le sol d'une classe en m²."
   ]
  },
  "exemples": [
   {
-   "titre": "Convertir",
+   "titre": "3 dm², combien de cm² ?",
    "etapes": [
-    "3 dm² = 3 × 100 cm²."
+    "1 dm², c'est 100 cm².",
+    "Pour 3 dm², il y a 3 fois plus : 3 × 100 = 300."
    ],
    "resultat": "3 dm² = 300 cm²"
   },
   {
-   "titre": "Choisir l'unité",
+   "titre": "Quelle unité pour la surface d'une table de la classe ?",
    "etapes": [
-    "la surface d'une table de la classe : environ 50 dm², c'est-à-dire un demi-mètre carré."
+    "Une table fait environ 50 dm², c'est-à-dire un demi-mètre carré.",
+    "Le cm² serait trop petit."
    ],
    "resultat": "On l'exprime en dm² (ou en m²)"
   }
  ],
  "pieges": [
   {
-   "titre": "× 10 au lieu de × 100",
-   "texte": "1 dm² = <u>100 cm²</u> ✓, pas <s>10 cm²</s> ✗ : un carré de 1 dm de côté contient 10 rangées de 10 petits carrés."
+   "titre": "100, et pas 10",
+   "texte": "1 dm² = <u>100 cm²</u> ✓, et pas <s>10 cm²</s> ✗. Un carré de 1 dm de côté contient 10 rangées de 10 petits carrés."
   },
   {
    "titre": "Longueur ou aire",
-   "texte": "1 m = 100 cm, mais 1 m² = <u>10 000 cm²</u> ✓ (100 × 100), pas <s>100 cm²</s> ✗."
+   "texte": "1 m = 100 cm. Mais 1 m² = <u>10 000 cm²</u> ✓, car 100 × 100 = 10 000. Ce n'est pas <s>100 cm²</s> ✗."
   }
  ],
  "parents": "Unités conventionnelles d'aire m², dm², cm², mm² ; choisir l'estimation la plus plausible ; conversions significatives d'aires, avec ou sans abaque (bloc 2.2, p. 82-84)."

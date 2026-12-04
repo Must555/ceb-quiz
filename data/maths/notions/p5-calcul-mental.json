@@ -4,7 +4,7 @@
  "id": "calcul-mental",
  "titre": "Calcul mental : les astuces",
  "emoji": "1f9e0",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Calcul mental : les astuces – Maths 5e primaire",
   "description": "Multiplier par 0,5, 0,25, 9, 99, 11, 101, 25, diviser par 25 et 50 : les astuces du calcul mental. Cours simple et exercices corrigés."
@@ -23,40 +23,45 @@
  },
  "retiens": {
   "points": [
-   "<b>Multiplier par 0,1</b>, c'est diviser par 10. <b>Multiplier par 0,5</b>, c'est prendre la moitié. <b>Multiplier par 0,25</b>, c'est prendre le quart (la moitié de la moitié).",
-   "<b>Multiplier par 9</b> : je multiplie par 10, puis je retire le nombre une fois. <b>Multiplier par 99</b> : je multiplie par 100, puis je retire le nombre une fois.",
-   "<b>Multiplier par 11</b> : je multiplie par 10, puis j'ajoute le nombre une fois. <b>Multiplier par 101</b> : je multiplie par 100, puis j'ajoute le nombre une fois. <b>Multiplier par 110</b> : je multiplie par 100, puis j'ajoute le nombre multiplié par 10.",
-   "<b>Multiplier par 25</b> : je multiplie par 100, puis je divise par 4. <b>Diviser par 25</b> : je divise par 100, puis je multiplie par 4. <b>Diviser par 50</b> : je divise par 100, puis je multiplie par 2.",
-   "Je connais les <b>décompositions de 100</b> : 100 = 25 + 75 = 4 × 25 = 2 × 50 = 5 × 20.",
-   "Un calcul connu en donne d'autres : si 5 × 12 = 60, alors 0,5 × 12 = 6 et 5 × 1,2 = 6.",
-   "<b>× 10, × 100, × 1 000</b> : chaque chiffre glisse de 1, 2 ou 3 rangs vers la gauche : 3,45 × 100 = 345. <b>: 10, : 100, : 1 000</b> : il glisse vers la droite : 27,5 : 10 = 2,75.",
-   "<b>Diviser de tête</b> : j'utilise les tables (4 200 : 7 = 600, car 42 : 7 = 6) ou je décompose (96 : 4 = 80 : 4 + 16 : 4 = 20 + 4 = 24). Pour un <b>nombre caché</b> (… × 8 = 4 800), j'utilise l'opération inverse : 4 800 : 8 = 600."
+   "<b>Multiplier par 0,1</b>, c'est diviser par 10. <b>Multiplier par 0,5</b>, c'est prendre la moitié. <b>Multiplier par 0,25</b>, c'est prendre le quart : la moitié de la moitié.",
+   "<b>Multiplier par 9</b> : je multiplie par 10, puis j'enlève le nombre une fois. <b>Multiplier par 99</b> : je multiplie par 100, puis j'enlève le nombre une fois.",
+   "<b>Multiplier par 11</b> : je multiplie par 10, puis j'ajoute le nombre une fois. <b>Multiplier par 101</b> : je multiplie par 100, puis j'ajoute le nombre une fois.",
+   "<b>Multiplier par 110</b> : je multiplie par 100, puis j'ajoute le nombre multiplié par 10.",
+   "<b>Multiplier par 25</b> : je multiplie par 100, puis je divise par 4. Car 25, c'est 100 divisé par 4.",
+   "<b>Diviser par 25</b> : je divise par 100, puis je multiplie par 4. <b>Diviser par 50</b> : je divise par 100, puis je multiplie par 2.",
+   "Je connais les <b>décompositions de 100</b> : 25 + 75 = 100 ; 4 × 25 = 100 ; 2 × 50 = 100 ; 5 × 20 = 100.",
+   "Un calcul connu en donne d'autres. Si 5 × 12 = 60, alors 0,5 × 12 = 6, et 5 × 1,2 = 6.",
+   "<b>Multiplier par 10, 100 ou 1 000</b> : chaque chiffre glisse de 1, 2 ou 3 rangs vers la gauche. 3,45 × 100 = 345. <b>Diviser par 10, 100 ou 1 000</b> : chaque chiffre glisse vers la droite. 27,5 : 10 = 2,75.",
+   "<b>Diviser de tête</b> : j'utilise les tables. 4 200 : 7 = 600, car 42 : 7 = 6. Ou je découpe le nombre : 96 : 4, c'est 80 : 4 = 20, plus 16 : 4 = 4, donc 24.",
+   "Pour trouver un <b>nombre caché</b>, j'utilise l'opération inverse. Pour … × 8 = 4 800, je calcule 4 800 : 8 = 600."
   ]
  },
  "exemples": [
   {
-   "titre": "× 99",
+   "titre": "34 × 99",
    "etapes": [
-    "34 × 99 = 34 × 100 − 34 = 3 400 − 34."
+    "Je multiplie par 100 : 34 × 100 = 3 400.",
+    "Puis j'enlève 34 une fois : 3 400 − 34 = 3 366."
    ],
    "resultat": "3 366"
   },
   {
-   "titre": ": 25",
+   "titre": "700 : 25",
    "etapes": [
-    "700 : 25 = 700 : 100 × 4 = 7 × 4."
+    "Je divise par 100 : 700 : 100 = 7.",
+    "Puis je multiplie par 4 : 7 × 4 = 28."
    ],
    "resultat": "28"
   }
  ],
  "pieges": [
   {
-   "titre": "× 9",
-   "texte": "15 × 9 = 150 − <u>15</u> = 135 ✓, pas 150 − <s>9</s> = 141 ✗ : je retire le nombre, pas 9."
+   "titre": "Multiplier par 9",
+   "texte": "15 × 9, c'est 150 − <u>15</u> = 135 ✓, et pas 150 − <s>9</s> = 141 ✗. J'enlève le nombre lui-même, pas 9."
   },
   {
-   "titre": "× 0,5",
-   "texte": "48 × 0,5 = <u>24</u> ✓ (la moitié), pas <s>240</s> ✗ : multiplier par 0,5 donne un résultat plus petit."
+   "titre": "Multiplier par 0,5",
+   "texte": "48 × 0,5 = <u>24</u> ✓, c'est la moitié. Ce n'est pas <s>240</s> ✗ : quand on multiplie par 0,5, le résultat est plus petit."
   }
  ],
  "parents": "Multiplications spécifiques par 0,1 ; 0,5 ; 0,25 ; 9 ; 99 ; 11 ; 101 ; 110 ; 25 et divisions par 50 et 25 ; décompositions de 100 en deux termes ou deux facteurs ; commutativité, associativité, distributivité, compensation ; utiliser une comparaison entre nombres (bloc 3.2, p. 89-90)."

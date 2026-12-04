@@ -22,7 +22,7 @@
  },
  "retiens": {
   "points": [
-   "Pour un rectangle : <b>périmètre = (longueur + largeur) × 2</b>, et <b>aire = longueur × largeur</b>.",
+   "Pour un rectangle : <b>périmètre = (longueur + largeur) × 2</b>, et <b>aire = longueur × largeur</b>.",
    "Deux rectangles peuvent avoir le même périmètre, mais pas la même aire.",
    "Par exemple, avec 24 cm de ficelle, longueur + largeur = 12 cm. Un rectangle de 11 cm sur 1 cm a une aire de 11 cm². Un rectangle de 8 cm sur 4 cm a une aire de 32 cm². Un carré de 6 cm de côté a une aire de 36 cm².",
    "Pour un même périmètre, plus le rectangle ressemble à un <b>carré</b>, plus son aire est <b>grande</b>."
@@ -32,16 +32,16 @@
   {
    "titre": "Un rectangle de 10 cm sur 2 cm, et un de 7 cm sur 5 cm",
    "etapes": [
-    "Périmètres : (10 + 2) × 2 = 24 cm, et (7 + 5) × 2 = 24 cm.",
-    "Aires : 10 × 2 = 20 cm², et 7 × 5 = 35 cm²."
+    "Périmètres : (10 + 2) × 2 = 24 cm, et (7 + 5) × 2 = 24 cm.",
+    "Aires : 10 × 2 = 20 cm², et 7 × 5 = 35 cm²."
    ],
    "resultat": "même périmètre, mais le 2e a une plus grande aire"
   },
   {
    "titre": "40 m de clôture pour un enclos carré",
    "etapes": [
-    "Un carré a 4 côtés égaux : 40 : 4 = 10 m de côté.",
-    "L'aire est 10 × 10 = 100."
+    "Un carré a 4 côtés égaux : 40 : 4 = 10 m de côté.",
+    "L'aire est 10 × 10 = 100."
    ],
    "resultat": "100 m²"
   }

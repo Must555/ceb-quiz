@@ -4,7 +4,7 @@
  "id": "achats",
  "titre": "Achats : remises, « à partir de », « jusqu'à 70 % »",
  "emoji": "1f3f7",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Achats : remises et soldes – Maths 5e primaire",
   "description": "Calculer un prix après une remise, comprendre « à partir de » et « jusqu'à 70 % ». Cours simple et exercices corrigés."
@@ -22,29 +22,28 @@
  },
  "retiens": {
   "points": [
-   "Une <b>remise</b> (ou réduction) de 25 % : je calcule 25 % du prix, puis je l'<b>enlève</b> du prix. 25 % de 40 € = 10 € ; je paie 40 € − 10 € = <b>30 €</b>.",
+   "Une <b>remise</b>, ou réduction, est l'argent qu'on retire du prix. Avec une remise de 25 % sur 40 €, je calcule d'abord la remise : 25 % de 40 €, c'est 10 €. Puis je l'<b>enlève</b> du prix : 40 € − 10 € = <b>30 €</b>.",
    "Une remise de 50 %, c'est payer la <b>moitié</b> du prix.",
-   "« <b>Prix à partir de 15 €</b> » : 15 € est le prix <b>le plus bas</b> ; certains articles coutent plus cher.",
-   "« <b>Jusqu'à 70 % de remise</b> » : 70 % est la <b>plus grande</b> remise ; beaucoup d'articles ont une remise plus petite.",
-   "« <b>1 + 1 gratuit</b> » : j'en paie 1, j'en reçois 2. « <b>Le 2e à moitié prix</b> » : le deuxième coute la moitié.",
-   "<b>Bénéfice</b> : je revends plus cher que j'ai acheté. <b>Perte</b> : je revends moins cher."
+   "« <b>Prix à partir de 15 €</b> » : 15 € est le prix <b>le plus bas</b>. Certains articles coutent plus cher.",
+   "« <b>Jusqu'à 70 % de remise</b> » : 70 % est la remise <b>la plus grande</b>. Beaucoup d'articles ont une remise plus petite.",
+   "« <b>1 + 1 gratuit</b> » : j'en paie 1 et j'en reçois 2. « <b>Le 2e à moitié prix</b> » : le deuxième article coute la moitié de son prix.",
+   "<b>Bénéfice</b> : je revends plus cher que j'ai acheté. <b>Perte</b> : je revends moins cher."
   ]
  },
  "exemples": [
   {
-   "titre": "Remise",
+   "titre": "Un jeu à 60 €, avec une remise de 20 %",
    "etapes": [
-    "un jeu à 60 €, remise de 20 %.",
-    "10 % = 6 €, 20 % = 12 €.",
-    "60 € − 12 € = 48 €."
+    "D'abord, 10 % de 60 €, c'est 6 €.",
+    "20 %, c'est 2 × 6 = 12 € : c'est la remise.",
+    "Ensuite, je l'enlève du prix : 60 € − 12 € = 48 €."
    ],
    "resultat": "Je paie 48 €"
   },
   {
-   "titre": "À partir de",
+   "titre": "« T-shirts à partir de 8 € »",
    "etapes": [
-    "« T-shirts à partir de 8 € ».",
-    "Un T-shirt peut couter 8 €, 10 € ou 12 €, mais jamais 6 €."
+    "Un T-shirt peut couter 8 €, 10 € ou 12 €, mais jamais moins de 8 €, par exemple pas 6 €."
    ],
    "resultat": "8 € est le prix le plus bas"
   }
@@ -52,11 +51,11 @@
  "pieges": [
   {
    "titre": "Le prix ou la remise",
-   "texte": "remise de 25 % sur 40 € : je paie <u>30 €</u> ✓ ; <s>10 €</s> ✗ est la remise, pas le prix à payer."
+   "texte": "avec une remise de 25 % sur 40 €, je paie <u>30 €</u> ✓. <s>10 €</s> ✗, c'est la remise, pas le prix à payer."
   },
   {
    "titre": "Jusqu'à 70 %",
-   "texte": "tous les articles n'ont <s>pas 70 % de remise</s> ✗ : <u>70 % est la remise la plus grande</u> ✓."
+   "texte": "tous les articles n'ont <s>pas 70 % de remise</s> ✗. <u>70 % est la remise la plus grande</u> ✓."
   }
  ],
  "parents": "Problèmes d'achats : euros et centimes, « 1 + 1 gratuit », « le deuxième à moitié prix », « prix à partir de… », « jusqu'à 70 % de remise » ; bénéfice et perte ; pourcentages de 10, 20, 25 et 50 % (bloc 2.2, p. 84 ; bloc 2.4, p. 86)."

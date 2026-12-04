@@ -4,7 +4,7 @@
  "id": "plans-itineraires",
  "titre": "Plans et itinéraires",
  "emoji": "1f916",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Plans et itinéraires – Maths 5e primaire",
   "description": "Lire un plan codé, suivre un itinéraire avec des repères, la droite et la gauche d'une autre personne. Cours et exercices corrigés."
@@ -22,25 +22,26 @@
  },
  "retiens": {
   "points": [
-   "Une <b>case</b> se nomme par sa lettre (colonne) puis son chiffre (ligne) : C4.",
-   "Pour décrire un <b>itinéraire</b>, je dis les déplacements et les <b>points de repère</b> : « Je pars de la gare, je passe devant l'école, je tourne à gauche au parc… »",
-   "Sur un plan, « tourner à droite » dépend du sens dans lequel on avance : je me mets <b>à la place du personnage</b>.",
-   "Quand une personne est <b>face à moi</b>, sa droite est de mon côté gauche, et sa gauche de mon côté droit."
+   "Une <b>case</b> se nomme par sa lettre, qui donne la colonne, puis par son chiffre, qui donne la ligne : C4.",
+   "Pour décrire un <b>itinéraire</b>, je dis les déplacements et les <b>points de repère</b> : « Je pars de la gare, je passe devant l'école, je tourne à gauche au parc… »",
+   "Sur un plan, « tourner à droite » dépend du sens dans lequel on avance. Je me mets <b>à la place du personnage</b>.",
+   "Quand une personne est <b>face à moi</b>, sa main droite est de mon côté gauche, et sa main gauche de mon côté droit."
   ]
  },
  "exemples": [
   {
-   "titre": "Une case",
+   "titre": "Dans quelle case est la piscine ?",
    "etapes": [
-    "la piscine est dans la colonne D, à la ligne 2."
+    "La piscine est dans la colonne D et à la ligne 2.",
+    "J'écris la lettre, puis le chiffre."
    ],
    "resultat": "D2"
   },
   {
-   "titre": "Face à face",
+   "titre": "Théo est face à moi et lève la main droite. De quel côté je la vois ?",
    "etapes": [
-    "Tom est face à moi et lève la main droite.",
-    "Je vois cette main à ma gauche."
+    "Théo me regarde : sa droite est de l'autre côté que la mienne.",
+    "Je vois donc sa main droite à ma gauche."
    ],
    "resultat": "Sa droite est à ma gauche"
   }
@@ -48,11 +49,11 @@
  "pieges": [
   {
    "titre": "La lettre d'abord",
-   "texte": "la case s'écrit <u>C4</u> ✓, pas <s>4C</s> ✗ : d'abord la lettre."
+   "texte": "la case s'écrit <u>C4</u> ✓, et pas <s>4C</s> ✗. J'écris d'abord la lettre."
   },
   {
-   "titre": "Ma droite ou la sienne",
-   "texte": "si le robot avance vers le bas du plan, « tourner à droite » l'envoie <u>vers la gauche du plan</u> ✓, pas <s>vers la droite du plan</s> ✗."
+   "titre": "Sa droite ou la mienne",
+   "texte": "si le robot avance vers le bas du plan, « tourner à droite » l'envoie <u>vers la gauche du plan</u> ✓, et pas <s>vers la droite du plan</s> ✗. Je me mets à sa place."
   }
  ],
  "parents": "Situer selon son point de vue ou celui d'une autre personne ; expliquer un déplacement avec des points de repère ; tracer sur un plan à quadrillage codé un itinéraire respectant au moins quatre points de repère (bloc 1.1, p. 79)."

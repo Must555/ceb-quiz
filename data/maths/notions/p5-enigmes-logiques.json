@@ -4,7 +4,7 @@
  "id": "enigmes-logiques",
  "titre": "Énigmes logiques (25 cases)",
  "emoji": "1f9e9",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Énigmes logiques à 25 cases – Maths 5e primaire",
   "description": "Résoudre une énigme logique dans un tableau de 5 sur 5 avec des ✓ et des ✗. Cours simple, méthode et exercices corrigés."
@@ -22,36 +22,37 @@
  },
  "retiens": {
   "points": [
-   "Le tableau a <b>5 lignes et 5 colonnes</b> : 25 cases. Chaque personne n'a qu'<b>une</b> réponse, et chaque réponse ne va qu'à <b>une</b> personne.",
-   "Un indice « Zoé ne joue pas au foot » donne un <b>✗</b>. Un indice « Zoé joue au tennis » donne un <b>✓</b>.",
-   "Quand je place un <b>✓</b>, je mets <b>✗</b> dans le reste de sa ligne et de sa colonne.",
-   "Quand une ligne a <b>4 ✗</b>, la dernière case est forcément <b>✓</b>."
+   "Le tableau a <b>5 lignes et 5 colonnes</b> : 25 cases. Chaque personne n'a qu'<b>une</b> réponse, et chaque réponse ne va qu'à <b>une</b> personne.",
+   "Un indice comme « Zoé ne joue pas au foot » me fait mettre une <b>croix ✗</b>. Un indice comme « Zoé joue au tennis » me fait mettre une <b>coche ✓</b>.",
+   "Quand je mets une coche ✓, je mets des croix ✗ dans le reste de sa ligne et dans le reste de sa colonne.",
+   "Quand une ligne a déjà <b>4 croix ✗</b>, la dernière case est forcément une coche ✓."
   ]
  },
  "exemples": [
   {
-   "titre": "Un ✓",
+   "titre": "L'indice dit : « Hugo joue de la guitare »",
    "etapes": [
-    "« Hugo joue de la guitare »."
+    "Je mets une coche dans la case Hugo-guitare.",
+    "Hugo ne fait rien d'autre, et personne d'autre ne joue de la guitare."
    ],
-   "resultat": "✓ dans la case Hugo-guitare, ✗ ailleurs dans sa ligne et sa colonne"
+   "resultat": "Une coche dans la case Hugo-guitare, des croix ailleurs dans sa ligne et dans sa colonne"
   },
   {
-   "titre": "La dernière case",
+   "titre": "Dans la ligne de Lucie, il y a déjà 4 croix ; il reste la case « piano »",
    "etapes": [
-    "dans la ligne de Lucie, il y a déjà 4 ✗ ; il reste la case « piano »."
+    "Lucie doit avoir une réponse, et c'est la seule case libre."
    ],
    "resultat": "Lucie joue du piano"
   }
  ],
  "pieges": [
   {
-   "titre": "Deviner",
-   "texte": "je ne mets un ✓ que quand c'est <u>sûr</u> ✓ ; sinon, je laisse la case vide ou je cherche un ✗ <s>au hasard</s> ✗."
+   "titre": "Ne pas deviner",
+   "texte": "je ne mets une coche que quand c'est <u>sûr</u> ✓. Sinon, je laisse la case vide et je cherche un autre indice. Je ne mets <s>rien au hasard</s> ✗."
   },
   {
-   "titre": "Oublier la colonne",
-   "texte": "un ✓ élimine les autres cases de sa ligne <u>et de sa colonne</u> ✓."
+   "titre": "Penser à la colonne",
+   "texte": "une coche élimine les autres cases de sa ligne <u>et de sa colonne</u> ✓."
   }
  ],
  "parents": "Résoudre des problèmes de logique déductive en complétant un tableau à double entrée limité à 25 cases (bloc 4.1, p. 91-92)."

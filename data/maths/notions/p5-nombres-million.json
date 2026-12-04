@@ -4,7 +4,7 @@
  "id": "nombres-million",
  "titre": "Les nombres jusqu'au million",
  "emoji": "1f522",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Les nombres jusqu'au million – Maths 5e primaire",
   "description": "Lire et écrire les nombres jusqu'au million en chiffres et en lettres, classes, rangs, rôle du zéro. Cours simple et exercices corrigés."
@@ -26,39 +26,43 @@
  },
  "retiens": {
   "points": [
-   "Les chiffres sont groupés par <b>classes</b> de trois : la classe des <b>mille</b> et la classe des <b>unités</b>. Un million (1 000 000), c'est mille fois mille.",
+   "Un grand nombre se lit par paquets de 3 chiffres, en partant de la droite. Le paquet de droite est la classe des <b>unités</b>, le suivant est la classe des <b>mille</b>.",
    "Dans chaque classe, il y a les <b>centaines</b>, les <b>dizaines</b> et les <b>unités</b>.",
-   "Pour lire un grand nombre, je lis chaque classe, puis son nom : 245 318 se lit « deux-cent-quarante-cinq-mille-trois-cent-dix-huit ».",
-   "J'écris en laissant un petit espace entre les classes : 245 318, pas 245318.",
-   "Le <b>zéro</b> garde la place d'un rang vide : dans 304 050, il n'y a ni dizaine de mille, ni centaine, ni unité.",
-   "Sur une <b>droite graduée</b>, je cherche d'abord ce que vaut un petit trait : de 340 000 à 350 000, il y a 10 petits intervalles, donc un petit trait vaut 1 000.",
-   "<b>Mille</b> ne prend jamais de « s ». <b>Cent</b> et <b>vingt</b> prennent un « s » quand ils sont multipliés et à la fin du nombre, sans autre nombre après : deux-cents, quatre-vingts ; mais deux-cent-mille, quatre-vingt-trois. On relie tous les mots par des traits d'union."
+   "Pour lire 245 318, je lis le paquet de gauche puis le mot « mille » : « deux-cent-quarante-cinq-mille ». Puis je lis le paquet de droite : « trois-cent-dix-huit ».",
+   "J'écris un petit espace entre les deux classes : 245 318, et pas 245318.",
+   "<b>Un million</b> s'écrit 1 000 000 : c'est mille fois mille.",
+   "Le <b>zéro</b> garde la place d'un rang vide. Dans 304 050, il n'y a aucune dizaine de mille, aucune centaine et aucune unité : on écrit 0 à ces places.",
+   "Sur une droite graduée, je cherche d'abord ce que vaut un petit trait. De 340 000 à 350 000, il y a 10 petits intervalles : un petit trait vaut 1 000.",
+   "L'orthographe : <b>mille</b> ne prend jamais de « s ». <b>Cent</b> et <b>vingt</b> prennent un « s » quand un nombre les multiplie et que rien ne les suit : deux-cents, quatre-vingts. Mais on écrit deux-cent-mille et quatre-vingt-trois. On relie tous les mots par des traits d'union."
   ]
  },
  "exemples": [
   {
-   "titre": "Lire un nombre",
+   "titre": "Lire 607 040",
    "etapes": [
-    "607 040 : la classe des mille contient 607, la classe des unités contient 040."
+    "Je fais les deux paquets : 607 | 040.",
+    "La classe des mille contient 607 : « six-cent-sept-mille ».",
+    "La classe des unités contient 040, c'est-à-dire 40 : « quarante »."
    ],
    "resultat": "six-cent-sept-mille-quarante"
   },
   {
-   "titre": "Décomposer",
+   "titre": "Décomposer 352 406",
    "etapes": [
-    "352 406 = 300 000 + 50 000 + 2 000 + 400 + 6."
+    "Je regarde chaque chiffre et son rang : 352 406 = 300 000 + 50 000 + 2 000 + 400 + 6.",
+    "Il n'y a pas de dizaine : le 0 garde sa place."
    ],
    "resultat": "3 centaines de mille, 5 dizaines de mille, 2 unités de mille, 4 centaines et 6 unités"
   }
  ],
  "pieges": [
   {
-   "titre": "Oublier les zéros",
-   "texte": "« Quatre-cent-mille-cinq » s'écrit <u>400 005</u> ✓, pas <s>4 005</s> ✗ : la classe des unités a toujours trois chiffres."
+   "titre": "Ne pas oublier les zéros",
+   "texte": "« quatre-cent-mille-cinq » s'écrit <u>400 005</u> ✓, et pas <s>4 005</s> ✗. La classe des unités a toujours trois chiffres : 005."
   },
   {
-   "titre": "Mille au pluriel",
-   "texte": "On écrit <u>trois-mille</u> ✓, pas <s>trois-milles</s> ✗."
+   "titre": "Mille ne prend pas de « s »",
+   "texte": "on écrit <u>trois-mille</u> ✓, et pas <s>trois-milles</s> ✗."
   }
  ],
  "parents": "Dire, lire, écrire et représenter les nombres jusqu'au million ; noms des rangs et des classes ; rôle du zéro ; décomposer et recomposer des nombres de trois à six chiffres (bloc 3.1, p. 88-89). Orthographe rectifiée : traits d'union entre tous les mots."

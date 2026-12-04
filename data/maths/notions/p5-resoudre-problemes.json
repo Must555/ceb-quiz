@@ -4,7 +4,7 @@
  "id": "resoudre-problemes",
  "titre": "Résoudre des problèmes (deux calculs) ; les égalités",
  "emoji": "1f9e9",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Problèmes en deux étapes, égalités – Maths 5e",
   "description": "Résoudre des problèmes en deux calculs, écrire des égalités justes, corriger les fausses. Cours simple et exercices corrigés."
@@ -22,29 +22,30 @@
  },
  "retiens": {
   "points": [
-   "Je lis le problème et je cherche <b>ce qu'on me demande</b>. Souvent, il faut d'abord trouver un <b>nombre intermédiaire</b>.",
-   "Je fais un <b>schéma</b> (des barres) ou un petit dessin pour voir les étapes.",
-   "Le signe <b>=</b> veut dire « vaut autant que » : 12 × 3 = 72 : 2, car les deux côtés valent 36. Le signe <b>≠</b> veut dire « ne vaut pas ».",
-   "Je n'enchaine pas des calculs avec = s'ils ne valent pas la même chose : 64 + 56 = 120 × 3 est <b>faux</b> (120 ≠ 360). J'écris : 64 + 56 = 120, puis 120 × 3 = 360, ou (64 + 56) × 3 = 360.",
-   "Les <b>parenthèses</b> disent ce qu'on calcule en premier.",
-   "J'écris toujours une <b>phrase réponse</b> et je vérifie que le résultat est plausible."
+   "<b>D'abord</b>, je lis le problème et je cherche <b>ce qu'on me demande</b>.",
+   "<b>Ensuite</b>, je cherche ce que je dois trouver avant : souvent, un <b>nombre intermédiaire</b>. Un <b>schéma</b> en barres m'aide à voir les étapes.",
+   "<b>Puis</b>, je fais les calculs dans l'ordre.",
+   "<b>Enfin</b>, j'écris une <b>phrase-réponse</b>, et je vérifie que le résultat est possible.",
+   "Le signe <b>=</b> veut dire « vaut autant que ». 12 × 3 = 72 : 2 est vrai, car les deux côtés valent 36. Le signe <b>≠</b> veut dire « ne vaut pas autant que ».",
+   "Je n'enchaine pas des calculs avec = s'ils ne valent pas la même chose. Écrire 64 + 56 = 120 × 3 est <b>faux</b>, car 120 ne vaut pas 360. J'écris deux calculs : 64 + 56 = 120, puis 120 × 3 = 360. Ou j'utilise des parenthèses : (64 + 56) × 3 = 360."
   ]
  },
  "exemples": [
   {
-   "titre": "Un problème en deux étapes",
+   "titre": "L'école a 124 élèves. 38 vont à la piscine. Les autres font du sport dans la cour, en équipes de 6. Combien d'équipes ?",
    "etapes": [
-    "L'école a 124 élèves.",
-    "38 vont à la piscine, les autres font du sport dans la cour, en équipes de 6.",
-    "124 − 38 = 86 élèves dans la cour.",
-    "86 : 6 = 14, reste 2."
+    "D'abord, combien d'élèves sont dans la cour ?",
+    "124 − 38 = 86.",
+    "Ensuite, combien d'équipes de 6 ?",
+    "86 : 6 = 14, il reste 2."
    ],
    "resultat": "14 équipes complètes, et 2 élèves de plus"
   },
   {
-   "titre": "Corriger une fausse égalité",
+   "titre": "Corriger 25 × 4 = 100 + 50 = 150",
    "etapes": [
-    "25 × 4 = 100 + 50 = 150 est faux : 25 × 4 ne vaut pas 150."
+    "C'est faux, car 25 × 4 vaut 100, et pas 150.",
+    "J'écris deux calculs, ou j'utilise des parenthèses."
    ],
    "resultat": "25 × 4 = 100, puis 100 + 50 = 150 ; ou (25 × 4) + 50 = 150"
   }
@@ -52,11 +53,11 @@
  "pieges": [
   {
    "titre": "Répondre trop vite",
-   "texte": "Je réponds <u>à la question posée</u> ✓, pas <s>au résultat du premier calcul</s> ✗."
+   "texte": "je réponds <u>à la question posée</u> ✓, et pas <s>avec le résultat du premier calcul</s> ✗."
   },
   {
-   "titre": "L'égalité-flèche",
-   "texte": "Le signe = n'est pas une flèche « et ensuite » : <s>10 + 5 = 15 − 3 = 12</s> ✗ (15 ≠ 12). <u>J'écris deux égalités</u> ✓ : 10 + 5 = 15, puis 15 − 3 = 12."
+   "titre": "Le signe = n'est pas une flèche",
+   "texte": "<s>10 + 5 = 15 − 3 = 12</s> ✗ est faux, car 15 ne vaut pas 12. <u>J'écris deux égalités</u> ✓ : 10 + 5 = 15, puis 15 − 3 = 12."
   }
  ],
  "parents": "Identifier une opération ou une suite d'opérations à partir d'une situation ; utiliser l'égalité en termes de résultat et d'équivalence ; enchainer correctement des égalités et corriger les fausses égalités ; parenthèses ; problèmes de deux calculs consécutifs maximum (bloc 3.2, p. 89-91)."

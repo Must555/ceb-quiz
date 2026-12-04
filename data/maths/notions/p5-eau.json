@@ -4,7 +4,7 @@
  "id": "eau",
  "titre": "L'eau : 1 dm³ = 1 l = 1 kg",
  "emoji": "1f4a7",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "L'eau : 1 dm³ = 1 l = 1 kg – Maths 5e primaire",
   "description": "Relier le volume, la capacité et la masse de l'eau : 1 dm³ = 1 l = 1 kg. Cours simple et exercices corrigés."
@@ -23,36 +23,38 @@
  "retiens": {
   "points": [
    "Un cube de 1 dm de côté (10 cm) a un volume de <b>1 dm³</b>. Rempli d'eau, il contient <b>1 litre</b>.",
-   "<b>1 litre d'eau pèse 1 kg</b> (sans compter le récipient).",
-   "Pour l'eau : <b>1 dm³ = 1 l = 1 kg</b>. Donc 5 l d'eau pèsent 5 kg, et 0,5 l (une demi-bouteille) pèse 0,5 kg = 500 g.",
-   "C'est vrai pour l'<b>eau</b> : 1 litre d'huile pèse moins de 1 kg ; 1 litre de sable pèse plus de 1 kg."
+   "<b>1 litre d'eau pèse 1 kg</b>, sans compter le récipient.",
+   "Pour l'eau, on retient donc : <b>1 dm³ = 1 l = 1 kg</b>. Ainsi, 5 l d'eau pèsent 5 kg. Une demi-bouteille de 0,5 l pèse 0,5 kg, c'est-à-dire 500 g.",
+   "Cela n'est vrai que pour l'<b>eau</b>. 1 litre d'huile pèse moins de 1 kg. 1 litre de sable pèse plus de 1 kg."
   ]
  },
  "exemples": [
   {
-   "titre": "Un seau",
+   "titre": "Un seau contient 8 l d'eau. Combien pèse l'eau ?",
    "etapes": [
-    "un seau contient 8 l d'eau."
+    "1 litre d'eau pèse 1 kg.",
+    "8 litres pèsent donc 8 kg."
    ],
    "resultat": "L'eau pèse 8 kg"
   },
   {
-   "titre": "Des bouteilles",
+   "titre": "6 bouteilles de 1,5 l d'eau",
    "etapes": [
-    "6 bouteilles de 1,5 l d'eau.",
-    "6 × 1,5 = 9 l."
+    "D'abord, combien de litres en tout ?",
+    "6 × 1,5 = 9 l.",
+    "Ensuite, 9 litres d'eau pèsent 9 kg."
    ],
    "resultat": "L'eau pèse 9 kg"
   }
  ],
  "pieges": [
   {
-   "titre": "Toutes les matières",
-   "texte": "1 l d'eau pèse 1 kg ✓ ; mais 1 l de sable ne pèse <s>pas 1 kg</s> ✗ : <u>le lien est vrai pour l'eau</u> ✓."
+   "titre": "Seulement pour l'eau",
+   "texte": "1 l d'eau pèse 1 kg ✓. Mais 1 l de sable ne pèse <s>pas 1 kg</s> ✗ : il pèse plus. <u>Ce lien n'est vrai que pour l'eau</u> ✓."
   },
   {
    "titre": "Le récipient",
-   "texte": "un seau de 8 l d'eau pèse <u>un peu plus</u> que 8 kg ✓ : le seau lui-même a une masse."
+   "texte": "un seau de 8 l d'eau pèse <u>un peu plus</u> que 8 kg ✓, car le seau lui-même a une masse."
   }
  ],
  "parents": "Pour l'eau, associer les unités de volume, de capacité et de masse (dm³, litre, kg) à partir de représentations et d'expériences de comparaison (bloc 2.2, p. 84)."

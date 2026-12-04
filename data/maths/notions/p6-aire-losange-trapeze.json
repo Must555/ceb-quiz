@@ -23,26 +23,26 @@
  "retiens": {
   "points": [
    "Le losange remplit <b>la moitié</b> du rectangle qui l'entoure. Les côtés de ce rectangle mesurent autant que les diagonales.",
-   "Donc <b>aire du losange = (grande diagonale × petite diagonale) : 2</b>.",
+   "Donc <b>aire du losange = (grande diagonale × petite diagonale) : 2</b>.",
    "Deux trapèzes pareils, dont l'un est retourné, forment un parallélogramme. Sa base mesure grande base + petite base. Le trapèze est la moitié de ce parallélogramme.",
-   "Donc <b>aire du trapèze = ((grande base + petite base) × hauteur) : 2</b>. D'abord, j'additionne les deux bases. Ensuite, je multiplie par la hauteur. Enfin, je divise par 2."
+   "Donc <b>aire du trapèze = ((grande base + petite base) × hauteur) : 2</b>. D'abord, j'additionne les deux bases. Ensuite, je multiplie par la hauteur. Enfin, je divise par 2."
   ]
  },
  "exemples": [
   {
    "titre": "Un losange dont les diagonales mesurent 10 cm et 6 cm",
    "etapes": [
-    "D'abord, je multiplie les diagonales : 10 × 6 = 60.",
-    "Puis je prends la moitié : 60 : 2 = 30."
+    "D'abord, je multiplie les diagonales : 10 × 6 = 60.",
+    "Puis je prends la moitié : 60 : 2 = 30."
    ],
    "resultat": "30 cm²"
   },
   {
    "titre": "Un trapèze : bases de 9 m et de 5 m, hauteur 4 m",
    "etapes": [
-    "D'abord, j'additionne les bases : 9 + 5 = 14.",
-    "Ensuite, je multiplie par la hauteur : 14 × 4 = 56.",
-    "Enfin, je divise par 2 : 56 : 2 = 28."
+    "D'abord, j'additionne les bases : 9 + 5 = 14.",
+    "Ensuite, je multiplie par la hauteur : 14 × 4 = 56.",
+    "Enfin, je divise par 2 : 56 : 2 = 28."
    ],
    "resultat": "28 m²"
   }

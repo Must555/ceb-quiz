@@ -4,7 +4,7 @@
  "id": "division-ecrite",
  "titre": "Division écrite (diviseur d'un chiffre)",
  "emoji": "2797",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "La division écrite – Maths 5e primaire",
   "description": "Poser une division par un nombre d'un chiffre : quotient, reste, vérification. Cours simple et exercices corrigés."
@@ -22,31 +22,35 @@
  },
  "retiens": {
   "points": [
-   "Le signe « : » (deux-points) se lit <b>divisé par</b> : 857 : 6, c'est « 857 divisé par 6 ». Sur la calculatrice, la même opération s'écrit <b>÷</b>.",
-   "Les mots : dans 857 : 6, 857 est le <b>dividende</b>, 6 le <b>diviseur</b> ; le résultat est le <b>quotient</b>, et ce qui reste est le <b>reste</b>.",
-   "Je commence par la gauche : je prends assez de chiffres pour que le diviseur y aille au moins une fois.",
-   "À chaque étape : <b>combien de fois</b> ? je <b>multiplie</b>, je <b>soustrais</b>, j'<b>abaisse</b> le chiffre suivant.",
+   "Le signe « : » se lit <b>divisé par</b>. 857 : 6 se lit « 857 divisé par 6 ». Sur la calculatrice, on tape ÷ pour la même opération.",
+   "Je commence par la gauche du dividende. Je prends assez de chiffres pour que le diviseur y aille au moins une fois.",
+   "À chaque étape, je fais 4 choses. Je cherche <b>combien de fois</b> le diviseur y va. Je <b>multiplie</b>. Je <b>soustrais</b>. Puis j'<b>abaisse</b> le chiffre suivant.",
    "Le <b>reste</b> est toujours <b>plus petit que le diviseur</b>.",
-   "Je vérifie : quotient × diviseur + reste = dividende. C'est aussi comme ça que je trouve un dividende caché : … : 6 = 142, donc 142 × 6 = 852.",
-   "Un <b>diviseur caché</b> (852 : … = 142) : je cherche combien de fois 142 dans 852 ; j'essaie : 142 × 6 = 852, donc c'est 6."
+   "Pour vérifier, je calcule quotient × diviseur + reste. Je dois retrouver le dividende.",
+   "Cela sert aussi pour un <b>dividende caché</b>. Pour … : 6 = 142, je calcule 142 × 6 = 852.",
+   "Pour un <b>diviseur caché</b>, comme 852 : … = 142, j'essaie des nombres. 142 × 6 = 852 : le diviseur est 6."
   ]
  },
  "exemples": [
   {
    "titre": "Poser 857 : 6",
    "etapes": [
-    "8 : 6 → 1, reste 2.",
-    "J'abaisse le 5 → 25.",
-    "25 : 6 → 4, reste 1.",
-    "J'abaisse le 7 → 17.",
-    "17 : 6 → 2, reste 5."
+    "Dans 8, combien de fois 6 ?",
+    "1 fois, il reste 2.",
+    "J'abaisse le 5 : j'ai 25.",
+    "Dans 25, combien de fois 6 ?",
+    "4 fois, il reste 1.",
+    "J'abaisse le 7 : j'ai 17.",
+    "Dans 17, combien de fois 6 ?",
+    "2 fois, il reste 5."
    ],
    "resultat": "quotient 142, reste 5"
   },
   {
-   "titre": "Vérifier",
+   "titre": "Vérifier 857 : 6",
    "etapes": [
-    "142 × 6 + 5 = 852 + 5 = 857."
+    "Je calcule quotient × diviseur + reste : 142 × 6 = 852, et 852 + 5 = 857.",
+    "Je retrouve le dividende."
    ],
    "resultat": "C'est juste"
   }
@@ -54,11 +58,11 @@
  "pieges": [
   {
    "titre": "Le zéro au quotient",
-   "texte": "624 : 3 : 6 : 3 → 2 ; 2 : 3 → <u>0</u> ✓ (je l'écris !) ; 24 : 3 → 8. Quotient 208 ✓, pas <s>28</s> ✗."
+   "texte": "pour 624 : 3, dans 6, il y a 2 fois 3. J'abaisse le 2 : dans 2, il n'y a pas 3. J'écris <u>0</u> ✓ au quotient. J'abaisse le 4 : dans 24, il y a 8 fois 3. Le quotient est 208 ✓, et pas <s>28</s> ✗."
   },
   {
    "titre": "Un reste trop grand",
-   "texte": "Si mon reste est plus grand que le diviseur, <u>le diviseur y allait encore une fois</u> ✓ : je recommence l'étape."
+   "texte": "si mon reste est plus grand que le diviseur, c'est que <u>le diviseur y allait encore une fois</u> ✓. Je recommence l'étape."
   }
  ],
  "parents": "Algorithme écrit de la division de nombres naturels dont le diviseur a un seul chiffre ; vocabulaire dividende, diviseur, quotient, reste ; vérification par l'opération réciproque (bloc 3.2, p. 89-90)."

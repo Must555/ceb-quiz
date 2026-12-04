@@ -4,7 +4,7 @@
  "id": "trois-ensembles-croisent",
  "titre": "Trois ensembles ; tableaux et diagrammes",
  "emoji": "1f4ca",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Trois ensembles et diagrammes – Maths 5e",
   "description": "Trier dans trois ensembles, lire un tableau, des bandes verticales ou horizontales, un diagramme circulaire. Cours et exercices corrigés."
@@ -22,37 +22,38 @@
  },
  "retiens": {
   "points": [
-   "Trois ensembles qui se croisent forment <b>7 zones à l'intérieur des cercles</b> (plus l'extérieur, pour ce qui n'est dans aucun) : dans un seul ensemble, dans deux à la fois, ou dans les trois (au centre).",
-   "« Dans A <b>et</b> B » : la zone où A et B se croisent. « Dans A <b>mais pas</b> dans B » : la partie de A en dehors de B.",
-   "Un <b>diagramme à bandes</b> peut être vertical ou horizontal : la longueur de la bande donne l'effectif. Je lis l'<b>échelle</b> avant de compter.",
-   "Dans un <b>diagramme circulaire</b>, le disque entier représente tout le groupe : une <b>moitié</b> du disque, c'est la moitié du groupe ; un <b>quart</b>, le quart."
+   "Trois ensembles qui se croisent forment <b>7 zones à l'intérieur des cercles</b>. Il y a les zones d'un seul ensemble, les zones de deux ensembles à la fois, et la zone du centre, dans les trois. À l'extérieur, on met ce qui n'est dans aucun ensemble.",
+   "« Dans A <b>et</b> dans B » : c'est la zone où A et B se croisent. « Dans A <b>mais pas</b> dans B » : c'est la partie de A qui est en dehors de B.",
+   "Un <b>diagramme à bandes</b> peut être vertical ou horizontal. La longueur de la bande donne l'effectif. Je lis l'<b>échelle</b> avant de compter.",
+   "Dans un <b>diagramme circulaire</b>, le disque entier représente tout le groupe. Une <b>moitié</b> du disque, c'est la moitié du groupe. Un <b>quart</b> du disque, c'est le quart du groupe."
   ]
  },
  "exemples": [
   {
-   "titre": "Trois ensembles",
+   "titre": "Léa fait du sport et de la musique, mais elle ne lit pas. Où va-t-elle ?",
    "etapes": [
-    "Léa fait du sport et de la musique, mais ne lit pas."
+    "Elle va dans la zone où sport et musique se croisent.",
+    "Comme elle ne lit pas, elle reste en dehors de l'ensemble lecture."
    ],
-   "resultat": "Elle est dans la zone sport-musique, hors de lecture"
+   "resultat": "Dans la zone sport-musique, hors de lecture"
   },
   {
-   "titre": "Circulaire",
+   "titre": "24 élèves ; la part « vélo » est un quart du disque. Combien viennent à vélo ?",
    "etapes": [
-    "24 élèves ; la part « vélo » est un quart du disque.",
-    "24 : 4."
+    "Un quart du groupe : je divise par 4.",
+    "24 : 4 = 6."
    ],
    "resultat": "6 élèves viennent à vélo"
   }
  ],
  "pieges": [
   {
-   "titre": "Compter deux fois",
-   "texte": "un enfant au centre compte dans les trois ensembles, mais c'est <u>un seul enfant</u> ✓ ; je ne l'additionne <s>pas trois fois</s> ✗ au total."
+   "titre": "Ne pas compter deux fois",
+   "texte": "un enfant au centre est dans les trois ensembles, mais c'est <u>un seul enfant</u> ✓. Pour le total, je ne le compte <s>pas trois fois</s> ✗."
   },
   {
    "titre": "L'échelle",
-   "texte": "si un carreau vaut 2 élèves, une bande de 5 carreaux fait <u>10 élèves</u> ✓, pas <s>5</s> ✗."
+   "texte": "si un carreau vaut 2 élèves, une bande de 5 carreaux fait <u>10 élèves</u> ✓, et pas <s>5</s> ✗."
   }
  ],
  "parents": "Représenter un tri par trois ensembles incluant une intersection, un arbre dichotomique, un tableau à double entrée ou un diagramme à bandes horizontales ou verticales ; prélever des informations dans des ensembles, un arbre, un tableau, un diagramme (à bandes, en bâtonnets, circulaire) ; déterminer les critères d'un tri ; résoudre des problèmes (bloc 4.1, p. 91-92)."

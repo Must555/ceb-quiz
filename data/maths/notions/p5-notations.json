@@ -4,7 +4,7 @@
  "id": "notations",
  "titre": "Notations : A, a, [AB], //, ⊥",
  "emoji": "1f4cf",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Notations A, a, [AB], //, ⊥ – Maths 5e",
   "description": "Lire et écrire les symboles de la géométrie : point, droite, segment, parallèle, perpendiculaire. Cours et exercices corrigés."
@@ -21,25 +21,26 @@
  },
  "retiens": {
   "points": [
-   "<b>A</b> (lettre majuscule) : le <b>point</b> A.",
-   "<b>a</b> (lettre minuscule) : la <b>droite</b> a.",
-   "<b>[AB]</b> : le <b>segment</b> d'extrémités A et B.",
-   "<b>//</b> : « est parallèle à ». <b>⊥</b> : « est perpendiculaire à ».",
-   "Exemple : dans le rectangle ABCD, [AB] // [DC] et [AB] ⊥ [BC]."
+   "<b>A</b>, en majuscule, désigne le <b>point</b> A.",
+   "<b>a</b>, en minuscule, désigne la <b>droite</b> a.",
+   "<b>[AB]</b> désigne le <b>segment</b> dont les extrémités sont A et B.",
+   "<b>//</b> veut dire « est parallèle à ». <b>⊥</b> veut dire « est perpendiculaire à ».",
+   "Par exemple, dans le rectangle ABCD, [AB] // [DC] : le côté AB est parallèle au côté DC. Et [AB] ⊥ [BC] : le côté AB est perpendiculaire au côté BC."
   ]
  },
  "exemples": [
   {
-   "titre": "Lire",
+   "titre": "Lire « a ⊥ b »",
    "etapes": [
-    "« a ⊥ b »."
+    "a et b sont en minuscule : ce sont des droites.",
+    "Le signe ⊥ veut dire « est perpendiculaire à »."
    ],
    "resultat": "La droite a est perpendiculaire à la droite b"
   },
   {
-   "titre": "Écrire",
+   "titre": "Écrire : le segment d'extrémités E et F est parallèle au segment d'extrémités G et H",
    "etapes": [
-    "le segment d'extrémités E et F est parallèle au segment d'extrémités G et H."
+    "J'écris chaque segment entre crochets, et le signe // entre les deux."
    ],
    "resultat": "[EF] // [GH]"
   }
@@ -47,11 +48,11 @@
  "pieges": [
   {
    "titre": "Majuscule ou minuscule",
-   "texte": "<u>A</u> est un point ✓, <u>a</u> est une droite ✓ ; ne pas écrire <s>a</s> ✗ pour un point."
+   "texte": "<u>A</u> est un point ✓, et <u>a</u> est une droite ✓. Je n'écris pas <s>a</s> ✗ pour un point."
   },
   {
    "titre": "// ou ⊥",
-   "texte": "// veut dire <u>parallèle</u> ✓ (deux traits qui ne se croisent jamais) ; ⊥ veut dire <u>perpendiculaire</u> ✓ (un angle droit)."
+   "texte": "// veut dire <u>parallèle</u> ✓ : deux traits qui ne se croisent jamais. ⊥ veut dire <u>perpendiculaire</u> ✓ : deux traits qui forment un angle droit."
   }
  ],
  "parents": "Associer et utiliser les symboles A (point A), a (droite a), [AB] (segment d'extrémités A et B), // (parallèles), ⊥ (perpendiculaires) (bloc 1.2, p. 80)."
