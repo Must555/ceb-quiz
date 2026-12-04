@@ -24,9 +24,14 @@ function moins1000(n, final) {
   return morceaux.join('-');
 }
 
-// Nombres entiers de 0 à 1 000 000 (« un million » : un nom, sans trait d'union).
+// Nombres entiers de 0 à 999 999 999 999. « million » et « milliard » sont des noms : ils prennent un s au pluriel et
+// ne sont pas reliés par des traits d'union (« deux millions trois-cent-mille ») ; devant eux, cent et vingt gardent
+// leur s (« quatre-vingts millions », « deux-cents milliards »).
 export function enLettres(n) {
-  if (n === 1000000) return 'un million';
+  if (Number.isInteger(n) && n >= 1000000 && n <= 999999999999) {
+    const md = Math.floor(n / 1e9), mi = Math.floor(n / 1e6) % 1000, r = n % 1e6, nom = (k, mot) => `${k === 1 ? 'un' : moins1000(k, true)} ${mot}${k > 1 ? 's' : ''}`;
+    return [md ? nom(md, 'milliard') : '', mi ? nom(mi, 'million') : '', r ? enLettres(r) : ''].filter(Boolean).join(' ');
+  }
   if (!Number.isInteger(n) || n < 0 || n > 999999) throw new RangeError(`enLettres : ${n} hors limites`);
   if (n === 0) return 'zéro';
   const m = Math.floor(n / 1000), r = n % 1000;
@@ -43,6 +48,6 @@ export const espacer = (n, sep = ' ') => String(n).replace(/\B(?=(\d{3})+(?!\d)
 // Chiffre du rang r (0 = unités, 1 = dizaines…).
 export const chiffre = (n, r) => Math.floor(n / 10 ** r) % 10;
 
-export const RANGS = ['unités', 'dizaines', 'centaines', 'unités de mille', 'dizaines de mille', 'centaines de mille'];
-export const SIGLES = ['U', 'D', 'C', 'UM', 'DM', 'CM'];
+export const RANGS = ['unités', 'dizaines', 'centaines', 'unités de mille', 'dizaines de mille', 'centaines de mille', 'unités de million', 'dizaines de million', 'centaines de million', 'unités de milliard', 'dizaines de milliard', 'centaines de milliard'];
+export const SIGLES = ['U', 'D', 'C', 'UM', 'DM', 'CM', 'UMi', 'DMi', 'CMi', 'UMd', 'DMd', 'CMd'];
 export const singulier = (rang) => rang.replace(/s\b/g, '');

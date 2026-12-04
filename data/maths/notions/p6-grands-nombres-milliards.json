@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P6, Nombres et calculs, notion 1. Rédigé le 04/12/2026 (lot P6 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "grands-nombres-milliards",
+ "titre": "Les grands nombres jusqu'aux milliards ; le rôle du zéro",
+ "emoji": "1f30d",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Les grands nombres jusqu'aux milliards – Maths 6e",
+  "description": "Lire et écrire les nombres jusqu'aux milliards : classes, rangs, valeur d'un chiffre, rôle du zéro. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "lire et écrire les nombres jusqu'aux milliards, en chiffres et en lettres ;",
+  "reconnaitre les classes (unités, mille, millions, milliards) et la valeur de chaque chiffre ;",
+  "expliquer le rôle du zéro, dans un grand nombre et dans un nombre décimal ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Change les chiffres du tableau avec + et −. Regarde le nombre se ranger par classes de 3 chiffres : unités, mille, millions, milliards.",
+  "manip": "numeration",
+  "options": {
+   "max": 999999999999,
+   "rangs": 12
+  }
+ },
+ "retiens": {
+  "points": [
+   "<b>1 million = 1 000 000</b> (mille fois mille) ; <b>1 milliard = 1 000 000 000</b> (mille millions). Il y a environ 8 milliards d'habitants sur la Terre.",
+   "J'écris un espace entre les classes et je lis <b>classe par classe</b>, de gauche à droite : 4 250 300 000 se lit « quatre milliards deux-cent-cinquante millions trois-cent-mille ».",
+   "Le <b>zéro</b> tient la place d'un rang vide : dans 3 040 000, il n'y a pas de centaines de mille. Dans 5,07, le <b>chiffre des dixièmes est 0</b>. À la fin de la partie décimale, un zéro ne change rien : 2,50 = 2,5."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Lire",
+   "etapes": [
+    "7 305 000 000.",
+    "Les classes : 7 | 305 | 000 | 000."
+   ],
+   "resultat": "sept milliards trois-cent-cinq millions"
+  },
+  {
+   "titre": "La valeur d'un chiffre",
+   "etapes": [
+    "dans 2 684 000, le 6 est le chiffre des centaines de mille."
+   ],
+   "resultat": "il vaut 600 000"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Les zéros",
+   "texte": "trois millions s'écrit <u>3 000 000</u> ✓ (six zéros), pas <s>3 000</s> ✗."
+  },
+  {
+   "titre": "Le zéro qui compte",
+   "texte": "4,05 n'est pas <s>4,5</s> ✗ : le 0 est <u>le chiffre des dixièmes</u> ✓."
+  }
+ ],
+ "parents": "Nombres naturels jusqu'aux milliards (rangs et classes) ; rôle du zéro, aussi dans un nombre décimal ; décomposer et recomposer (bloc 3.1, p. 103)."
+}

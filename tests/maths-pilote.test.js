@@ -204,7 +204,7 @@ test('problèmes (toutes les notions prêtes) : réponse recalculée, nombres du
       if (q.frac) assert.equal(Number(q.bonne.split('/')[0]), v, `${cle} : ${t} → ${q.calcul}`); // réponse en fraction : le calcul donne le numérateur
       else if (!q.choix || /^\d+$/.test(q.bonne)) assert.equal(nb(q.bonne), v, `${cle} : ${t} → ${q.calcul}`);
       else if (q.bonne !== q.calcul) assert.ok(new RegExp(`(^|\\D)${v}(\\D|$)`).test(q.bonne), `${cle} : la phrase réponse « ${q.bonne} » ne contient pas ${v}`);
-      assert.ok(v > 0 && v <= (cle.startsWith('p5') || cle.startsWith('p6') ? 1000000 : 100000), `${cle} : ${q.calcul} = ${v}`);
+      assert.ok(v > 0 && v <= (cle.startsWith('p6') ? 999999999999 : cle.startsWith('p5') ? 1000000 : 100000), `${cle} : ${q.calcul} = ${v}`);
       const dans = new Set((t.match(/\d+(?:[ \u00a0]\d{3})*(?:,\d+)?/g) ?? []).map(nb));
       if (/\b[Uu]ne? (ballon|papillon)/.test(t)) dans.add(1); // « Un ballon s'envole »
       for (const x of q.calcul.match(/\d+(?:[ \u00a0]\d{3})*(?:,\d+)?/g)) assert.ok(dans.has(nb(x)) || (q.implicites ?? []).includes(nb(x)), `${cle} : le nombre ${x} du calcul n'est pas dans l'énoncé : ${t}`);

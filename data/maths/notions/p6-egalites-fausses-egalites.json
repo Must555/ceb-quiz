@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Nombres et calculs, notion 5. Rédigé le 04/12/2026 (lot P6 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "egalites-fausses-egalites",
+ "titre": "Égalités et fausses égalités ; les parenthèses",
+ "emoji": "2696",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Égalités, fausses égalités, parenthèses – Maths 6e",
+  "description": "Vrai ou faux ? Les signes = et ≠, corriger une fausse égalité, calculer avec des parenthèses, changer l'ordre. Exercices corrigés."
+ },
+ "objectifs": [
+  "dire si une égalité est vraie ou fausse, et corriger une fausse égalité ;",
+  "utiliser les signes = et ≠, et les parenthèses ;",
+  "changer l'ordre ou le groupement des nombres pour calculer plus facilement ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Change les calculs sur les deux plateaux de la balance (25 × 4 d'un côté, 50 × 2 de l'autre…). Quand la balance est droite, les deux côtés sont égaux.",
+  "manip": "balance6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le signe = ne veut pas seulement dire « le résultat est » : <b>8 + 7 = 10 + 5</b> est vrai (15 = 15).",
+   "Dans une <b>addition</b> ou une <b>multiplication</b>, je peux changer l'ordre et grouper autrement : 0,25 × 37 × 4 = 0,25 × 4 × 37 = 1 × 37 = 37. Pas dans une soustraction ni dans une division : 10 − 4 ≠ 4 − 10.",
+   "Je calcule d'abord ce qui est entre parenthèses : (6 + 4) × 3 = 10 × 3 = 30, mais 6 + (4 × 3) = 6 + 12 = 18."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Vrai ou faux ?",
+   "etapes": [
+    "3,5 + 1,5 = 6 − 1.",
+    "À gauche : 5 ; à droite : 5."
+   ],
+   "resultat": "vrai"
+  },
+  {
+   "titre": "Corriger",
+   "etapes": [
+    "40 : 8 = 4 + 2.",
+    "À gauche : 5 ; à droite : 6."
+   ],
+   "resultat": "40 : 8 ≠ 4 + 2 ; on corrige : 40 : 8 = 4 + 1"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le = n'est pas « ensuite »",
+   "texte": "<s>12 + 8 = 20 + 5 = 25</s> ✗ est faux (12 + 8 ne vaut pas 25). J'écris <u>12 + 8 = 20 et 20 + 5 = 25</u> ✓."
+  },
+  {
+   "titre": "Les parenthèses changent le résultat",
+   "texte": "(10 − 4) − 2 = 4, mais 10 − (4 − 2) = <u>8</u> ✓."
+  }
+ ],
+ "parents": "Utiliser =, ≠ et les parenthèses ; l'égalité en termes de résultat et d'équivalence ; corriger une fausse égalité ; commutativité et associativité de l'addition et de la multiplication (bloc 3.2, p. 105)."
+}

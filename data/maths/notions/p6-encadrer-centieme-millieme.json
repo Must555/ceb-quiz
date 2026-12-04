@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Nombres et calculs, notion 2. Rédigé le 04/12/2026 (lot P6 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "encadrer-centieme-millieme",
+ "titre": "Comparer, ranger, encadrer au centième et au millième ; la droite graduée",
+ "emoji": "1f50e",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Encadrer au centième et au millième – Maths 6e",
+  "description": "Comparer et ranger des décimaux, encadrer au centième et au millième, lire et placer un nombre sur une droite graduée. Exercices corrigés."
+ },
+ "objectifs": [
+  "comparer et ranger des nombres, avec ou sans virgule ;",
+  "encadrer un nombre décimal au centième et au millième près ;",
+  "lire et placer un nombre jusqu'au millième sur une droite graduée ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Agrandis la droite graduée avec la loupe : entre deux dixièmes, il y a 10 centièmes ; entre deux centièmes, il y a 10 millièmes.",
+  "manip": "loupe",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Pour comparer, je regarde d'abord la <b>partie entière</b>, puis les dixièmes, puis les centièmes, puis les millièmes : 0,7 &gt; 0,65, car 0,70 &gt; 0,65.",
+   "3,472 au centième près : <b>3,47 &lt; 3,472 &lt; 3,48</b>. Au dixième près : 3,4 &lt; 3,472 &lt; 3,5.",
+   "Sur une droite graduée, je cherche d'abord ce que vaut <b>un petit intervalle</b> : de 1,2 à 1,3 en 10 intervalles, chacun vaut 0,01."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Ranger",
+   "etapes": [
+    "0,8 ; 0,75 ; 0,805 ; 0,078.",
+    "Je compare les dixièmes : 0 < 7 < 8 ; puis 0,8 = 0,800 < 0,805."
+   ],
+   "resultat": "0,078 < 0,75 < 0,8 < 0,805"
+  },
+  {
+   "titre": "Au millième près",
+   "etapes": [
+    "la calculatrice affiche 1 ÷ 3 = 0.3333333, c'est-à-dire 0,3333333.",
+    "Je garde trois chiffres après la virgule."
+   ],
+   "resultat": "0,333 < 0,3333333 < 0,334"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le plus long n'est pas le plus grand",
+   "texte": "0,125 est plus petit que <u>0,2</u> ✓ : je compare d'abord les dixièmes (1 &lt; 2)."
+  },
+  {
+   "titre": "Ce que vaut un petit trait",
+   "texte": "de 2 à 3 en 10 intervalles, un petit trait vaut <u>0,1</u> ✓, pas <s>1</s> ✗."
+  }
+ ],
+ "parents": "Comparer et ordonner des nombres de trois à six chiffres, avec ou sans virgule ; encadrer au centième ou au millième ; placer un nombre limité au millième sur une droite graduée, sous-graduée (bloc 3.1, p. 103-104)."
+}
