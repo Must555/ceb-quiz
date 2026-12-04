@@ -15,11 +15,15 @@ const pauseLecteur = commande.pauseLecteur ?? 600; // ms entre deux personnes
 const essai = commande.mode === 'essai';
 
 const echap = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-async function synthese(texte, voix, debut = 0) {
+// Pauses (leçons de Mission Maths, version PAUSES) : un « : » qui reste dans le texte n'est jamais une division (elle
+// est déjà dite « divisé par ») ; Azure le liait à la suite. Une vraie pause l'aide à s'entendre, comme un point.
+const PAUSES = 1;
+const avecPauses = (x) => x.replace(/ : /g, ' : <break time="350ms"/>').replace(/ ; /g, ' ; <break time="200ms"/>');
+async function synthese(texte, voix, debut = 0, pauses = false) {
   const langue = voix.slice(0, 5);
   // debut : silence en tête (ms). Un haut-parleur ou un casque en veille met un instant à s'allumer et mangeait la
   // première syllabe au premier appui sur 🔊.
-  const ssml = `<speak version="1.0" xml:lang="${langue}"><voice name="${voix}">${debut ? `<break time="${debut}ms"/>` : ''}<prosody rate="${vitesse}">${echap(texte)}</prosody></voice></speak>`;
+  const ssml = `<speak version="1.0" xml:lang="${langue}"><voice name="${voix}">${debut ? `<break time="${debut}ms"/>` : ''}<prosody rate="${vitesse}">${pauses ? avecPauses(echap(texte)) : echap(texte)}</prosody></voice></speak>`;
   for (let essaiN = 1; essaiN <= (commande.mode === 'comparer' ? 2 : commande.mode === 'maths' ? 8 : 4); essaiN++) {
     const r = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: 'POST',
@@ -76,11 +80,13 @@ if (commande.mode === 'maths') {
   let n = 0, car = 0;
   for (const [cle, { h, t }] of Object.entries(textes)) {
     if (commande.notions && !commande.notions.some((x) => cle.startsWith(`${x}/`))) continue;
-    if (idx.fichiers[cle]?.h === h && avant.voix === voix && avant.vitesse === vitesse && avant.debut === debut) continue;
+    // commande.refaire : « annee/id » à réenregistrer avec les pauses, même si le texte n'a pas changé.
+    const refaire = commande.refaire?.some((x) => cle.startsWith(`${x}/`)) && idx.fichiers[cle]?.p !== PAUSES;
+    if (!refaire && idx.fichiers[cle]?.h === h && avant.voix === voix && avant.vitesse === vitesse && avant.debut === debut) continue;
     const nom = `${cle.replace(/\//g, '-')}.mp3`;
     const t0 = Date.now();
-    await writeFile(`assets/audio/maths/${nom}`, await synthese(t, voix, debut));
-    idx.fichiers[cle] = { h, f: nom };
+    await writeFile(`assets/audio/maths/${nom}`, await synthese(t, voix, debut, true));
+    idx.fichiers[cle] = { h, f: nom, p: PAUSES };
     n++; car += t.length;
     console.log(`${cle} : ok (${t.length} caractères)`);
     // Index enregistré à chaque fichier : si la génération s'arrête, ce qui est fait est gardé.
