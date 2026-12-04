@@ -22,36 +22,36 @@
  },
  "retiens": {
   "points": [
-   "Au <b>milieu</b> : les objets qui répondent <b>oui aux deux</b> questions (rouge <b>et</b> rond).",
-   "<b>Dehors</b> : les objets qui répondent <b>non aux deux</b> questions.",
-   "Un arbre à <b>2 questions</b> a <b>4 cases</b> au bout : oui-oui, oui-non, non-oui, non-non."
+   "Au <b>milieu</b>, je mets les objets qui répondent <b>oui aux deux</b> questions : rouges <b>et</b> ronds.",
+   "<b>Dehors</b>, je mets les objets qui répondent <b>non aux deux</b> questions.",
+   "Un arbre à <b>2 questions</b> a <b>4 cases</b> au bout : oui-oui, oui-non, non-oui, non-non."
   ]
  },
  "exemples": [
   {
-   "titre": "Les ensembles",
+   "titre": "L'ensemble A : « porte des lunettes ». L'ensemble B : « a les cheveux bruns ». Louis porte des lunettes et a les cheveux blonds. Où va-t-il ?",
    "etapes": [
-    "l'ensemble A « porte des lunettes », l'ensemble B « a les cheveux bruns ».",
-    "Louis porte des lunettes et a les cheveux blonds."
+    "Il porte des lunettes : il va dans A.",
+    "Il n'a pas les cheveux bruns : il ne va pas dans B."
    ],
-   "resultat": "Louis est dans A, pas au milieu"
+   "resultat": "Louis est dans A, mais pas au milieu"
   },
   {
-   "titre": "L'arbre",
+   "titre": "L'arbre demande « Est-il rouge ? » : non. Puis « Est-il rond ? » : oui",
    "etapes": [
-    "« Est-il rouge ? » non ; « Est-il rond ? » oui."
+    "Je suis la branche « non », puis la branche « oui »."
    ],
-   "resultat": "la case « pas rouge, rond »"
+   "resultat": "La case « pas rouge, rond »"
   }
  ],
  "pieges": [
   {
    "titre": "Le milieu",
-   "texte": "un jeton rouge et rond ne va pas dans <s>un seul ensemble</s> ✗ : il va <u>au milieu</u> ✓, dans les deux."
+   "texte": "un jeton rouge et rond ne va pas dans <s>un seul ensemble</s> ✗. Il va <u>au milieu</u> ✓, dans les deux."
   },
   {
    "titre": "Dehors aussi",
-   "texte": "un jeton bleu et carré n'est dans aucun ensemble : il reste <u>dehors</u> ✓, mais il fait partie du tri."
+   "texte": "un jeton bleu et carré n'est dans aucun ensemble. Il reste <u>dehors</u> ✓, mais il fait partie du tri."
   }
  ],
  "parents": "Trier sur 2 critères ; ensembles avec intersection ; arbre (2 critères) ; tableaux et diagrammes (bloc 4.1, p. 62)."

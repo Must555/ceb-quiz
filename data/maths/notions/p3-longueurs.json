@@ -22,25 +22,25 @@
  },
  "retiens": {
   "points": [
-   "<b>1 m = 10 dm = 100 cm</b> ; <b>1 dm = 10 cm</b> ; <b>1 km = 1 000 m</b>.",
+   "<b>1 m = 10 dm = 100 cm</b>. <b>1 dm = 10 cm</b>. <b>1 km = 1 000 m</b>.",
    "Je mesure toujours à partir du <b>0</b> de la latte.",
-   "Pour comparer deux longueurs, je les écris dans la <b>même unité</b> : 1 m 20 cm = 120 cm."
+   "Pour comparer deux longueurs, je les écris dans la <b>même unité</b>. Par exemple, 1 m 20 cm = 120 cm."
   ]
  },
  "exemples": [
   {
-   "titre": "Convertir",
+   "titre": "3 m, combien de cm ?",
    "etapes": [
-    "3 m en cm.",
-    "1 m = 100 cm, donc 3 m = 3 × 100 cm."
+    "1 m, c'est 100 cm.",
+    "Pour 3 m, il y a 3 fois plus : 3 × 100 = 300."
    ],
    "resultat": "300 cm"
   },
   {
-   "titre": "Comparer",
+   "titre": "2 m ou 150 cm : lequel est le plus long ?",
    "etapes": [
-    "2 m ou 150 cm ?",
-    "2 m = 200 cm, et 200 > 150."
+    "J'écris les deux en cm : 2 m = 200 cm.",
+    "200 est plus grand que 150."
    ],
    "resultat": "2 m est plus long"
   }
@@ -48,11 +48,11 @@
  "pieges": [
   {
    "titre": "Le bord de la latte",
-   "texte": "je pose le bout du crayon <u>sur le 0</u> ✓, pas <s>sur le bord de la latte</s> ✗ : sinon la mesure est fausse."
+   "texte": "je pose le bout du crayon <u>sur le 0</u> ✓, et pas <s>sur le bord de la latte</s> ✗. Sinon, la mesure est fausse."
   },
   {
    "titre": "Le nombre ou la longueur",
-   "texte": "80 cm est plus court que <u>1 m</u> ✓, même si 80 est plus grand que 1 : je compare dans la même unité (80 cm &lt; 100 cm)."
+   "texte": "80 cm est plus court que <u>1 m</u> ✓, même si 80 est plus grand que 1. Je compare dans la même unité : 80 cm &lt; 100 cm."
   }
  ],
  "parents": "Utiliser les unités m, dm, cm, km ; mesurer, estimer ; conversions simples ; comparer des longueurs (blocs 2.1-2.2, p. 52-54)."

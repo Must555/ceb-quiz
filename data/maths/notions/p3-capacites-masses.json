@@ -22,25 +22,25 @@
  },
  "retiens": {
   "points": [
-   "<b>1 l = 100 cl</b> : une canette contient 33 cl ; une bouteille d'eau, souvent 1 l ou 1 l 50 cl.",
-   "<b>1 kg = 1 000 g</b> : un demi-kilo, c'est 500 g.",
-   "Pour comparer, j'écris dans la <b>même unité</b> : 1 kg 200 g = 1 200 g."
+   "<b>1 l = 100 cl</b>. Une canette contient 33 cl. Une bouteille d'eau contient souvent 1 l, ou 1 l 50 cl.",
+   "<b>1 kg = 1 000 g</b>. Un demi-kilo, c'est 500 g.",
+   "Pour comparer, j'écris les deux mesures dans la <b>même unité</b>. Par exemple, 1 kg 200 g = 1 200 g."
   ]
  },
  "exemples": [
   {
-   "titre": "Capacité",
+   "titre": "4 verres de 25 cl : combien en tout ?",
    "etapes": [
-    "4 verres de 25 cl.",
-    "25 + 25 + 25 + 25 = 100."
+    "J'additionne : 25 + 25 + 25 + 25 = 100 cl.",
+    "Or, 100 cl, c'est 1 l."
    ],
    "resultat": "100 cl = 1 l"
   },
   {
-   "titre": "Masse",
+   "titre": "Un paquet de 750 g et un paquet de 1 kg : lequel est le plus lourd ?",
    "etapes": [
-    "un paquet de 750 g et un paquet de 1 kg.",
-    "1 kg = 1 000 g, et 750 < 1 000."
+    "J'écris les deux en grammes : 1 kg = 1 000 g.",
+    "750 est plus petit que 1 000."
    ],
    "resultat": "Le paquet de 1 kg est plus lourd"
   }
@@ -48,11 +48,11 @@
  "pieges": [
   {
    "titre": "Gros ou lourd",
-   "texte": "un gros ballon peut être plus <u>léger</u> ✓ qu'une petite pierre : la taille ne dit pas la masse."
+   "texte": "un gros ballon peut être plus <u>léger</u> ✓ qu'une petite pierre. La taille ne dit pas la masse."
   },
   {
    "titre": "Pas la même grandeur",
-   "texte": "on ne compare pas des litres et des kilos. Une bouteille de 1 l <u>contient</u> 1 l ✓ ; on ne dit pas qu'elle <s>pèse 1 l</s> ✗."
+   "texte": "on ne compare pas des litres et des kilos. Une bouteille de 1 l <u>contient</u> 1 l ✓. Dire qu'elle <s>pèse 1 l</s> ✗ est faux."
   }
  ],
  "parents": "Utiliser l, cl, kg, g ; balance ; conversions simples ; estimer ; comparer des capacités et des masses (blocs 2.1-2.2, p. 52-54)."

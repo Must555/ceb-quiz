@@ -4,7 +4,7 @@
  "id": "parentheses-egalites-fausses-egalites",
  "titre": "Parenthèses, égalités et fausses égalités",
  "emoji": "2696",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Parenthèses et égalités – Maths 3e primaire",
   "description": "Calculer d'abord les parenthèses, dire si une égalité est vraie (=) ou fausse (≠), corriger une fausse égalité. Exercices corrigés."
@@ -22,25 +22,27 @@
  },
  "retiens": {
   "points": [
-   "(12 + 8) × 3 : d'abord 12 + 8 = 20, puis 20 × 3 = <b>60</b>. Mais 12 + (8 × 3) = 12 + 24 = <b>36</b> : les parenthèses changent le résultat.",
-   "25 + 25 = 5 × <b>10</b> : à gauche 50, à droite 50.",
-   "Pour <b>corriger</b> une fausse égalité, je calcule les deux côtés, puis je change un nombre pour qu'ils soient égaux."
+   "Je calcule toujours d'abord ce qui est entre parenthèses. Pour (12 + 8) × 3 : d'abord 12 + 8 = 20, puis 20 × 3 = <b>60</b>.",
+   "Pour 12 + (8 × 3) : d'abord 8 × 3 = 24, puis 12 + 24 = <b>36</b>. Les parenthèses changent le résultat.",
+   "Le signe = veut dire « vaut autant que ». 25 + 25 = 5 × <b>10</b> est vrai : à gauche, 50 ; à droite, 50.",
+   "Pour <b>corriger</b> une fausse égalité, je calcule les deux côtés. Puis je change un nombre pour qu'ils soient égaux."
   ]
  },
  "exemples": [
   {
-   "titre": "Parenthèses",
+   "titre": "100 − (30 + 20)",
    "etapes": [
-    "100 − (30 + 20).",
-    "D'abord 30 + 20 = 50 ; puis 100 − 50."
+    "D'abord, la parenthèse : 30 + 20 = 50.",
+    "Ensuite, 100 − 50 = 50."
    ],
    "resultat": "50"
   },
   {
-   "titre": "Vrai ou faux",
+   "titre": "6 × 4 = 30 − 6 : vrai ou faux ?",
    "etapes": [
-    "6 × 4 = 30 − 6 ?",
-    "24 et 24."
+    "À gauche, 6 × 4 = 24.",
+    "À droite, 30 − 6 = 24.",
+    "Les deux côtés valent 24."
    ],
    "resultat": "Vrai : 6 × 4 = 30 − 6"
   }
@@ -48,11 +50,11 @@
  "pieges": [
   {
    "titre": "Le signe =",
-   "texte": "dans 8 + 7 = … + 5, il faut <u>10</u> ✓ (15 de chaque côté), pas <s>15</s> ✗ : « = » ne veut pas dire « la réponse vient ici »."
+   "texte": "dans 8 + 7 = … + 5, il faut <u>10</u> ✓, car il y a 15 de chaque côté. Ce n'est pas <s>15</s> ✗. Le signe = ne veut pas dire « la réponse vient ici »."
   },
   {
    "titre": "Les parenthèses d'abord",
-   "texte": "50 − (10 + 5) = <u>35</u> ✓, pas <s>45</s> ✗ (50 − 10 + 5 lu de gauche à droite)."
+   "texte": "50 − (10 + 5) = 50 − 15 = <u>35</u> ✓. Ce n'est pas <s>45</s> ✗, qu'on trouve en calculant 50 − 10, puis + 5."
   }
  ],
  "parents": "Égalité (=, ≠) ; parenthèses ; égalité en équivalence jusqu'à 100 ; enchainements ; ajuster une fausse égalité (bloc 3.2, p. 60-61)."

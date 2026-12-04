@@ -22,35 +22,35 @@
  },
  "retiens": {
   "points": [
-   "Une case à <b>2 carreaux</b> à gauche de l'axe a son image à <b>2 carreaux</b> à droite, sur la <b>même ligne</b>.",
-   "Je complète case par case, en comptant à partir de l'<b>axe</b>.",
+   "Une case à <b>2 carreaux</b> à gauche de l'axe a son image à <b>2 carreaux</b> à droite de l'axe, sur la <b>même ligne</b>.",
+   "Je complète le dessin case par case, en comptant à partir de l'<b>axe</b>.",
    "Le dessin symétrique est <b>retourné</b>, comme dans un miroir."
   ]
  },
  "exemples": [
   {
-   "titre": "Une case",
+   "titre": "Une case est à 3 carreaux à gauche de l'axe. Où est son image ?",
    "etapes": [
-    "une case est 3 carreaux à gauche de l'axe."
+    "L'image est de l'autre côté de l'axe, à la même distance et sur la même ligne."
    ],
-   "resultat": "son image est 3 carreaux à droite, sur la même ligne"
+   "resultat": "Son image est à 3 carreaux à droite, sur la même ligne"
   },
   {
-   "titre": "Vérifier",
+   "titre": "Je plie le long de l'axe, et toutes les cases coloriées se recouvrent",
    "etapes": [
-    "je plie le long de l'axe : toutes les cases coloriées se recouvrent."
+    "Les deux moitiés tombent exactement l'une sur l'autre."
    ],
-   "resultat": "le dessin est symétrique"
+   "resultat": "Le dessin est symétrique"
   }
  ],
  "pieges": [
   {
    "titre": "Compter depuis l'axe",
-   "texte": "je compte à partir de l'<u>axe</u> ✓, pas depuis le bord du quadrillage."
+   "texte": "je compte à partir de l'<u>axe</u> ✓, et pas depuis le bord du quadrillage."
   },
   {
-   "titre": "Ne pas glisser",
-   "texte": "le dessin d'un côté n'est pas <s>recopié pareil</s> ✗ de l'autre : il est <u>retourné</u> ✓."
+   "titre": "Ne pas recopier",
+   "texte": "le dessin d'un côté n'est pas <s>recopié pareil</s> ✗ de l'autre côté. Il est <u>retourné</u> ✓."
   }
  ],
  "parents": "Construire l'image d'une figure par symétrie dans un quadrillage (bloc 1.3, p. 51)."

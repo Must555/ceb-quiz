@@ -22,26 +22,27 @@
  },
  "retiens": {
   "points": [
-   "<b>1/2 = 2/4 = 4/8</b> ; <b>1/4 = 2/8</b> ; <b>1/3 = 2/6</b>. Si je coupe chaque part en deux, j'ai deux fois plus de parts, deux fois plus petites.",
-   "<b>Même dénominateur</b> : je compare les numérateurs. 5/8 &gt; 3/8, car 5 parts sont plus que 3 parts de même taille.",
-   "<b>4/4</b>, <b>6/6</b>, <b>8/8</b> : c'est l'objet entier (1).",
-   "Dans les magasins, on lit des <b>pourcentages</b> : <b>50 %</b> (cinquante pour cent), c'est <b>la moitié</b> ; <b>25 %</b>, c'est <b>le quart</b> ; <b>100 %</b>, c'est <b>le tout</b>."
+   "<b>1/2 = 2/4 = 4/8</b>. <b>1/4 = 2/8</b>. <b>1/3 = 2/6</b>.",
+   "Si je coupe chaque part en deux, j'ai deux fois plus de parts, mais deux fois plus petites. La quantité ne change pas.",
+   "Si deux fractions ont le <b>même dénominateur</b>, je compare les numérateurs. 5/8 &gt; 3/8, car 5 parts, c'est plus que 3 parts de même taille.",
+   "<b>4/4</b>, <b>6/6</b> ou <b>8/8</b>, c'est l'objet entier : 1.",
+   "Dans les magasins, on lit des <b>pourcentages</b>. <b>50 %</b>, c'est <b>la moitié</b>. <b>25 %</b>, c'est <b>le quart</b>. <b>100 %</b>, c'est <b>le tout</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "Fractions égales",
+   "titre": "3/6 et 1/2 : sont-elles égales ?",
    "etapes": [
-    "3/6 et 1/2.",
-    "Une barre en 6 parts : 3 parts recouvrent la moitié."
+    "Je coupe une barre en 6 parts égales.",
+    "3 parts recouvrent exactement la moitié de la barre."
    ],
    "resultat": "3/6 = 1/2"
   },
   {
-   "titre": "Ranger",
+   "titre": "Ranger 5/8, 1/8, 7/8, 3/8 du plus petit au plus grand",
    "etapes": [
-    "5/8, 1/8, 7/8, 3/8.",
-    "Même dénominateur : je range les numérateurs."
+    "Elles ont le même dénominateur : 8.",
+    "Je range donc les numérateurs : 1, 3, 5, 7."
    ],
    "resultat": "1/8 < 3/8 < 5/8 < 7/8"
   }
@@ -49,11 +50,11 @@
  "pieges": [
   {
    "titre": "Pas le même nombre de parts",
-   "texte": "2/4 n'est pas plus grand que 1/2 : <u>c'est la même part</u> ✓."
+   "texte": "2/4 n'est pas plus grand que 1/2. <u>C'est la même part</u> ✓, coupée en morceaux plus petits."
   },
   {
    "titre": "Des objets différents",
-   "texte": "1/2 d'une petite pizza n'est pas égal à 1/2 d'une grande : on compare des fractions du <u>même objet</u> ✓."
+   "texte": "la moitié d'une petite pizza n'est pas égale à la moitié d'une grande. On compare des fractions du <u>même objet</u> ✓."
   }
  ],
  "parents": "Équivalence de fractionnements traduite par une égalité ; ordonner des grandeurs fractionnées de même dénominateur ; problèmes avec fractions ou pourcentages en contexte (bloc 2.4, p. 56)."

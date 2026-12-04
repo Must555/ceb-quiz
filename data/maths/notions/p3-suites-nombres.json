@@ -4,7 +4,7 @@
  "id": "suites-nombres",
  "titre": "Les suites de nombres",
  "emoji": "1f501",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Les suites de nombres – Maths 3e primaire",
   "description": "Trouver la règle d'une suite de nombres, la continuer, trouver le nombre qui manque ou l'erreur. Cours simple et exercices corrigés."
@@ -22,23 +22,27 @@
  },
  "retiens": {
   "points": [
-   "Pour trouver la règle, je compare <b>deux nombres qui se suivent</b> : de 14 à 21, on ajoute 7.",
-   "Je vérifie la règle sur <b>toute</b> la suite, pas seulement sur les deux premiers nombres.",
-   "La règle peut ajouter (+), enlever (−) ou doubler (× 2) : 3, 6, 12, 24…"
+   "Pour trouver la règle, je compare <b>deux nombres qui se suivent</b>. De 14 à 21, on ajoute 7.",
+   "Je vérifie la règle sur <b>toute</b> la suite, et pas seulement sur les deux premiers nombres.",
+   "La règle peut ajouter (+), enlever (−) ou doubler (× 2). Par exemple : 3, 6, 12, 24…"
   ]
  },
  "exemples": [
   {
-   "titre": "Continuer",
+   "titre": "Continuer 980, 970, 960, …",
    "etapes": [
-    "980, 970, 960, … La règle : − 10."
+    "De 980 à 970, on enlève 10.",
+    "De 970 à 960 aussi.",
+    "La règle est « − 10 »."
    ],
    "resultat": "950, 940, 930"
   },
   {
-   "titre": "Doubler",
+   "titre": "Continuer 5, 10, 20, 40, …",
    "etapes": [
-    "5, 10, 20, 40, … La règle : × 2."
+    "De 5 à 10, on double.",
+    "De 10 à 20, de 20 à 40 aussi.",
+    "La règle est « × 2 »."
    ],
    "resultat": "80, 160, 320"
   }
@@ -46,11 +50,11 @@
  "pieges": [
   {
    "titre": "Vérifier partout",
-   "texte": "2, 4, 8, 16 : ce n'est pas « + 2 » partout (4 → 8 fait + 4) ; la règle est <u>× 2</u> ✓, pas <s>+ 2</s> ✗."
+   "texte": "dans 2, 4, 8, 16, la règle n'est pas <s>« + 2 »</s> ✗. De 4 à 8, on ajoute 4. La règle est <u>« × 2 »</u> ✓."
   },
   {
    "titre": "Les suites qui descendent",
-   "texte": "75, 70, 65 : la règle est <u>− 5</u> ✓, pas <s>+ 5</s> ✗."
+   "texte": "dans 75, 70, 65, la règle est <u>« − 5 »</u> ✓, et pas <s>« + 5 »</s> ✗. Les nombres deviennent plus petits."
   }
  ],
  "parents": "Identifier une régularité dans une suite de nombres et ajouter au moins trois éléments (bloc 3.1, p. 59)."

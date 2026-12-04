@@ -22,23 +22,26 @@
  },
  "retiens": {
   "points": [
-   "Grande aiguille sur le <b>3</b> : « et <b>quart</b> » → 8 h 15 (écran 8:15). Sur le <b>6</b> : « et <b>demie</b> » → 8 h 30 (8:30).",
-   "Grande aiguille sur le <b>9</b> : « <b>moins le quart</b> » de l'heure suivante → 8 h 45 se dit aussi <b>9 heures moins le quart</b> (8:45).",
-   "La <b>petite aiguille</b> avance doucement : à 8 h 30, elle est <b>entre le 8 et le 9</b>."
+   "Quand la grande aiguille est sur le <b>3</b>, je dis « et <b>quart</b> » : 8 h 15. Sur un écran : 8:15.",
+   "Quand la grande aiguille est sur le <b>6</b>, je dis « et <b>demie</b> » : 8 h 30. Sur un écran : 8:30.",
+   "Quand la grande aiguille est sur le <b>9</b>, je dis « <b>moins le quart</b> » de l'heure suivante. 8 h 45 se dit aussi <b>9 heures moins le quart</b>. Sur un écran : 8:45.",
+   "La <b>petite aiguille</b> avance doucement. À 8 h 30, elle est <b>entre le 8 et le 9</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "L'horloge",
+   "titre": "La grande aiguille est sur le 6, et la petite entre le 4 et le 5",
    "etapes": [
-    "la grande aiguille est sur le 6, la petite entre le 4 et le 5."
+    "La grande aiguille sur le 6, c'est « et demie ».",
+    "La petite n'a pas encore atteint le 5 : il est 4 h passées."
    ],
    "resultat": "4 h et demie (4:30)"
   },
   {
-   "titre": "Moins le quart",
+   "titre": "La grande aiguille est sur le 9, et la petite presque sur le 7",
    "etapes": [
-    "la grande aiguille est sur le 9, la petite presque sur le 7."
+    "La grande aiguille sur le 9, c'est « moins le quart ».",
+    "Il sera bientôt 7 h."
    ],
    "resultat": "7 h moins le quart (6:45)"
   }
@@ -46,11 +49,11 @@
  "pieges": [
   {
    "titre": "Moins le quart",
-   "texte": "6 h 45, c'est <u>7 h moins le quart</u> ✓, pas <s>6 h moins le quart</s> ✗ (qui est 5 h 45)."
+   "texte": "6 h 45, c'est <u>7 h moins le quart</u> ✓, et pas <s>6 h moins le quart</s> ✗, qui est 5 h 45."
   },
   {
    "titre": "La petite aiguille",
-   "texte": "à 2 h 45, la petite aiguille est presque sur le 3, mais il n'est pas encore <s>3 h 45</s> ✗ : il est <u>2 h 45</u> ✓."
+   "texte": "à 2 h 45, la petite aiguille est presque sur le 3. Mais il n'est pas encore <s>3 h 45</s> ✗ : il est <u>2 h 45</u> ✓."
   }
  ],
  "parents": "Lire l'heure (quarts, demies) ; 1 h = 60 min (blocs 2.1-2.2, p. 53-54)."

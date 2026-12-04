@@ -4,7 +4,7 @@
  "id": "estimer-verifier-resoudre-problemes",
  "titre": "Estimer, vérifier, résoudre des problèmes",
  "emoji": "1f50e",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Estimer, vérifier, résoudre – Maths 3e primaire",
   "description": "Estimer en arrondissant à la centaine, juger si une réponse est possible, vérifier, résoudre des problèmes. Cours et exercices corrigés."
@@ -22,39 +22,38 @@
  },
  "retiens": {
   "points": [
-   "<b>Avant</b> : j'estime. 389 + 214 → 400 + 200 = 600 : le résultat doit être près de <b>600</b>.",
-   "<b>Après</b> : je vérifie. Une soustraction se vérifie par une addition, une division par une multiplication, ou avec la <b>calculatrice</b>.",
-   "Pour <b>résoudre</b> : je lis, je fais un schéma, je calcule, puis j'écris une <b>phrase réponse</b>."
+   "<b>Avant</b> de calculer, j'estime. Pour 389 + 214 : 389 est proche de 400, et 214 est proche de 200. 400 + 200 = 600 : le résultat doit être près de <b>600</b>.",
+   "<b>Après</b> avoir calculé, je vérifie. Une soustraction se vérifie avec une addition. Une division se vérifie avec une multiplication. Je peux aussi vérifier avec la <b>calculatrice</b>.",
+   "Pour <b>résoudre</b> un problème : d'abord, je lis. Ensuite, je fais un schéma. Puis je calcule. Enfin, j'écris une <b>phrase-réponse</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "Estimer",
+   "titre": "Estimer 512 − 197",
    "etapes": [
-    "512 − 197.",
-    "J'arrondis : 500 − 200.",
-    "Le calcul exact donne 315, tout près."
+    "512 est proche de 500, et 197 est proche de 200.",
+    "500 − 200 = 300.",
+    "Le calcul exact donne 315 : c'est tout près."
    ],
    "resultat": "environ 300"
   },
   {
-   "titre": "Problème",
+   "titre": "Une école a 248 filles et 263 garçons. Combien d'élèves ?",
    "etapes": [
-    "une école a 248 filles et 263 garçons.",
-    "Combien d'élèves ?",
-    "248 + 263 = 511."
+    "Je cherche le total : j'additionne.",
+    "248 + 263 = 511."
    ],
    "resultat": "L'école a 511 élèves"
   }
  ],
  "pieges": [
   {
-   "titre": "Plausible ?",
-   "texte": "298 + 405 ne peut pas faire <s>1 003</s> ✗ : l'estimation (300 + 400) donne <u>environ 700</u> ✓."
+   "titre": "Une réponse plausible",
+   "texte": "298 + 405 ne peut pas faire <s>1 003</s> ✗. Mon estimation, 300 + 400, donne <u>environ 700</u> ✓."
   },
   {
-   "titre": "La phrase réponse",
-   "texte": "je réponds <u>à la question posée</u> ✓, avec l'unité (« 511 élèves »), pas seulement <s>« 511 »</s> ✗."
+   "titre": "La phrase-réponse",
+   "texte": "je réponds <u>à la question posée</u> ✓, avec l'unité : « 511 élèves ». Pas seulement <s>« 511 »</s> ✗."
   }
  ],
  "parents": "Estimer un résultat (ordre de grandeur) ; juger de la plausibilité ; vérifier à la calculatrice ou par l'opération réciproque ; résoudre des problèmes (schéma, calcul, réponse communiquée) ; imaginer un énoncé à partir d'un résultat (bloc 3.2, p. 61-62)."

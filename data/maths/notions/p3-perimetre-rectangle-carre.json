@@ -22,37 +22,37 @@
  },
  "retiens": {
   "points": [
-   "<b>Rectangle</b> : périmètre = <b>(longueur + largeur) × 2</b>. Pour 6 cm sur 4 cm : (6 + 4) × 2 = 20 cm.",
-   "<b>Carré</b> : ses 4 côtés sont égaux, périmètre = <b>côté × 4</b>. Pour 5 cm : 5 × 4 = 20 cm.",
-   "Le périmètre est une <b>longueur</b> : il s'écrit en cm (ou en m)."
+   "Un <b>rectangle</b> a 2 longueurs et 2 largeurs. Son périmètre = <b>(longueur + largeur) × 2</b>. Pour 6 cm sur 4 cm : (6 + 4) × 2 = 20 cm.",
+   "Un <b>carré</b> a 4 côtés égaux. Son périmètre = <b>côté × 4</b>. Pour un côté de 5 cm : 5 × 4 = 20 cm.",
+   "Le périmètre est une <b>longueur</b> : il s'écrit en cm, ou en m."
   ]
  },
  "exemples": [
   {
-   "titre": "Le rectangle",
+   "titre": "Un rectangle de 8 cm sur 3 cm",
    "etapes": [
-    "8 cm sur 3 cm.",
-    "8 + 3 = 11 ; 11 × 2."
+    "D'abord, une longueur et une largeur : 8 + 3 = 11.",
+    "Ensuite, deux fois : 11 × 2 = 22."
    ],
    "resultat": "22 cm"
   },
   {
-   "titre": "Le côté du carré",
+   "titre": "Un carré a un périmètre de 24 cm. Combien mesure un côté ?",
    "etapes": [
-    "un carré a un périmètre de 24 cm.",
-    "24 : 4."
+    "Le carré a 4 côtés égaux.",
+    "Je partage 24 en 4 : 24 : 4 = 6."
    ],
-   "resultat": "chaque côté mesure 6 cm"
+   "resultat": "Chaque côté mesure 6 cm"
   }
  ],
  "pieges": [
   {
    "titre": "Deux côtés seulement",
-   "texte": "pour 6 cm sur 4 cm, 6 + 4 = 10 cm n'est que la <s>moitié du tour</s> ✗ : le périmètre est <u>20 cm</u> ✓."
+   "texte": "pour 6 cm sur 4 cm, 6 + 4 = 10 cm n'est que la <s>moitié du tour</s> ✗. Le périmètre est <u>20 cm</u> ✓."
   },
   {
    "titre": "Périmètre ou aire",
-   "texte": "le périmètre se mesure en <u>cm</u> ✓ ; on ne compte pas les carreaux de l'intérieur."
+   "texte": "le périmètre se mesure en <u>cm</u> ✓. Pour le périmètre, on ne compte pas les carreaux de l'intérieur."
   }
  ],
  "parents": "Calculer le périmètre du rectangle et du carré (formule, cm, nombres entiers) (bloc 2.3, p. 55)."

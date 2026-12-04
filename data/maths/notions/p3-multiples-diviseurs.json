@@ -4,7 +4,7 @@
  "id": "multiples-diviseurs",
  "titre": "Multiples et diviseurs : premiers pas",
  "emoji": "1f9e9",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Multiples et diviseurs – Maths 3e primaire",
   "description": "Premiers pas avec les multiples et les diviseurs : les tables, les paquets sans reste, pair et impair. Cours et exercices corrigés."
@@ -22,37 +22,39 @@
  },
  "retiens": {
   "points": [
-   "« 12 est un multiple de 3 » et « 3 est un diviseur de 12 » disent la même chose.",
-   "Les nombres <b>pairs</b> sont les multiples de 2. Les multiples de <b>5</b> finissent par 0 ou 5 ; ceux de <b>10</b> finissent par 0.",
-   "On peut toujours faire des paquets de 1 : <b>1 est un diviseur de tous les nombres</b>. Et un nombre est un multiple de lui-même : 12 = 1 × 12."
+   "« 12 est un multiple de 3 » et « 3 est un diviseur de 12 » veulent dire la même chose.",
+   "Les nombres <b>pairs</b> sont les multiples de 2. Les multiples de <b>5</b> finissent par 0 ou par 5. Les multiples de <b>10</b> finissent par 0.",
+   "On peut toujours faire des paquets de 1 : <b>1 est un diviseur de tous les nombres</b>.",
+   "Un nombre est un multiple de lui-même : 12 = 1 × 12."
   ]
  },
  "exemples": [
   {
-   "titre": "Multiple ?",
+   "titre": "18 est-il un multiple de 6 ?",
    "etapes": [
-    "18 est-il un multiple de 6 ?",
-    "6 × 3 = 18."
+    "Je cherche 18 dans la table de 6.",
+    "6 × 3 = 18 : il y est."
    ],
    "resultat": "Oui"
   },
   {
-   "titre": "Diviseur ?",
+   "titre": "4 est-il un diviseur de 14 ?",
    "etapes": [
-    "4 est-il un diviseur de 14 ?",
-    "4 × 3 = 12, 4 × 4 = 16 : 14 n'est pas dans la table de 4."
+    "Je cherche 14 dans la table de 4.",
+    "4 × 3 = 12 et 4 × 4 = 16 : 14 n'y est pas.",
+    "Si je fais des paquets de 4, il reste 2."
    ],
-   "resultat": "Non (il reste 2)"
+   "resultat": "Non"
   }
  ],
  "pieges": [
   {
    "titre": "Multiple ou diviseur",
-   "texte": "3 est un <u>diviseur</u> ✓ de 15 ; 15 est un <u>multiple</u> ✓ de 3. Dire « 3 est un <s>multiple</s> de 15 » ✗ est faux."
+   "texte": "3 est un <u>diviseur</u> ✓ de 15, et 15 est un <u>multiple</u> ✓ de 3. Dire « 3 est un <s>multiple</s> de 15 » ✗ est faux."
   },
   {
    "titre": "Finir par 5",
-   "texte": "25 est-il un multiple de 2 ? <u>Non</u> ✓ : il est impair. Répondre <s>oui, car il est dans la table de 5</s> ✗ mélange les tables."
+   "texte": "25 est-il un multiple de 2 ? <u>Non</u> ✓, car 25 est impair. Répondre <s>« oui, car il est dans la table de 5 »</s> ✗ mélange les tables."
   }
  ],
  "parents": "Pair, impair ; premiers pas vers multiple et diviseur à partir des tables (bloc 3.1, p. 58)."

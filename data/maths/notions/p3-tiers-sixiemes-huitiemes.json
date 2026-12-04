@@ -22,25 +22,27 @@
  },
  "retiens": {
   "points": [
-   "<b>3/8</b> se lit « trois huitièmes » : la tarte est coupée en <b>8</b>, on prend <b>3</b> parts.",
-   "Un <b>tiers</b> (1/3) : coupé en 3 ; un <b>sixième</b> (1/6) : en 6 ; un <b>huitième</b> (1/8) : en 8.",
-   "<b>Plus on coupe, plus les parts sont petites</b> : 1/8 est plus petit que 1/4.",
-   "Fraction d'une mesure : <b>1/4 de 1 l</b>, c'est 100 cl partagés en 4 : <b>25 cl</b> ; <b>1/2 kg</b> = <b>500 g</b>. <b>8/8</b>, <b>3/3</b> : c'est l'unité entière."
+   "<b>3/8</b> se lit « trois huitièmes ». La tarte est coupée en <b>8</b> parts égales, et on prend <b>3</b> parts.",
+   "Un <b>tiers</b> (1/3), c'est une part quand on coupe en 3. Un <b>sixième</b> (1/6), quand on coupe en 6. Un <b>huitième</b> (1/8), quand on coupe en 8.",
+   "<b>Plus on coupe, plus les parts sont petites.</b> 1/8 est plus petit que 1/4.",
+   "On peut prendre une fraction d'une mesure. <b>1/4 de 1 l</b> : 1 l, c'est 100 cl, et 100 cl partagés en 4 font <b>25 cl</b>. <b>1/2 kg</b>, c'est <b>500 g</b>.",
+   "<b>8/8</b> ou <b>3/3</b>, c'est l'unité entière : on prend toutes les parts."
   ]
  },
  "exemples": [
   {
-   "titre": "Lire",
+   "titre": "Une barre est coupée en 6 parts égales, et 5 parts sont coloriées",
    "etapes": [
-    "une barre coupée en 6 parts égales, 5 parts coloriées."
+    "La barre est coupée en 6 : le dénominateur est 6.",
+    "5 parts sont coloriées : le numérateur est 5."
    ],
    "resultat": "5/6 (cinq sixièmes)"
   },
   {
-   "titre": "La fraction d'une mesure",
+   "titre": "1/4 de 1 m",
    "etapes": [
-    "1/4 de 1 m.",
-    "1 m = 100 cm ; 100 : 4."
+    "1 m, c'est 100 cm.",
+    "Je partage 100 cm en 4 : 100 : 4 = 25."
    ],
    "resultat": "25 cm"
   }
@@ -48,11 +50,11 @@
  "pieges": [
   {
    "titre": "Des parts égales",
-   "texte": "un gâteau coupé en 3 morceaux de tailles différentes n'est pas coupé en <s>tiers</s> ✗ : les parts doivent être <u>égales</u> ✓."
+   "texte": "un gâteau coupé en 3 morceaux de tailles différentes n'est pas coupé en <s>tiers</s> ✗. Les parts doivent être <u>égales</u> ✓."
   },
   {
    "titre": "Le plus grand nombre",
-   "texte": "1/8 n'est pas plus grand que 1/4 : <u>1/4</u> ✓ est la plus grande part (coupé en moins de morceaux)."
+   "texte": "1/8 n'est pas plus grand que 1/4. C'est <u>1/4</u> ✓ la plus grande part, car on a coupé en moins de morceaux."
   }
  ],
  "parents": "Grandeurs fractionnées plus petites que l'unité ou égales (demis, quarts, huitièmes, tiers, sixièmes) ; fractionner 1 m, 1 l, 1 kg ; recomposer l'unité ; numérateur, dénominateur (bloc 2.4, p. 56)."
