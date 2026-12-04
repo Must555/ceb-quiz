@@ -25,24 +25,28 @@
  },
  "retiens": {
   "points": [
-   "<b>1 million = 1 000 000</b> (mille fois mille) ; <b>1 milliard = 1 000 000 000</b> (mille millions). Il y a environ 8 milliards d'habitants sur la Terre.",
-   "J'écris un espace entre les classes et je lis <b>classe par classe</b>, de gauche à droite : 4 250 300 000 se lit « quatre milliards deux-cent-cinquante millions trois-cent-mille ».",
-   "Le <b>zéro</b> tient la place d'un rang vide : dans 3 040 000, il n'y a pas de centaines de mille. Dans 5,07, le <b>chiffre des dixièmes est 0</b>. À la fin de la partie décimale, un zéro ne change rien : 2,50 = 2,5."
+   "Un grand nombre se lit par paquets de 3 chiffres, en partant de la droite. On laisse un petit espace entre deux paquets.",
+   "<b>1 million</b> s'écrit 1 000 000 : c'est mille fois mille. <b>1 milliard</b> s'écrit 1 000 000 000 : c'est mille millions. Sur la Terre, il y a environ 8 milliards d'habitants.",
+   "Pour lire 4 250 300 000, je lis chaque paquet, puis le nom de sa classe, de gauche à droite : « quatre milliards », « deux-cent-cinquante millions », « trois-cent-mille ».",
+   "Le <b>zéro</b> garde la place d'un rang vide. Dans 3 040 000, il n'y a aucune centaine de mille : on écrit 0 à cette place.",
+   "Dans un nombre décimal aussi, le zéro garde une place. Dans 5,07, il n'y a aucun dixième : le chiffre des dixièmes est 0. Mais un zéro tout à la fin, après la virgule, ne change rien : 2,50 et 2,5, c'est le même nombre."
   ]
  },
  "exemples": [
   {
-   "titre": "Lire",
+   "titre": "Lire 7 305 000 000",
    "etapes": [
-    "7 305 000 000.",
-    "Les classes : 7 | 305 | 000 | 000."
+    "Je fais les paquets de 3 chiffres en partant de la droite : 7 | 305 | 000 | 000.",
+    "Le 7 est dans la classe des milliards, 305 dans celle des millions.",
+    "Les paquets 000 ne se lisent pas."
    ],
    "resultat": "sept milliards trois-cent-cinq millions"
   },
   {
-   "titre": "La valeur d'un chiffre",
+   "titre": "Que vaut le 6 dans 2 684 000 ?",
    "etapes": [
-    "dans 2 684 000, le 6 est le chiffre des centaines de mille."
+    "Je fais les paquets : 2 | 684 | 000.",
+    "Le 6 est dans la classe des mille, au rang des centaines : c'est le chiffre des centaines de mille."
    ],
    "resultat": "il vaut 600 000"
   }
@@ -50,11 +54,11 @@
  "pieges": [
   {
    "titre": "Les zéros",
-   "texte": "trois millions s'écrit <u>3 000 000</u> ✓ (six zéros), pas <s>3 000</s> ✗."
+   "texte": "trois millions s'écrit <u>3 000 000</u> ✓, avec six zéros (deux paquets de 000). Pas <s>3 000</s> ✗ : ça, c'est trois mille."
   },
   {
    "titre": "Le zéro qui compte",
-   "texte": "4,05 n'est pas <s>4,5</s> ✗ : le 0 est <u>le chiffre des dixièmes</u> ✓."
+   "texte": "4,05 n'est pas <s>4,5</s> ✗. Dans 4,05, le 0 est <u>le chiffre des dixièmes</u> ✓ : il n'y a aucun dixième, puis 5 centièmes."
   }
  ],
  "parents": "Nombres naturels jusqu'aux milliards (rangs et classes) ; rôle du zéro, aussi dans un nombre décimal ; décomposer et recomposer (bloc 3.1, p. 103)."

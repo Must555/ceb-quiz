@@ -22,25 +22,28 @@
  },
  "retiens": {
   "points": [
-   "J'ajoute des <b>zéros</b> pour que tous les nombres aient autant de chiffres après la virgule : 12,5 devient 12,500.",
-   "La virgule du résultat se met <b>sous les autres virgules</b>.",
-   "Compensation : l'écart ne change pas si j'ajoute la même chose aux deux nombres : 7,25 − 1,99 = 7,26 − 2 = 5,26."
+   "Pour poser une addition ou une soustraction, je mets les <b>virgules l'une sous l'autre</b>.",
+   "J'ajoute des <b>zéros</b> à la fin pour que tous les nombres aient autant de chiffres après la virgule. Ces zéros ne changent pas les nombres : 12,5 = 12,500.",
+   "Je calcule de droite à gauche, comme d'habitude. Dans le résultat, la virgule se place sous les autres virgules.",
+   "<b>Compensation</b> : pour 7,25 − 1,99, j'ajoute 0,01 aux deux nombres. 7,25 devient 7,26, et 1,99 devient 2. Je calcule 7,26 − 2 = 5,26. C'est le même résultat que 7,25 − 1,99."
   ]
  },
  "exemples": [
   {
-   "titre": "Addition de 3 nombres",
+   "titre": "12,5 + 3,075 + 140,26",
    "etapes": [
-    "12,5 + 3,075 + 140,26.",
-    "12,500 + 3,075 + 140,260."
+    "Je pose les trois nombres virgule sous virgule.",
+    "J'ajoute des zéros pour avoir 3 chiffres après la virgule : 12,500 ; 3,075 ; 140,260.",
+    "J'additionne colonne par colonne, de droite à gauche."
    ],
    "resultat": "155,835"
   },
   {
-   "titre": "Soustraction",
+   "titre": "30 − 7,465",
    "etapes": [
-    "30 − 7,465.",
-    "30,000 − 7,465 (avec des emprunts)."
+    "J'écris 30 avec 3 chiffres après la virgule : 30,000.",
+    "Je pose 7,465 dessous, virgule sous virgule.",
+    "Je soustrais de droite à gauche, avec des emprunts."
    ],
    "resultat": "22,535"
   }
@@ -48,11 +51,11 @@
  "pieges": [
   {
    "titre": "Virgule sous virgule",
-   "texte": "4,2 + 1,35 ne fait pas <s>1,77</s> ✗ (le 2 était sous le 5). 4,20 + 1,35 = <u>5,55</u> ✓."
+   "texte": "pour 4,2 + 1,35, si je mets le 2 sous le 5, je trouve <s>1,77</s> ✗, et c'est faux. Je pose les nombres virgule sous virgule : 4,20 + 1,35 = <u>5,55</u> ✓."
   },
   {
    "titre": "Compenser des deux côtés",
-   "texte": "pour 7,25 − 1,99, si j'ajoute 0,01 à 1,99, j'ajoute aussi 0,01 à 7,25 : <u>7,26 − 2</u> ✓, pas <s>7,24 − 2</s> ✗."
+   "texte": "si j'ajoute 0,01 à 1,99, je dois aussi ajouter 0,01 à 7,25. Je calcule <u>7,26 − 2</u> ✓, et pas <s>7,24 − 2</s> ✗."
   }
  ],
  "parents": "Additionner jusqu'à trois termes limités au millième ; soustraire des nombres limités au millième, par compensation ou emprunt (bloc 3.2, p. 106)."

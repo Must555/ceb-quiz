@@ -22,26 +22,29 @@
  },
  "retiens": {
   "points": [
-   "<b>: 0,1</b> → je multiplie par 10 (dans 1, il y a 10 dixièmes) : 4,2 : 0,1 = 42. <b>: 0,5</b> → je multiplie par 2 : 7 : 0,5 = 14. <b>: 0,25</b> → je multiplie par 4 : 3 : 0,25 = 12.",
-   "Rappel de 5e : <b>× 0,1</b> → je divise par 10 ; <b>× 0,5</b> → la moitié ; <b>× 0,25</b> → le quart.",
-   "<b>× 250</b> : je multiplie par 1 000, puis je divise par 4 (car 250 = 1 000 : 4) : 12 × 250 = 12 000 : 4 = 3 000.",
-   "Des calculs à connaitre : <b>2 × 0,5 = 1</b> ; <b>4 × 0,25 = 1</b> ; <b>8 × 0,125 = 1</b>. Donc 16 × 0,125 = 2. Et 1 = 0,25 + 0,75 = 0,4 + 0,6."
+   "<b>Diviser par 0,1</b>, c'est multiplier par 10, car dans 1, il y a 10 dixièmes. Par exemple, 4,2 : 0,1 = 42.",
+   "<b>Diviser par 0,5</b>, c'est multiplier par 2, car dans 1, il y a 2 moitiés. Par exemple, 7 : 0,5 = 14.",
+   "<b>Diviser par 0,25</b>, c'est multiplier par 4, car dans 1, il y a 4 quarts. Par exemple, 3 : 0,25 = 12.",
+   "Rappel de 5e : <b>multiplier par 0,1</b>, c'est diviser par 10. Multiplier par 0,5, c'est prendre la moitié. Multiplier par 0,25, c'est prendre le quart.",
+   "<b>Multiplier par 250</b> : 250, c'est 1 000 divisé par 4. Je multiplie d'abord par 1 000, puis je divise par 4. Par exemple, pour 12 × 250 : 12 × 1 000 = 12 000, puis 12 000 : 4 = 3 000.",
+   "À connaitre par cœur : 2 × 0,5 = 1 ; 4 × 0,25 = 1 ; 8 × 0,125 = 1. Et deux façons de faire 1 : 0,25 + 0,75 = 1 ; 0,4 + 0,6 = 1."
   ]
  },
  "exemples": [
   {
-   "titre": "Diviser par 0,25",
+   "titre": "5 : 0,25",
    "etapes": [
-    "5 : 0,25.",
-    "Dans 1, il y a 4 quarts ; dans 5, il y en a 5 × 4."
+    "Je cherche combien de quarts il y a dans 5.",
+    "Dans 1, il y a 4 quarts.",
+    "Dans 5, il y en a 5 fois plus : 5 × 4 = 20."
    ],
    "resultat": "20"
   },
   {
-   "titre": "Multiplier par 250",
+   "titre": "8 × 250",
    "etapes": [
-    "8 × 250.",
-    "8 × 1 000 = 8 000 ; 8 000 : 4."
+    "Je multiplie d'abord par 1 000 : 8 × 1 000 = 8 000.",
+    "Puis je divise par 4 : 8 000 : 4 = 2 000."
    ],
    "resultat": "2 000"
   }
@@ -49,11 +52,11 @@
  "pieges": [
   {
    "titre": "Diviser par 0,5 agrandit",
-   "texte": "6 : 0,5 = <u>12</u> ✓, pas <s>3</s> ✗ (3, c'est 6 × 0,5)."
+   "texte": "6 : 0,5 = <u>12</u> ✓, car dans 6, il y a 12 moitiés. Ce n'est pas <s>3</s> ✗ : 3, c'est la moitié de 6, donc 6 × 0,5."
   },
   {
-   "titre": "× 0,1 ou : 0,1",
-   "texte": "30 × 0,1 = 3, mais 30 : 0,1 = <u>300</u> ✓."
+   "titre": "Bien regarder le signe",
+   "texte": "30 × 0,1 = 3, car je divise par 10. Mais 30 : 0,1 = <u>300</u> ✓, car je multiplie par 10."
   }
  ],
  "parents": "Multiplier par 0,1, 0,5, 0,25 et 250 ; diviser par 0,1, 0,5 et 0,25 ; comparer des nombres pour calculer (8 × 0,125 = 1) ; décompositions de 1 (bloc 3.2, p. 105-106)."

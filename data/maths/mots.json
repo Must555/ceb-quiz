@@ -1782,27 +1782,27 @@
   "mots": [
    [
     "classe",
-    "un groupe de 3 chiffres (centaines, dizaines, unités) qui porte un nom : les unités, les mille, les millions, les milliards."
+    "un groupe de 3 chiffres. Chaque classe a un nom : les unités, les mille, les millions, les milliards."
    ],
    [
     "rang",
-    "la place d'un chiffre dans sa classe (unités, dizaines ou centaines)."
+    "la place d'un chiffre dans sa classe : les unités, les dizaines ou les centaines."
    ]
   ]
  },
  "p6/encadrer-centieme-millieme": {
   "mots": [
    [
-    "encadrer",
-    "trouver le nombre juste avant et le nombre juste après, comme deux serre-livres."
+    "encadrer un nombre",
+    "trouver un nombre juste avant lui et un nombre juste après lui, comme deux serre-livres autour d'un livre."
    ],
    [
     "au centième près",
-    "les deux nombres ont deux chiffres après la virgule et un écart de 0,01."
+    "les deux nombres qui encadrent ont 2 chiffres après la virgule, et il y a 0,01 entre eux."
    ],
    [
     "au millième près",
-    "les deux nombres ont trois chiffres après la virgule et un écart de 0,001."
+    "les deux nombres ont 3 chiffres après la virgule, et il y a 0,001 entre eux."
    ]
   ]
  },
@@ -1810,11 +1810,11 @@
   "mots": [
    [
     "régularité",
-    "ce qui se répète, comme les résultats de la table de 5 qui finissent toujours par 0 ou par 5."
+    "quelque chose qui se répète. Par exemple, les résultats de la table de 5 finissent toujours par 0 ou par 5."
    ],
    [
-    "suite",
-    "des nombres qui changent toujours de la même façon, avec une règle (« + 0,25 », « × 2 », « − 0,5 »)."
+    "suite de nombres",
+    "des nombres qui changent toujours de la même façon. Ce qui fait passer d'un nombre au suivant s'appelle la **règle**, par exemple « + 0,25 » ou « × 2 »."
    ]
   ]
  },
@@ -1822,11 +1822,11 @@
   "mots": [
    [
     "diviser par 0,5",
-    "chercher combien de moitiés il y a dans un nombre : dans 3 pizzas, il y a 6 moitiés."
+    "chercher combien de moitiés il y a dans un nombre. Dans 3 pizzas, il y a 6 moitiés : 3 : 0,5 = 6."
    ],
    [
     "diviser par 0,25",
-    "chercher combien de quarts il y a dans un nombre."
+    "chercher combien de quarts il y a dans un nombre. Dans 3 pizzas, il y a 12 quarts : 3 : 0,25 = 12."
    ]
   ]
  },
@@ -1834,15 +1834,15 @@
   "mots": [
    [
     "égalité",
-    "deux écritures qui ont la même valeur : 25 × 4 = 50 × 2 (les deux valent 100)."
+    "deux écritures qui ont la même valeur, reliées par le signe =. Par exemple, 25 × 4 = 50 × 2 : les deux côtés valent 100."
    ],
    [
     "≠",
-    "« n'est pas égal à »."
+    "ce signe veut dire « n'est pas égal à »."
    ],
    [
     "parenthèses",
-    "elles montrent ce qu'on calcule en premier."
+    "elles montrent le calcul qu'on fait en premier."
    ]
   ]
  },
@@ -1850,11 +1850,11 @@
   "mots": [
    [
     "poser une opération",
-    "écrire les nombres l'un sous l'autre, virgule sous virgule, unités sous unités."
+    "écrire les nombres l'un sous l'autre, virgule sous virgule. Ainsi, les unités sont sous les unités, les dixièmes sous les dixièmes, et ainsi de suite."
    ],
    [
     "compensation",
-    "ajouter (ou retirer) la même chose aux deux nombres d'une soustraction pour la rendre plus facile."
+    "une astuce pour soustraire de tête. J'ajoute le même nombre aux deux nombres de la soustraction. L'écart entre eux ne change pas, et le calcul devient plus facile."
    ]
   ]
  },
@@ -1862,7 +1862,7 @@
   "mots": [
    [
     "facteurs",
-    "les nombres qu'on multiplie (dans 2,4 × 3,5 : 2,4 et 3,5)."
+    "les nombres qu'on multiplie. Dans 2,4 × 3,5, les facteurs sont 2,4 et 3,5."
    ],
    [
     "produit",
@@ -1873,12 +1873,12 @@
  "p6/diviser": {
   "mots": [
    [
-    "dividende, diviseur",
-    "dans 93 : 15, 93 est le dividende et 15 le diviseur."
+    "dividende et diviseur",
+    "dans 93 : 15, le nombre qu'on partage, 93, est le dividende. Le nombre par lequel on divise, 15, est le diviseur."
    ],
    [
     "quotient",
-    "le résultat de la division ; le quotient au dixième a un chiffre après la virgule."
+    "le résultat d'une division. Un quotient au dixième a 1 chiffre après la virgule, par exemple 6,2."
    ]
   ]
  },
@@ -1886,11 +1886,15 @@
   "mots": [
    [
     "estimer",
-    "trouver un résultat proche en arrondissant les nombres, comme dire « à peu près 30 € » avant de passer à la caisse."
+    "trouver un résultat proche, en remplaçant les nombres par des nombres ronds. Par exemple, dire « à peu près 30 € » avant de payer à la caisse."
+   ],
+   [
+    "≈",
+    "ce signe se lit « environ »."
    ],
    [
     "opération inverse",
-    "l'opération qui défait l'autre : la soustraction défait l'addition, la division défait la multiplication."
+    "l'opération qui défait l'autre. La soustraction défait l'addition. La division défait la multiplication."
    ]
   ]
  },
@@ -1898,15 +1902,15 @@
   "mots": [
    [
     "étape",
-    "un calcul dont on a besoin pour la suite, comme une marche d'un escalier."
+    "un calcul dont j'ai besoin pour continuer, comme une marche d'escalier."
    ],
    [
     "question intermédiaire",
-    "la question d'une étape (« Combien coutent les cahiers ? »)."
+    "la question d'une étape, par exemple « Combien coutent les cahiers ? »."
    ],
    [
     "données utiles",
-    "les nombres qui servent à répondre."
+    "les nombres de l'énoncé qui servent à répondre."
    ]
   ]
  },
