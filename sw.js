@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = 'f2c1a73f57d0';
+const VERSION = '82fb7d6c1b1d';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -50,6 +50,7 @@ const FICHIERS = [
  "assets/emoji/1f34c.webp",
  "assets/emoji/1f34e.webp",
  "assets/emoji/1f350.webp",
+ "assets/emoji/1f352.webp",
  "assets/emoji/1f353.webp",
  "assets/emoji/1f355.webp",
  "assets/emoji/1f370.webp",
@@ -78,6 +79,7 @@ const FICHIERS = [
  "assets/emoji/1f40a.webp",
  "assets/emoji/1f418.webp",
  "assets/emoji/1f419.webp",
+ "assets/emoji/1f426.webp",
  "assets/emoji/1f428.webp",
  "assets/emoji/1f42f.webp",
  "assets/emoji/1f430.webp",

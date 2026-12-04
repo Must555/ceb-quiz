@@ -595,3 +595,7 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .ex-tas { display:inline-grid; gap:6px; } .ex-tas > span { display:flex; gap:2px; }
 .ex-v { color:#2e8b57; font-size:1.2rem; } .ex-x { color:#e0533f; font-size:1.2rem; }
 .ex-dessin .tab2 td, .ex-dessin .tab2 th { text-align:center; }
+.ex-img { position:relative; display:inline-block; } .ex-barre::after { content:""; position:absolute; left:2px; right:2px; top:50%; border-top:4px solid #e0533f; transform:rotate(-40deg); border-radius:2px; } .ex-barre img { opacity:.45; }
+.ex-dessin .ex-nom { font:600 15px system-ui, sans-serif; fill:var(--txt); }
+.ex-boites > span { border:2px solid var(--bleu-v); border-radius:8px; padding:3px 6px; }
+.ex-groupe { display:inline-block; border:2px dashed var(--bleu-v); border-radius:10px; padding:4px; } .ex-groupe svg { max-height:110px; width:auto; }

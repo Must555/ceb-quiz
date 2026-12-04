@@ -1,7 +1,10 @@
 // Dessins des « Exemples expliqués » (Mission Maths) : clé « annee/id » → un dessin (HTML ou SVG) par exemple, dans
 // l'ordre des exemples (null = pas de dessin). Les dessins viennent des mêmes fonctions que les exercices.
 // Les chemins d'images (absolus sur le disque au moment de la génération) sont rendus relatifs par maths.mjs.
-import { grilleNC } from '../js/maths/dessins-p2.js';
+import { grilleNC, latte, balanceKg, bouteilles, formeAxe, rectCarreaux } from '../js/maths/dessins-p2.js';
+import { horloge, ecran, rectangleQuadrille } from '../js/maths/dessins-p4.js';
+import { rangees } from '../js/maths/dessins-p3.js';
+import { tableau } from '../js/maths/notions/p2/commun.js';
 import { diagramme } from '../js/maths/dessins-geo4.js';
 import { objets, cadres, mains, barres, bande } from '../js/maths/dessins.js';
 import { scene, figure, assemblage, solide, empreintes, jeton, ensembles, tableau2 } from '../js/maths/dessins-geo.js';
@@ -13,18 +16,34 @@ const groupe = (titre, codes) => `<span class="ensemble"><b>${titre}</b><span>${
 // Mise en page : plusieurs dessins côte à côte ; un dessin avec son titre au-dessus.
 const cote = (...d) => `<span class="ex-cote">${d.join('')}</span>`;
 const avec = (titre, d) => `<span class="ex-lot"><b>${titre}</b>${d}</span>`;
+// Dessins l'un sous l'autre, avec un signe entre eux (pour les dessins larges : lisible sur téléphone).
+const pile = (signe, ...d) => `<span class="ex-lot">${d.join(`<span class="ex-fl" aria-hidden="true">${signe}</span>`)}</span>`;
 const fleche = (f = '→') => `<span class="ex-fl" aria-hidden="true">${f}</span>`;
 // n images en rangées de 5 (paquet : images groupées par k, séparées).
-const tas = (code, n, k = 5) => `<span class="ex-tas">${Array.from({ length: Math.ceil(n / k) }, (_, i) => `<span>${Array.from({ length: Math.min(k, n - i * k) }, () => img(code, 30)).join('')}</span>`).join('')}</span>`;
+const tas = (code, n, k = 5, cls = '') => `<span class="ex-tas${cls ? ` ${cls}` : ''}">${Array.from({ length: Math.ceil(n / k) }, (_, i) => `<span>${Array.from({ length: Math.min(k, n - i * k) }, () => img(code, 30)).join('')}</span>`).join('')}</span>`;
 // Billes (disques) en rangées de 5, les b dernières barrées.
-function billes(n, b = 0) {
+function billes(n, b = 0, couleur = COULEURS[1]) {
   const R = 11, P = 28;
   const s = Array.from({ length: n }, (_, i) => {
     const x = 16 + (i % 5) * P, y = 16 + Math.floor(i / 5) * P;
-    return `<circle cx="${x}" cy="${y}" r="${R}" fill="${COULEURS[1]}" stroke="var(--txt)" stroke-width="1.5"/>${i >= n - b ? `<path d="M${x - 13} ${y + 13} L${x + 13} ${y - 13}" stroke="#e0533f" stroke-width="4" stroke-linecap="round"/>` : ''}`;
+    return `<circle cx="${x}" cy="${y}" r="${R}" fill="${couleur}" stroke="var(--txt)" stroke-width="1.5"/>${i >= n - b ? `<path d="M${x - 13} ${y + 13} L${x + 13} ${y - 13}" stroke="#e0533f" stroke-width="4" stroke-linecap="round"/>` : ''}`;
   }).join('');
   const h = 4 + Math.ceil(n / 5) * P;
   return `<svg viewBox="0 0 ${5 * P + 6} ${h}" width="${5 * P + 6}" height="${h}" aria-hidden="true">${s}</svg>`;
+}
+// Images en rangées de 5, les b dernières barrées.
+const tasBarre = (code, n, b) => `<span class="ex-tas">${Array.from({ length: Math.ceil(n / 5) }, (_, i) => `<span>${Array.from({ length: Math.min(5, n - i * 5) }, (_, j) => `<span class="ex-img${i * 5 + j >= n - b ? ' ex-barre' : ''}">${img(code, 30)}</span>`).join('')}</span>`).join('')}</span>`;
+// Jetons groupés par 2 (paires) ; le dernier seul si n est impair.
+function paires(n) {
+  const R = 10, s = Array.from({ length: n }, (_, i) => { const x = 14 + Math.floor(i / 2) * 56 + (i % 2) * 24; return `<circle cx="${x}" cy="16" r="${R}" fill="${COULEURS[i === n - 1 && n % 2 ? 0 : 1]}" stroke="var(--txt)" stroke-width="1.5"/>`; }).join('');
+  const w = 8 + Math.ceil(n / 2) * 56;
+  return `<svg viewBox="0 0 ${w} 32" width="${w}" height="32" aria-hidden="true">${s}</svg>`;
+}
+// Bandes de longueurs comparées, avec leur nom à gauche, au même départ : [[nom, longueur (u), couleur]].
+function bandesNommees(liste, U = 26) {
+  const s = liste.map(([nom, l, c], i) => `<text x="0" y="${20 + i * 34}" class="ex-nom">${nom}</text><rect x="70" y="${4 + i * 34}" width="${l * U}" height="22" rx="5" fill="${COULEURS[c]}"/>`).join('');
+  const w = 76 + Math.max(...liste.map((x) => x[1])) * U;
+  return `<svg viewBox="0 0 ${w} ${liste.length * 34}" width="${w}" aria-hidden="true"><line x1="70" y1="0" x2="70" y2="${liste.length * 34}" stroke="var(--txt)" stroke-dasharray="3 3"/>${s}</svg>`;
 }
 // Balance avec deux images : penche 'g' (gauche plus lourd), 'd' ou '='.
 function balanceImg(g, d, penche) {
@@ -82,6 +101,21 @@ export default {
     ensembles([["D'un côté", [{ forme: 'carre', couleur: 'rouge' }, { forme: 'disque', couleur: 'rouge' }]], ["De l'autre", [{ forme: 'carre', couleur: 'bleu' }, { forme: 'disque', couleur: 'bleu' }]]]),
   ],
   // ------------------------------------------------------------------ P2
+  'p2/acheter-100': [cote(avec('15 €', img('1f4d8', 44)), avec('32 €', img('1f3ae', 44))), cote(argent([50]), fleche(), avec('Prix : 20 €', img('1f4e6', 44)))],
+  'p2/additionner-soustraire-100': [pile('+', barres(4, 6), barres(3, 2)), bande(44, 53, { marque: [52, 50, 45], sauts: [[52, 50], [50, 45]] })],
+  'p2/comparer-ranger-encadrer': [cote(avec('58', barres(5, 8)), avec('85', barres(8, 5))), bande(37, 43, { marque: [39, 41], cache: [40] })],
+  'p2/compter-2-5-10': [cote(mains(10), mains(10), mains(10)), barres(4, 3)],
+  'p2/decomposer-nombres': [barres(5, 8), pile('+', avec('70', barres(7, 0)), avec('30', barres(3, 0)))],
+  'p2/demi-quart-trois-quarts': [avec('En couleur : ce qui reste', partage('rectangle', 4, [1, 2, 3])), avec('En couleur : ce qui reste', partage('disque', 4, [3]))],
+  'p2/devant-derriere-droite-gauche': [scene('sous la table', '26bd').replace('</svg>', `<image href="${BASE}1f408.webp" x="110" y="32" width="40" height="40"/></svg>`), // le chat sur la table
+    bande(1, 10, { marque: [4, 7], sauts: sauts(4, 7) })],
+  'p2/dizaines-unites': [barres(5, 3), barres(6, 0)],
+  'p2/doubles-moities': [cote(cadres(8), cadres(8)), cote(cadres(7), cadres(7, 1))],
+  'p2/egalites-operation-inverse': [cote(cadres(6, 4), fleche('='), rangees(10, 5)), null],
+  'p2/enigmes-logiques': [
+    tableau2(['Tom', 'Zoé'], [animal('1f431', 'chat'), animal('1f436', 'chien'), animal('1f430', 'lapin')], [['', '', X], ['', '', '']]),
+    tableau2(['Tom', 'Zoé'], [animal('1f431', 'chat'), animal('1f436', 'chien'), animal('1f430', 'lapin')], [['', '', ''], [X, X, V]]),
+  ],
   'p2/ensembles-arbre-tableau-diagramme': [
     `<span class="ensembles">${groupe('Groupe 1', ['1f34e', '1f353', '1f345'])}${groupe('Groupe 2', ['1f34c', '1f34b'])}</span>`,
     diagramme([['chat', 6], ['chien', 4], ['lapin', 2]]),
@@ -91,4 +125,21 @@ export default {
     grilleNC(5, 3, [[2, 1, '1f3e0'], [4, 2, '2b50']], { marque: [[3, 1], [4, 1]] }),
     grilleNC(5, 3, [], { marque: [[1, 2], [2, 2], [3, 2], [4, 2], [5, 2]] }),
   ],
+  'p2/estimer-mesure': [latte(0, 15), null],
+  'p2/figures': [figure('triangle'), figure('rectangle')],
+  'p2/kilo-litre': [balanceKg(3, '='), bouteilles(5)],
+  'p2/lire-heure': [horloge(8, 0), ecran(10, 15)],
+  'p2/longueur-largeur-hauteur': [bandesNommees([['crayon', 6, 0], ['latte', 9, 1]]), balanceImg('1f34e', '1f352', 'g')],
+  'p2/metre-centimetre': [latte(0, 14), null],
+  'p2/multiplication': [tas('1f95a', 18, 6, 'ex-boites'), rangees(10, 5)],
+  'p2/nombres-100': [barres(8, 6), barres(7, 5)],
+  'p2/pair-impair': [paires(9), null],
+  'p2/perimetre': [rectangleQuadrille(3, 3, { grille: false }), rectCarreaux(5, 2)],
+  'p2/problemes': [pile('+', billes(25), billes(8, 0, COULEURS[2])), tasBarre('1f426', 20, 6)],
+  'p2/secondes-minutes': [null, null],
+  'p2/solides': [cote(img('1f3b2', 50), fleche(), solide('cube')), cote(img('1f96b', 50), fleche(), empreintes('disque'))],
+  'p2/tableau-nombres-100': [tableau(3, 4, 4, 9, { marque: [37, 47] }), tableau(5, 5, 4, 9, { marque: [59] })],
+  'p2/tables-2-5-10': [cote(mains(10), mains(10), mains(10), mains(5)), cote(...[1, 2, 3, 4].map(() => `<span class="ex-groupe">${barres(2, 0)}</span>`))],
+  'p2/tables-addition': [cadres(7, 6), bande(8, 16, { marque: [9, 10, 15], sauts: [[9, 10], [10, 15]] })],
+  'p2/tracer-latte': [formeAxe('coeur', 'v'), formeAxe('rectangle', 'h')],
 };
