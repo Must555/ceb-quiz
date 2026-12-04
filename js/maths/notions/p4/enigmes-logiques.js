@@ -14,7 +14,7 @@ export const NIVEAUX = [
   { nom: 'Entrainement', detail: 'Des indices « oui » et « non »', emoji: '1f680' },
   { nom: 'Défi', detail: 'Presque uniquement des indices « non »', emoji: '1f3c6' },
 ];
-const THEMES = [
+export const THEMES = [
   { choses: ['le football', 'la natation', 'la danse', 'le judo'], titres: ['football', 'natation', 'danse', 'judo'], a: (p, c) => `${p} fait ${c.replace(/^le /, 'du ').replace(/^la /, 'de la ')}.`, na: (p, c) => `${p} ne fait pas ${c.replace(/^le /, 'de ').replace(/^la /, 'de ')}.`, qui: (c) => `Qui fait ${c.replace(/^le /, 'du ').replace(/^la /, 'de la ')} ?`, quoi: (p) => `Quel sport fait ${p} ?` },
   { choses: ['le chat', 'le chien', 'le lapin', 'le hamster'], titres: ['chat', 'chien', 'lapin', 'hamster'], a: (p, c) => `${p} a ${c}.`, na: (p, c) => `${p} n'a pas ${c}.`, qui: (c) => `Qui a ${c} ?`, quoi: (p) => `Quel animal a ${p} ?` },
   { choses: ['la pomme', 'la banane', 'la poire', 'la fraise'], titres: ['pomme', 'banane', 'poire', 'fraise'], a: (p, c) => `${p} mange ${c}.`, na: (p, c) => `${p} ne mange pas ${c}.`, qui: (c) => `Qui mange ${c} ?`, quoi: (p) => `Quel fruit mange ${p} ?` },

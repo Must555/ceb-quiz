@@ -8,12 +8,18 @@ import * as P4 from '../p4/reperer-plan-code.js';
 export const { estJuste, explication, bravo } = P4;
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Le nom des cases, ce qu\'il y a dans une case', emoji: '1f331' },
-  { nom: 'Entrainement', detail: 'Un ou deux déplacements', emoji: '1f680' },
+  { nom: 'Entrainement', detail: 'Un ou deux déplacements, décrire un chemin', emoji: '1f680' },
   { nom: 'Défi', detail: 'Itinéraires avec des repères, ma droite et ta droite', emoji: '1f3c6' },
 ];
 const NIV4 = [0, 1, 1]; // niveau de 4e utilisé pour chaque niveau de 3e
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   for (let i = 0; i < 50; i++) {
+    // Décrire un itinéraire (« chemin » de 4e : choisir la description qui mène de la maison au parc), dès l'Entrainement.
+    const genres = deja.genres;
+    if (niveau > 0 && (genres ? genres.has('chemin') && (genres.size === 1 || rnd() < 0.25) : rnd() < 0.25)) {
+      deja.genres = new Set(['chemin']); // on demande ce type au module de 4e (niveau Défi, le seul qui l'a)
+      try { return P4.creerQuestion(2, deja, rnd); } finally { if (genres) deja.genres = genres; else delete deja.genres; }
+    }
     const q = P4.creerQuestion(NIV4[niveau] ?? 0, deja, rnd);
     const g = q.genre ?? q.type;
     // Pas de « de face, de dos, de profil » (4e) ; itinéraires à 3 repères (« repere ») seulement au Défi.
