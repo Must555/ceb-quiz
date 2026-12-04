@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P3, Grandeurs et mesures, notion 1. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "longueurs",
+ "titre": "Les longueurs : m, dm, cm, km",
+ "emoji": "1f4cf",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Les longueurs : m, dm, cm, km – Maths 3e primaire",
+  "description": "Mesurer avec la latte et le mètre, choisir l'unité, convertir : 1 m = 10 dm = 100 cm, 1 km = 1 000 m. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "mesurer avec la latte et le mètre ;",
+  "choisir la bonne unité : km, m, dm ou cm ;",
+  "passer d'une unité à l'autre (1 m = 10 dm = 100 cm ; 1 km = 1 000 m) ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Mesure les objets avec la latte ou avec le mètre. Regarde la même longueur écrite en m, en dm et en cm.",
+  "manip": "longueurs3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>1 m = 10 dm = 100 cm</b> ; <b>1 dm = 10 cm</b> ; <b>1 km = 1 000 m</b>.",
+   "Je mesure toujours à partir du <b>0</b> de la latte.",
+   "Pour comparer deux longueurs, je les écris dans la <b>même unité</b> : 1 m 20 cm = 120 cm."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Convertir",
+   "etapes": [
+    "3 m en cm.",
+    "1 m = 100 cm, donc 3 m = 3 × 100 cm."
+   ],
+   "resultat": "300 cm"
+  },
+  {
+   "titre": "Comparer",
+   "etapes": [
+    "2 m ou 150 cm ?",
+    "2 m = 200 cm, et 200 > 150."
+   ],
+   "resultat": "2 m est plus long"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le bord de la latte",
+   "texte": "je pose le bout du crayon <u>sur le 0</u> ✓, pas <s>sur le bord de la latte</s> ✗ : sinon la mesure est fausse."
+  },
+  {
+   "titre": "Le nombre ou la longueur",
+   "texte": "80 cm est plus court que <u>1 m</u> ✓, même si 80 est plus grand que 1 : je compare dans la même unité (80 cm &lt; 100 cm)."
+  }
+ ],
+ "parents": "Utiliser les unités m, dm, cm, km ; mesurer, estimer ; conversions simples ; comparer des longueurs (blocs 2.1-2.2, p. 52-54)."
+}

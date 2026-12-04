@@ -115,13 +115,13 @@ export function patronManip(el) {
 }
 
 // ------------------------------------------------------------ 7. glisser, retourner, pivoter
-export function mouvements(el) {
+export function mouvements(el, { pivoter = true } = {}) {
   const depart = deplacer(MOTIFS.F, 2, 1);
   let m = depart, msg = 'Touche un bouton et regarde le motif orange.';
   const cadre = (c) => { const xs = c.map((p) => p[0]), ys = c.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys)]; };
   const afficher = () => {
     el.innerHTML = `<div class="m-centre">${grilleMotifs([[depart, 'm-gris'], [m, 'm-orange']], { W: 14, H: 7, c: 20, axe: 7 })}</div>
-<div class="actions">${btn('data-a="g"', 'Glisser')}${btn('data-a="r"', 'Retourner')}${btn('data-a="p"', 'Pivoter')}</div>
+<div class="actions">${btn('data-a="g"', 'Glisser')}${btn('data-a="r"', 'Retourner')}${pivoter ? btn('data-a="p"', 'Pivoter') : ''}</div>
 <p class="bulle" aria-live="polite">${msg}</p>`;
   };
   clics(el, (d) => {

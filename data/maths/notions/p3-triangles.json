@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P3, Géométrie, notion 12. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "triangles",
+ "titre": "Les triangles : rectangle, isocèle, équilatéral",
+ "emoji": "1f53a",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Les triangles rectangle, isocèle, équilatéral – 3e",
+  "description": "Reconnaitre un triangle rectangle, isocèle ou équilatéral avec l'équerre et la latte. Cours simple et exercices corrigés, 3e primaire."
+ },
+ "objectifs": [
+  "reconnaitre un triangle rectangle, isocèle ou équilatéral ;",
+  "trouver un angle droit avec l'équerre ;",
+  "trouver des côtés égaux en les mesurant, et tracer un triangle rectangle ou isocèle sur papier pointé ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Déplace un sommet du triangle. Regarde l'équerre et la mesure des côtés : le nom du triangle change.",
+  "manip": "triangle3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Triangle rectangle</b> : il a <b>un angle droit</b>, comme une équerre.",
+   "<b>Triangle isocèle</b> : il a <b>deux côtés égaux</b>, comme un toit de maison.",
+   "<b>Triangle équilatéral</b> : ses <b>trois côtés sont égaux</b>, comme le panneau « attention »."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Nommer",
+   "etapes": [
+    "un triangle a des côtés de 5 cm, 5 cm et 3 cm.",
+    "Deux côtés sont égaux."
+   ],
+   "resultat": "un triangle isocèle"
+  },
+  {
+   "titre": "L'équerre",
+   "etapes": [
+    "je pose l'équerre dans un coin du triangle : le coin colle parfaitement."
+   ],
+   "resultat": "un triangle rectangle"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "La position",
+   "texte": "un triangle rectangle reste <u>rectangle</u> ✓ même s'il est tourné : l'angle droit n'est pas toujours en bas."
+  },
+  {
+   "titre": "Mesurer",
+   "texte": "des côtés qui ont l'air égaux ne le sont pas toujours : je <u>mesure</u> ✓ avant de dire « isocèle »."
+  }
+ ],
+ "parents": "Triangles rectangle, isocèle, équilatéral ; angle droit (pliage, équerre) ; tracés à la latte sur papier tramé (sauf équilatéral) ; triangle inscrit dans un carré ou un rectangle (bloc 1.2, p. 49-51)."
+}

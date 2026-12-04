@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P3, Grandeurs et mesures, notion 5. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "durees",
+ "titre": "Durées : secondes, minutes, heures, jours, années",
+ "emoji": "23f3",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Les durées : secondes, minutes, heures – Maths 3e",
+  "description": "Calculer une durée, une heure de fin, comparer des durées ; 1 h = 60 min, 1 jour = 24 h, 1 an = 365 jours. Exercices corrigés."
+ },
+ "objectifs": [
+  "calculer combien de temps dure une activité ;",
+  "trouver l'heure de fin ou l'heure de début ;",
+  "choisir l'unité (s, min, h, jour, année) et comparer des durées ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Déplace le début et la fin de l'activité sur la frise de la journée. Lis combien de temps elle dure.",
+  "manip": "duree3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>1 min = 60 s</b> ; <b>1 h = 60 min</b> ; <b>1 jour = 24 h</b> ; <b>1 semaine = 7 jours</b> ; <b>1 an = 365 jours</b> (366 les années bissextiles).",
+   "Pour calculer une durée, j'avance <b>par bonds</b> : jusqu'à l'heure pile, puis le reste. De 9 h 45 à 10 h 20 : 15 min + 20 min = 35 min.",
+   "Je choisis l'unité qui convient : se brosser les dents dure quelques <b>minutes</b> ; une nuit dure des <b>heures</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Durée",
+   "etapes": [
+    "le dessin animé commence à 14 h 30 et finit à 15 h 15.",
+    "14 h 30 → 15 h : 30 min ; 15 h → 15 h 15 : 15 min."
+   ],
+   "resultat": "45 min"
+  },
+  {
+   "titre": "Heure de fin",
+   "etapes": [
+    "la piscine commence à 10 h 15 et dure 45 min.",
+    "10 h 15 + 45 min = 10 h 60 min = 11 h."
+   ],
+   "resultat": "11 h"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "60 et pas 100",
+   "texte": "1 h 30 min, c'est <u>90 minutes</u> ✓, pas <s>130 minutes</s> ✗ (1 h = 60 min)."
+  },
+  {
+   "titre": "Plus tard ou plus long",
+   "texte": "finir plus tard ne veut pas dire durer plus longtemps : de 9 h à 10 h, c'est <u>plus long</u> ✓ que de 11 h à 11 h 30."
+  }
+ ],
+ "parents": "Comparer des durées ; s, min, h, quart d'heure, demi-heure, année ; 1 min = 60 s, 1 h = 60 min, 1 jour = 24 h, 1 an = 365 ou 366 jours ; durée d'une activité jusqu'à une heure (blocs 2.1-2.2, p. 52-54)."
+}

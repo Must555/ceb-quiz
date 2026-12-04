@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P3, Données et logique, notion 17. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "trier-deux-criteres",
+ "titre": "Trier avec deux critères : ensembles qui se croisent, arbres, diagrammes",
+ "emoji": "1f5c2",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Trier avec deux critères – Maths 3e primaire",
+  "description": "Ensembles qui se croisent, arbre à deux questions, tableau et diagramme à bandes : trier avec deux critères. Exercices corrigés."
+ },
+ "objectifs": [
+  "trier des objets avec deux critères ;",
+  "placer des objets dans deux ensembles qui se croisent ;",
+  "suivre un arbre à deux questions et lire un tableau ou un diagramme ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Place chaque jeton dans les ensembles « rouge » et « rond ». Où vont les jetons rouges et ronds ?",
+  "manip": "croise3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Au <b>milieu</b> : les objets qui répondent <b>oui aux deux</b> questions (rouge <b>et</b> rond).",
+   "<b>Dehors</b> : les objets qui répondent <b>non aux deux</b> questions.",
+   "Un arbre à <b>2 questions</b> a <b>4 cases</b> au bout : oui-oui, oui-non, non-oui, non-non."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Les ensembles",
+   "etapes": [
+    "l'ensemble A « porte des lunettes », l'ensemble B « a les cheveux bruns ».",
+    "Louis porte des lunettes et a les cheveux blonds."
+   ],
+   "resultat": "Louis est dans A, pas au milieu"
+  },
+  {
+   "titre": "L'arbre",
+   "etapes": [
+    "« Est-il rouge ? » non ; « Est-il rond ? » oui."
+   ],
+   "resultat": "la case « pas rouge, rond »"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le milieu",
+   "texte": "un jeton rouge et rond ne va pas dans <s>un seul ensemble</s> ✗ : il va <u>au milieu</u> ✓, dans les deux."
+  },
+  {
+   "titre": "Dehors aussi",
+   "texte": "un jeton bleu et carré n'est dans aucun ensemble : il reste <u>dehors</u> ✓, mais il fait partie du tri."
+  }
+ ],
+ "parents": "Trier sur 2 critères ; ensembles avec intersection ; arbre (2 critères) ; tableaux et diagrammes (bloc 4.1, p. 62)."
+}

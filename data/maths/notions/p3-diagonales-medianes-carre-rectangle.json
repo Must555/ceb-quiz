@@ -1,0 +1,57 @@
+{
+ "_doc": "Mission Maths, P3, Géométrie, notion 13. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "diagonales-medianes-carre-rectangle",
+ "titre": "Diagonales et médianes du carré et du rectangle ; l'équerre",
+ "emoji": "1f4d0",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Diagonales et médianes du carré – Maths 3e",
+  "description": "Tracer et reconnaitre les diagonales et les médianes du carré et du rectangle, vérifier l'angle droit à l'équerre. Exercices corrigés."
+ },
+ "objectifs": [
+  "tracer et reconnaitre les diagonales d'un carré et d'un rectangle ;",
+  "tracer et reconnaitre leurs médianes ;",
+  "vérifier un angle droit avec l'équerre ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Allume les diagonales du rectangle, puis ses médianes. Fais la même chose avec le carré et pose l'équerre où elles se croisent.",
+  "manip": "diag3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Un carré et un rectangle ont chacun <b>2 diagonales</b> et <b>2 médianes</b>.",
+   "Les <b>médianes</b> se coupent toujours à <b>angle droit</b>. Les <b>diagonales du carré</b> aussi ; celles du <b>rectangle</b>, non.",
+   "Pour vérifier un angle droit, je pose le coin de l'<b>équerre</b> : les deux côtés doivent coller aux deux traits."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Diagonale ou médiane",
+   "etapes": [
+    "le trait va du coin en haut à gauche au coin en bas à droite."
+   ],
+   "resultat": "une diagonale"
+  },
+  {
+   "titre": "L'angle droit",
+   "etapes": [
+    "je pose l'équerre là où les diagonales du carré se croisent : elle colle."
+   ],
+   "resultat": "elles se coupent à angle droit"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Les coins ou les milieux",
+   "texte": "un trait qui part du milieu d'un côté est une <u>médiane</u> ✓, pas une <s>diagonale</s> ✗."
+  },
+  {
+   "titre": "Le rectangle",
+   "texte": "ses diagonales ne se coupent <u>pas à angle droit</u> ✓ ; seulement celles du carré."
+  }
+ ],
+ "parents": "Diagonales et médianes du carré et du rectangle ; angle droit (équerre) ; triangle inscrit dans un rectangle (bloc 1.2, p. 49-50)."
+}

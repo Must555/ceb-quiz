@@ -1,11 +1,11 @@
 // Dessins des « Exemples expliqués » (Mission Maths) : clé « annee/id » → un dessin (HTML ou SVG) par exemple, dans
 // l'ordre des exemples (null = pas de dessin). Les dessins viennent des mêmes fonctions que les exercices.
 // Les chemins d'images (absolus sur le disque au moment de la génération) sont rendus relatifs par maths.mjs.
-import { grilleNC, latte, balanceKg, bouteilles, formeAxe, rectCarreaux } from '../js/maths/dessins-p2.js';
+import { grilleNC, latte, balanceKg, bouteilles, formeAxe, rectCarreaux, arbre2 } from '../js/maths/dessins-p2.js';
 import { horloge, ecran, rectangleQuadrille, quadrillage, polygone, cubes, barreFraction, disqueFraction } from '../js/maths/dessins-p4.js';
 import { tableau as numeration } from '../js/maths/outils.js';
-import { parallelogramme, carre100, echelleLineaire, chronometre, cercle, deuxDroites, solide5, cubes as cubes5, rosace, venn3, circulaire } from '../js/maths/dessins-p5.js';
-import { rangees, blocs, droite } from '../js/maths/dessins-p3.js';
+import { parallelogramme, carre100, echelleLineaire, chronometre, cercle, deuxDroites, solide5, cubes as cubes5, rosace, venn3, circulaire, grapheFleche } from '../js/maths/dessins-p5.js';
+import { rangees, blocs, droite, monnaie } from '../js/maths/dessins-p3.js';
 import { tableau } from '../js/maths/notions/p2/commun.js';
 import { diagramme, plan, polygone4, forme, dessinForme, patron, grilleMotifs, batonnets } from '../js/maths/dessins-geo4.js';
 import { objets, cadres, mains, barres, bande } from '../js/maths/dessins.js';
@@ -300,4 +300,26 @@ export default {
   'p5/trois-ensembles-croisent': [venn3(['Sport', 'Musique', 'Lecture'], { AB: 'Léa' }), circulaire([['vélo', 1], ['à pied', 2], ['voiture', 1]])],
   'p5/volume-boite': [cubes5(pave(6, 4, 3), { c: 22 }), null],
   'p5/volume': [cubes5(pave(3, 2, 2), { c: 30 }), cote(cubes5(pave(1, 1, 8), { c: 18 }), cubes5(pave(2, 2, 2), { c: 30 }))],
+  // ------------------------------------------------------------------ P3 Grandeurs, Géométrie, Données
+  'p3/longueurs': [numeration(['m', 'dm', 'cm'], [3, 0, 0]), bandesNommees([['2 m', 8, 1], ['150 cm', 6, 0]])],
+  'p3/capacites-masses': [avec('4 verres de 25 cl = 1 l', barreFraction(4, 4)), bandesNommees([['750 g', 7.5, 0], ['1 kg', 10, 1]], 22)],
+  'p3/euros-centimes': [cote(avec('2 € 50 c', monnaie([200, 50])), avec('1 € 20 c', monnaie([100, 20])), avec('80 c', monnaie([50, 20, 10]))), cote(monnaie([1000]), fleche(), avec('7 € 40 c', img('1f4d8', 44)))],
+  'p3/lire-heure': [petits(horloge(4, 30)), petits(horloge(6, 45))],
+  'p3/durees': [petits(horloge(2, 30), fleche(), horloge(3, 15)), petits(horloge(10, 15), fleche(), horloge(11, 0))],
+  'p3/perimetre-rectangle-carre': [rectangleQuadrille(8, 3, { grille: false }), rectangleQuadrille(6, 6, { grille: false, etiquettes: ['?', '?'] })],
+  'p3/aire-carreaux': [rectCarreaux(4, 3), cote(avec('5 sur 1', rectCarreaux(5, 1, 22)), avec('4 sur 2', rectCarreaux(4, 2, 22)))],
+  'p3/tiers-sixiemes-huitiemes': [barreFraction(6, 5), avec('1 m = 100 cm', barreFraction(4, 1))],
+  'p3/fractions-egales': [pile('=', barreFraction(6, 3), barreFraction(2, 1)), `<span class="ex-lot">${[1, 3, 5, 7].map((k) => barreFraction(8, k, { larg: 200 })).join('')}</span>`],
+  'p3/graphes-fleches-tableaux': [grapheFleche([[2, 6], [4, 12], [5, 15]], '× 3'), tableau2(['Prix (€)'], ['1', '4'], [['3', '12']], { coin: 'Paquets' })],
+  'p3/reperer-plan': [plan({}, { W: 5, H: 4, colorie: ['D3'] }), plan({}, { W: 5, H: 4, chemin: ['A1', 'C1', 'C2'] })],
+  'p3/triangles': [dessinForme('isocele', { a: 3, b: 4.8 }), dessinForme('triangle-rectangle', { a: 5, b: 3 })],
+  'p3/diagonales-medianes-carre-rectangle': [polygone4(forme('rectangle', { a: 5, b: 3 }).pts, { droits: [0, 1, 2, 3], traits: [[[0, 3], [5, 0], 'g4-rouge']] }), polygone4(forme('carre', { a: 4 }).pts, { ticks: [1, 1, 1, 1], droits: [0, 1, 2, 3], traits: [[[0, 0], [4, 4], 'g4-rouge'], [[4, 0], [0, 4], 'g4-rouge']], marques: [[[2, 2], [4, 4], [0, 4]]] })],
+  'p3/cone-pyramide': [solide5('pyramide-carree'), patron([[0, 1], [1, 1], [2, 1], [3, 1], [1, 0], [1, 2]])],
+  'p3/glisser-retourner': [grilleMotifs([[[[1, 0], [2, 0], [1, 1], [1, 2]], 'm-bleu'], [[[4, 0], [5, 0], [4, 1], [4, 2]], 'm-orange']], { W: 8, H: 3 }), cote(drapeau(1), fleche(), drapeau(-1))],
+  'p3/symetrie-dans-quadrillage': [grilleMotifs([[[[3, 1]], 'm-bleu'], [[[8, 1]], 'm-orange']], { W: 12, H: 3, axe: 6 }), grilleMotifs([[[[4, 0], [5, 0], [5, 1], [3, 2], [4, 2], [5, 2]], 'm-bleu'], [[[7, 0], [6, 0], [6, 1], [8, 2], [7, 2], [6, 2]], 'm-orange']], { W: 12, H: 3, axe: 6 })],
+  'p3/trier-deux-criteres': [null, arbre2(['Est-il rouge ?', 'Est-il rond ?'])],
+  'p3/enigmes-logiques': [
+    tableau2(['Emma', 'Paul', 'Léo', 'Zoé'], ['foot', 'tennis', 'danse', 'natation'], [['', V, '', ''], ['', X, '', ''], ['', X, '', ''], ['', X, '', '']].map((l, i) => (i === 0 ? [X, V, X, X] : l))),
+    tableau2(['Emma', 'Paul', 'Léo', 'Zoé'], ['foot', 'tennis', 'danse', 'natation'], [['', '', '', ''], [X, X, X, V], ['', '', '', ''], ['', '', '', '']]),
+  ],
 };

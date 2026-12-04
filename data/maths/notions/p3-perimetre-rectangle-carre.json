@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P3, Grandeurs et mesures, notion 6. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "perimetre-rectangle-carre",
+ "titre": "Le périmètre du rectangle et du carré",
+ "emoji": "1f9f5",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Le périmètre du rectangle et du carré – Maths 3e",
+  "description": "Calculer le périmètre : (longueur + largeur) × 2 pour le rectangle, côté × 4 pour le carré. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "calculer le périmètre d'un rectangle et d'un carré ;",
+  "trouver un côté quand je connais le périmètre ;",
+  "écrire la mesure avec la bonne unité (cm) ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Déplie le contour du rectangle en une ligne droite : 2 longueurs et 2 largeurs mises bout à bout.",
+  "manip": "perimetre3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Rectangle</b> : périmètre = <b>(longueur + largeur) × 2</b>. Pour 6 cm sur 4 cm : (6 + 4) × 2 = 20 cm.",
+   "<b>Carré</b> : ses 4 côtés sont égaux, périmètre = <b>côté × 4</b>. Pour 5 cm : 5 × 4 = 20 cm.",
+   "Le périmètre est une <b>longueur</b> : il s'écrit en cm (ou en m)."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le rectangle",
+   "etapes": [
+    "8 cm sur 3 cm.",
+    "8 + 3 = 11 ; 11 × 2."
+   ],
+   "resultat": "22 cm"
+  },
+  {
+   "titre": "Le côté du carré",
+   "etapes": [
+    "un carré a un périmètre de 24 cm.",
+    "24 : 4."
+   ],
+   "resultat": "chaque côté mesure 6 cm"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Deux côtés seulement",
+   "texte": "pour 6 cm sur 4 cm, 6 + 4 = 10 cm n'est que la <s>moitié du tour</s> ✗ : le périmètre est <u>20 cm</u> ✓."
+  },
+  {
+   "titre": "Périmètre ou aire",
+   "texte": "le périmètre se mesure en <u>cm</u> ✓ ; on ne compte pas les carreaux de l'intérieur."
+  }
+ ],
+ "parents": "Calculer le périmètre du rectangle et du carré (formule, cm, nombres entiers) (bloc 2.3, p. 55)."
+}

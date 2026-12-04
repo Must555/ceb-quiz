@@ -1,6 +1,7 @@
 // Dessins de 3e primaire : plaques de 100, barres de 10 et cubes ; droite graduée jusqu'à 1 000 ; jetons en rangées.
 
 import { espacer } from './lettres.js';
+import { argent } from './dessins-mesures.js';
 
 // Plaques (100), barres (10) et cubes (1). Les plaques sont des carrés quadrillés 10 × 10.
 export function blocs(c, d, u, { t = 4.4 } = {}) {
@@ -50,3 +51,13 @@ export function rangees(n, k) {
   const w = 8 + k * (C + E), h = 8 + lignes * (C + E);
   return `<svg class="rangees" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${n} jetons en rangées de ${k}">${s}</svg>`;
 }
+
+// ============================================================ 3e primaire : grandeurs, géométrie
+// Pièces et billets en centimes : 1 c à 50 c (pièces cuivre ou dorées), 1 € et 2 € (pièces), 5 € et plus (billets).
+export function monnaie(liste) {
+  return `<span class="argent" role="img" aria-label="Des pièces et des billets">${liste.map((c) => (c < 100
+    ? `<svg class="piece" viewBox="0 0 60 60" width="${c >= 10 ? 44 : 38}" height="${c >= 10 ? 44 : 38}"><circle cx="30" cy="30" r="28" class="${c >= 10 ? 'p-or' : 'p-cu'}"/><text x="30" y="37" class="p-t">${c} c</text></svg>`
+    : argent([c / 100]).replace(/^<span[^>]*>|<\/span>$/g, ''))).join('')}</span>`;
+}
+// Cône vu de biais : base en ellipse (moitié arrière en pointillés), pointe en haut.
+export const cone = () => `<svg class="g4 solide5" viewBox="0 0 140 120" width="130" role="img" aria-label="un cône"><path d="M20 95 L70 12 L120 95" class="s5-f"/><path d="M20 95 A50 14 0 0 0 120 95" class="s5-a"/><path d="M20 95 A50 14 0 0 1 120 95" class="s5-c"/><path d="M20 95 L70 12 L120 95" fill="none" class="s5-a"/></svg>`;

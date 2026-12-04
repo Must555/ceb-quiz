@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P3, Géométrie, notion 15. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "glisser-retourner",
+ "titre": "Glisser et retourner",
+ "emoji": "1f501",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Glisser et retourner – Maths 3e primaire",
+  "description": "Reconnaitre un motif glissé ou retourné dans un quadrillage, compter le glissement, trouver l'image. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "reconnaitre un motif glissé et un motif retourné ;",
+  "dire de combien de cases un motif a glissé ;",
+  "dessiner l'image d'un motif glissé ou retourné ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Fais glisser le motif avec les flèches, puis retourne-le. Compare-le au motif de départ.",
+  "manip": "mouvements",
+  "options": {
+   "pivoter": false
+  }
+ },
+ "retiens": {
+  "points": [
+   "Un motif <b>glissé</b> garde le même sens : ce qui était à gauche reste à gauche.",
+   "Un motif <b>retourné</b> est inversé : ce qui était à gauche passe à droite.",
+   "Pour dire un glissement, je compte les cases : « 4 cases vers la droite, 1 case vers le bas »."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Glissé",
+   "etapes": [
+    "le motif est pareil, 3 cases plus à droite."
+   ],
+   "resultat": "il a glissé de 3 cases vers la droite"
+  },
+  {
+   "titre": "Retourné",
+   "etapes": [
+    "le drapeau flottait vers la droite ; son image flotte vers la gauche."
+   ],
+   "resultat": "il a été retourné"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Compter les cases",
+   "texte": "je compte les cases entre un point du motif et le <u>même point</u> ✓ de son image, pas les cases vides entre les deux."
+  },
+  {
+   "titre": "Glisser n'est pas tourner",
+   "texte": "si le motif a la tête en bas, il n'a <s>pas seulement glissé</s> ✗."
+  }
+ ],
+ "parents": "Glisser, retourner (bloc 1.3, p. 51)."
+}

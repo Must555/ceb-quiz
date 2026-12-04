@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P3, Grandeurs et mesures, notion 3. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "euros-centimes",
+ "titre": "€ et centimes : les achats",
+ "emoji": "1f4b6",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Les euros et les centimes : les achats – Maths 3e",
+  "description": "Compter l'argent, calculer le prix de 3 articles et la monnaie rendue, en euros et centimes. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "compter de l'argent avec des euros et des centimes ;",
+  "calculer le prix de 3 articles ;",
+  "calculer la monnaie qu'on me rend ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis des articles, paie avec les pièces et les billets du porte-monnaie et regarde la monnaie qu'on te rend.",
+  "manip": "achats3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>1 € = 100 centimes</b>. 2 € 50 c, c'est 2 euros et 50 centimes.",
+   "Les pièces : 1 c, 2 c, 5 c, 10 c, 20 c, 50 c, 1 €, 2 € ; les billets : 5 €, 10 €, 20 €, 50 €…",
+   "Pour le total, j'additionne les euros, puis les centimes ; <b>100 centimes font 1 € de plus</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le total",
+   "etapes": [
+    "un cahier à 2 € 50 c, un stylo à 1 € 20 c et une gomme à 80 c.",
+    "Centimes : 50 + 20 + 80 = 150 c = 1 € 50 c.",
+    "Euros : 2 + 1 + 1 = 4."
+   ],
+   "resultat": "4 € 50 c"
+  },
+  {
+   "titre": "La monnaie",
+   "etapes": [
+    "je paie un livre de 7 € 40 c avec un billet de 10 €.",
+    "7 € 40 c + 60 c = 8 € ; 8 € + 2 € = 10 €."
+   ],
+   "resultat": "On me rend 2 € 60 c"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Les centimes",
+   "texte": "1 € 5 c, c'est <u>1 € et 5 centimes</u> ✓, pas <s>1 € 50 c</s> ✗ : 5 c est bien moins que 50 c."
+  },
+  {
+   "titre": "Assez d'argent ?",
+   "texte": "avec 5 €, je ne peux pas acheter un jeu à 5 € 20 c : il manque <u>20 c</u> ✓."
+  }
+ ],
+ "parents": "Utiliser l'euro et les centimes ; achats de 3 articles ; rendre la monnaie (blocs 2.1-2.2, p. 52-54)."
+}

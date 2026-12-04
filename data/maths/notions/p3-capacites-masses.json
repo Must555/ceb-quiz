@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P3, Grandeurs et mesures, notion 2. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "capacites-masses",
+ "titre": "Capacités et masses : l, cl, kg, g",
+ "emoji": "1f9ea",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Capacités et masses : l, cl, kg, g – Maths 3e",
+  "description": "Le litre et le centilitre, le kilo et le gramme : 1 l = 100 cl, 1 kg = 1 000 g. Lire une balance, comparer. Exercices corrigés."
+ },
+ "objectifs": [
+  "choisir entre le litre et le centilitre, entre le kilogramme et le gramme ;",
+  "savoir que 1 l = 100 cl et que 1 kg = 1 000 g ;",
+  "lire une balance et comparer des masses ou des capacités ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Remplis la bouteille de 1 l avec des verres de 25 cl. Pose des poids de 100 g sur la balance jusqu'à 1 kg.",
+  "manip": "litre-kilo3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>1 l = 100 cl</b> : une canette contient 33 cl ; une bouteille d'eau, souvent 1 l ou 1 l 50 cl.",
+   "<b>1 kg = 1 000 g</b> : un demi-kilo, c'est 500 g.",
+   "Pour comparer, j'écris dans la <b>même unité</b> : 1 kg 200 g = 1 200 g."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Capacité",
+   "etapes": [
+    "4 verres de 25 cl.",
+    "25 + 25 + 25 + 25 = 100."
+   ],
+   "resultat": "100 cl = 1 l"
+  },
+  {
+   "titre": "Masse",
+   "etapes": [
+    "un paquet de 750 g et un paquet de 1 kg.",
+    "1 kg = 1 000 g, et 750 < 1 000."
+   ],
+   "resultat": "Le paquet de 1 kg est plus lourd"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Gros ou lourd",
+   "texte": "un gros ballon peut être plus <u>léger</u> ✓ qu'une petite pierre : la taille ne dit pas la masse."
+  },
+  {
+   "titre": "Pas la même grandeur",
+   "texte": "on ne compare pas des litres et des kilos. Une bouteille de 1 l <u>contient</u> 1 l ✓ ; on ne dit pas qu'elle <s>pèse 1 l</s> ✗."
+  }
+ ],
+ "parents": "Utiliser l, cl, kg, g ; balance ; conversions simples ; estimer ; comparer des capacités et des masses (blocs 2.1-2.2, p. 52-54)."
+}
