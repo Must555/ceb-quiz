@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P6, Grandeurs et mesures, notion 9. Rédigé le 04/12/2026 (lot P6 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "calculer-pourcentage",
+ "titre": "Calculer un pourcentage",
+ "emoji": "1f4af",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Calculer un pourcentage – Maths 6e primaire",
+  "description": "Pourcentage, fraction et nombre décimal ; calculer 15 %, 35 % ou 70 % d'une quantité, un prix après une remise. Exercices corrigés, CEB."
+ },
+ "objectifs": [
+  "écrire un pourcentage en fraction et en nombre décimal ;",
+  "calculer le pourcentage d'une quantité (15 %, 35 %, 70 %…) ;",
+  "calculer un prix après une remise ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Colorie des cases du carré de 100 : le pourcentage, la fraction et le nombre décimal s'affichent. Puis applique ce pourcentage à un prix.",
+  "manip": "pourcent6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Pour calculer un pourcentage d'une quantité, je passe par <b>10 %</b> (je divise par 10) ou par <b>1 %</b> (je divise par 100). 35 % de 80 € : 10 % = 8 € ; 30 % = 24 € ; 5 % = 4 € ; 35 % = 24 + 4 = 28 €.",
+   "Je peux aussi calculer : 35 % de 80 = (80 : 100) × 35 = 0,8 × 35 = 28.",
+   "<b>Prix à payer = prix − remise</b> : 80 € − 28 € = 52 €."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "15 % de 60 €",
+   "etapes": [
+    "10 % = 6 € ; 5 % = 3 € ; 6 + 3."
+   ],
+   "resultat": "9 €"
+  },
+  {
+   "titre": "Une remise de 70 %",
+   "etapes": [
+    "un jeu à 40 €.",
+    "10 % = 4 € ; 70 % = 28 € ; 40 − 28."
+   ],
+   "resultat": "On paie 12 €"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le prix à payer",
+   "texte": "avec 20 % de remise sur 50 €, je ne paie pas <s>10 €</s> ✗ (c'est la remise), je paie <u>40 €</u> ✓."
+  },
+  {
+   "titre": "Des centièmes du prix",
+   "texte": "30 % de remise ne veut pas dire <s>30 € de moins</s> ✗ : c'est <u>30 centièmes du prix</u> ✓."
+  }
+ ],
+ "parents": "Le pourcentage comme fraction de dénominateur 100, en nombre décimal ; calculer le pourcentage d'une quantité ; achats avec remises jusqu'à 70 % (blocs 2.2 et 2.4, p. 99-101)."
+}

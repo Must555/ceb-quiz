@@ -36,6 +36,8 @@ export function aDire(html) {
     .replace(/\b(\d+) D\b/g, (m, n) => `${n} dizaine${n > 1 ? 's' : ''}`)
     .replace(/\b(\d+) U\b/g, (m, n) => `${n} unité${n > 1 ? 's' : ''}`)
     .replace(/≠/g, " n'est pas égal à ")
+    // « ≈ » : le signe seul (« ≈ : se lit environ ») est nommé ; entre deux nombres, « c'est environ ».
+    .replace(/(^|[.;]\s*)≈\s*:/g, '$1le signe environ :').replace(/\s*≈\s*/g, ", c'est environ ")
     .replace(/(\d|…|\?)\s*<\s*(?=\d|…|\?)/g, '$1 est plus petit que ')
     .replace(/(\d|…|\?)\s*>\s*(?=\d|…|\?)/g, '$1 est plus grand que ')
     .replace(/(\d|…)\s*\+\s*(?=\d|…)/g, '$1 plus ')

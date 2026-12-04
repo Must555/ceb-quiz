@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Grandeurs et mesures, notion 8. Rédigé le 04/12/2026 (lot P6 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "meme-perimetre-aires-differentes",
+ "titre": "Même périmètre, aires différentes",
+ "emoji": "1f9f5",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Même périmètre, aires différentes – Maths 6e",
+  "description": "Des rectangles de même périmètre n'ont pas la même aire : calculer, comparer, trouver la plus grande aire. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "calculer le périmètre et l'aire d'un rectangle ;",
+  "trouver des rectangles qui ont le même périmètre ;",
+  "comparer leurs aires et trouver la plus grande ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Avec une ficelle de 24 cm, forme des rectangles différents : le périmètre reste 24 cm, mais regarde l'aire changer.",
+  "manip": "ficelle6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Rectangle : <b>périmètre = (longueur + largeur) × 2</b> ; <b>aire = longueur × largeur</b>.",
+   "Avec un périmètre de 24 cm, longueur + largeur = 12 cm : 11 × 1 = 11 cm² ; 8 × 4 = 32 cm² ; 6 × 6 = 36 cm².",
+   "Pour un même périmètre, plus le rectangle ressemble à un <b>carré</b>, plus son aire est <b>grande</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Comparer",
+   "etapes": [
+    "un rectangle de 10 cm sur 2 cm et un de 7 cm sur 5 cm.",
+    "Périmètres : 24 cm et 24 cm ; aires : 20 cm² et 35 cm²."
+   ],
+   "resultat": "même périmètre, mais le 2e a une plus grande aire"
+  },
+  {
+   "titre": "Une clôture",
+   "etapes": [
+    "40 m de clôture pour un enclos carré.",
+    "40 : 4 = 10 m de côté ; 10 × 10."
+   ],
+   "resultat": "100 m²"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Les unités",
+   "texte": "le périmètre se mesure en <u>m</u> ✓ (une longueur), l'aire en <u>m²</u> ✓."
+  },
+  {
+   "titre": "Même périmètre, autre aire",
+   "texte": "deux enclos faits avec 24 m de clôture n'ont pas forcément <s>la même place</s> ✗ à l'intérieur."
+  }
+ ],
+ "parents": "Pour des rectangles dont les dimensions varient en gardant le même périmètre, comparer les aires (bloc 2.3, p. 100)."
+}

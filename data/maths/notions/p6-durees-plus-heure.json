@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Grandeurs et mesures, notion 4. Rédigé le 04/12/2026 (lot P6 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "durees-plus-heure",
+ "titre": "Durées de plus d'une heure ; l'horaire d'une journée",
+ "emoji": "23f1",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Durées de plus d'une heure, horaire – Maths 6e",
+  "description": "Calculer une durée de plus d'une heure, une heure de début ou de fin, et établir l'horaire d'une journée. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "calculer une durée de plus d'une heure ;",
+  "trouver l'heure de début ou l'heure de fin d'une activité ;",
+  "établir l'horaire d'une journée, avec les repas, les pauses et les déplacements ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Construis l'horaire d'une journée d'excursion : place les activités sur la ligne du temps et regarde l'heure de fin changer.",
+  "manip": "horaire6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Pour calculer une durée, j'avance <b>par bonds</b> : jusqu'à l'heure pile, puis les heures entières, puis les minutes. De 9 h 40 à 12 h 15 : 20 min + 2 h + 15 min = 2 h 35 min.",
+   "<b>1 h = 60 min</b> : 90 min = 1 h 30 min ; 2 h 15 min = 135 min.",
+   "<b>Heure de fin = heure de début + durée</b> ; <b>heure de début = heure de fin − durée</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Une durée",
+   "etapes": [
+    "le train part à 8 h 45 et arrive à 11 h 20.",
+    "8 h 45 → 9 h : 15 min ; 9 h → 11 h : 2 h ; 11 h → 11 h 20 : 20 min."
+   ],
+   "resultat": "2 h 35 min"
+  },
+  {
+   "titre": "L'heure de fin",
+   "etapes": [
+    "un film de 1 h 50 min commence à 14 h 25.",
+    "14 h 25 + 1 h = 15 h 25 ; 15 h 25 + 50 min = 16 h 15."
+   ],
+   "resultat": "16 h 15"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Pas en colonnes",
+   "texte": "de 10 h 45 à 12 h 15, ce n'est pas <s>1 h 70 min</s> ✗ ; par bonds : 15 min + 1 h + 15 min = <u>1 h 30 min</u> ✓."
+  },
+  {
+   "titre": "Les pauses comptent",
+   "texte": "dans un horaire, chaque activité commence quand la précédente <u>finit</u> ✓, déplacements et pauses compris."
+  }
+ ],
+ "parents": "Représenter une durée supérieure à une heure ; trouver une heure de début ou de fin ; établir l'horaire d'une journée (bloc 2.2, p. 98-99)."
+}

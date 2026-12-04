@@ -185,7 +185,7 @@ test('problèmes (toutes les notions prêtes) : réponse recalculée, nombres du
     let n = 0, situations = 0;
     for (let niveau = 0; niveau < 3; niveau++) for (let k = 0; k < 600; k++) {
       const q = mod.creerQuestion(niveau, new Set(), rnd);
-      if (q.type === 'situation') { situations++; assert.ok(q.pourquoi && q.choix.includes(q.bonne), `${cle} : situation ${q.id}`); continue; }
+      if (q.type === 'situation') { situations++; assert.ok(q.pourquoi && q.choix.map(val).includes(q.bonne), `${cle} : situation ${q.id}`); continue; }
       if (q.type !== 'probleme') continue;
       n++;
       const t = txt(q.enonce);

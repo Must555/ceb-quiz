@@ -11,6 +11,9 @@ import { diagramme, plan, polygone4, forme, dessinForme, patron, grilleMotifs, b
 import { objets, cadres, mains, barres, bande } from '../js/maths/dessins.js';
 import { scene, figure, assemblage, solide, empreintes, jeton, ensembles, tableau2 } from '../js/maths/dessins-geo.js';
 import { rubans, sabliers, argent, figure as figureM, partage, mesure, COULEURS } from '../js/maths/dessins-mesures.js';
+import { triangle as triangle6 } from '../js/maths/notions/p6/aire-triangle.js';
+import { losange as losange6, trapeze as trapeze6 } from '../js/maths/notions/p6/aire-losange-trapeze.js';
+import { pave as pave6 } from '../js/maths/notions/p6/volume-cube-pave.js';
 
 const BASE = new URL('../assets/emoji/', import.meta.url).href;
 const img = (code, t = 34) => `<img src="${BASE}${code}.webp" alt="" width="${t}" height="${t}">`;
@@ -333,4 +336,18 @@ export default {
   'p6/diviser': [potence([['', '93,0'], ['−', '90  '], ['', ' 3 0', true], ['−', ' 3 0'], ['', '   0', true]], 15, '6,2'), potence([['', '57,6'], ['−', '54  '], ['', ' 3 6', true], ['−', ' 3 6'], ['', '   0', true]], 18, '3,2')],
   'p6/estimer-calculatrice': [null, null],
   'p6/problemes-plusieurs-etapes': [null, null],
+  // P6 · Grandeurs et mesures
+  'p6/are-hectare-centiare': [null, numeration(['ha', 'a', 'ca'], ['', 4, 50])],
+  'p6/volumes': [numeration(['m³', 'dm³', 'cm³'], ['', 2, 500]), null],
+  'p6/toutes-conversions': [numeration(['km', 'hm', 'dam', 'm'], [3, 2, 5, 0]), numeration(['m²', 'dm²', 'cm²'], [4, 50, '00'])],
+  'p6/durees-plus-heure': [petits(horloge(8, 45), fleche(), horloge(11, 20)), petits(horloge(14, 25), fleche(), horloge(16, 15))],
+  'p6/aire-triangle': [triangle6(8, 5, 2), triangle6(6, 4, 0, { u: 'm' })],
+  'p6/aire-losange-trapeze': [losange6(10, 6, 'cm'), trapeze6(9, 5, 4, 2, 'm')],
+  'p6/volume-cube-pave': [pave6(5, 4, 3, 'cm'), pave6(6, 3, 4, 'dm')],
+  'p6/meme-perimetre-aires-differentes': [cote(rectangleQuadrille(10, 2), rectangleQuadrille(7, 5)), rectangleQuadrille(10, 10, { u: 'm', grille: false })],
+  'p6/calculer-pourcentage': [carre100(15), avec('70 % de 40 €', barreFraction(10, 7))],
+  'p6/fractions-equivalentes': [pile('=', barreFraction(16, 12), barreFraction(4, 3)), pile('>', barreFraction(4, 3), barreFraction(10, 3))],
+  'p6/calculer-fractions': [petits(disqueFraction(3, 1), fleche('+'), disqueFraction(6, 1), fleche('='), disqueFraction(6, 3)), avec('30 € en 5 parts', barreFraction(5, 2))],
+  'p6/echelles-distances-carte': [echelleLineaire('2,5 km', 4), null],
+  'p6/proportionnalite': [tableau2(['Prix (€)'], ['1', '4', '7'], [['2,50', '10', '<b>17,50</b>']], { coin: 'Cahiers' }), null],
 };

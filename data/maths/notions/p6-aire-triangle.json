@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Grandeurs et mesures, notion 5. Rédigé le 04/12/2026 (lot P6 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "aire-triangle",
+ "titre": "L'aire du triangle",
+ "emoji": "1f53a",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "L'aire du triangle – Maths 6e primaire",
+  "description": "Aire du triangle = (base × hauteur) : 2, la moitié d'un rectangle ; trouver la bonne hauteur. Cours simple et exercices corrigés, 6e primaire."
+ },
+ "objectifs": [
+  "calculer l'aire d'un triangle avec la formule ;",
+  "comprendre pourquoi un triangle, c'est la moitié d'un rectangle ;",
+  "trouver la base et la bonne hauteur ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Coupe un rectangle par sa diagonale : il donne deux triangles pareils. Puis déplace le sommet du haut d'un triangle : son aire ne change pas.",
+  "manip": "triangle-aire6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Un triangle, c'est la <b>moitié d'un rectangle</b> qui a la même base et la même hauteur.",
+   "<b>Aire du triangle = (base × hauteur) : 2</b>.",
+   "La base et la hauteur sont dans la <b>même unité</b> ; l'aire s'écrit en cm², en m²…"
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Avec la formule",
+   "etapes": [
+    "base 8 cm, hauteur 5 cm.",
+    "8 × 5 = 40 ; 40 : 2."
+   ],
+   "resultat": "20 cm²"
+  },
+  {
+   "titre": "Un triangle rectangle",
+   "etapes": [
+    "les côtés de l'angle droit mesurent 6 m et 4 m.",
+    "Ce sont la base et la hauteur : 6 × 4 = 24 ; 24 : 2."
+   ],
+   "resultat": "12 m²"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Ne pas oublier « : 2 »",
+   "texte": "base 8 cm, hauteur 5 cm : l'aire n'est pas <s>40 cm²</s> ✗ (c'est celle du rectangle), c'est <u>20 cm²</u> ✓."
+  },
+  {
+   "titre": "La vraie hauteur",
+   "texte": "je prends la hauteur <u>à angle droit</u> ✓ avec la base, pas <s>le côté penché</s> ✗."
+  }
+ ],
+ "parents": "Énoncer et appliquer la formule de l'aire du triangle, en lien avec celle du rectangle (bloc 2.3, p. 100)."
+}

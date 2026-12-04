@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Grandeurs et mesures, notion 13. Rédigé le 04/12/2026 (lot P6 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "proportionnalite",
+ "titre": "Proportionnalité (synthèse)",
+ "emoji": "2194",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "La proportionnalité (synthèse) – Maths 6e",
+  "description": "Reconnaitre la proportionnalité, compléter un tableau par 1, par un multiple ou en additionnant, lien additif ou multiplicatif. Exercices."
+ },
+ "objectifs": [
+  "reconnaitre une situation de proportionnalité (tableau, graphe fléché, texte) ;",
+  "compléter un tableau en passant par 1, par un multiple ou en additionnant deux colonnes ;",
+  "dire si le lien entre deux grandeurs est multiplicatif ou additif ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Change le nombre de personnes d'une recette : les quantités suivent. Compare avec l'âge de deux frères, qui grandissent ensemble.",
+  "manip": "recette6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Je complète un tableau <b>en passant par 1</b> (le prix d'un article) ou <b>avec un multiple</b> (2 fois plus de personnes, 2 fois plus de farine).",
+   "Je peux aussi <b>additionner deux colonnes</b> : pour 8 personnes, j'additionne les quantités pour 3 et pour 5 personnes.",
+   "Quand on <b>ajoute</b> toujours le même nombre (l'âge d'un frère et d'une sœur : toujours 4 ans d'écart), le lien est <b>additif</b> : ce n'est <b>pas</b> proportionnel."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Par 1",
+   "etapes": [
+    "4 cahiers coutent 10 €.",
+    "1 cahier : 10 : 4 = 2,50 € ; 7 cahiers : 7 × 2,50."
+   ],
+   "resultat": "17,50 €"
+  },
+  {
+   "titre": "Proportionnel ou pas ?",
+   "etapes": [
+    "Théo a 8 ans, sa sœur 12 ans.",
+    "Dans 10 ans : 18 et 22 ans."
+   ],
+   "resultat": "pas proportionnel : l'écart reste 4 ans (lien additif)"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Ajouter n'est pas multiplier",
+   "texte": "si 2 kg coutent 6 €, 4 kg ne coutent pas <s>8 €</s> ✗ (on a ajouté 2), mais <u>12 €</u> ✓ (2 fois plus de kg, 2 fois plus cher)."
+  },
+  {
+   "titre": "Tout n'est pas proportionnel",
+   "texte": "la taille d'un enfant n'est <u>pas</u> ✓ proportionnelle à son âge."
+  }
+ ],
+ "parents": "Identifier la proportionnalité directe (graphes fléchés, tableaux, énoncés) ; lien multiplicatif ou additif ; rapport ; « nombre de… pour… » (bloc 2.5, p. 102)."
+}

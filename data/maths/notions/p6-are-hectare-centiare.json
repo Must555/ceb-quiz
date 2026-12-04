@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Grandeurs et mesures, notion 1. Rédigé le 04/12/2026 (lot P6 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "are-hectare-centiare",
+ "titre": "Are, hectare, centiare",
+ "emoji": "1f33e",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Are, hectare, centiare – Maths 6e primaire",
+  "description": "Les mesures agraires : 1 ha = 100 a = 10 000 m², 1 a = 100 ca. Convertir et choisir l'unité pour un jardin ou un champ. Exercices corrigés."
+ },
+ "objectifs": [
+  "connaitre l'are, l'hectare et le centiare ;",
+  "convertir entre hectares, ares, centiares et m² ;",
+  "choisir l'unité qui convient pour un jardin, un champ ou une forêt ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Un terrain carré de 10 m de côté mesure 1 are. Agrandis-le jusqu'à 100 m de côté : il mesure alors 1 hectare.",
+  "manip": "terrain6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>1 ha = 100 a = 10 000 m²</b> ; <b>1 a = 100 ca = 100 m²</b> ; <b>1 ca = 1 m²</b>.",
+   "De l'hectare à l'are, puis de l'are au centiare, je multiplie par <b>100</b> (et je divise par 100 dans l'autre sens). Dans l'abaque des aires, l'hectare est l'hm² et l'are le dam² : d'une unité d'aire à la suivante, c'est toujours × 100.",
+   "Un terrain de 2 ha 35 a, c'est 235 a, ou 23 500 m²."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Convertir",
+   "etapes": [
+    "3 ha en ares.",
+    "1 ha = 100 a, donc 3 × 100."
+   ],
+   "resultat": "300 a"
+  },
+  {
+   "titre": "Depuis les m²",
+   "etapes": [
+    "un jardin de 450 m².",
+    "100 m² = 1 a ; 450 : 100 = 4,5."
+   ],
+   "resultat": "4,5 a (4 a 50 ca)"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "100, pas 10",
+   "texte": "1 ha = <u>100 a</u> ✓, pas <s>10 a</s> ✗ : pour les aires, on multiplie par 100 d'une unité à l'autre."
+  },
+  {
+   "titre": "Le plus grand",
+   "texte": "un hectare est <u>plus grand</u> ✓ qu'un are : « hect- » veut dire 100, et 1 ha = 100 a."
+  }
+ ],
+ "parents": "Mesures agraires : are, hectare, centiare ; conversions (bloc 2.2, p. 98-99)."
+}
