@@ -4,7 +4,7 @@
  "id": "perimetre-polygone",
  "titre": "Le périmètre ; l'aire du parallélogramme",
  "emoji": "1f4d0",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Périmètre et aire du parallélogramme – Maths 5e",
   "description": "Calculer le périmètre d'un polygone, l'aire du rectangle, du carré et du parallélogramme. Cours simple et exercices corrigés."
@@ -22,40 +22,40 @@
  },
  "retiens": {
   "points": [
-   "Le <b>périmètre</b>, c'est la longueur du tour : j'additionne les longueurs de tous les côtés. Rectangle : (longueur + largeur) × 2. Carré : côté × 4.",
+   "Pour trouver le <b>périmètre</b>, j'additionne les longueurs de tous les côtés. Pour un rectangle : (longueur + largeur) × 2. Pour un carré : côté × 4.",
    "<b>Aire du rectangle</b> = longueur × largeur. <b>Aire du carré</b> = côté × côté.",
-   "<b>Aire du parallélogramme</b> = <b>base × hauteur</b>. La hauteur est le trait perpendiculaire à la base, pas le côté penché.",
-   "Quand je découpe le triangle et le glisse de l'autre côté, le parallélogramme devient un rectangle de même aire : la base devient la longueur, la hauteur devient la largeur.",
-   "Deux figures peuvent avoir la même aire et des périmètres différents."
+   "Je découpe un triangle d'un côté du parallélogramme, et je le fais glisser de l'autre côté. J'obtiens un rectangle de même aire. Sa longueur est la base du parallélogramme, et sa largeur est la hauteur.",
+   "Donc <b>aire du parallélogramme = base × hauteur</b>. La hauteur est le trait à angle droit avec la base, et pas le côté penché.",
+   "Deux figures peuvent avoir la même aire, mais des périmètres différents."
   ]
  },
  "exemples": [
   {
-   "titre": "Parallélogramme",
+   "titre": "Un parallélogramme : base 8 cm, hauteur 5 cm, côté penché 6 cm",
    "etapes": [
-    "base 8 cm, hauteur 5 cm, côté penché 6 cm.",
-    "Le côté penché ne sert pas pour l'aire.",
-    "Aire = 8 × 5."
+    "Pour l'aire, je prends la base et la hauteur.",
+    "Le côté penché ne sert pas.",
+    "8 × 5 = 40."
    ],
    "resultat": "40 cm²"
   },
   {
-   "titre": "Même aire",
+   "titre": "Un rectangle de 6 cm sur 4 cm, et un rectangle de 12 cm sur 2 cm",
    "etapes": [
-    "un rectangle de 6 cm sur 4 cm et un rectangle de 12 cm sur 2 cm ont tous les deux 24 cm².",
-    "Périmètres : 20 cm et 28 cm."
+    "Aires : 6 × 4 = 24 cm², et 12 × 2 = 24 cm².",
+    "Périmètres : (6 + 4) × 2 = 20 cm, et (12 + 2) × 2 = 28 cm."
    ],
-   "resultat": "Même aire, pas le même périmètre"
+   "resultat": "Même aire, mais pas le même périmètre"
   }
  ],
  "pieges": [
   {
    "titre": "Le côté penché",
-   "texte": "l'aire du parallélogramme est <u>base × hauteur</u> ✓, pas <s>base × côté penché</s> ✗."
+   "texte": "l'aire du parallélogramme est <u>base × hauteur</u> ✓, et pas <s>base × côté penché</s> ✗."
   },
   {
-   "titre": "Unités",
-   "texte": "un périmètre s'écrit en <u>cm</u> ✓, une aire en <u>cm²</u> ✓ ; ne pas écrire <s>40 cm</s> ✗ pour une aire."
+   "titre": "Les unités",
+   "texte": "un périmètre s'écrit en <u>cm</u> ✓, une aire en <u>cm²</u> ✓. Pour une aire, je n'écris pas <s>40 cm</s> ✗."
   }
  ],
  "parents": "Périmètre des polygones (associer une expression de calcul à un polygone) ; formule de l'aire du rectangle, du carré et du parallélogramme, en lien avec le rectangle ; rectangles de même aire, comparaison de leurs périmètres (bloc 2.3, p. 85)."

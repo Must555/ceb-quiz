@@ -4,7 +4,7 @@
  "id": "volume",
  "titre": "Le volume ; le cm³",
  "emoji": "1f9ca",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Le volume et le cm³ – Maths 5e primaire",
   "description": "Le volume, la place qu'occupe un objet : comparer des volumes, compter des cm³. Cours simple et exercices corrigés."
@@ -23,36 +23,38 @@
  "retiens": {
   "points": [
    "Le <b>volume</b> d'un objet, c'est la <b>place qu'il occupe</b>.",
-   "Pour comparer deux volumes, je peux regarder, poser côte à côte, emboiter, ou verser le contenu de l'un dans l'autre.",
-   "Le <b>cm³</b> (centimètre cube) est un petit cube de 1 cm de côté. Un volume de 12 cm³, c'est la place de 12 petits cubes.",
+   "Pour comparer deux volumes, je peux regarder, poser les objets côte à côte, les emboiter, ou verser le contenu de l'un dans l'autre.",
+   "Le <b>cm³</b> (centimètre cube) est le volume d'un petit cube de 1 cm de côté. Un volume de 12 cm³, c'est la place de 12 petits cubes.",
    "Deux objets de <b>formes différentes</b> peuvent avoir le <b>même volume</b>.",
-   "Je choisis l'estimation la plus plausible : un dé à jouer fait environ 4 cm³ ; une gomme, environ 10 cm³."
+   "Pour estimer, je compare à des objets connus. Un dé à jouer fait environ 4 cm³. Une gomme fait environ 10 cm³."
   ]
  },
  "exemples": [
   {
-   "titre": "Compter",
+   "titre": "Une construction de 2 étages de 6 cubes",
    "etapes": [
-    "une construction de 2 étages de 6 cubes."
+    "Chaque étage a 6 cubes.",
+    "Pour 2 étages : 6 × 2 = 12 cubes de 1 cm³."
    ],
    "resultat": "12 cm³"
   },
   {
-   "titre": "Même volume",
+   "titre": "Une tour de 8 cubes, et un bloc de 2 cubes sur 2 cubes sur 2 cubes",
    "etapes": [
-    "une tour de 8 cubes et un bloc de 2 × 2 × 2 cubes."
+    "La tour a 8 cubes.",
+    "Le bloc a 2 × 2 = 4 cubes par étage, et 2 étages : 4 × 2 = 8 cubes."
    ],
    "resultat": "Les deux font 8 cm³"
   }
  ],
  "pieges": [
   {
-   "titre": "La plus haute",
-   "texte": "la construction la plus haute n'est <u>pas toujours</u> la plus volumineuse ✓ : je compte les cubes, je ne regarde <s>pas seulement la hauteur</s> ✗."
+   "titre": "La plus haute n'est pas toujours la plus grosse",
+   "texte": "la construction la plus haute n'a <u>pas toujours</u> ✓ le plus grand volume. Je compte les cubes, et je ne regarde <s>pas seulement la hauteur</s> ✗."
   },
   {
    "titre": "cm² ou cm³",
-   "texte": "une surface se mesure en <u>cm²</u> (des carrés), un volume en <u>cm³</u> (des cubes) ✓."
+   "texte": "une surface se mesure en <u>cm²</u> ✓, avec des carrés. Un volume se mesure en <u>cm³</u> ✓, avec des cubes."
   }
  ],
  "parents": "Volume : place qu'un objet occupe ; comparer des volumes (regarder, juxtaposer, transvaser, emboiter) ; classer des solides selon leur volume ; unité conventionnelle cm³ (bloc 2.1, p. 82 ; bloc 2.2, p. 83-84)."

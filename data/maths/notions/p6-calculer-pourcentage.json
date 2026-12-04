@@ -24,7 +24,7 @@
   "points": [
    "<b>10 %</b>, c'est 10 sur 100, donc 1/10 : je divise par 10. <b>1 %</b>, c'est 1 sur 100 : je divise par 100.",
    "<b>25 %</b>, c'est le quart : je divise par 4. <b>50 %</b>, c'est la moitié : je divise par 2.",
-   "Pour un autre pourcentage, je passe par 10 % ou par 1 %. Par exemple, 35 % de 80 € : 10 % de 80 €, c'est 8 €. Donc 30 %, c'est 3 × 8 = 24 €. 5 %, c'est la moitié de 10 % : 4 €. Et 35 %, c'est 24 € + 4 € = 28 €.",
+   "Pour un autre pourcentage, je passe par 10 % ou par 1 %. Par exemple, 35 % de 80 € : 10 % de 80 €, c'est 8 €. Donc 30 %, c'est 3 × 8 = 24 €. 5 %, c'est la moitié de 10 % : 4 €. Et 35 %, c'est 24 € + 4 € = 28 €.",
    "Pour une remise : <b>prix à payer = prix − remise</b>. Avec 35 % de remise sur 80 €, je paie 80 € − 28 € = 52 €."
   ]
  },
@@ -32,7 +32,7 @@
   {
    "titre": "15 % de 60 €",
    "etapes": [
-    "10 % de 60 €, c'est 60 : 10 = 6 €.",
+    "10 % de 60 €, c'est 60 : 10 = 6 €.",
     "5 %, c'est la moitié de 10 % : 3 €.",
     "15 %, c'est 6 € + 3 €."
    ],
@@ -42,8 +42,8 @@
    "titre": "Un jeu à 40 €, avec 70 % de remise",
    "etapes": [
     "10 % de 40 €, c'est 4 €.",
-    "70 %, c'est 7 × 4 = 28 € : c'est la remise.",
-    "Je paie 40 − 28 = 12 €."
+    "70 %, c'est 7 × 4 = 28 € : c'est la remise.",
+    "Je paie 40 − 28 = 12 €."
    ],
    "resultat": "On paie 12 €"
   }
@@ -51,7 +51,7 @@
  "pieges": [
   {
    "titre": "Le prix à payer",
-   "texte": "avec 20 % de remise sur 50 €, la remise est de 10 €. Je ne paie pas <s>10 €</s> ✗ : je paie 50 − 10 = <u>40 €</u> ✓."
+   "texte": "avec 20 % de remise sur 50 €, la remise est de 10 €. Je ne paie pas <s>10 €</s> ✗ : je paie 50 − 10 = <u>40 €</u> ✓."
   },
   {
    "titre": "Des centièmes du prix",

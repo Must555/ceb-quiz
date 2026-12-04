@@ -23,7 +23,7 @@
  "retiens": {
   "points": [
    "Un triangle, c'est la <b>moitié d'un rectangle</b> qui a la même base et la même hauteur. Coupe un rectangle par sa diagonale : tu obtiens deux triangles pareils.",
-   "Pour calculer l'aire d'un triangle, je fais comme pour le rectangle, puis je prends la moitié : <b>aire du triangle = (base × hauteur) : 2</b>.",
+   "Pour calculer l'aire d'un triangle, je fais comme pour le rectangle, puis je prends la moitié : <b>aire du triangle = (base × hauteur) : 2</b>.",
    "La base et la hauteur doivent être dans la <b>même unité</b>. Si elles sont en cm, l'aire est en cm²."
   ]
  },
@@ -31,9 +31,9 @@
   {
    "titre": "Base 8 cm, hauteur 5 cm",
    "etapes": [
-    "D'abord, base × hauteur : 8 × 5 = 40.",
+    "D'abord, base × hauteur : 8 × 5 = 40.",
     "C'est l'aire du rectangle.",
-    "Puis je prends la moitié : 40 : 2 = 20."
+    "Puis je prends la moitié : 40 : 2 = 20."
    ],
    "resultat": "20 cm²"
   },
@@ -41,8 +41,8 @@
    "titre": "Un triangle rectangle dont les côtés de l'angle droit mesurent 6 m et 4 m",
    "etapes": [
     "Dans un triangle rectangle, les deux côtés de l'angle droit sont la base et la hauteur.",
-    "6 × 4 = 24.",
-    "Puis 24 : 2 = 12."
+    "6 × 4 = 24.",
+    "Puis 24 : 2 = 12."
    ],
    "resultat": "12 m²"
   }

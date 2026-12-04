@@ -4,7 +4,7 @@
  "id": "durees",
  "titre": "Durées : heure de départ, heure d'arrivée",
  "emoji": "23f1",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Durées : heure de départ, d'arrivée – Maths 5e",
   "description": "Calculer une durée, une heure d'arrivée ou de départ, même en passant l'heure. Cours simple et exercices corrigés."
@@ -22,39 +22,40 @@
  },
  "retiens": {
   "points": [
-   "1 heure = <b>60 minutes</b>. Une demi-heure = 30 min ; un quart d'heure = 15 min.",
-   "Pour trouver l'<b>heure d'arrivée</b>, j'ajoute la durée en passant par l'heure pile : 9 h 45 + 35 min → 9 h 45 + 15 min = 10 h, puis + 20 min = <b>10 h 20</b>.",
-   "Pour trouver une <b>durée</b>, je compte jusqu'à l'heure pile, puis après : de 9 h 45 à 10 h 20, c'est 15 min + 20 min = <b>35 min</b>.",
-   "Pour trouver l'<b>heure de départ</b>, je recule de la durée : arrivée 10 h 20, durée 35 min → départ <b>9 h 45</b>.",
-   "Un <b>projet</b> se compte en jours et en fractions de jour : une demi-journée, c'est un matin ou un après-midi d'école."
+   "1 heure = <b>60 minutes</b>. Une demi-heure = 30 min. Un quart d'heure = 15 min.",
+   "Pour trouver l'<b>heure d'arrivée</b>, j'ajoute la durée en passant par l'heure pile. Par exemple, 9 h 45 + 35 min : d'abord 9 h 45 + 15 min = 10 h. Il reste 20 min : 10 h + 20 min = <b>10 h 20</b>.",
+   "Pour trouver une <b>durée</b>, je compte jusqu'à l'heure pile, puis après. De 9 h 45 à 10 h, il y a 15 min. De 10 h à 10 h 20, il y a 20 min. En tout : 15 + 20 = <b>35 min</b>.",
+   "Pour trouver l'<b>heure de départ</b>, je recule de la durée. J'arrive à 10 h 20 après 35 min de trajet : je suis parti à <b>9 h 45</b>.",
+   "Un <b>projet</b> se compte en jours et en morceaux de jour. Une demi-journée, c'est un matin ou un après-midi d'école."
   ]
  },
  "exemples": [
   {
-   "titre": "Arrivée",
+   "titre": "Le bus part à 14 h 50 et roule 25 min. À quelle heure arrive-t-il ?",
    "etapes": [
-    "le bus part à 14 h 50 et roule 25 min.",
-    "14 h 50 + 10 min = 15 h ; + 15 min."
+    "D'abord, jusqu'à l'heure pile : 14 h 50 + 10 min = 15 h.",
+    "Il reste 15 min : 15 h + 15 min = 15 h 15."
    ],
    "resultat": "15 h 15"
   },
   {
-   "titre": "Durée",
+   "titre": "Le film commence à 18 h 40 et finit à 19 h 25. Combien de temps dure-t-il ?",
    "etapes": [
-    "le film commence à 18 h 40 et finit à 19 h 25.",
-    "20 min + 25 min."
+    "De 18 h 40 à 19 h, il y a 20 min.",
+    "De 19 h à 19 h 25, il y a 25 min.",
+    "En tout : 20 + 25 = 45."
    ],
    "resultat": "45 min"
   }
  ],
  "pieges": [
   {
-   "titre": "100 minutes dans une heure",
-   "texte": "9 h 45 + 35 min = <u>10 h 20</u> ✓, pas <s>9 h 80</s> ✗ : après 59 minutes, on passe à l'heure suivante."
+   "titre": "Une heure a 60 minutes",
+   "texte": "9 h 45 + 35 min = <u>10 h 20</u> ✓, et pas <s>9 h 80</s> ✗. Après 59 minutes, on passe à l'heure suivante."
   },
   {
-   "titre": "Soustraire les heures",
-   "texte": "de 9 h 50 à 10 h 10, il y a <u>20 min</u> ✓, pas <s>1 h</s> ✗."
+   "titre": "Compter les minutes, pas les heures",
+   "texte": "de 9 h 50 à 10 h 10, il y a <u>20 min</u> ✓, et pas <s>1 h</s> ✗. L'heure change, mais il ne s'est passé que 20 minutes."
   }
  ],
  "parents": "Déterminer et représenter une durée d'au plus une heure ; déterminer l'heure de début ou de fin, la durée étant donnée ; estimer la durée d'un projet en jours et fractions de jour (bloc 2.2, p. 83-84)."

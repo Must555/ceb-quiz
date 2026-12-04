@@ -4,7 +4,7 @@
  "id": "decimaux-millieme",
  "titre": "Les décimaux jusqu'au millième ; la droite graduée",
  "emoji": "1f4cf",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Les décimaux jusqu'au millième – Maths 5e primaire",
   "description": "Lire et écrire les nombres décimaux jusqu'au millième, l'abaque, la droite graduée. Cours simple et exercices corrigés."
@@ -22,26 +22,30 @@
  },
  "retiens": {
   "points": [
-   "Un nombre décimal a une <b>partie entière</b> (avant la virgule) et une <b>partie décimale</b> (après la virgule).",
-   "Après la virgule : les <b>dixièmes</b>, puis les <b>centièmes</b>, puis les <b>millièmes</b>. 1 unité = 10 dixièmes = 100 centièmes = 1 000 millièmes.",
-   "3,045 se lit « 3 unités et 45 millièmes » (ou « trois virgule zéro quarante-cinq »).",
-   "Les zéros à la fin de la partie décimale ne changent rien : 12,6 = 12,60 = 12,600. Mais un zéro <b>à l'intérieur</b> compte : 12,06 n'est pas 12,6.",
-   "Sur une droite graduée, je regarde d'abord <b>ce que vaut un petit trait</b> : je compte les intervalles (les petits sauts) entre deux nombres écrits."
+   "Un nombre décimal a deux parties. La <b>partie entière</b> est avant la virgule. La <b>partie décimale</b> est après la virgule.",
+   "Après la virgule, on trouve d'abord les <b>dixièmes</b>, puis les <b>centièmes</b>, puis les <b>millièmes</b>.",
+   "1 unité, c'est 10 dixièmes, ou 100 centièmes, ou 1 000 millièmes.",
+   "3,045 se lit « 3 unités et 45 millièmes », ou « trois virgule zéro quarante-cinq ».",
+   "Un zéro à la fin de la partie décimale ne change rien : 12,6 = 12,60 = 12,600. Mais un zéro <b>à l'intérieur</b> compte : 12,06 n'est pas 12,6.",
+   "Sur une droite graduée, je cherche d'abord <b>ce que vaut un petit trait</b>. Pour cela, je compte les petits sauts entre deux nombres écrits."
   ]
  },
  "exemples": [
   {
-   "titre": "Lire un nombre",
+   "titre": "Lire 7,308",
    "etapes": [
-    "7,308 : 7 unités, 3 dixièmes, 0 centième, 8 millièmes."
+    "7 est la partie entière.",
+    "Après la virgule : 3 dixièmes, 0 centième, 8 millièmes.",
+    "Les trois chiffres après la virgule font 308 millièmes."
    ],
    "resultat": "7 unités et 308 millièmes"
   },
   {
    "titre": "Lire la droite",
    "etapes": [
-    "Entre 2,4 et 2,5, il y a 10 petits intervalles : chaque petit trait ajoute 0,01.",
-    "La flèche est sur le 3e trait après 2,4."
+    "Entre 2,4 et 2,5, il y a 10 petits intervalles.",
+    "Chaque petit trait ajoute donc 0,01.",
+    "La flèche est sur le 3e trait après 2,4 : 2,41 ; 2,42 ; 2,43."
    ],
    "resultat": "La flèche montre 2,43"
   }
@@ -49,11 +53,11 @@
  "pieges": [
   {
    "titre": "Le zéro qui garde la place",
-   "texte": "4 unités et 5 centièmes s'écrit <u>4,05</u> ✓, pas <s>4,5</s> ✗ : il n'y a pas de dixième, je mets un zéro."
+   "texte": "4 unités et 5 centièmes s'écrit <u>4,05</u> ✓, et pas <s>4,5</s> ✗. Il n'y a pas de dixième : j'écris un 0 à sa place."
   },
   {
-   "titre": "Un petit trait = 1",
-   "texte": "Un petit trait <s>vaut toujours 1</s> ✗. Avant de lire, <u>je cherche ce que vaut un petit trait</u> ✓ : ici, il vaut 0,01."
+   "titre": "Un petit trait ne vaut pas toujours 1",
+   "texte": "avant de lire, <u>je cherche ce que vaut un petit trait</u> ✓. Sur la droite de l'exemple, il vaut 0,01, et pas <s>1</s> ✗."
   }
  ],
  "parents": "Nombres à partie entière limitée aux milliers et à partie non entière limitée aux millièmes ; abaque ; rôle du zéro ; placer un nombre jusqu'au millième sur une droite graduée ou sous-graduée (bloc 3.1, p. 88-89)."

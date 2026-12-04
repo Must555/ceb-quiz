@@ -22,11 +22,11 @@
  },
  "retiens": {
   "points": [
-   "<b>Additionner</b> des fractions de même dénominateur : j'additionne les numérateurs, et je garde le dénominateur. 3/8 + 2/8 = 5/8.",
-   "Si les dénominateurs sont différents, je transforme d'abord une fraction pour avoir le même dénominateur. Pour 1/2 + 1/4 : 1/2 = 2/4. Puis 2/4 + 1/4 = 3/4.",
-   "<b>Multiplier une fraction par un nombre entier</b> : je multiplie seulement le numérateur. 3 × 2/5 = 6/5.",
-   "<b>Fraction d'une quantité</b> : d'abord, je divise par le dénominateur. Ensuite, je multiplie par le numérateur. 3/4 de 20 : 20 : 4 = 5, puis 5 × 3 = 15.",
-   "Je <b>simplifie</b> le résultat quand je peux. 2/8 + 4/8 = 6/8, et 6/8 = 3/4."
+   "<b>Additionner</b> des fractions de même dénominateur : j'additionne les numérateurs, et je garde le dénominateur. 3/8 + 2/8 = 5/8.",
+   "Si les dénominateurs sont différents, je transforme d'abord une fraction pour avoir le même dénominateur. Pour 1/2 + 1/4 : 1/2 = 2/4. Puis 2/4 + 1/4 = 3/4.",
+   "<b>Multiplier une fraction par un nombre entier</b> : je multiplie seulement le numérateur. 3 × 2/5 = 6/5.",
+   "<b>Fraction d'une quantité</b> : d'abord, je divise par le dénominateur. Ensuite, je multiplie par le numérateur. 3/4 de 20 : 20 : 4 = 5, puis 5 × 3 = 15.",
+   "Je <b>simplifie</b> le résultat quand je peux. 2/8 + 4/8 = 6/8, et 6/8 = 3/4."
   ]
  },
  "exemples": [
@@ -34,18 +34,18 @@
    "titre": "1/3 + 1/6",
    "etapes": [
     "Les dénominateurs sont différents.",
-    "Je transforme 1/3 en sixièmes : 1/3 = 2/6.",
-    "Puis 2/6 + 1/6 = 3/6.",
-    "Je simplifie : 3/6 = 1/2."
+    "Je transforme 1/3 en sixièmes : 1/3 = 2/6.",
+    "Puis 2/6 + 1/6 = 3/6.",
+    "Je simplifie : 3/6 = 1/2."
    ],
    "resultat": "1/2"
   },
   {
    "titre": "2/5 de 30 €",
    "etapes": [
-    "D'abord, je divise par 5 : 30 : 5 = 6.",
+    "D'abord, je divise par 5 : 30 : 5 = 6.",
     "Une part vaut 6 €.",
-    "Ensuite, je prends 2 parts : 6 × 2 = 12."
+    "Ensuite, je prends 2 parts : 6 × 2 = 12."
    ],
    "resultat": "12 €"
   }
@@ -53,11 +53,11 @@
  "pieges": [
   {
    "titre": "Les dénominateurs ne s'additionnent pas",
-   "texte": "1/4 + 2/4 = <u>3/4</u> ✓, et pas <s>3/8</s> ✗. Les parts restent des quarts : leur taille ne change pas."
+   "texte": "1/4 + 2/4 = <u>3/4</u> ✓, et pas <s>3/8</s> ✗. Les parts restent des quarts : leur taille ne change pas."
   },
   {
    "titre": "Seulement le numérateur",
-   "texte": "3 × 2/7 = <u>6/7</u> ✓, et pas <s>6/21</s> ✗. On prend 3 fois 2 septièmes : cela fait 6 septièmes."
+   "texte": "3 × 2/7 = <u>6/7</u> ✓, et pas <s>6/21</s> ✗. On prend 3 fois 2 septièmes : cela fait 6 septièmes."
   }
  ],
  "parents": "Additionner des grandeurs fractionnées et simplifier ; multiplier une grandeur fractionnée par un nombre entier ; fraction d'une quantité ; problèmes (bloc 2.4, p. 101)."

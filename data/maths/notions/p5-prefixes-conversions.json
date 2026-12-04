@@ -4,7 +4,7 @@
  "id": "prefixes-conversions",
  "titre": "Préfixes et conversions",
  "emoji": "2696",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Préfixes et conversions – Maths 5e primaire",
   "description": "Kilo, hecto, déca, déci, centi, milli : convertir des longueurs, des masses et des capacités. Cours simple et exercices corrigés."
@@ -22,28 +22,29 @@
  },
  "retiens": {
   "points": [
-   "Les préfixes disent combien de fois l'unité : <b>kilo</b> = 1 000 ; <b>hecto</b> = 100 ; <b>déca</b> = 10 ; <b>déci</b> = un dixième ; <b>centi</b> = un centième ; <b>milli</b> = un millième.",
-   "Ils servent pour le mètre (km, hm, dam, m, dm, cm, mm), le gramme (kg, hg, dag, g, dg, cg, mg) et le litre (hl, dal, l, dl, cl, ml).",
-   "Dans l'abaque, chaque colonne vaut 10 fois la colonne de droite. Je place le chiffre des unités dans la colonne de l'unité donnée, puis je lis dans la nouvelle unité.",
-   "Avec une virgule : 2,5 kg = <b>2 500 g</b> ; 35 cl = <b>0,35 l</b> ; 1 m 4 cm = <b>1,04 m</b>.",
+   "Les préfixes disent combien de fois l'unité. <b>Kilo</b> veut dire 1 000 fois. <b>Hecto</b>, 100 fois. <b>Déca</b>, 10 fois. <b>Déci</b> veut dire un dixième. <b>Centi</b>, un centième. <b>Milli</b>, un millième.",
+   "On les utilise avec le mètre (km, hm, dam, m, dm, cm, mm), avec le gramme (kg, hg, dag, g, dg, cg, mg) et avec le litre (hl, dal, l, dl, cl, ml).",
+   "Dans l'abaque, chaque colonne vaut 10 fois la colonne de droite.",
+   "Pour convertir, j'écris le chiffre des unités dans la colonne de l'unité donnée. Puis je lis le nombre dans la nouvelle unité, en ajoutant des zéros s'il le faut.",
+   "Avec une virgule : 2,5 kg = <b>2 500 g</b> ; 35 cl = <b>0,35 l</b> ; 1 m 4 cm = <b>1,04 m</b>.",
    "Pour comparer deux mesures, je les écris d'abord dans la <b>même unité</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "Convertir",
+   "titre": "2,5 kg, combien de grammes ?",
    "etapes": [
-    "2,5 kg.",
-    "Le 2 dans la colonne kg, le 5 dans la colonne hg ; je lis en g en complétant par des zéros."
+    "J'écris le 2 dans la colonne des kg, et le 5 dans la colonne des hg.",
+    "Je complète par des zéros jusqu'à la colonne des g.",
+    "Je lis : 2 500."
    ],
    "resultat": "2 500 g"
   },
   {
-   "titre": "Comparer",
+   "titre": "Comparer 750 ml et 0,8 l",
    "etapes": [
-    "750 ml et 0,8 l.",
-    "0,8 l = 800 ml.",
-    "750 < 800."
+    "J'écris les deux en ml : 0,8 l = 800 ml.",
+    "Je compare : 750 est plus petit que 800."
    ],
    "resultat": "750 ml < 0,8 l"
   }
@@ -51,11 +52,11 @@
  "pieges": [
   {
    "titre": "Le zéro oublié",
-   "texte": "1 m 4 cm = <u>1,04 m</u> ✓, pas <s>1,4 m</s> ✗ : les centimètres sont dans la 2e colonne après la virgule."
+   "texte": "1 m 4 cm = <u>1,04 m</u> ✓, et pas <s>1,4 m</s> ✗. Les centimètres sont dans la 2e colonne après la virgule : il n'y a aucun décimètre, donc un 0."
   },
   {
    "titre": "Comparer sans convertir",
-   "texte": "0,8 l n'est <s>pas plus petit que 750 ml</s> ✗ (même si 0,8 &lt; 750) : je convertis <u>avant</u> de comparer ✓ : 0,8 l = 800 ml."
+   "texte": "0,8 l n'est <s>pas plus petit que 750 ml</s> ✗, même si 0,8 est plus petit que 750. Je convertis <u>avant</u> de comparer ✓ : 0,8 l = 800 ml."
   }
  ],
  "parents": "Préfixes déci, centi, milli, kilo, hecto, déca ; conversions significatives de longueurs, masses et capacités, avec ou sans abaques construits au préalable ; nombres décimaux jusqu'au millième (bloc 2.2, p. 84)."

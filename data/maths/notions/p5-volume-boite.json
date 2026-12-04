@@ -4,7 +4,7 @@
  "id": "volume-boite",
  "titre": "Le volume d'une boite",
  "emoji": "1f4e6",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Le volume d'une boite – Maths 5e primaire",
   "description": "Trouver le volume d'une boite en cm³, couche par couche, et l'estimer. Cours simple et exercices corrigés."
@@ -22,38 +22,38 @@
  },
  "retiens": {
   "points": [
-   "Pour trouver le volume d'une boite, je compte les cubes de la <b>couche du fond</b>, puis je multiplie par le <b>nombre de couches</b>.",
-   "La couche du fond : nombre de rangées × nombre de cubes par rangée.",
-   "Une boite de 5 cm de long, 3 cm de large et 4 cm de haut : 5 × 3 = 15 cubes dans une couche, 4 couches : 15 × 4 = <b>60 cm³</b>.",
-   "Avant de mesurer, j'<b>estime</b> : une boite d'allumettes fait environ 20 cm³ ; une boite à chaussures, environ 6 000 cm³."
+   "Pour trouver le volume d'une boite, je la remplis de petits cubes, <b>couche par couche</b>.",
+   "<b>D'abord</b>, je compte les cubes de la <b>couche du fond</b> : nombre de rangées × nombre de cubes par rangée.",
+   "<b>Ensuite</b>, je multiplie par le <b>nombre de couches</b>.",
+   "Par exemple, une boite de 5 cm de long, 3 cm de large et 4 cm de haut. La couche du fond a 5 × 3 = 15 cubes. Il y a 4 couches : 15 × 4 = <b>60 cm³</b>.",
+   "Avant de mesurer, j'<b>estime</b>. Une boite d'allumettes fait environ 20 cm³. Une boite à chaussures fait environ 6 000 cm³."
   ]
  },
  "exemples": [
   {
-   "titre": "Couches",
+   "titre": "La couche du fond a 4 rangées de 6 cubes ; il y a 3 couches",
    "etapes": [
-    "la couche du fond a 4 rangées de 6 cubes ; il y a 3 couches.",
-    "4 × 6 = 24 ; 24 × 3 = 72."
+    "D'abord, la couche du fond : 4 × 6 = 24 cubes.",
+    "Ensuite, 3 couches : 24 × 3 = 72 cubes."
    ],
    "resultat": "72 cm³"
   },
   {
-   "titre": "Combien de couches ?",
+   "titre": "Une boite de 90 cm³ dont la couche du fond a 30 cubes : combien de couches ?",
    "etapes": [
-    "une boite de 90 cm³ dont la couche du fond a 30 cubes.",
-    "90 : 30 = 3."
+    "Je cherche combien de fois 30 cubes il y a dans 90 cubes : 90 : 30 = 3."
    ],
    "resultat": "3 couches"
   }
  ],
  "pieges": [
   {
-   "titre": "Compter les faces",
-   "texte": "je ne compte <s>pas seulement les cubes que je vois</s> ✗ : <u>les cubes cachés à l'intérieur comptent aussi</u> ✓."
+   "titre": "Les cubes cachés comptent",
+   "texte": "je ne compte <s>pas seulement les cubes que je vois</s> ✗. <u>Les cubes cachés à l'intérieur comptent aussi</u> ✓."
   },
   {
-   "titre": "Additionner au lieu de multiplier",
-   "texte": "5 cm, 3 cm et 4 cm ne donnent <s>pas 5 + 3 + 4 = 12 cm³</s> ✗, mais <u>15 cubes × 4 couches = 60 cm³</u> ✓."
+   "titre": "Multiplier, et pas additionner",
+   "texte": "5 cm, 3 cm et 4 cm ne donnent <s>pas 5 + 3 + 4 = 12 cm³</s> ✗. C'est <u>15 cubes par couche × 4 couches = 60 cm³</u> ✓."
   }
  ],
  "parents": "Déterminer le volume d'une boite parallélépipédique ou cubique en nombre de cm³ ; estimer le volume d'une boite en cm³ avant de le mesurer ; choisir l'estimation la plus plausible (bloc 2.2, p. 83-84 ; bloc 2.3, p. 85)."

@@ -4,7 +4,7 @@
  "id": "frises-pavages-rosaces",
  "titre": "Frises, pavages, rosaces",
  "emoji": "1f338",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Frises, pavages, rosaces – Maths 5e primaire",
   "description": "Continuer une frise, reconnaitre un pavage, compter les motifs d'une rosace, trouver l'erreur. Cours simple et exercices corrigés."
@@ -22,36 +22,38 @@
  },
  "retiens": {
   "points": [
-   "Une <b>frise</b> répète un motif sur une <b>bande</b>, en le faisant glisser, se retourner ou pivoter.",
-   "Un <b>pavage</b> recouvre une surface <b>sans trou et sans chevauchement</b>. Le carré, le rectangle, le triangle et l'hexagone régulier pavent ; le disque, non.",
-   "Une <b>rosace</b> répète un motif en le faisant <b>pivoter autour d'un point</b> (le centre), toujours du même angle.",
-   "Pour une rosace de 4 motifs, chaque motif fait <b>un quart de tour</b> de plus que le précédent."
+   "Une <b>frise</b> répète un motif sur une <b>bande</b>. Le motif peut glisser, se retourner ou pivoter.",
+   "Un <b>pavage</b> recouvre une surface <b>sans trou et sans chevauchement</b>. Le carré, le rectangle, le triangle et l'hexagone régulier peuvent paver. Le disque, non.",
+   "Une <b>rosace</b> répète un motif en le faisant <b>pivoter autour d'un point</b>, le centre. Il tourne chaque fois du même angle.",
+   "Pour une rosace de 4 motifs, chaque motif a fait <b>un quart de tour</b> de plus que le précédent."
   ]
  },
  "exemples": [
   {
-   "titre": "Rosace",
+   "titre": "Un motif est répété 6 fois, en tournant chaque fois du même petit tour autour d'un point",
    "etapes": [
-    "un motif répété en faisant 6 fois le même petit tour."
+    "Le motif tourne autour d'un point : c'est une rosace.",
+    "Il y a 6 motifs."
    ],
    "resultat": "Une rosace de 6 motifs"
   },
   {
-   "titre": "Pavage",
+   "titre": "Des disques posés côte à côte : est-ce un pavage ?",
    "etapes": [
-    "des disques posés côte à côte."
+    "Entre les disques, il reste des trous.",
+    "Un pavage ne doit laisser aucun trou."
    ],
-   "resultat": "Il reste des trous : ce n'est pas un pavage"
+   "resultat": "Ce n'est pas un pavage"
   }
  ],
  "pieges": [
   {
    "titre": "Frise ou rosace",
-   "texte": "dans une frise, le motif <u>avance sur une bande</u> ✓ ; dans une rosace, il <u>tourne autour d'un point</u> ✓."
+   "texte": "dans une frise, le motif <u>avance sur une bande</u> ✓. Dans une rosace, il <u>tourne autour d'un point</u> ✓."
   },
   {
-   "titre": "Paver",
-   "texte": "des figures qui <s>se chevauchent</s> ✗ ne forment pas un pavage, même sans trou."
+   "titre": "Paver sans chevaucher",
+   "texte": "des figures qui <s>se chevauchent</s> ✗ ne forment pas un pavage, même s'il n'y a pas de trou."
   }
  ],
  "parents": "Réaliser dans un quadrillage une production par répétition d'un motif en appliquant glissements, retournements et pivotements : frises, pavages, rosaces (bloc 1.3, p. 81-82)."

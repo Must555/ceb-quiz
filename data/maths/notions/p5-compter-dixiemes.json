@@ -4,7 +4,7 @@
  "id": "compter-dixiemes",
  "titre": "Compter par 0,1 ; 0,2 ; 0,5 ; 0,25 ; 0,125",
  "emoji": "1f4c8",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Compter par 0,1 ; 0,25 ; 0,125 – Maths 5e primaire",
   "description": "Compter par 0,1 ; 0,2 ; 0,5 ; 0,25 ; 0,125, compléter une suite, trouver sa règle. Cours simple et exercices corrigés."
@@ -22,26 +22,28 @@
  },
  "retiens": {
   "points": [
-   "Pour compter par 0,1, j'ajoute 1 dixième à chaque fois : 0,8 ; 0,9 ; 1 ; 1,1.",
-   "Pour compter par 0,5, j'ajoute une demi-unité : 0 ; 0,5 ; 1 ; 1,5 ; 2.",
-   "Pour compter par 0,25, j'ajoute un quart : 0 ; 0,25 ; 0,5 ; 0,75 ; 1. Il faut 4 sauts pour faire 1.",
-   "Pour compter par 0,125, j'ajoute un huitième : 0,125 ; 0,25 ; 0,375 ; 0,5. Il faut 8 sauts pour faire 1.",
-   "Pour trouver la règle d'une suite, je calcule l'écart entre deux nombres qui se suivent, et je vérifie qu'il est toujours le même."
+   "Compter <b>par 0,1</b>, c'est ajouter 1 dixième à chaque fois : 0,8 ; 0,9 ; 1 ; 1,1.",
+   "Compter <b>par 0,5</b>, c'est ajouter une demi-unité à chaque fois : 0 ; 0,5 ; 1 ; 1,5 ; 2.",
+   "Compter <b>par 0,25</b>, c'est ajouter un quart à chaque fois : 0 ; 0,25 ; 0,5 ; 0,75 ; 1. Il faut 4 sauts pour arriver à 1.",
+   "Compter <b>par 0,125</b>, c'est ajouter un huitième à chaque fois : 0,125 ; 0,25 ; 0,375 ; 0,5. Il faut 8 sauts pour arriver à 1.",
+   "Pour trouver la règle d'une suite, je calcule l'écart entre deux nombres qui se suivent. Puis je vérifie que l'écart est toujours le même."
   ]
  },
  "exemples": [
   {
-   "titre": "Continuer une suite",
+   "titre": "Continuer la suite 1,25 ; 1,5 ; 1,75 ; …",
    "etapes": [
-    "1,25 ; 1,5 ; 1,75 ; … L'écart est 0,25.",
-    "1,75 + 0,25 = 2."
+    "De 1,25 à 1,5, l'écart est 0,25.",
+    "De 1,5 à 1,75, aussi.",
+    "J'ajoute encore 0,25 : 1,75 + 0,25 = 2."
    ],
    "resultat": "Le nombre suivant est 2"
   },
   {
-   "titre": "Combien de sauts ?",
+   "titre": "Combien de sauts de 0,2 pour aller de 0 à 1 ?",
    "etapes": [
-    "Je compte par 0,2 de 0 à 1 : 0,2 ; 0,4 ; 0,6 ; 0,8 ; 1."
+    "Je compte : 0,2 ; 0,4 ; 0,6 ; 0,8 ; 1.",
+    "J'ai fait un saut pour chaque nombre."
    ],
    "resultat": "5 sauts"
   }
@@ -49,11 +51,11 @@
  "pieges": [
   {
    "titre": "Après 0,9",
-   "texte": "En comptant par 0,1, après 0,9 vient <u>1</u> ✓, pas <s>0,10</s> ✗ : 10 dixièmes font 1 unité."
+   "texte": "en comptant par 0,1, après 0,9 vient <u>1</u> ✓, et pas <s>0,10</s> ✗. 10 dixièmes font 1 unité."
   },
   {
    "titre": "Après 0,75",
-   "texte": "En comptant par 0,25, après 0,75 vient <u>1</u> ✓, pas <s>0,100</s> ✗."
+   "texte": "en comptant par 0,25, après 0,75 vient <u>1</u> ✓, et pas <s>0,100</s> ✗. 4 quarts font 1 unité."
   }
  ],
  "parents": "Compter par 0,1 ; 0,2 ; 0,5 ; 0,25 ; 0,125 jusqu'à 2 ; déterminer la régularité d'une suite et la compléter ; régularités des tables de multiplication jusqu'à 100 (bloc 3.1, p. 88-89)."
