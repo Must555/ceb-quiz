@@ -79,6 +79,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'inutile') {
       const nums = [...new Set(S.histoire.match(/\d+(?:[ \u00a0]\d{3})*(?:,\d+)?/g))];
       if (!nums.includes(S.inutile) || nums.length < 3) return null;
+      if (S.etapes.some(([, c, r]) => valeur(S, r) === S.inutile || c.includes(S.inutile))) return null; // le nombre inutile ne doit apparaitre dans aucune étape
       const autres = melanger(nums.filter((x) => x !== S.inutile), rnd).slice(0, 2);
       return { type, S, id: `u-${idS}`, enonce: `<span class="histoire">${S.histoire}</span> <b>${S.question}</b><br>Quel nombre <b>ne sert pas</b> pour répondre ?`, choix: melanger([S.inutile, ...autres], rnd), bonne: S.inutile };
     }
