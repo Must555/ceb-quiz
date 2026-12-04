@@ -22,8 +22,8 @@ function scenario(rnd, etapes3) {
     const n = entre(rnd, 2, 5), pc = 10 * entre(rnd, 12, 35), ps = 10 * entre(rnd, 6, 25), b = choisir(rnd, [2000, 5000]), t1 = n * pc, t = t1 + ps;
     if (t >= b) return null;
     return { s, qui, histoire: `${qui} achète ${n} cahiers à ${eur(pc)} € et un stylo à ${eur(ps)} €. ${maj(il(qui))} paie avec un billet de ${b / 100} €. Sa sœur a 12 ans.`, inutile: '12', question: 'Combien lui rend-on, en euros ?',
-      etapes: [['Combien coutent les cahiers ?', `${n} × ${nb(pc)}`, t1], ['Combien coute tout l\'achat ?', `${nb(t1)} + ${nb(ps)}`, t], ['Combien lui rend-on ?', `${b / 100} − ${nb(t)}`, b - t]],
-      calcul: `${b / 100} − ((${n} × ${nb(pc)}) + ${nb(ps)})`, faux: [`(${b / 100} − ${n}) × ${nb(pc)} + ${nb(ps)}`, `${b / 100} − (${n} × ${nb(pc)})`], r: b - t, unite: '€', phrase: `On rend ${eur(b - t)} € à ${qui}.` };
+      etapes: [['Combien coutent les cahiers ?', `${n} × ${eur(pc)}`, t1], ['Combien coute tout l\'achat ?', `${eur(t1)} + ${eur(ps)}`, t], ['Combien lui rend-on ?', `${b / 100} − ${eur(t)}`, b - t]],
+      calcul: `${b / 100} − ((${n} × ${eur(pc)}) + ${eur(ps)})`, faux: [`((${b / 100} − ${n}) × ${eur(pc)}) + ${eur(ps)}`, `${b / 100} − (${n} × ${eur(pc)})`], r: b - t, unite: '€', phrase: `On rend ${eur(b - t)} € à ${qui}.` };
   }
   if (s === 'sortie3') { // car + entrées + partage
     const e = choisir(rnd, [20, 24, 25]), car = 100 * choisir(rnd, [120, 150, 180, 200, 240]), ent = 50 * entre(rnd, 4, 12), adultes = 2;
@@ -31,8 +31,8 @@ function scenario(rnd, etapes3) {
     const t = car + ent * e, part = t / e;
     if (part % 10) return null;
     return { s, qui, histoire: `Les ${e} élèves de la classe de ${qui} vont au zoo avec ${adultes} enseignants, qui entrent gratuitement. Le car coute ${car / 100} € en tout et l'entrée ${eur(ent)} € par élève. Les élèves partagent tous les frais.`, inutile: String(adultes), question: 'Combien chaque élève paie-t-il, en euros ?',
-      etapes: [['Combien coutent les entrées ?', `${e} × ${nb(ent)}`, ent * e], ['Combien coute toute la sortie ?', `${car / 100} + ${nb(ent * e)}`, t], ['Combien paie chaque élève ?', `${nb(t)} : ${e}`, part]],
-      calcul: `(${car / 100} + (${e} × ${nb(ent)})) : ${e}`, faux: [`${car / 100} + (${e} × ${nb(ent)})`, `(${car / 100} : ${e}) × ${nb(ent)}`], r: part, unite: '€', phrase: `Chaque élève paie ${eur(part)} €.` };
+      etapes: [['Combien coutent les entrées ?', `${e} × ${eur(ent)}`, ent * e], ['Combien coute toute la sortie ?', `${car / 100} + ${eur(ent * e)}`, t], ['Combien paie chaque élève ?', `${eur(t)} : ${e}`, part]],
+      calcul: `(${car / 100} + (${e} × ${eur(ent)})) : ${e}`, faux: [`${car / 100} + (${e} × ${eur(ent)})`, `(${car / 100} : ${e}) × ${eur(ent)}`], r: part, unite: '€', phrase: `Chaque élève paie ${eur(part)} €.` };
   }
   if (s === 'recette') { // une recette pour 4, pour n personnes, avec un paquet de farine
     const g = 50 * entre(rnd, 4, 8), n = choisir(rnd, [8, 12]), paquet = 1000;
@@ -45,8 +45,8 @@ function scenario(rnd, etapes3) {
   if (s === 'bus') { // 2 étapes : partager le bus, ajouter l'entrée
     const e = choisir(rnd, [12, 15, 20, 24]), bus = e * 50 * entre(rnd, 8, 20), ent = 50 * entre(rnd, 4, 12), part = bus / e;
     return { s, qui, histoire: `${e} élèves vont au musée. Le bus coute ${eur(bus)} € pour tout le groupe, et l'entrée ${eur(ent)} € par élève. Le musée ouvre à 9 h.`, inutile: '9', question: 'Combien chaque élève paie-t-il, en euros ?',
-      etapes: [['Combien coute le bus pour un élève ?', `${nb(bus)} : ${e}`, part], ['Combien paie chaque élève ?', `${nb(part)} + ${nb(ent)}`, part + ent]],
-      calcul: `(${nb(bus)} : ${e}) + ${nb(ent)}`, faux: [`${nb(bus)} : (${e} + ${nb(ent)})`, `(${nb(bus)} + ${nb(ent)}) × ${e}`], r: part + ent, unite: '€', phrase: `Chaque élève paie ${eur(part + ent)} €.` };
+      etapes: [['Combien coute le bus pour un élève ?', `${eur(bus)} : ${e}`, part], ['Combien paie chaque élève ?', `${eur(part)} + ${eur(ent)}`, part + ent]],
+      calcul: `(${eur(bus)} : ${e}) + ${eur(ent)}`, faux: [`${eur(bus)} : (${e} + ${eur(ent)})`, `(${eur(bus)} + ${eur(ent)}) × ${e}`], r: part + ent, unite: '€', phrase: `Chaque élève paie ${eur(part + ent)} €.` };
   }
   if (s === 'cartes') { // 2 étapes : des paquets achetés, des cartes données
     const p = entre(rnd, 3, 8), c = choisir(rnd, [6, 8, 10, 12]), don = entre(rnd, 5, 15);
@@ -61,7 +61,7 @@ function scenario(rnd, etapes3) {
     etapes: [['Combien de kilomètres par jour ?', `${nb(d)} × 2`, 2 * d], ['Combien en une semaine ?', `${nb(2 * d)} × ${j}`, 2 * d * j]],
     calcul: `(${nb(d)} × 2) × ${j}`, faux: [`(${nb(d)} + 2) × ${j}`, `${nb(d)} × ${j}`], r: 2 * d * j, unite: 'km', phrase: `${maj(il(qui))} fait ${nb(2 * d * j)} km en une semaine.`, implicites: [2] };
 }
-const valeur = (S, c) => (S.entier ? String(c) : nb(c));
+const valeur = (S, c) => (S.entier ? String(c) : S.unite === '€' ? eur(c) : nb(c));
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['probleme', 'intermediaire', 'probleme', 'inutile'], ['probleme', 'probleme', 'inutile', 'intermediaire', 'calcul'], ['probleme', 'ordre', 'calcul', 'enonce', 'probleme', 'inutile']][niveau];
