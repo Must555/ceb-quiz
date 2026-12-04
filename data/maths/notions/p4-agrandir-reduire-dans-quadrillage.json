@@ -4,7 +4,7 @@
  "id": "agrandir-reduire-dans-quadrillage",
  "titre": "Agrandir et réduire dans un quadrillage",
  "emoji": "1f52c",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Agrandir et réduire dans un quadrillage – Maths 4e",
   "description": "Agrandir ou réduire une figure sans changer sa forme : toutes les longueurs × 2, × 3 ou : 2. Cours simple et exercices corrigés."
@@ -23,35 +23,35 @@
  "retiens": {
   "points": [
    "<b>Agrandir</b>, c'est rendre une figure plus grande <b>sans changer sa forme</b>. <b>Réduire</b>, c'est la rendre plus petite sans changer sa forme.",
-   "<b>Toutes</b> les longueurs sont multipliées (ou divisées) <b>par le même nombre</b>. Si un côté passe de 3 à 6 carreaux (× 2), tous les côtés sont multipliés par 2.",
-   "Les angles ne changent pas : un angle droit reste un angle droit.",
-   "Autre façon de faire : je garde le même nombre de carreaux, mais je dessine dans un quadrillage aux carreaux plus grands (ou plus petits)."
+   "<b>Toutes</b> les longueurs sont multipliées, ou divisées, <b>par le même nombre</b>. Si un côté passe de 3 à 6 carreaux (× 2), tous les côtés sont multipliés par 2.",
+   "Les angles ne changent pas : un angle droit reste un angle droit.",
+   "Une autre façon de faire : je garde le même nombre de carreaux, mais je dessine dans un quadrillage aux carreaux plus grands, ou plus petits."
   ]
  },
  "exemples": [
   {
-   "titre": "Agrandir un rectangle",
+   "titre": "Agrandir × 2 un rectangle de 4 carreaux sur 2",
    "etapes": [
-    "Le rectangle mesure 4 carreaux sur 2. × 2 : 4 × 2 = 8 et 2 × 2 = 4."
+    "Je multiplie chaque côté par 2 : 4 × 2 = 8, et 2 × 2 = 4."
    ],
    "resultat": "Le rectangle agrandi mesure 8 carreaux sur 4"
   },
   {
-   "titre": "Réduire",
+   "titre": "Réduire de moitié un carré de 6 carreaux de côté",
    "etapes": [
-    "Le côté du carré mesure 6 carreaux. : 2 : 6 : 2 = 3."
+    "Je divise le côté par 2 : 6 : 2 = 3."
    ],
    "resultat": "Le carré réduit a des côtés de 3 carreaux"
   }
  ],
  "pieges": [
   {
-   "titre": "Ajouter au lieu de multiplier",
-   "texte": "Un rectangle de 4 sur 2 agrandi en <s>6 sur 4</s> ✗ (+ 2) change de forme. Le bon agrandissement est <u>8 sur 4</u> ✓ (× 2)."
+   "titre": "Multiplier, et pas ajouter",
+   "texte": "un rectangle de 4 sur 2 agrandi en <s>6 sur 4</s> ✗, en ajoutant 2, change de forme. Le bon agrandissement est <u>8 sur 4</u> ✓, en multipliant par 2."
   },
   {
-   "titre": "Changer un seul côté",
-   "texte": "Si je double <s>seulement la longueur</s> ✗, la figure est déformée. <u>Tous les côtés</u> ✓ changent de la même façon."
+   "titre": "Changer tous les côtés",
+   "texte": "si je double <s>seulement la longueur</s> ✗, la figure est déformée. <u>Tous les côtés</u> ✓ changent de la même façon."
   }
  ],
  "parents": "Agrandir, réduire : réaliser des agrandissements et des réductions de figures ; tracer l'image dans un quadrillage agrandi ou réduit (bloc 1.3, p. 66)."

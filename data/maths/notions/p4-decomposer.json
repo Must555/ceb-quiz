@@ -4,7 +4,7 @@
  "id": "decomposer",
  "titre": "Décomposer et recomposer les nombres",
  "emoji": "1f9e9",
- "miseAJour": "2026-12-01",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Décomposer et recomposer les nombres – Maths 4e primaire",
   "description": "Décomposer un nombre jusqu'à 100 000 (40 000 + 5 000 + 300 + 2) et le recomposer, même dans le désordre. Cours simple et exercices corrigés."
@@ -24,60 +24,57 @@
   }
  },
  "retiens": {
-  "schema": {
-   "type": "classes",
-   "nombre": 45302
-  },
   "points": [
-   "<b>Décomposer</b>, c'est écrire un nombre comme une somme : 45 302 = 40 000 + 5 000 + 300 + 2.",
-   "On peut aussi l'écrire avec les rangs : 45 302 = 4 DM + 5 UM + 3 C + 2 U.",
-   "Un rang vide (0) ne s'écrit pas dans la décomposition, mais il reste un <b>0</b> dans le nombre.",
-   "<b>Recomposer</b>, c'est l'inverse : je place chaque morceau à son rang dans le tableau, puis je lis le nombre. L'ordre des morceaux ne change rien.",
-   "10 unités = 1 dizaine ; 10 dizaines = 1 centaine ; 10 centaines = 1 unité de mille ; 10 unités de mille = 1 dizaine de mille."
+   "<b>Décomposer</b> un nombre, c'est l'écrire comme une somme. Par exemple, 45 302 = 40 000 + 5 000 + 300 + 2.",
+   "On peut aussi l'écrire avec les rangs : 45 302 = 4 DM + 5 UM + 3 C + 2 U.",
+   "Un rang vide ne s'écrit pas dans la décomposition. Mais dans le nombre, il garde son <b>0</b>.",
+   "<b>Recomposer</b>, c'est le contraire. Je place chaque morceau à son rang dans le tableau, puis je lis le nombre. L'ordre des morceaux ne change rien.",
+   "10 unités = 1 dizaine. 10 dizaines = 1 centaine. 10 centaines = 1 unité de mille. 10 unités de mille = 1 dizaine de mille."
   ]
  },
  "exemples": [
   {
    "titre": "Décomposer 70 405",
    "etapes": [
-    "Dans le tableau : 7 DM, 0 UM, 4 C, 0 D, 5 U.",
-    "Je garde les rangs qui ne sont pas vides : 70 000 + 400 + 5."
+    "Dans le tableau, il y a 7 DM, 0 UM, 4 C, 0 D et 5 U.",
+    "Je garde seulement les rangs qui ne sont pas vides : 70 000 + 400 + 5."
    ],
    "resultat": "70 405 = 70 000 + 400 + 5"
   },
   {
    "titre": "Recomposer 6 U + 3 DM + 8 C",
    "etapes": [
-    "Je range du plus grand au plus petit : 3 DM + 8 C + 6 U.",
-    "Je place dans le tableau : 3 DM, 0 UM, 8 C, 0 D, 6 U."
+    "D'abord, je range les morceaux du plus grand au plus petit : 3 DM + 8 C + 6 U.",
+    "Ensuite, je les place dans le tableau : 3 DM, 0 UM, 8 C, 0 D, 6 U."
    ],
    "resultat": "30 806"
   },
   {
    "titre": "Recomposer 2 UM + 14 C + 5 U",
    "etapes": [
-    "14 C, c'est 10 C + 4 C, donc 1 UM + 4 C.",
-    "2 UM + 1 UM = 3 UM : il reste 3 UM + 4 C + 5 U."
+    "14 centaines, c'est 10 centaines et 4 centaines.",
+    "Or, 10 centaines font 1 UM.",
+    "Donc j'ai 2 UM + 1 UM = 3 UM, puis 4 C et 5 U."
    ],
    "resultat": "3 405"
   }
  ],
  "pieges": [
   {
-   "titre": "Oublier un rang vide",
-   "texte": "3 DM + 8 C + 6 U : <s>386</s> ✗ → <u>30 806</u> ✓. Les unités de mille et les dizaines sont vides : on écrit des 0."
+   "titre": "Ne pas oublier un rang vide",
+   "texte": "3 DM + 8 C + 6 U, ce n'est pas <s>386</s> ✗. C'est <u>30 806</u> ✓. Les unités de mille et les dizaines sont vides : j'écris des 0."
   },
   {
-   "titre": "Se laisser piéger par le désordre",
-   "texte": "« 5 U + 2 C + 4 UM » : je ne recopie pas les chiffres dans l'ordre (<s>524</s> ✗) ; je les range par rang → <u>4 205</u> ✓."
+   "titre": "Les morceaux en désordre",
+   "texte": "pour « 5 U + 2 C + 4 UM », je ne recopie pas les chiffres dans l'ordre (<s>524</s> ✗). Je les range par rang : <u>4 205</u> ✓."
   },
   {
-   "titre": "Chiffre des centaines ≠ nombre de centaines en tout",
-   "texte": "Dans 45 302, le chiffre des centaines est 3, mais il y a <b>453</b> centaines en tout (on lit tout ce qui est à gauche du rang des dizaines)."
+   "titre": "Le chiffre des centaines et le nombre de centaines",
+   "texte": "dans 45 302, le chiffre des centaines est 3. Mais le nombre de centaines en tout est <b>453</b>. Je lis tout ce qui est à gauche du rang des dizaines."
   },
   {
-   "titre": "Un rang ne contient qu'un chiffre",
-   "texte": "14 C ne s'écrit pas « 14 » au rang des centaines : 14 C = 1 UM + 4 C."
+   "titre": "Un seul chiffre par rang",
+   "texte": "14 C ne s'écrit pas « 14 » au rang des centaines. 14 C, c'est 1 UM et 4 C."
   }
  ],
  "parents": "Décomposer et recomposer des nombres de trois à six chiffres (ici jusqu'à 100 000)."

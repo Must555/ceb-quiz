@@ -4,7 +4,7 @@
  "id": "capacites-masses",
  "titre": "Capacités (ml à l) et masses (mg à kg)",
  "emoji": "2696",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Capacités (l, dl, cl, ml) et masses (kg, g, mg) – Maths 4e",
   "description": "Mesurer et convertir des capacités (l, dl, cl, ml) et des masses (kg, g, mg), choisir la bonne unité et estimer. Cours simple et exercices corrigés."
@@ -25,25 +25,25 @@
  },
  "retiens": {
   "points": [
-   "La <b>capacité</b>, c'est ce qu'un récipient peut contenir : <b>l, dl, cl, ml</b>. 1 l = 10 dl = 100 cl = 1 000 ml.",
-   "La <b>masse</b>, c'est ce que pèse un objet : <b>kg, g, mg</b>. 1 kg = 1 000 g ; 1 g = 1 000 mg.",
-   "Repères : une cuillère à café ≈ 5 ml ; un verre ≈ 20 cl ; une bouteille d'eau = 1 l ou 1,5 l. Un trombone ≈ 1 g ; un paquet de sucre = 1 kg.",
-   "Pour comparer, je mets les deux mesures dans la même unité."
+   "La <b>capacité</b>, c'est ce qu'un récipient peut contenir. On la mesure en <b>l, dl, cl, ml</b>. 1 l = 10 dl = 100 cl = 1 000 ml.",
+   "La <b>masse</b>, c'est ce que pèse un objet. On la mesure en <b>kg, g, mg</b>. 1 kg = 1 000 g. 1 g = 1 000 mg.",
+   "Des repères : une cuillère à café contient environ 5 ml. Un verre, environ 20 cl. Une bouteille d'eau, 1 l ou 1,5 l. Un trombone pèse environ 1 g. Un paquet de sucre pèse 1 kg.",
+   "Pour comparer deux mesures, je les écris dans la même unité."
   ]
  },
  "exemples": [
   {
-   "titre": "Convertir 2 l en cl",
+   "titre": "2 l, combien de cl ?",
    "etapes": [
-    "1 l = 100 cl.",
-    "2 l = 2 × 100 cl."
+    "1 l, c'est 100 cl.",
+    "Pour 2 l, il y a 2 fois plus : 2 × 100 = 200."
    ],
    "resultat": "2 l = 200 cl"
   },
   {
    "titre": "Comparer 750 g et 1 kg",
    "etapes": [
-    "1 kg = 1 000 g.",
+    "J'écris les deux en grammes : 1 kg = 1 000 g.",
     "750 g, c'est moins que 1 000 g."
    ],
    "resultat": "750 g < 1 kg"
@@ -51,12 +51,12 @@
  ],
  "pieges": [
   {
-   "titre": "Confondre capacité et masse",
-   "texte": "Les litres mesurent ce que contient un récipient ; les kilos mesurent ce que pèse un objet. On ne dit pas <s>un sac de 2 litres de pommes de terre</s> ✗ mais <u>un sac de 2 kg</u> ✓."
+   "titre": "Capacité ou masse",
+   "texte": "les litres mesurent ce que contient un récipient. Les kilos mesurent ce que pèse un objet. On ne dit pas <s>un sac de 2 litres de pommes de terre</s> ✗, mais <u>un sac de 2 kg</u> ✓."
   },
   {
-   "titre": "1 kg = 100 g ?",
-   "texte": "1 kg = <u>1 000 g</u> ✓ (kilo = 1 000), pas <s>100 g</s> ✗."
+   "titre": "1 kg, ce n'est pas 100 g",
+   "texte": "1 kg = <u>1 000 g</u> ✓, car kilo veut dire 1 000. Ce n'est pas <s>100 g</s> ✗."
   }
  ],
  "parents": "Unités de capacité (l, dl, cl, ml) et de masse (kg, g, mg) ; conversions avec ou sans abaque ; estimer des capacités et des masses puis vérifier (bloc 2.2, p. 68-69)."

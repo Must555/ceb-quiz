@@ -4,7 +4,7 @@
  "id": "angles-droits-aigus-obtus",
  "titre": "Angles droits, aigus, obtus",
  "emoji": "1f4d0",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Angles droits, aigus et obtus – Maths 4e primaire",
   "description": "Reconnaitre un angle droit avec l'équerre, un angle aigu et un angle obtus, compter les angles d'une figure. Cours simple et exercices corrigés."
@@ -22,20 +22,20 @@
  },
  "retiens": {
   "points": [
-   "Un <b>angle</b> est formé par deux côtés qui partent du même point : le <b>sommet</b>.",
-   "L'<b>angle droit</b>, c'est le coin de l'équerre ou d'une feuille. Pour le reconnaitre, je pose le coin de l'équerre sur le sommet.",
+   "Un <b>angle</b> est formé par deux côtés qui partent du même point : le <b>sommet</b>.",
+   "L'<b>angle droit</b>, c'est le coin de l'équerre, ou le coin d'une feuille. Pour le reconnaitre, je pose le coin de l'équerre sur le sommet.",
    "Un angle <b>aigu</b> est plus fermé que l'angle droit.",
    "Un angle <b>obtus</b> est plus ouvert que l'angle droit.",
-   "La longueur des côtés dessinés ne change rien : seul compte l'<b>écartement</b> des côtés."
+   "La longueur des côtés dessinés ne change rien. Seul compte l'<b>écartement</b> des côtés."
   ]
  },
  "exemples": [
   {
-   "titre": "Les aiguilles de l'horloge",
+   "titre": "Les aiguilles de l'horloge à 3 h, 2 h et 5 h",
    "etapes": [
     "À 3 h, les aiguilles forment un angle droit.",
-    "À 2 h, l'angle est plus fermé : il est aigu.",
-    "À 5 h, il est plus ouvert : il est obtus."
+    "À 2 h, l'angle est plus fermé : il est aigu.",
+    "À 5 h, il est plus ouvert : il est obtus."
    ],
    "resultat": "3 h : droit ; 2 h : aigu ; 5 h : obtus"
   },
@@ -43,7 +43,8 @@
    "titre": "Les angles d'un parallélogramme",
    "etapes": [
     "Je pose l'équerre sur chaque sommet.",
-    "Deux angles sont plus fermés que l'angle droit, deux sont plus ouverts."
+    "Deux angles sont plus fermés que l'angle droit.",
+    "Deux sont plus ouverts."
    ],
    "resultat": "2 angles aigus et 2 angles obtus"
   }
@@ -51,11 +52,11 @@
  "pieges": [
   {
    "titre": "Les longs côtés",
-   "texte": "Un angle dessiné avec de longs côtés <s>est plus grand</s> ✗ : <u>c'est l'écartement qui compte</u> ✓."
+   "texte": "dire qu'un angle dessiné avec de longs côtés <s>est plus grand</s> ✗ est faux. <u>C'est l'écartement qui compte</u> ✓."
   },
   {
    "titre": "L'angle droit penché",
-   "texte": "Un angle droit tourné <u>reste un angle droit</u> ✓. Je vérifie avec l'équerre, pas avec le bord de la feuille."
+   "texte": "un angle droit qu'on a tourné <u>reste un angle droit</u> ✓. Je le vérifie avec l'équerre, et pas avec le bord de la feuille."
   }
  ],
  "parents": "Identifier un angle aigu ou obtus par comparaison à l'angle droit (sans mesure en degrés) ; construire un angle droit par pliage ; nombre d'angles de chaque type dans une figure (bloc 1.2, p. 65)."

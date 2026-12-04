@@ -4,7 +4,7 @@
  "id": "perimetre-polygone",
  "titre": "Le périmètre d'un polygone",
  "emoji": "1f4d0",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Le périmètre d'un polygone – Maths 4e primaire",
   "description": "Le périmètre, c'est la longueur du tour : additionner les côtés d'un polygone, le contour déplié, les problèmes de clôture et de bordure. Exercices corrigés."
@@ -23,37 +23,36 @@
  "retiens": {
   "points": [
    "Le <b>périmètre</b> d'une figure est la <b>longueur de son contour</b>.",
-   "Pour un polygone, j'<b>additionne la longueur de tous ses côtés</b> : je n'en oublie aucun.",
-   "Toutes les longueurs doivent être dans la <b>même unité</b> avant d'additionner.",
-   "Si plusieurs côtés sont égaux, je peux compter plus vite : un carré de 5 cm de côté a un périmètre de 4 × 5 = 20 cm."
+   "Pour un polygone, j'<b>additionne les longueurs de tous ses côtés</b>. Je n'en oublie aucun.",
+   "Avant d'additionner, toutes les longueurs doivent être dans la <b>même unité</b>.",
+   "Si plusieurs côtés sont égaux, je peux multiplier. Un carré de 5 cm de côté a 4 côtés de 5 cm : son périmètre est 4 × 5 = 20 cm."
   ]
  },
  "exemples": [
   {
-   "titre": "Un triangle",
+   "titre": "Un triangle dont les côtés mesurent 6 cm, 4 cm et 5 cm",
    "etapes": [
-    "Côtés : 6 cm, 4 cm et 5 cm.",
-    "6 + 4 + 5 = 15."
+    "J'additionne les trois côtés : 6 + 4 + 5 = 15."
    ],
    "resultat": "Périmètre : 15 cm"
   },
   {
-   "titre": "Le côté caché",
+   "titre": "Un triangle a un périmètre de 20 cm. Deux côtés mesurent 7 cm et 8 cm. Combien mesure le 3e ?",
    "etapes": [
-    "Un triangle a un périmètre de 20 cm. Deux côtés mesurent 7 cm et 8 cm.",
-    "7 + 8 = 15 ; 20 − 15 = 5."
+    "D'abord, les deux côtés connus : 7 + 8 = 15 cm.",
+    "Ensuite, ce qui manque pour faire 20 cm : 20 − 15 = 5."
    ],
-   "resultat": "Le 3e côté mesure 5 cm."
+   "resultat": "Le 3e côté mesure 5 cm"
   }
  ],
  "pieges": [
   {
-   "titre": "Oublier un côté",
-   "texte": "Un rectangle a <b>4</b> côtés : 6 + 3 + 6 + 3 = <u>18 cm</u> ✓, pas <s>6 + 3 = 9 cm</s> ✗."
+   "titre": "Ne pas oublier un côté",
+   "texte": "un rectangle a <b>4</b> côtés. 6 + 3 + 6 + 3 = <u>18 cm</u> ✓. Ce n'est pas <s>6 + 3 = 9 cm</s> ✗."
   },
   {
-   "titre": "Mélanger les unités",
-   "texte": "1 m et 40 cm : je convertis d'abord (1 m = 100 cm), puis j'additionne : 100 + 40 = <u>140 cm</u> ✓."
+   "titre": "La même unité",
+   "texte": "pour 1 m et 40 cm, je convertis d'abord : 1 m = 100 cm. Puis j'additionne : 100 + 40 = <u>140 cm</u> ✓."
   }
  ],
  "parents": "Périmètre : longueur du contour ; périmètre d'un polygone ; contour déplié ; calculer un périmètre à partir de longueurs données ou mesurées ; problèmes de périmètre (bloc 2.3, p. 70)."

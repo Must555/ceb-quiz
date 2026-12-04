@@ -4,7 +4,7 @@
  "id": "additionner-fractions-multiplier-nombre",
  "titre": "Additionner des fractions, multiplier par un nombre",
  "emoji": "1f9ee",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Additionner et multiplier des fractions – Maths 4e",
   "description": "Additionner des fractions de même dénominateur (2/8 + 3/8 = 5/8), multiplier une fraction par un nombre (3 × 1/4 = 3/4), puis simplifier. Exercices corrigés."
@@ -24,38 +24,40 @@
  },
  "retiens": {
   "points": [
-   "Même dénominateur : j'additionne les <b>numérateurs</b> et je garde le dénominateur : 2/8 + 3/8 = <b>5/8</b>.",
-   "Multiplier par un nombre, c'est additionner plusieurs fois la même fraction : 3 × 1/4 = 1/4 + 1/4 + 1/4 = <b>3/4</b>.",
-   "Simplifier, c'est écrire la même grandeur avec des parts plus grandes : 4/8 = 2/4 = <b>1/2</b> ; 6/8 = <b>3/4</b>. Et quand toutes les parts sont prises, on retrouve l'unité : 6/6 = <b>1</b>.",
-   "Je ne touche jamais au dénominateur quand j'additionne : il dit seulement la taille des parts."
+   "Pour additionner des fractions qui ont le même dénominateur, j'additionne les <b>numérateurs</b>, et je garde le dénominateur. 2/8 + 3/8 = <b>5/8</b>.",
+   "Je ne change jamais le dénominateur quand j'additionne : il dit seulement la taille des parts.",
+   "Multiplier une fraction par un nombre, c'est l'additionner plusieurs fois. 3 × 1/4 = 1/4 + 1/4 + 1/4 = <b>3/4</b>.",
+   "Simplifier, c'est écrire la même quantité avec des parts plus grandes. 4/8 = 2/4 = <b>1/2</b>. 6/8 = <b>3/4</b>.",
+   "Quand on a toutes les parts, on retrouve l'unité : 6/6 = <b>1</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "Additionner",
+   "titre": "Léa mange 2/8 d'une pizza, et Hugo 3/8. Combien ont-ils mangé ?",
    "etapes": [
-    "Léa mange 2/8 d'une pizza, Hugo 3/8.",
-    "2 + 3 = 5 huitièmes."
+    "Ce sont des huitièmes.",
+    "J'additionne les numérateurs : 2 + 3 = 5 huitièmes."
    ],
-   "resultat": "Ils ont mangé 5/8 de la pizza."
+   "resultat": "Ils ont mangé 5/8 de la pizza"
   },
   {
-   "titre": "Multiplier puis simplifier",
+   "titre": "6 × 1/8, puis simplifier",
    "etapes": [
-    "6 × 1/8 = 6/8.",
-    "6/8 = 3/4 : 2 huitièmes font 1 quart."
+    "6 fois 1 huitième, c'est 6 huitièmes : 6/8.",
+    "Or, 2 huitièmes font 1 quart.",
+    "Donc 6 huitièmes font 3 quarts."
    ],
    "resultat": "6 × 1/8 = 6/8 = 3/4"
   }
  ],
  "pieges": [
   {
-   "titre": "Additionner aussi les dénominateurs",
-   "texte": "1/4 + 2/4 = <u>3/4</u> ✓, pas <s>3/8</s> ✗ : les parts restent des quarts."
+   "titre": "Ne pas additionner les dénominateurs",
+   "texte": "1/4 + 2/4 = <u>3/4</u> ✓, et pas <s>3/8</s> ✗. Les parts restent des quarts."
   },
   {
-   "titre": "Multiplier le dénominateur",
-   "texte": "2 × 3/10 = <u>6/10</u> ✓ (2 fois 3 dixièmes), pas <s>3/20</s> ✗."
+   "titre": "Ne pas multiplier le dénominateur",
+   "texte": "2 × 3/10 = <u>6/10</u> ✓ : c'est 2 fois 3 dixièmes. Ce n'est pas <s>3/20</s> ✗."
   }
  ],
  "parents": "Additionner des grandeurs fractionnées de même dénominateur puis simplifier ; multiplier une grandeur fractionnée par un entier puis simplifier ; équivalences de fractionnements (bloc 2.4, p. 71)."
