@@ -607,3 +607,6 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .ex-dessin .mini { display:inline-grid; gap:3px; font-size:18px; text-align:center; } .ex-dessin .mini span { padding:4px 10px; border-radius:6px; background:var(--panel); border:1px solid var(--ligne); font-weight:700; } .ex-dessin .mini span.t { font-weight:700; color:var(--mute); border:0; background:none; font-size:14px; }
 .ex-potence { display:inline-flex; align-items:flex-start; } .ex-div { display:grid; font:700 1.5rem/1.3 ui-monospace, monospace; border-left:3px solid var(--txt); } .ex-div b { padding:0 10px; } .ex-div b:first-child { border-bottom:3px solid var(--txt); }
 .ex-dessin table.ex-pose { width:auto; } .ex-dessin .ex-pose td { border:0; background:none; } .ex-dessin .ex-pose tr.t td { border-top:3px solid var(--txt); }
+.p-cu { fill:#c87a4a; stroke:#7a4120; stroke-width:1.5; }
+.sy-grille { border-collapse:collapse; } .sy-grille td { padding:0; border:1px solid var(--ligne); } .sy-grille td.sy-axe { border-right:3px solid #e0533f; }
+.sy-c { display:block; width:34px; height:34px; border:0; padding:0; background:transparent; } .sy-b { cursor:pointer; } .sy-bleu { background:#7fb8f0; } .sy-orange { background:#f6a945; }

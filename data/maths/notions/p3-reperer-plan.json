@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P3, Géométrie, notion 11. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "reperer-plan",
+ "titre": "Se repérer sur un plan ; quadrillage codé",
+ "emoji": "1f5fa",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Se repérer sur un plan, quadrillage codé – Maths 3e",
+  "description": "Nommer une case (C2), suivre et décrire un itinéraire sur un plan quadrillé, le point de vue d'un autre. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "nommer une case d'un quadrillage codé (C2) ;",
+  "suivre et décrire un itinéraire sur un plan ;",
+  "dire ce que voit une autre personne placée ailleurs ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Déplace le robot sur le plan du quartier avec les flèches. Lis le nom de la case où il arrive.",
+  "manip": "plan-code",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Je lis d'abord la <b>lettre de la colonne</b>, puis le <b>numéro de la ligne</b> : <b>C2</b>. La ligne <b>1</b> est <b>en bas</b>.",
+   "Pour décrire un itinéraire, je donne les déplacements : « 3 cases vers la droite, puis 2 cases vers le haut ».",
+   "Une personne placée en face de moi voit les choses <b>à l'envers</b> : ce qui est à ma droite est à <b>sa gauche</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le code",
+   "etapes": [
+    "la boulangerie est dans la colonne D, sur la ligne 3."
+   ],
+   "resultat": "D3"
+  },
+  {
+   "titre": "L'itinéraire",
+   "etapes": [
+    "je pars de A1, je fais 2 cases vers la droite, puis 1 case vers le haut.",
+    "A1 → B1 → C1 → C2."
+   ],
+   "resultat": "J'arrive en C2"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "L'ordre",
+   "texte": "on écrit <u>C2</u> ✓ (la lettre d'abord), pas <s>2C</s> ✗."
+  },
+  {
+   "titre": "La ligne 1",
+   "texte": "elle est <u>en bas</u> ✓, comme sur les plans des années suivantes : je compte les lignes en montant."
+  }
+ ],
+ "parents": "Point de vue d'un autre ; tracer un déplacement ; quadrillage codé ; itinéraire sur un plan quadrillé (bloc 1.1, p. 48-49)."
+}

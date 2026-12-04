@@ -1,0 +1,57 @@
+{
+ "_doc": "Mission Maths, P3, Grandeurs et mesures, notion 4. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "lire-heure",
+ "titre": "Lire l'heure : quarts et demi-heures",
+ "emoji": "1f570",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Lire l'heure : quarts et demi-heures – Maths 3e",
+  "description": "Lire « et quart », « et demie », « moins le quart » sur l'horloge et l'écran ; 1 heure = 60 minutes. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "lire « et quart », « et demie », « moins le quart » sur l'horloge ;",
+  "trouver la même heure sur l'horloge et sur l'écran ;",
+  "savoir qu'une heure dure 60 minutes ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Fais avancer la grande aiguille d'un quart de tour, puis d'un demi-tour. Regarde l'heure sur l'écran.",
+  "manip": "quarts3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Grande aiguille sur le <b>3</b> : « et <b>quart</b> » → 8 h 15 (écran 8:15). Sur le <b>6</b> : « et <b>demie</b> » → 8 h 30 (8:30).",
+   "Grande aiguille sur le <b>9</b> : « <b>moins le quart</b> » de l'heure suivante → 8 h 45 se dit aussi <b>9 heures moins le quart</b> (8:45).",
+   "La <b>petite aiguille</b> avance doucement : à 8 h 30, elle est <b>entre le 8 et le 9</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "L'horloge",
+   "etapes": [
+    "la grande aiguille est sur le 6, la petite entre le 4 et le 5."
+   ],
+   "resultat": "4 h et demie (4:30)"
+  },
+  {
+   "titre": "Moins le quart",
+   "etapes": [
+    "la grande aiguille est sur le 9, la petite presque sur le 7."
+   ],
+   "resultat": "7 h moins le quart (6:45)"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Moins le quart",
+   "texte": "6 h 45, c'est <u>7 h moins le quart</u> ✓, pas <s>6 h moins le quart</s> ✗ (qui est 5 h 45)."
+  },
+  {
+   "titre": "La petite aiguille",
+   "texte": "à 2 h 45, la petite aiguille est presque sur le 3, mais il n'est pas encore <s>3 h 45</s> ✗ : il est <u>2 h 45</u> ✓."
+  }
+ ],
+ "parents": "Lire l'heure (quarts, demies) ; 1 h = 60 min (blocs 2.1-2.2, p. 53-54)."
+}

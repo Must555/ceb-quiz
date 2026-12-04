@@ -1,0 +1,57 @@
+{
+ "_doc": "Mission Maths, P3, Données et logique, notion 18. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "enigmes-logiques",
+ "titre": "Énigmes logiques (16 cases)",
+ "emoji": "1f575",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Énigmes logiques à 16 cases – Maths 3e primaire",
+  "description": "Résoudre une énigme avec une grille de 16 cases : indices, ✓ et ✗, la dernière case possible. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "utiliser une grille de 16 cases (4 × 4) pour résoudre une énigme ;",
+  "mettre ✓ et ✗ à partir des indices ;",
+  "trouver la dernière case possible ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Lis un indice et clique dans la grille pour mettre ✓ ou ✗. Quand une ligne a trois ✗, la dernière case est ✓.",
+  "manip": "enigme4",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Un indice « … <b>a</b> … » donne un <b>✓</b> ; je mets alors <b>✗ dans le reste de sa ligne et de sa colonne</b>.",
+   "Un indice « … <b>n'a pas</b> … » donne un <b>✗</b>.",
+   "Quand une ligne (ou une colonne) a <b>trois ✗</b>, la dernière case est <b>✓</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Un ✓",
+   "etapes": [
+    "« Emma joue au tennis. » Je mets ✓ dans la case Emma-tennis, et ✗ dans le reste de la ligne d'Emma et de la colonne tennis."
+   ],
+   "resultat": "personne d'autre ne joue au tennis"
+  },
+  {
+   "titre": "La dernière case",
+   "etapes": [
+    "la ligne de Paul a ✗ pour foot, tennis et danse."
+   ],
+   "resultat": "Paul fait de la natation"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "La colonne aussi",
+   "texte": "après un ✓, je n'oublie pas les ✗ de la <u>colonne</u> ✓, pas seulement ceux de la ligne."
+  },
+  {
+   "titre": "Lire tout l'indice",
+   "texte": "« Léo n'a pas le chien » donne un <u>✗</u> ✓, pas un <s>✓</s> ✗."
+  }
+ ],
+ "parents": "Résoudre des problèmes de logique (16 cases) (bloc 4.1, p. 62)."
+}

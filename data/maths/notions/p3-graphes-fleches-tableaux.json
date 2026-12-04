@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P3, Grandeurs et mesures, notion 10. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "graphes-fleches-tableaux",
+ "titre": "Graphes fléchés et tableaux (proportionnalité)",
+ "emoji": "27a1",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Graphes fléchés et tableaux – Maths 3e primaire",
+  "description": "Compléter un graphe fléché, trouver la règle, compléter un tableau de prix : la proportionnalité simple. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "compléter un graphe fléché et trouver sa règle ;",
+  "compléter un tableau de prix ou de recette ;",
+  "reconnaitre quand une grandeur augmente « autant de fois » qu'une autre ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis la règle de la machine (× 2, × 3, × 5…) et regarde ce qui sort pour 1, 2, 3, 5 et 10.",
+  "manip": "machine-x3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Si <b>1</b> cahier coute <b>2 €</b>, <b>3</b> cahiers coutent <b>3 × 2 € = 6 €</b> : quand le nombre de cahiers est multiplié par 3, le prix aussi.",
+   "Pour trouver la règle, je regarde par combien il faut multiplier le nombre de gauche pour obtenir celui de droite.",
+   "Je cherche d'abord le prix de <b>1</b> : 4 billets coutent 20 €, donc 1 billet coute 20 : 4 = 5 €."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Graphe fléché",
+   "etapes": [
+    "2 → 6, 4 → 12, 5 → 15.",
+    "2 × 3 = 6 ; 4 × 3 = 12."
+   ],
+   "resultat": "La règle est × 3"
+  },
+  {
+   "titre": "Tableau",
+   "etapes": [
+    "1 paquet coute 3 € ; combien pour 4 paquets ?",
+    "4 × 3 €."
+   ],
+   "resultat": "12 €"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Ajouter ou multiplier",
+   "texte": "si 2 billets coutent 10 €, 4 billets coutent <u>20 €</u> ✓ (2 fois plus de billets, 2 fois plus cher), pas <s>12 €</s> ✗ : on n'ajoute pas 2 € parce qu'on a 2 billets de plus."
+  },
+  {
+   "titre": "Pas toujours proportionnel",
+   "texte": "à 8 ans, Léo mesure 1 m 30 cm ; à 16 ans, il ne mesurera pas <s>2 m 60 cm</s> ✗ : la taille n'est pas proportionnelle à l'âge."
+  }
+ ],
+ "parents": "Graphe fléché, tableau ; proportionnalité simple (blocs 2.2 et 2.5, p. 53-57)."
+}

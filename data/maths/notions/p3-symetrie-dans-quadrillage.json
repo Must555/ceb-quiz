@@ -1,0 +1,57 @@
+{
+ "_doc": "Mission Maths, P3, Géométrie, notion 16. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "symetrie-dans-quadrillage",
+ "titre": "La symétrie dans un quadrillage",
+ "emoji": "1f98b",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "La symétrie dans un quadrillage – Maths 3e",
+  "description": "Compléter un dessin par symétrie, trouver l'image d'une case par rapport à l'axe, dire si c'est symétrique. Exercices corrigés."
+ },
+ "objectifs": [
+  "compléter un dessin par symétrie dans un quadrillage ;",
+  "trouver l'image d'un point par rapport à un axe ;",
+  "dire si un dessin est symétrique ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Colorie les cases de l'autre côté de l'axe pour compléter le dessin. Plie pour vérifier.",
+  "manip": "symetrie3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Une case à <b>2 carreaux</b> à gauche de l'axe a son image à <b>2 carreaux</b> à droite, sur la <b>même ligne</b>.",
+   "Je complète case par case, en comptant à partir de l'<b>axe</b>.",
+   "Le dessin symétrique est <b>retourné</b>, comme dans un miroir."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Une case",
+   "etapes": [
+    "une case est 3 carreaux à gauche de l'axe."
+   ],
+   "resultat": "son image est 3 carreaux à droite, sur la même ligne"
+  },
+  {
+   "titre": "Vérifier",
+   "etapes": [
+    "je plie le long de l'axe : toutes les cases coloriées se recouvrent."
+   ],
+   "resultat": "le dessin est symétrique"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Compter depuis l'axe",
+   "texte": "je compte à partir de l'<u>axe</u> ✓, pas depuis le bord du quadrillage."
+  },
+  {
+   "titre": "Ne pas glisser",
+   "texte": "le dessin d'un côté n'est pas <s>recopié pareil</s> ✗ de l'autre : il est <u>retourné</u> ✓."
+  }
+ ],
+ "parents": "Construire l'image d'une figure par symétrie dans un quadrillage (bloc 1.3, p. 51)."
+}

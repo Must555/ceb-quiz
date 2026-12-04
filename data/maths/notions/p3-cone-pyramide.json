@@ -1,0 +1,58 @@
+{
+ "_doc": "Mission Maths, P3, Géométrie, notion 14. Rédigé le 04/12/2026 (lot P3 Grandeurs, Géométrie, Données). Balises permises : <b>, <s>, <u>.",
+ "annee": "p3",
+ "id": "cone-pyramide",
+ "titre": "Cône et pyramide ; développement du cube",
+ "emoji": "1f366",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Cône, pyramide, développement du cube – Maths 3e",
+  "description": "Reconnaitre le cône et la pyramide, compter faces, arêtes et sommets, reconnaitre un développement du cube. Cours et exercices."
+ },
+ "objectifs": [
+  "reconnaitre un cône et une pyramide ;",
+  "compter leurs faces, leurs arêtes et leurs sommets ;",
+  "reconnaitre un développement du cube ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis un solide et regarde ses faces, ses arêtes et ses sommets. Déplie le cube et replie-le.",
+  "manip": "solides3",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Pyramide à base carrée</b> : 5 faces (1 carré et 4 triangles), 8 arêtes, 5 sommets.",
+   "Un <b>développement du cube</b> a <b>6 carrés</b> ; quand je plie, chaque carré devient une face, sans qu'il y en ait deux au même endroit.",
+   "Rappel : face, arête (le bord où deux faces se touchent), sommet (le coin)."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Nommer",
+   "etapes": [
+    "un solide a une base carrée et 4 faces en triangles."
+   ],
+   "resultat": "une pyramide"
+  },
+  {
+   "titre": "Le développement",
+   "etapes": [
+    "4 carrés en ligne, et 1 carré au-dessus et 1 en dessous du 2e.",
+    "Je plie : 4 faces font le tour, 2 ferment dessus et dessous."
+   ],
+   "resultat": "c'est un développement du cube"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "6 carrés ne suffisent pas",
+   "texte": "6 carrés en rectangle (2 × 3) <u>ne font pas un cube</u> ✓ : en pliant, des faces se recouvrent."
+  },
+  {
+   "titre": "Cône ou pyramide",
+   "texte": "le cône a une base <u>ronde</u> ✓ et roule ; la pyramide a une base avec des côtés et ne roule pas."
+  }
+ ],
+ "parents": "Cône, pyramide ; reconnaitre un développement du cube (bloc 1.2, p. 50-51)."
+}
