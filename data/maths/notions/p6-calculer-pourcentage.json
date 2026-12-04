@@ -22,24 +22,28 @@
  },
  "retiens": {
   "points": [
-   "Pour calculer un pourcentage d'une quantité, je passe par <b>10 %</b> (je divise par 10) ou par <b>1 %</b> (je divise par 100). 35 % de 80 € : 10 % = 8 € ; 30 % = 24 € ; 5 % = 4 € ; 35 % = 24 + 4 = 28 €.",
-   "Je peux aussi calculer : 35 % de 80 = (80 : 100) × 35 = 0,8 × 35 = 28.",
-   "<b>Prix à payer = prix − remise</b> : 80 € − 28 € = 52 €."
+   "<b>10 %</b>, c'est 10 sur 100, donc 1/10 : je divise par 10. <b>1 %</b>, c'est 1 sur 100 : je divise par 100.",
+   "<b>25 %</b>, c'est le quart : je divise par 4. <b>50 %</b>, c'est la moitié : je divise par 2.",
+   "Pour un autre pourcentage, je passe par 10 % ou par 1 %. Par exemple, 35 % de 80 € : 10 % de 80 €, c'est 8 €. Donc 30 %, c'est 3 × 8 = 24 €. 5 %, c'est la moitié de 10 % : 4 €. Et 35 %, c'est 24 € + 4 € = 28 €.",
+   "Pour une remise : <b>prix à payer = prix − remise</b>. Avec 35 % de remise sur 80 €, je paie 80 € − 28 € = 52 €."
   ]
  },
  "exemples": [
   {
    "titre": "15 % de 60 €",
    "etapes": [
-    "10 % = 6 € ; 5 % = 3 € ; 6 + 3."
+    "10 % de 60 €, c'est 60 : 10 = 6 €.",
+    "5 %, c'est la moitié de 10 % : 3 €.",
+    "15 %, c'est 6 € + 3 €."
    ],
    "resultat": "9 €"
   },
   {
-   "titre": "Une remise de 70 %",
+   "titre": "Un jeu à 40 €, avec 70 % de remise",
    "etapes": [
-    "un jeu à 40 €.",
-    "10 % = 4 € ; 70 % = 28 € ; 40 − 28."
+    "10 % de 40 €, c'est 4 €.",
+    "70 %, c'est 7 × 4 = 28 € : c'est la remise.",
+    "Je paie 40 − 28 = 12 €."
    ],
    "resultat": "On paie 12 €"
   }
@@ -47,11 +51,11 @@
  "pieges": [
   {
    "titre": "Le prix à payer",
-   "texte": "avec 20 % de remise sur 50 €, je ne paie pas <s>10 €</s> ✗ (c'est la remise), je paie <u>40 €</u> ✓."
+   "texte": "avec 20 % de remise sur 50 €, la remise est de 10 €. Je ne paie pas <s>10 €</s> ✗ : je paie 50 − 10 = <u>40 €</u> ✓."
   },
   {
    "titre": "Des centièmes du prix",
-   "texte": "30 % de remise ne veut pas dire <s>30 € de moins</s> ✗ : c'est <u>30 centièmes du prix</u> ✓."
+   "texte": "30 % de remise ne veut pas dire <s>30 € de moins</s> ✗. C'est <u>30 centièmes du prix</u> ✓ : 30 € sur 100 €, mais 3 € sur 10 €."
   }
  ],
  "parents": "Le pourcentage comme fraction de dénominateur 100, en nombre décimal ; calculer le pourcentage d'une quantité ; achats avec remises jusqu'à 70 % (blocs 2.2 et 2.4, p. 99-101)."

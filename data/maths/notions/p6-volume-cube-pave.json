@@ -22,25 +22,26 @@
  },
  "retiens": {
   "points": [
-   "<b>Volume du pavé = longueur × largeur × hauteur</b> : c'est le nombre de cubes d'une couche multiplié par le nombre de couches.",
-   "<b>Volume du cube = côté × côté × côté</b>.",
-   "Les trois mesures dans la <b>même unité</b> : en cm, le volume est en cm³ ; en dm, il est en dm³, c'est-à-dire en litres."
+   "Je remplis le pavé avec des petits cubes. D'abord, je compte les cubes d'une couche : longueur × largeur. Ensuite, je multiplie par le nombre de couches : la hauteur.",
+   "Donc <b>volume du pavé = longueur × largeur × hauteur</b>.",
+   "Un cube a ses trois dimensions égales : <b>volume du cube = côté × côté × côté</b>.",
+   "Les trois mesures doivent être dans la <b>même unité</b>. Si elles sont en cm, le volume est en cm³. Si elles sont en dm, le volume est en dm³, donc en litres."
   ]
  },
  "exemples": [
   {
-   "titre": "Le pavé",
+   "titre": "Un pavé de 5 cm, 4 cm et 3 cm",
    "etapes": [
-    "5 cm, 4 cm et 3 cm.",
-    "5 × 4 = 20 (une couche) ; 20 × 3."
+    "D'abord, une couche : 5 × 4 = 20 cubes.",
+    "Ensuite, 3 couches : 20 × 3 = 60 cubes de 1 cm³."
    ],
    "resultat": "60 cm³"
   },
   {
-   "titre": "Un aquarium",
+   "titre": "Un aquarium de 6 dm, 3 dm et 4 dm",
    "etapes": [
-    "6 dm, 3 dm et 4 dm.",
-    "6 × 3 × 4 = 72 dm³ ; 1 dm³ = 1 l."
+    "6 × 3 × 4 = 72, donc 72 dm³.",
+    "Comme 1 dm³ = 1 litre, l'aquarium contient 72 litres."
    ],
    "resultat": "72 l"
   }
@@ -48,11 +49,11 @@
  "pieges": [
   {
    "titre": "Les trois dimensions",
-   "texte": "pour 5 cm, 4 cm et 3 cm, 5 × 4 = 20 n'est pas <s>le volume</s> ✗ : c'est <u>une couche</u> ✓ ; je multiplie encore par la hauteur."
+   "texte": "pour 5 cm, 4 cm et 3 cm, 5 × 4 = 20 n'est pas <s>le volume</s> ✗. C'est <u>une seule couche</u> ✓. Je multiplie encore par la hauteur."
   },
   {
    "titre": "La même unité",
-   "texte": "pour 2 m, 50 cm et 30 cm, je convertis d'abord <u>tout dans la même unité</u> ✓ : tout en cm, tout en dm (pour avoir des litres) ou tout en m."
+   "texte": "pour 2 m, 50 cm et 30 cm, je convertis d'abord <u>tout dans la même unité</u> ✓ : tout en cm, tout en dm (pour avoir des litres) ou tout en m."
   }
  ],
  "parents": "Énoncer et appliquer les formules du volume du parallélépipède rectangle et du cube ; choisir l'unité (bloc 2.3, p. 100)."

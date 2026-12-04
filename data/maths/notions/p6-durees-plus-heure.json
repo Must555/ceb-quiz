@@ -22,37 +22,40 @@
  },
  "retiens": {
   "points": [
-   "Pour calculer une durée, j'avance <b>par bonds</b> : jusqu'à l'heure pile, puis les heures entières, puis les minutes. De 9 h 40 à 12 h 15 : 20 min + 2 h + 15 min = 2 h 35 min.",
-   "<b>1 h = 60 min</b> : 90 min = 1 h 30 min ; 2 h 15 min = 135 min.",
-   "<b>Heure de fin = heure de début + durée</b> ; <b>heure de début = heure de fin − durée</b>."
+   "<b>1 h = 60 min</b>. Donc 90 min = 1 h 30 min, et 2 h 15 min = 135 min.",
+   "Pour calculer une durée, j'avance <b>par bonds</b>. D'abord, j'avance jusqu'à l'heure pile. Ensuite, j'ajoute les heures entières. Enfin, j'ajoute les minutes qui restent.",
+   "Par exemple, de 9 h 40 à 12 h 15 : de 9 h 40 à 10 h, 20 min. De 10 h à 12 h, 2 h. De 12 h à 12 h 15, 15 min. En tout : 2 h 35 min.",
+   "Pour trouver l'heure de fin, j'ajoute la durée à l'heure de début. Pour trouver l'heure de début, j'enlève la durée de l'heure de fin."
   ]
  },
  "exemples": [
   {
-   "titre": "Une durée",
+   "titre": "Le train part à 8 h 45 et arrive à 11 h 20. Combien de temps dure le trajet ?",
    "etapes": [
-    "le train part à 8 h 45 et arrive à 11 h 20.",
-    "8 h 45 → 9 h : 15 min ; 9 h → 11 h : 2 h ; 11 h → 11 h 20 : 20 min."
+    "De 8 h 45 à 9 h, 15 min.",
+    "De 9 h à 11 h, 2 h.",
+    "De 11 h à 11 h 20, 20 min.",
+    "J'additionne : 15 min + 2 h + 20 min."
    ],
    "resultat": "2 h 35 min"
   },
   {
-   "titre": "L'heure de fin",
+   "titre": "Un film de 1 h 50 min commence à 14 h 25. À quelle heure finit-il ?",
    "etapes": [
-    "un film de 1 h 50 min commence à 14 h 25.",
-    "14 h 25 + 1 h = 15 h 25 ; 15 h 25 + 50 min = 16 h 15."
+    "J'ajoute d'abord l'heure : 14 h 25 + 1 h = 15 h 25.",
+    "Puis j'ajoute les 50 min : 15 h 25 + 35 min = 16 h, et 16 h + 15 min = 16 h 15."
    ],
    "resultat": "16 h 15"
   }
  ],
  "pieges": [
   {
-   "titre": "Pas en colonnes",
-   "texte": "de 10 h 45 à 12 h 15, ce n'est pas <s>1 h 70 min</s> ✗ ; par bonds : 15 min + 1 h + 15 min = <u>1 h 30 min</u> ✓."
+   "titre": "Pas de calcul en colonnes",
+   "texte": "de 10 h 45 à 12 h 15, ce n'est pas <s>1 h 70 min</s> ✗. Une heure a 60 minutes, pas 100. Par bonds : 15 min + 1 h + 15 min = <u>1 h 30 min</u> ✓."
   },
   {
-   "titre": "Les pauses comptent",
-   "texte": "dans un horaire, chaque activité commence quand la précédente <u>finit</u> ✓, déplacements et pauses compris."
+   "titre": "Rien n'est oublié",
+   "texte": "dans un horaire, chaque activité commence quand la précédente <u>finit</u> ✓. Les trajets et les pauses prennent aussi du temps."
   }
  ],
  "parents": "Représenter une durée supérieure à une heure ; trouver une heure de début ou de fin ; établir l'horaire d'une journée (bloc 2.2, p. 98-99)."
