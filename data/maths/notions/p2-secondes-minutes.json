@@ -4,7 +4,7 @@
  "id": "secondes-minutes",
  "titre": "Secondes et minutes",
  "emoji": "23f1",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Secondes et minutes – Maths 2e primaire",
   "description": "La trotteuse, 1 minute = 60 secondes, estimer une durée, choisir la bonne unité. Cours simple et exercices corrigés."
@@ -22,25 +22,25 @@
  },
  "retiens": {
   "points": [
-   "<b>1 minute (min) = 60 secondes.</b> Une minute, c'est le temps de se brosser les dents à moitié.",
-   "<b>1 heure (h) = 60 minutes.</b> Un quart d'heure, c'est <b>15 minutes</b> (une récréation).",
-   "Pour une action très courte, je compte en <b>secondes</b> ; pour une action plus longue, en <b>minutes</b>."
+   "<b>1 minute (min) = 60 secondes.</b> Une minute, c'est le temps de se brosser les dents à moitié.",
+   "<b>1 heure (h) = 60 minutes.</b> Un quart d'heure, c'est <b>15 minutes</b>, comme une récréation.",
+   "Pour une action très courte, je compte en <b>secondes</b>. Pour une action plus longue, en <b>minutes</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "Choisir l'unité",
+   "titre": "Combien de temps pour lacer ses chaussures ?",
    "etapes": [
-    "le temps pour lacer ses chaussures.",
-    "C'est court."
+    "C'est une action courte.",
+    "Les secondes conviennent."
    ],
-   "resultat": "quelques secondes"
+   "resultat": "Quelques secondes"
   },
   {
-   "titre": "Convertir",
+   "titre": "1 minute et 10 secondes : combien de secondes ?",
    "etapes": [
-    "1 minute et 10 secondes.",
-    "60 + 10."
+    "1 minute, ce sont 60 secondes.",
+    "J'ajoute les 10 secondes : 60 + 10 = 70."
    ],
    "resultat": "70 secondes"
   }
@@ -48,11 +48,11 @@
  "pieges": [
   {
    "titre": "1 minute",
-   "texte": "1 minute, c'est <u>60 secondes</u> ✓, pas <s>100 secondes</s> ✗."
+   "texte": "1 minute, c'est <u>60 secondes</u> ✓, et pas <s>100 secondes</s> ✗."
   },
   {
    "titre": "L'unité qui va",
-   "texte": "un film dure <u>plus d'une heure</u> ✓, pas <s>90 secondes</s> ✗."
+   "texte": "un film dure <u>plus d'une heure</u> ✓. Il ne dure pas <s>90 secondes</s> ✗."
   }
  ],
  "parents": "Utiliser et symboliser h, min, s ; énoncer que 1 min = 60 s ; utiliser une horloge à trotteuse pour une action de moins de 3 minutes ; associer seconde, minute, quelques minutes, 15 minutes à des situations vécues ; vérifier si une activité tient dans le temps imparti (bloc 2.2, p. 40-41)."

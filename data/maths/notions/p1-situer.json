@@ -4,7 +4,7 @@
  "id": "situer",
  "titre": "Se situer : sur, sous, dans, entre, premier, dernier…",
  "emoji": "1f9ed",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Se situer : sur, sous, dans, entre – Maths 1re primaire",
   "description": "Les mots pour dire où se trouve un objet : sur, sous, dans, à côté de, entre, autour de, hors de ; premier, dernier, avant, après. Exercices corrigés."
@@ -23,8 +23,8 @@
  "retiens": {
   "points": [
    "<b>Sur</b> la table, <b>sous</b> la table, <b>dans</b> la boite, <b>hors de</b> la boite.",
-   "<b>À côté de</b> la chaise, <b>contre</b> le mur (il le touche), <b>entre</b> deux arbres, <b>autour de</b> la table.",
-   "Dans une file : le <b>premier</b> est au début, le <b>dernier</b> est à la fin. Celui qui est <b>avant</b> passe d'abord, celui qui est <b>après</b> passe ensuite."
+   "<b>À côté de</b> la chaise. <b>Contre</b> le mur : il le touche. <b>Entre</b> deux arbres. <b>Autour de</b> la table.",
+   "Dans une file, le <b>premier</b> est au début, et le <b>dernier</b> est à la fin. Celui qui est <b>avant</b> passe d'abord. Celui qui est <b>après</b> passe ensuite."
   ]
  },
  "exemples": [
@@ -33,25 +33,25 @@
    "etapes": [
     "Le ballon touche le dessus de la table."
    ],
-   "resultat": "Le ballon est sur la table."
+   "resultat": "Le ballon est sur la table"
   },
   {
-   "titre": "La file du toboggan",
+   "titre": "La file du toboggan : Léa, puis Hugo, puis Zoé",
    "etapes": [
-    "Léa, puis Hugo, puis Zoé.",
-    "Léa est au début, Zoé à la fin."
+    "Léa est au début de la file.",
+    "Zoé est à la fin."
    ],
-   "resultat": "Léa est la première, Zoé est la dernière."
+   "resultat": "Léa est la première, Zoé est la dernière"
   }
  ],
  "pieges": [
   {
-   "titre": "Confondre sur et sous",
-   "texte": "Le chat couché <u>sous</u> ✓ la table est en dessous d'elle ; <s>sur</s> ✗ la table, il serait dessus."
+   "titre": "Sur ou sous",
+   "texte": "le chat couché <u>sous</u> ✓ la table est en dessous d'elle. <s>Sur</s> ✗ la table, il serait dessus."
   },
   {
    "titre": "Entre, c'est au milieu de deux",
-   "texte": "Le livre est <u>entre</u> ✓ les deux cahiers : il y a un cahier de chaque côté."
+   "texte": "le livre est <u>entre</u> ✓ les deux cahiers : il y a un cahier de chaque côté."
   }
  ],
  "parents": "Vocabulaire des positions (sur, sous, dans, à côté de, contre, entre, hors de, autour de) et des rangs (premier… dernier, au début, à la fin, avant, après) ; situer ou placer un objet selon une consigne (bloc 1.1, p. 26)."

@@ -4,7 +4,7 @@
  "id": "problemes",
  "titre": "Problèmes ; inventer un énoncé",
  "emoji": "1f9d0",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Problèmes ; inventer un énoncé – Maths 2e",
   "description": "Choisir +, − ou ×, résoudre un problème, écrire la phrase réponse, inventer une histoire. Cours simple et exercices corrigés."
@@ -22,41 +22,38 @@
  },
  "retiens": {
   "points": [
-   "<b>+</b> : on <b>ajoute</b>, on <b>réunit</b> (en tout, ensemble, il reçoit…).",
-   "<b>−</b> : on <b>enlève</b>, on <b>compare</b> (il donne, il perd, combien de plus…).",
-   "<b>×</b> : des <b>paquets pareils</b> (3 sachets de 5 billes…).",
-   "Je réponds avec une <b>phrase</b> et l'<b>unité</b> : « Léa a 12 billes. »"
+   "Je choisis <b>+</b> quand on <b>ajoute</b> ou qu'on <b>réunit</b> : en tout, ensemble, il reçoit…",
+   "Je choisis <b>−</b> quand on <b>enlève</b> ou qu'on <b>compare</b> : il donne, il perd, combien de plus…",
+   "Je choisis <b>×</b> quand il y a des <b>paquets pareils</b> : 3 sachets de 5 billes…",
+   "Je réponds avec une <b>phrase</b>, et avec le <b>nom de ce que je compte</b> (billes, €, cm). Par exemple : « Léa a 12 billes. »"
   ]
  },
  "exemples": [
   {
-   "titre": "Choisir l'opération",
+   "titre": "Théo a 25 billes. Il en gagne 8. Combien en a-t-il maintenant ?",
    "etapes": [
-    "Tom a 25 billes.",
-    "Il en gagne 8.",
-    "Combien en a-t-il maintenant ?",
-    "Il en gagne : j'ajoute.",
-    "25 + 8."
+    "Il en gagne : il en a plus qu'avant.",
+    "J'ajoute : 25 + 8 = 33."
    ],
-   "resultat": "Tom a 33 billes"
+   "resultat": "Théo a 33 billes"
   },
   {
-   "titre": "Inventer",
+   "titre": "Inventer une histoire pour 20 − 6",
    "etapes": [
-    "une histoire pour 20 − 6.",
-    "Je pars de 20 et j'enlève 6."
+    "Je pars de 20, et j'enlève 6.",
+    "Il me faut une histoire où quelque chose s'en va."
    ],
-   "resultat": "Il y a 20 oiseaux sur le fil ; 6 s'envolent. Combien en reste-t-il ?"
+   "resultat": "Il y a 20 oiseaux sur le fil. 6 s'envolent. Combien en reste-t-il ?"
   }
  ],
  "pieges": [
   {
    "titre": "Les mots qui trompent",
-   "texte": "« Léa a 5 billes de plus que Tom, qui en a 12 » : Léa en a <u>12 + 5 = 17</u> ✓, pas <s>12 − 5</s> ✗."
+   "texte": "« Léa a 5 billes de plus que Théo, qui en a 12. » Léa en a plus que Théo : <u>12 + 5 = 17</u> ✓. Ce n'est pas <s>12 − 5</s> ✗."
   },
   {
-   "titre": "La phrase réponse",
-   "texte": "je réponds <u>« Il en reste 14. »</u> ✓, et pas seulement <s>14</s> ✗ sans dire de quoi."
+   "titre": "La phrase-réponse",
+   "texte": "je réponds <u>« Il en reste 14. »</u> ✓, et pas seulement <s>14</s> ✗, sans dire de quoi."
   }
  ],
  "parents": "Traduire une situation par un dessin, puis par une opération (+, −, ×), calculer et communiquer le résultat avec précision ; imaginer un énoncé à partir d'un résultat donné ; résultats jusqu'à 100 (bloc 3.2, p. 46)."

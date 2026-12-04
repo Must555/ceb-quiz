@@ -4,7 +4,7 @@
  "id": "additionner-soustraire-100",
  "titre": "Additionner et soustraire jusqu'à 100",
  "emoji": "1f3c3",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Additionner et soustraire jusqu'à 100 – Maths 2e",
   "description": "Calculer 34 + 25, 67 − 24, passer la dizaine (38 + 5, 52 − 7) en cassant les nombres. Cours simple et exercices corrigés."
@@ -22,38 +22,38 @@
  },
  "retiens": {
   "points": [
-   "Les dizaines se calculent comme les unités : 4 + 3 = 7, donc <b>40 + 30 = 70</b>.",
-   "J'ajoute d'abord les <b>dizaines</b>, puis les <b>unités</b> : 34 + 25 = 34 + 20 + 5 = 54 + 5 = <b>59</b>.",
-   "Pour <b>passer la dizaine</b>, je vais jusqu'à la dizaine, puis je continue : 38 + 5 = 38 + 2 + 3 = 40 + 3 = <b>43</b>.",
-   "Je retire d'abord les dizaines, puis les unités : 67 − 24 = 67 − 20 − 4 = 47 − 4 = <b>43</b>."
+   "Les dizaines se calculent comme les unités. 4 + 3 = 7, donc <b>40 + 30 = 70</b>.",
+   "Pour additionner, j'ajoute d'abord les <b>dizaines</b>, puis les <b>unités</b>. Pour 34 + 25 : 34 + 20 = 54, puis 54 + 5 = <b>59</b>.",
+   "Pour <b>passer la dizaine</b>, je vais d'abord jusqu'à la dizaine, puis je continue. Pour 38 + 5 : 38 + 2 = 40, puis 40 + 3 = <b>43</b>.",
+   "Pour soustraire, j'enlève d'abord les dizaines, puis les unités. Pour 67 − 24 : 67 − 20 = 47, puis 47 − 4 = <b>43</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "Additionner",
+   "titre": "46 + 32",
    "etapes": [
-    "46 + 32.",
-    "46 + 30 = 76 ; 76 + 2."
+    "D'abord, les dizaines : 46 + 30 = 76.",
+    "Ensuite, les unités : 76 + 2 = 78."
    ],
    "resultat": "78"
   },
   {
-   "titre": "Soustraire en passant la dizaine",
+   "titre": "52 − 7",
    "etapes": [
-    "52 − 7.",
-    "52 − 2 = 50 ; 50 − 5."
+    "Je descends d'abord jusqu'à 50 : 52 − 2 = 50.",
+    "Il reste 5 à enlever : 50 − 5 = 45."
    ],
    "resultat": "45"
   }
  ],
  "pieges": [
   {
-   "titre": "Mélanger dizaines et unités",
-   "texte": "30 + 4 = <u>34</u> ✓, pas <s>70</s> ✗ : on n'ajoute pas des unités aux dizaines."
+   "titre": "Les dizaines et les unités",
+   "texte": "30 + 4 = <u>34</u> ✓, et pas <s>70</s> ✗. 4, ce sont des unités, et pas des dizaines."
   },
   {
-   "titre": "Soustraire à l'envers",
-   "texte": "52 − 7 = <u>45</u> ✓ ; on ne fait pas <s>7 − 2 = 5 → 55</s> ✗."
+   "titre": "Soustraire dans le bon sens",
+   "texte": "52 − 7 = <u>45</u> ✓. On ne fait pas <s>7 − 2 = 5, donc 55</s> ✗."
   }
  ],
  "parents": "Utiliser l'égalité en termes de résultat (addition et soustraction jusqu'à 100) ; utiliser la décomposition pour additionner ou soustraire ; résultats qui ne dépassent pas 100 (bloc 3.2, p. 45-46)."

@@ -4,7 +4,7 @@
  "id": "ensembles-arbre-tableau-diagramme",
  "titre": "Ensembles, arbre, tableau, diagramme à bandes",
  "emoji": "1f4ca",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Trier, arbre, tableau, diagramme – Maths 2e",
   "description": "Trier selon un critère, lire un arbre, un tableau à double entrée et un diagramme à bandes. Cours simple et exercices corrigés."
@@ -22,28 +22,24 @@
  },
  "retiens": {
   "points": [
-   "Dans un <b>arbre</b>, je suis le chemin des réponses : oui d'un côté, non de l'autre.",
-   "Dans un <b>tableau à double entrée</b>, chaque case est au croisement d'une <b>ligne</b> et d'une <b>colonne</b> : je lis les deux.",
+   "Dans un <b>arbre</b>, je suis le chemin des réponses : oui d'un côté, non de l'autre.",
+   "Dans un <b>tableau à double entrée</b>, chaque case est au croisement d'une <b>ligne</b> et d'une <b>colonne</b>. Je lis les deux.",
    "Dans un <b>diagramme à bandes</b>, plus la bande est longue, plus il y en a. Je lis le nombre au bout de la bande."
   ]
  },
  "exemples": [
   {
-   "titre": "Trouver le critère",
+   "titre": "Le groupe 1 : la pomme, la fraise, la tomate. Le groupe 2 : la banane, le citron. Quel est le critère ?",
    "etapes": [
-    "Dans le groupe 1 : la pomme, la fraise, la tomate.",
-    "Elles sont toutes rouges.",
-    "Dans le groupe 2 : la banane, le citron.",
-    "Aucun n'est rouge."
+    "Dans le groupe 1, tous les fruits sont rouges.",
+    "Dans le groupe 2, aucun n'est rouge."
    ],
    "resultat": "Le critère : « Est-il rouge ? »"
   },
   {
-   "titre": "Lire le diagramme",
+   "titre": "On a demandé aux enfants quel animal ils ont. La bande « chat » s'arrête au 6",
    "etapes": [
-    "On a demandé aux enfants quel animal ils ont.",
-    "Je suis la bande « chat » jusqu'à son bout.",
-    "Elle s'arrête au 6."
+    "Je suis la bande « chat » jusqu'à son bout, et je lis le nombre : 6."
    ],
    "resultat": "6 enfants ont un chat"
   }
@@ -51,11 +47,11 @@
  "pieges": [
   {
    "titre": "Un seul critère",
-   "texte": "pour trier, je me pose <u>une seule question</u> ✓ à la fois ; je ne mélange <s>pas couleur et forme</s> ✗."
+   "texte": "pour trier, je me pose <u>une seule question</u> ✓ à la fois. <s>Mélanger la couleur et la forme</s> ✗ en même temps ne marche pas."
   },
   {
-   "titre": "Le tableau",
-   "texte": "je lis la case au croisement de <u>la ligne et la colonne</u> ✓, pas <s>la première case venue</s> ✗."
+   "titre": "Lire le tableau",
+   "texte": "je lis la case au croisement de <u>la ligne et de la colonne</u> ✓, et pas <s>la première case venue</s> ✗."
   }
  ],
  "parents": "Utiliser les mots trier et classer ; reconnaitre et compléter ensembles disjoints, arbre dichotomique (un critère), tableau à double entrée, diagramme à bandes ; déterminer le critère d'un tri ; prélever des informations (bloc 4.1, p. 47)."

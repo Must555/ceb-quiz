@@ -4,7 +4,7 @@
  "id": "reperer-dans-quadrillage",
  "titre": "Se repérer dans un quadrillage",
  "emoji": "1f5fa",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Se repérer dans un quadrillage – Maths 2e primaire",
   "description": "Lignes, colonnes et cases : trouver un objet, suivre un trajet, reproduire un modèle vu du dessus. Cours et exercices corrigés."
@@ -22,9 +22,9 @@
  },
  "retiens": {
   "points": [
-   "Pour dire où est un objet, je compte : « 3e colonne en partant de la gauche, 2e ligne en partant du bas ».",
-   "Un <b>repère</b>, c'est un objet qu'on voit bien et qui aide à se retrouver : « je passe devant l'arbre, puis je tourne à la fontaine ».",
-   "<b>Vu du dessus</b>, c'est comme un oiseau qui regarde d'en haut : on voit le dessus des objets."
+   "Pour dire où est un objet, je compte les colonnes et les lignes : « 3e colonne en partant de la gauche, 2e ligne en partant du bas ».",
+   "Un <b>repère</b>, c'est un objet qu'on voit bien et qui aide à se retrouver : « je passe devant l'arbre, puis je tourne à la fontaine ».",
+   "<b>Vu du dessus</b>, c'est comme un oiseau qui regarde d'en haut : on voit le dessus des objets."
   ]
  },
  "exemples": [
@@ -32,16 +32,15 @@
    "titre": "Aller de la maison à l'étoile",
    "etapes": [
     "Je pars de la maison.",
-    "Je compte 2 cases vers la droite (les cases colorées).",
-    "Puis 1 case vers le haut."
+    "Je compte 2 cases vers la droite : ce sont les cases colorées.",
+    "Puis je monte d'1 case."
    ],
    "resultat": "2 cases vers la droite, puis 1 case vers le haut"
   },
   {
-   "titre": "Ligne ou colonne",
+   "titre": "Les 5 cases colorées sont côte à côte, de gauche à droite",
    "etapes": [
-    "Les 5 cases colorées sont côte à côte.",
-    "Elles vont de gauche à droite."
+    "Des cases côte à côte, de gauche à droite, forment une ligne."
    ],
    "resultat": "C'est une ligne"
   }
@@ -49,11 +48,11 @@
  "pieges": [
   {
    "titre": "Ligne ou colonne",
-   "texte": "ce qui monte de bas en haut, c'est une <u>colonne</u> ✓, pas une <s>ligne</s> ✗."
+   "texte": "des cases qui montent de bas en haut forment une <u>colonne</u> ✓, et pas une <s>ligne</s> ✗."
   },
   {
    "titre": "Compter depuis le bon côté",
-   "texte": "je compte les colonnes <u>depuis la gauche</u> ✓ et les lignes <u>depuis le bas</u> ✓, comme le dit la consigne."
+   "texte": "je compte les colonnes <u>depuis la gauche</u> ✓, et les lignes <u>depuis le bas</u> ✓, comme le dit la consigne."
   }
  ],
  "parents": "Termes liés aux quadrillages (lignes, colonnes, cases) ; situer et placer dans un quadrillage non codé selon des consignes ou un modèle ; expliquer un trajet avec au moins trois repères ; reproduire l'agencement d'au moins six objets à partir d'une vue du dessus (bloc 1.1, p. 36-37)."

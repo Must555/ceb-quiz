@@ -4,7 +4,7 @@
  "id": "tracer-latte",
  "titre": "Tracer à la latte ; axes de symétrie",
  "emoji": "1f98b",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Tracer à la latte ; la symétrie – Maths 2e primaire",
   "description": "Tracer un trait droit par deux points, un rectangle sur papier pointé, trouver un axe de symétrie en pliant. Cours et exercices corrigés."
@@ -22,36 +22,35 @@
  },
  "retiens": {
   "points": [
-   "Pour tracer par deux points : je pose la latte <b>contre les deux points</b>, je tiens bien la latte, et je trace.",
-   "Un <b>axe de symétrie</b>, c'est la ligne de pliage qui partage une figure en <b>deux moitiés pareilles</b> qui se superposent, comme les deux ailes d'un papillon.",
-   "Si je plie une feuille en deux et que je découpe, la forme ouverte est <b>symétrique</b> : le pli est son axe."
+   "Pour tracer un trait qui passe par deux points, je pose la latte <b>contre les deux points</b>. Je tiens bien la latte. Puis je trace.",
+   "Un <b>axe de symétrie</b>, c'est la ligne de pliage qui partage une figure en <b>deux moitiés pareilles</b>. Quand on plie, elles se superposent, comme les deux ailes d'un papillon.",
+   "Si je plie une feuille en deux et que je découpe, la forme ouverte est <b>symétrique</b> : le pli est son axe."
   ]
  },
  "exemples": [
   {
-   "titre": "Le pli",
+   "titre": "Je plie un cœur en deux par le milieu, et les deux moitiés tombent l'une sur l'autre",
    "etapes": [
-    "je plie un cœur en deux par le milieu, les deux moitiés tombent l'une sur l'autre."
+    "Les deux moitiés se superposent exactement."
    ],
    "resultat": "Le pli est un axe de symétrie"
   },
   {
-   "titre": "Le rectangle",
+   "titre": "Je plie un rectangle par le milieu, dans le sens de la longueur",
    "etapes": [
-    "je plie un rectangle par le milieu, dans le sens de la longueur.",
-    "Les moitiés se superposent."
+    "Les deux moitiés se superposent."
    ],
    "resultat": "C'est un axe de symétrie"
   }
  ],
  "pieges": [
   {
-   "titre": "Partager en deux",
-   "texte": "un trait qui coupe une figure en deux parts n'est pas toujours un axe : il faut que les parts <u>se superposent en pliant</u> ✓, pas qu'elles aient <s>seulement la même taille</s> ✗."
+   "titre": "Partager en deux ne suffit pas",
+   "texte": "un trait qui coupe une figure en deux parts n'est pas toujours un axe. Il faut que les parts <u>se superposent en pliant</u> ✓. Avoir <s>seulement la même taille</s> ✗ ne suffit pas."
   },
   {
-   "titre": "La latte bouge",
-   "texte": "si la latte glisse, le trait n'est <s>pas droit</s> ✗ ; je la <u>tiens bien</u> ✓ avec l'autre main."
+   "titre": "La latte qui bouge",
+   "texte": "si la latte glisse, le trait n'est pas droit. Je <u>tiens bien la latte</u> ✓ avec l'autre main."
   }
  ],
  "parents": "Tracer à la latte une droite passant par un ou deux points ; tracer rectangles et carrés sur papier tramé ; matérialiser un axe de symétrie par pliage ; produire une forme symétrique par découpage d'une feuille pliée (bloc 1.2, p. 37-38)."

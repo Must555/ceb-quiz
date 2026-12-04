@@ -4,7 +4,7 @@
  "id": "quantites-coup-oeil",
  "titre": "Reconnaitre les quantités d'un coup d'œil (paquets de 2, 5, 10)",
  "emoji": "26a1",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Reconnaitre les quantités d'un coup d'œil – Maths 1re",
   "description": "Reconnaitre une quantité sans compter grâce aux dés, aux doigts et aux cadres de 10 : paquets de 2, de 5 et de 10. Exercices qui changent à chaque fois."
@@ -24,20 +24,20 @@
  },
  "retiens": {
   "points": [
-   "Je n'ai pas besoin de compter un par un : je reconnais <b>les dés</b> et <b>les doigts</b>.",
+   "Je n'ai pas besoin de compter un par un. Je reconnais <b>les dés</b> et <b>les doigts</b> d'un coup d'œil.",
    "Une main, c'est <b>5</b> doigts. Deux mains, c'est <b>10</b> doigts.",
-   "Dans un <b>cadre de 10</b>, une ligne pleine, c'est 5 ; le cadre plein, c'est 10. Une ligne pleine et 2 points, c'est <b>7</b>.",
-   "Je peux aussi voir des paires : 2, 4, 6, 8…"
+   "Dans un <b>cadre de 10</b>, une ligne pleine, c'est 5. Le cadre plein, c'est 10. Une ligne pleine et 2 points, c'est <b>7</b>.",
+   "Je peux aussi voir des paires : 2, 4, 6, 8…"
   ]
  },
  "exemples": [
   {
    "titre": "Combien de doigts ?",
    "etapes": [
-    "Je vois une main entière : 5.",
-    "Et encore 3 doigts : 6, 7, 8."
+    "Je vois une main entière : 5.",
+    "Et encore 3 doigts : 6, 7, 8."
    ],
-   "resultat": "Il y a 8 doigts."
+   "resultat": "Il y a 8 doigts"
   },
   {
    "titre": "Un cadre de 10 presque plein",
@@ -45,17 +45,17 @@
     "Le cadre est plein, sauf une case.",
     "10, moins 1, c'est 9."
    ],
-   "resultat": "Il y a 9 points."
+   "resultat": "Il y a 9 points"
   }
  ],
  "pieges": [
   {
    "titre": "Tout recompter depuis 1",
-   "texte": "Une main et 3 doigts : inutile de dire 1, 2, 3… Je pars de <b>5</b> : 6, 7, <u>8</u> ✓."
+   "texte": "pour une main et 3 doigts, je ne dis pas 1, 2, 3… Je pars de <b>5</b> : 6, 7, <u>8</u> ✓."
   },
   {
    "titre": "Compter les cases vides",
-   "texte": "Un cadre de 10 avec une case vide, c'est <u>9</u> points ✓, pas <s>1</s> ✗ : je compte les points, pas les trous."
+   "texte": "un cadre de 10 avec une case vide, c'est <u>9</u> points ✓, et pas <s>1</s> ✗. Je compte les points, pas les trous."
   }
  ],
  "parents": "Reconnaitre les nombres de 1 à 20 à l'aide de schèmes structurés (repères 2, 5, 10 : dés, doigts, cadres de 10) et de collections équivalentes, sans compter un à un (bloc 3.1, p. 31)."

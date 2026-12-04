@@ -4,7 +4,7 @@
  "id": "kilo-litre",
  "titre": "Le kilogramme et le litre",
  "emoji": "2696",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Le kilogramme et le litre – Maths 2e primaire",
   "description": "Peser en kilogrammes avec la balance, mesurer en litres avec des bouteilles, repères de tous les jours. Cours et exercices corrigés."
@@ -22,23 +22,25 @@
  },
  "retiens": {
   "points": [
-   "Le <b>litre</b> (<b>l</b>) est l'unité de <b>capacité</b> : ce qu'il faut de liquide pour remplir une brique de lait.",
-   "La balance est <b>droite</b> (en <b>équilibre</b>) quand les deux plateaux pèsent autant.",
-   "<b>kg</b> pour ce qu'on pèse (pommes de terre, un sac) ; <b>l</b> pour ce qu'on verse (eau, lait, jus)."
+   "Le <b>litre</b> (<b>l</b>) est l'unité de <b>capacité</b>. C'est ce qu'il faut de liquide pour remplir une brique de lait.",
+   "La balance est <b>droite</b>, on dit <b>en équilibre</b>, quand les deux plateaux pèsent autant.",
+   "J'utilise les <b>kg</b> pour ce qu'on pèse, comme des pommes de terre ou un sac. J'utilise les <b>l</b> pour ce qu'on verse, comme l'eau, le lait ou le jus."
   ]
  },
  "exemples": [
   {
-   "titre": "La balance",
+   "titre": "Le sac est d'un côté de la balance. Avec 3 poids de 1 kg de l'autre côté, la balance est droite",
    "etapes": [
-    "le sac est d'un côté ; avec 3 poids de 1 kg de l'autre, la balance est droite."
+    "La balance est droite : les deux côtés pèsent autant.",
+    "3 poids de 1 kg font 3 kg."
    ],
    "resultat": "Le sac pèse 3 kg"
   },
   {
-   "titre": "Remplir",
+   "titre": "Il faut verser 5 bouteilles de 1 litre pour remplir le seau",
    "etapes": [
-    "il faut verser 5 bouteilles de 1 litre pour remplir le seau."
+    "Chaque bouteille contient 1 litre.",
+    "5 bouteilles, ce sont 5 litres."
    ],
    "resultat": "Le seau contient 5 litres"
   }
@@ -46,11 +48,11 @@
  "pieges": [
   {
    "titre": "kg ou l",
-   "texte": "le lait se mesure en <u>litres</u> ✓, pas en <s>kilos</s> ✗ quand on le verse."
+   "texte": "quand on le verse, le lait se mesure en <u>litres</u> ✓, et pas en <s>kilos</s> ✗."
   },
   {
    "titre": "L'équilibre",
-   "texte": "si le plateau du sac descend encore, le sac pèse <u>plus</u> ✓ que les poids, pas <s>moins</s> ✗."
+   "texte": "si le plateau du sac descend encore, le sac pèse <u>plus</u> ✓ que les poids, et pas <s>moins</s> ✗."
   }
  ],
  "parents": "Utiliser et symboliser kg et l ; peser avec une balance à plateaux et des kilogrammes étalons ; mesurer une capacité par transvasement d'un litre ; associer les unités à des objets de la vie courante (bloc 2.2, p. 40-41)."

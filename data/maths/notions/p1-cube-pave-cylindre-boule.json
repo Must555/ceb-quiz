@@ -4,7 +4,7 @@
  "id": "cube-pave-cylindre-boule",
  "titre": "Cube, pavé, cylindre, boule",
  "emoji": "1f4e6",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Cube, pavé, cylindre, boule : les solides – Maths 1re",
   "description": "Reconnaitre le cube, le pavé, le cylindre et la boule (la sphère), et les objets de tous les jours qui leur ressemblent. Manipulation et exercices corrigés."
@@ -22,10 +22,10 @@
  },
  "retiens": {
   "points": [
-   "Le <b>cube</b> : toutes ses faces sont des carrés pareils (un dé).",
-   "Le <b>pavé</b> : ses faces sont des rectangles (une boite à chaussures, une brique).",
-   "Le <b>cylindre</b> : deux disques et un tour arrondi (une boite de conserve, un rouleau).",
-   "La <b>boule</b> (on dit aussi la <b>sphère</b>) : toute ronde, sans face plate (un ballon). Elle roule dans tous les sens."
+   "Le <b>cube</b> : toutes ses faces sont des carrés pareils, comme un dé.",
+   "Le <b>pavé</b> : ses faces sont des rectangles, comme une boite à chaussures ou une brique.",
+   "Le <b>cylindre</b> : il a deux disques et un tour arrondi, comme une boite de conserve ou un rouleau.",
+   "La <b>boule</b>, qu'on appelle aussi la <b>sphère</b> : elle est toute ronde, sans face plate, comme un ballon. Elle roule dans tous les sens."
   ]
  },
  "exemples": [
@@ -34,24 +34,25 @@
    "etapes": [
     "Toutes ses faces sont des carrés pareils."
    ],
-   "resultat": "Le dé est un cube."
+   "resultat": "Le dé est un cube"
   },
   {
    "titre": "La boite de conserve",
    "etapes": [
-    "Dessus et dessous : deux disques. Autour : arrondi."
+    "Dessus et dessous, il y a deux disques.",
+    "Autour, c'est arrondi."
    ],
-   "resultat": "C'est un cylindre."
+   "resultat": "C'est un cylindre"
   }
  ],
  "pieges": [
   {
    "titre": "Cube ou pavé ?",
-   "texte": "Si toutes les faces sont des <b>carrés pareils</b>, c'est un <u>cube</u> ✓. S'il y a des rectangles allongés, c'est un pavé."
+   "texte": "si toutes les faces sont des <b>carrés pareils</b>, c'est un <u>cube</u> ✓. S'il y a des rectangles allongés, c'est un pavé."
   },
   {
    "titre": "Disque ou boule ?",
-   "texte": "Le disque est une figure plate (dessinée). La <u>boule</u> ✓ est un solide qu'on peut prendre dans la main."
+   "texte": "le disque est une figure plate, dessinée sur la feuille. La <u>boule</u> ✓ est un solide, qu'on peut prendre dans la main."
   }
  ],
  "parents": "Désigner cube, parallélépipède rectangle (pavé), cylindre, sphère ; désigner un objet courant de forme semblable ; reproduire des solides (bloc 1.2, p. 27)."

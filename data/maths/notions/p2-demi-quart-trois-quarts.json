@@ -4,7 +4,7 @@
  "id": "demi-quart-trois-quarts",
  "titre": "Demi, quart, trois quarts",
  "emoji": "1f355",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Demi, quart, trois quarts – Maths 2e primaire",
   "description": "Partager en parts égales : la moitié, un quart, trois quarts, d'une pizza ou d'une collection. Cours et exercices corrigés."
@@ -22,23 +22,26 @@
  },
  "retiens": {
   "points": [
-   "En <b>2 parts égales</b> : chaque part est <b>un demi</b> (on dit aussi <b>la moitié</b>). 2 demis font le tout.",
-   "En <b>4 parts égales</b> : chaque part est <b>un quart</b>. 2 quarts font une moitié ; 4 quarts font le tout ; <b>3 quarts</b>, c'est le tout moins un quart.",
-   "Si les parts ne sont pas égales, ce ne sont <b>pas</b> des demis ni des quarts."
+   "Quand je coupe en <b>2 parts égales</b>, chaque part est <b>un demi</b>. On dit aussi <b>la moitié</b>. 2 demis font le tout.",
+   "Quand je coupe en <b>4 parts égales</b>, chaque part est <b>un quart</b>. 2 quarts font une moitié. 4 quarts font le tout.",
+   "<b>3 quarts</b>, c'est le tout moins un quart.",
+   "Si les parts ne sont pas égales, ce ne sont <b>pas</b> des demis, ni des quarts."
   ]
  },
  "exemples": [
   {
-   "titre": "Un quart",
+   "titre": "Une tablette est coupée en 4 parts égales ; je mange une part",
    "etapes": [
-    "une tablette coupée en 4 parts égales ; je mange une part."
+    "En 4 parts égales, chaque part est un quart.",
+    "J'en mange une."
    ],
    "resultat": "J'ai mangé un quart de la tablette"
   },
   {
-   "titre": "Trois quarts",
+   "titre": "Une pizza est coupée en 4 parts égales ; on en mange 3",
    "etapes": [
-    "une pizza en 4 parts égales ; on en a mangé 3."
+    "Chaque part est un quart.",
+    "On en mange 3 : 3 quarts."
    ],
    "resultat": "On a mangé trois quarts de la pizza"
   }
@@ -46,11 +49,11 @@
  "pieges": [
   {
    "titre": "Des parts égales",
-   "texte": "une pomme coupée en 2 morceaux de tailles différentes, ce ne sont <s>pas des demis</s> ✗ ; il faut <u>deux parts pareilles</u> ✓."
+   "texte": "une pomme coupée en 2 morceaux de tailles différentes, ce n'est pas <s>deux demis</s> ✗. Il faut <u>deux parts pareilles</u> ✓."
   },
   {
    "titre": "Un quart est plus petit qu'un demi",
-   "texte": "en coupant en <u>4</u> ✓, les parts sont plus petites qu'en coupant en <s>2</s> ✗."
+   "texte": "quand je coupe en <u>4</u> ✓, les parts sont plus petites que quand je coupe en 2."
   }
  ],
  "parents": "Utiliser un demi, la moitié, un quart, deux quarts, trois quarts ; fractionner des objets en demis et en quarts ; recomposer l'unité ; représenter des fractions inférieures ou égales à l'unité (bloc 2.4, p. 42)."

@@ -4,7 +4,7 @@
  "id": "doubles-moities",
  "titre": "Doubles et moitiés",
  "emoji": "1f46d",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Doubles et moitiés – Maths 2e primaire",
   "description": "Connaitre les doubles jusqu'à 20 et les moitiés des nombres pairs, calculer avec les presque doubles. Cours et exercices corrigés."
@@ -22,27 +22,26 @@
  },
  "retiens": {
   "points": [
-   "Le <b>double</b> d'un nombre, c'est ce nombre <b>deux fois</b> : double de 7 = 7 + 7 = <b>14</b>.",
-   "La <b>moitié</b> d'un nombre, c'est une des <b>deux parts égales</b> : moitié de 14 = <b>7</b>.",
-   "Les doubles à savoir : 1 + 1 = 2 ; 2 + 2 = 4 ; 3 + 3 = 6 ; 4 + 4 = 8 ; 5 + 5 = 10 ; 6 + 6 = 12 ; 7 + 7 = 14 ; 8 + 8 = 16 ; 9 + 9 = 18 ; 10 + 10 = 20.",
-   "Le double et la moitié se défont : le double de 6 est 12, la moitié de 12 est 6."
+   "Le <b>double</b> d'un nombre, c'est ce nombre <b>deux fois</b>. Le double de 7, c'est 7 + 7 = <b>14</b>.",
+   "La <b>moitié</b> d'un nombre, c'est une des <b>deux parts égales</b>. La moitié de 14, c'est <b>7</b>.",
+   "Les doubles à savoir : 1 + 1 = 2 ; 2 + 2 = 4 ; 3 + 3 = 6 ; 4 + 4 = 8 ; 5 + 5 = 10 ; 6 + 6 = 12 ; 7 + 7 = 14 ; 8 + 8 = 16 ; 9 + 9 = 18 ; 10 + 10 = 20.",
+   "Le double et la moitié se défont. Le double de 6 est 12, et la moitié de 12 est 6."
   ]
  },
  "exemples": [
   {
-   "titre": "Le double",
+   "titre": "Le double de 8",
    "etapes": [
-    "le double de 8.",
-    "8 + 8."
+    "Le double, c'est 8 deux fois : 8 + 8 = 16."
    ],
    "resultat": "16"
   },
   {
-   "titre": "Presque un double",
+   "titre": "7 + 8",
    "etapes": [
-    "7 + 8.",
-    "C'est le double de 7, et encore 1.",
-    "14 + 1."
+    "7 + 8, c'est presque un double.",
+    "7 + 7 = 14, et il reste encore 1.",
+    "14 + 1 = 15."
    ],
    "resultat": "15"
   }
@@ -50,11 +49,11 @@
  "pieges": [
   {
    "titre": "Double ou moitié",
-   "texte": "la moitié de 10, c'est <u>5</u> ✓ ; <s>20</s> ✗, c'est le double."
+   "texte": "la moitié de 10, c'est <u>5</u> ✓. <s>20</s> ✗, c'est le double de 10."
   },
   {
-   "titre": "Ajouter 2",
-   "texte": "le double de 9, c'est 9 + 9 = <u>18</u> ✓, pas <s>11</s> ✗ (9 + 2)."
+   "titre": "Le double n'est pas « + 2 »",
+   "texte": "le double de 9, c'est 9 + 9 = <u>18</u> ✓. Ce n'est pas <s>11</s> ✗, qui est 9 + 2."
   }
  ],
  "parents": "Connaitre de mémoire les doubles des nombres jusqu'à 20 et les moitiés des nombres pairs jusqu'à 20 (bloc 3.2, p. 45)."

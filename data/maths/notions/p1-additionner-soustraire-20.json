@@ -4,7 +4,7 @@
  "id": "additionner-soustraire-20",
  "titre": "Additionner et soustraire jusqu'à 20 ; le signe = et le signe ≠",
  "emoji": "1f3af",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Additionner et soustraire jusqu'à 20 – Maths 1re primaire",
   "description": "Calculer jusqu'à 20 en passant par 10 (8 + 5 = 8 + 2 + 3), utiliser les signes = et ≠, changer l'ordre d'une addition. Exercices corrigés."
@@ -26,34 +26,36 @@
  },
  "retiens": {
   "points": [
-   "Je passe par 10 : 8 + 5 = 8 + <b>2</b> + 3 = 10 + 3 = <b>13</b>.",
-   "Pour soustraire, je recule jusqu'à 10 : 13 − 5 = 13 − <b>3</b> − 2 = 10 − 2 = <b>8</b>.",
-   "Avec la dizaine, c'est facile : 10 + 7 = 17 et 17 − 7 = 10.",
-   "<b>=</b> veut dire « est égal à » : 4 + 3 = 7. <b>≠</b> veut dire « n'est pas égal à » : 4 + 3 ≠ 8.",
-   "L'ordre de l'addition ne change rien : 2 + 9 = 9 + 2. Je commence par le plus grand."
+   "Pour additionner, je passe par 10. Pour 8 + 5 : 8 + <b>2</b> = 10. Il reste 3 : 10 + 3 = <b>13</b>.",
+   "Pour soustraire, je recule jusqu'à 10. Pour 13 − 5 : 13 − <b>3</b> = 10. Il reste 2 à enlever : 10 − 2 = <b>8</b>.",
+   "Avec la dizaine, c'est facile : 10 + 7 = 17, et 17 − 7 = 10.",
+   "<b>=</b> veut dire « est égal à » : 4 + 3 = 7. <b>≠</b> veut dire « n'est pas égal à » : 4 + 3 ≠ 8.",
+   "L'ordre de l'addition ne change rien : 2 + 9 = 9 + 2. Je commence par le plus grand."
   ]
  },
  "exemples": [
   {
    "titre": "7 + 6",
    "etapes": [
-    "7 + 3 = 10.",
-    "Il reste 3 à ajouter (6 = 3 + 3) : 10 + 3 = 13."
+    "D'abord, je vais jusqu'à 10 : 7 + 3 = 10.",
+    "6, c'est 3 et 3 : il reste 3 à ajouter.",
+    "10 + 3 = 13."
    ],
    "resultat": "7 + 6 = 13"
   },
   {
    "titre": "15 − 7",
    "etapes": [
-    "15 − 5 = 10.",
-    "Il reste 2 à enlever (7 = 5 + 2) : 10 − 2 = 8."
+    "D'abord, je descends jusqu'à 10 : 15 − 5 = 10.",
+    "7, c'est 5 et 2 : il reste 2 à enlever.",
+    "10 − 2 = 8."
    ],
    "resultat": "15 − 7 = 8"
   },
   {
-   "titre": "= ou ≠ ? 6 + 5 … 12",
+   "titre": "6 + 5 et 12 : = ou ≠ ?",
    "etapes": [
-    "6 + 5 = 11.",
+    "Je calcule : 6 + 5 = 11.",
     "11 n'est pas égal à 12."
    ],
    "resultat": "6 + 5 ≠ 12"
@@ -61,12 +63,12 @@
  ],
  "pieges": [
   {
-   "titre": "Oublier le reste après 10",
-   "texte": "8 + 5 : 8 + 2 = 10, mais il reste encore <b>3</b> à ajouter : <u>13</u> ✓, pas <s>10</s> ✗."
+   "titre": "Ne pas oublier le reste après 10",
+   "texte": "pour 8 + 5, 8 + 2 = 10. Mais il reste encore <b>3</b> à ajouter. Le résultat est <u>13</u> ✓, et pas <s>10</s> ✗."
   },
   {
-   "titre": "Croire que = veut dire « la réponse est »",
-   "texte": "= veut dire que les deux côtés valent autant : <u>8 = 3 + 5</u> ✓ est juste, comme 3 + 5 = 8."
+   "titre": "Le signe = veut dire « autant »",
+   "texte": "il veut dire que les deux côtés valent autant. <u>8 = 3 + 5</u> ✓ est juste, comme 3 + 5 = 8."
   }
  ],
  "parents": "Utiliser l'égalité comme résultat d'additions et de soustractions jusqu'à 20 ; = et ≠ ; commutativité de l'addition pour remplacer un calcul par un calcul plus simple (bloc 3.2, p. 33)."

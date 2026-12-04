@@ -4,7 +4,7 @@
  "id": "comparer",
  "titre": "Comparer : plus que, moins que, autant ; <, >, =",
  "emoji": "2696",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Comparer les nombres jusqu'à 20 – Maths 1re primaire",
   "description": "Comparer deux quantités ou deux nombres jusqu'à 20 : plus que, moins que, autant, et les signes plus petit, plus grand, égal. Exercices corrigés."
@@ -25,11 +25,11 @@
  },
  "retiens": {
   "points": [
-   "<b>7 &gt; 4</b> se lit « 7 est plus grand que 4 ».",
-   "<b>4 &lt; 7</b> se lit « 4 est plus petit que 7 ».",
-   "<b>5 = 5</b> : il y en a <b>autant</b> des deux côtés.",
-   "La bouche du crocodile s'ouvre vers le plus grand nombre ; la pointe montre le plus petit.",
-   "Un nombre avec une dizaine est plus grand qu'un nombre sans dizaine : 11 &gt; 9."
+   "<b>7 &gt; 4</b> se lit « 7 est plus grand que 4 ».",
+   "<b>4 &lt; 7</b> se lit « 4 est plus petit que 7 ».",
+   "<b>5 = 5</b> : il y en a <b>autant</b> des deux côtés.",
+   "La bouche du crocodile s'ouvre vers le plus grand nombre. La pointe montre le plus petit.",
+   "Un nombre avec une dizaine est plus grand qu'un nombre sans dizaine : 11 &gt; 9."
   ]
  },
  "exemples": [
@@ -37,14 +37,16 @@
    "titre": "Comparer 12 et 15",
    "etapes": [
     "Les deux ont 1 dizaine.",
-    "Unités : 2 et 5. 2 est plus petit que 5."
+    "Je regarde les unités : 2 et 5.",
+    "2 est plus petit que 5."
    ],
    "resultat": "12 < 15"
   },
   {
    "titre": "Comparer 9 et 11",
    "etapes": [
-    "9 n'a pas de dizaine, 11 en a une."
+    "9 n'a pas de dizaine.",
+    "11 en a une."
    ],
    "resultat": "9 < 11"
   }
@@ -52,11 +54,11 @@
  "pieges": [
   {
    "titre": "Retourner le signe",
-   "texte": "<u>8 &gt; 3</u> ✓ : la bouche s'ouvre vers 8. <s>8 &lt; 3</s> ✗."
+   "texte": "j'écris <u>8 &gt; 3</u> ✓, car la bouche s'ouvre vers 8. Pas <s>8 &lt; 3</s> ✗."
   },
   {
    "titre": "Regarder seulement le gros chiffre",
-   "texte": "<u>11 &gt; 9</u> ✓, même si 9 est un gros chiffre : 11 a une dizaine."
+   "texte": "<u>11 &gt; 9</u> ✓, même si 9 est un gros chiffre. 11 a une dizaine."
   }
  ],
  "parents": "Vocabulaire de la cardinalité (égal, plus petit, plus grand) ; comparer les nombres jusqu'à 20 avec les signes &lt;, &gt; et = (bloc 3.1, p. 31-32)."

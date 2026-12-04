@@ -4,7 +4,7 @@
  "id": "decomposer-nombres",
  "titre": "Décomposer les nombres",
  "emoji": "2702",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Décomposer les nombres – Maths 2e primaire",
   "description": "76 = 70 + 6, compléter 100 (80 + 20), des paquets pareils (100 = 2 × 50, 24 = 2 × 12). Cours simple et exercices corrigés."
@@ -22,36 +22,38 @@
  },
  "retiens": {
   "points": [
-   "<b>76 = 70 + 6 = 7 dizaines et 6 unités.</b>",
-   "Un nombre peut se casser de beaucoup de façons : 100 = 80 + 20 = 50 + 50 = 60 + 40 = 90 + 10.",
-   "On peut aussi faire des <b>paquets pareils</b> : 100 = <b>2 × 50</b> ; 24 = <b>2 × 12</b> ; 48 = <b>2 × 24</b> ; 60 = <b>5 × 12</b> ; 45 = <b>3 × 15</b>."
+   "<b>76 = 70 + 6</b>. C'est 7 dizaines et 6 unités.",
+   "Un nombre peut se casser de beaucoup de façons. Par exemple, 100 = 80 + 20 = 50 + 50 = 60 + 40 = 90 + 10.",
+   "On peut aussi faire des <b>paquets pareils</b>. 100 = <b>2 × 50</b>. 24 = <b>2 × 12</b>. 48 = <b>2 × 24</b>. 60 = <b>5 × 12</b>. 45 = <b>3 × 15</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "Dizaines et unités",
+   "titre": "Décomposer 58",
    "etapes": [
-    "58.",
-    "5 dizaines et 8 unités."
+    "58, ce sont 5 dizaines et 8 unités.",
+    "5 dizaines font 50."
    ],
    "resultat": "58 = 50 + 8"
   },
   {
-   "titre": "Compléter 100",
+   "titre": "100 = 70 + … : que faut-il ?",
    "etapes": [
-    "100 = 70 + … 7 dizaines ; il manque 3 dizaines."
+    "70, ce sont 7 dizaines.",
+    "100, ce sont 10 dizaines.",
+    "Il manque 3 dizaines, c'est-à-dire 30."
    ],
    "resultat": "100 = 70 + 30"
   }
  ],
  "pieges": [
   {
-   "titre": "Les dizaines en chiffres",
-   "texte": "4 dizaines et 9 unités, c'est 40 + 9 = <u>49</u> ✓, pas <s>4 + 9 = 13</s> ✗."
+   "titre": "Les dizaines valent 10",
+   "texte": "4 dizaines et 9 unités, c'est 40 + 9 = <u>49</u> ✓. Ce n'est pas <s>4 + 9 = 13</s> ✗."
   },
   {
    "titre": "Compléter 100",
-   "texte": "100 = 65 + <u>35</u> ✓ ; pas <s>45</s> ✗ (65 + 45 = 110)."
+   "texte": "100 = 65 + <u>35</u> ✓. Ce n'est pas <s>45</s> ✗, car 65 + 45 = 110."
   }
  ],
  "parents": "Décomposer et recomposer les nombres jusqu'à 100 (76 = 7 dizaines et 6 unités) ; décomposer 100 additivement (80 + 20) et multiplicativement (2 × 50) ; décompositions multiplicatives de 12, 24, 48 ; 12, 36, 72 ; 12, 60 ; 15, 45 (bloc 3.1, p. 44)."

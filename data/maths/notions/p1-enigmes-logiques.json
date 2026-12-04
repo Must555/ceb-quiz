@@ -4,7 +4,7 @@
  "id": "enigmes-logiques",
  "titre": "Énigmes logiques (tableau de 9 cases)",
  "emoji": "1f9e9",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Énigmes logiques : le tableau de 9 cases – Maths 1re",
   "description": "Trois enfants, trois animaux : avec des indices et un tableau de 9 cases, trouver qui a quoi. Énigmes qui changent à chaque fois, solution expliquée."
@@ -22,39 +22,39 @@
  },
  "retiens": {
   "points": [
-   "Dans le tableau, chaque <b>ligne</b> est un enfant et chaque <b>colonne</b> une chose.",
-   "Un indice « oui » → je mets ✓ et je barre (✗) le reste de la ligne et de la colonne.",
-   "Un indice « non » → je mets ✗ dans la case.",
-   "Quand il ne reste qu'une case libre dans une ligne ou une colonne, c'est forcément ✓."
+   "Dans le tableau, chaque <b>ligne</b> est un enfant, et chaque <b>colonne</b> est une chose.",
+   "Un indice qui dit « oui » : je mets une <b>coche ✓</b>. Puis je mets des croix ✗ dans le reste de la ligne et de la colonne.",
+   "Un indice qui dit « non » : je mets une <b>croix ✗</b> dans la case.",
+   "Quand il ne reste qu'une case libre dans une ligne ou dans une colonne, c'est forcément une coche ✓."
   ]
  },
  "exemples": [
   {
-   "titre": "Qui a le chat ?",
+   "titre": "Qui a le chat ? Léa n'a pas le chat. Hugo n'a pas le chat",
    "etapes": [
-    "Léa n'a pas le chat. Hugo n'a pas le chat.",
-    "Dans la colonne « chat », il reste la case de Zoé."
+    "Je mets une croix pour Léa et une croix pour Hugo dans la colonne « chat ».",
+    "Il reste la case de Zoé."
    ],
-   "resultat": "Zoé a le chat."
+   "resultat": "Zoé a le chat"
   },
   {
-   "titre": "Qui a le lapin ?",
+   "titre": "Qui a le lapin ? Léa a le chien. Hugo n'a pas le chat",
    "etapes": [
-    "Léa a le chien : je mets ✓, et je barre le reste de sa ligne et de la colonne « chien ».",
-    "Hugo n'a pas le chat. Il n'a pas le chien (c'est Léa).",
+    "Léa a le chien : je mets une coche, puis des croix dans sa ligne et dans la colonne « chien ».",
+    "Hugo n'a pas le chat, et il n'a pas le chien, car c'est Léa qui l'a.",
     "Il ne reste que le lapin pour Hugo."
    ],
-   "resultat": "Hugo a le lapin, et Zoé a le chat."
+   "resultat": "Hugo a le lapin, et Zoé a le chat"
   }
  ],
  "pieges": [
   {
-   "titre": "Deux ✓ dans une ligne",
-   "texte": "Chaque enfant n'a qu'une chose : deux « ✓ » dans la même ligne, c'est impossible ✗."
+   "titre": "Deux coches dans une ligne",
+   "texte": "chaque enfant n'a qu'une chose. Deux coches dans la même ligne, c'est impossible."
   },
   {
-   "titre": "Oublier de barrer",
-   "texte": "Après un ✓, je barre <u>toute la ligne et toute la colonne</u> ✓ : c'est ce qui fait avancer."
+   "titre": "Ne pas oublier les croix",
+   "texte": "après une coche, je mets des croix dans <u>toute la ligne et toute la colonne</u> ✓. C'est ce qui fait avancer."
   }
  ],
  "parents": "Résoudre des problèmes de logique déductive en complétant un tableau à double entrée de neuf cases (bloc 4.1, p. 34)."

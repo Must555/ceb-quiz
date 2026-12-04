@@ -4,7 +4,7 @@
  "id": "soustractions-10",
  "titre": "Les soustractions jusqu'à 10",
  "emoji": "1f388",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Les soustractions jusqu'à 10 – Maths 1re primaire",
   "description": "Enlever, reculer : les soustractions dont le premier nombre ne dépasse pas 10, à connaitre par cœur. Leçon à écouter, manipulation et exercices corrigés."
@@ -26,37 +26,37 @@
  },
  "retiens": {
   "points": [
-   "<b>−</b> veut dire <b>enlever</b> : j'ai 8 ballons, 3 s'envolent, il en reste <b>5</b>. 8 − 3 = 5.",
-   "Sur la bande, je <b>recule</b> : de 8, je recule de 3 → 7, 6, <b>5</b>.",
-   "Les maisons du 10 m'aident : 10 − 3 = 7, car 3 + 7 = 10.",
-   "Si j'enlève 0, rien ne change : 6 − 0 = 6. Si j'enlève tout, il ne reste rien : 6 − 6 = 0."
+   "<b>−</b> veut dire <b>enlever</b>. J'ai 8 ballons, 3 s'envolent : il en reste <b>5</b>. 8 − 3 = 5.",
+   "Sur la bande, je <b>recule</b>. De 8, je recule de 3 : 7, 6, <b>5</b>.",
+   "Les maisons du 10 m'aident : 10 − 3 = 7, car 3 + 7 = 10.",
+   "Si j'enlève 0, rien ne change : 6 − 0 = 6. Si j'enlève tout, il ne reste rien : 6 − 6 = 0."
   ]
  },
  "exemples": [
   {
    "titre": "9 − 2",
    "etapes": [
-    "Je pars de 9 et je recule de 2 : 8, 7."
+    "Je pars de 9, et je recule de 2 : 8, 7."
    ],
    "resultat": "9 − 2 = 7"
   },
   {
    "titre": "10 − … = 4",
    "etapes": [
-    "Combien faut-il enlever à 10 pour garder 4 ?",
-    "4 + 6 = 10, donc j'enlève 6."
+    "Combien faut-il enlever à 10 pour garder 4 ?",
+    "4 + 6 = 10, donc j'enlève 6."
    ],
    "resultat": "10 − 6 = 4"
   }
  ],
  "pieges": [
   {
-   "titre": "Recompter le nombre de départ",
-   "texte": "7 − 2 : je dis « 6, 5 » → <u>5</u> ✓. Si je dis « 7, 6 », je trouve <s>6</s> ✗."
+   "titre": "Ne pas recompter le nombre de départ",
+   "texte": "pour 7 − 2, je dis « 6, 5 ». Je trouve <u>5</u> ✓. Si je dis « 7, 6 », je trouve <s>6</s> ✗."
   },
   {
-   "titre": "Ajouter au lieu d'enlever",
-   "texte": "8 − 3 = <u>5</u> ✓, pas <s>11</s> ✗ : le signe − veut dire enlever."
+   "titre": "Enlever, et pas ajouter",
+   "texte": "8 − 3 = <u>5</u> ✓, et pas <s>11</s> ✗. Le signe − veut dire enlever."
   }
  ],
  "parents": "Associer − à la soustraction ; mémoriser les soustractions dont le premier terme vaut au maximum 10 ; sens de l'opération : enlever, reculer (bloc 3.2, p. 33)."
