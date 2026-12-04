@@ -322,4 +322,15 @@ export default {
     tableau2(['Emma', 'Paul', 'Léo', 'Zoé'], ['foot', 'tennis', 'danse', 'natation'], [['', V, '', ''], ['', X, '', ''], ['', X, '', ''], ['', X, '', '']].map((l, i) => (i === 0 ? [X, V, X, X] : l))),
     tableau2(['Emma', 'Paul', 'Léo', 'Zoé'], ['foot', 'tennis', 'danse', 'natation'], [['', '', '', ''], [X, X, X, V], ['', '', '', ''], ['', '', '', '']]),
   ],
+  // ------------------------------------------------------------ P6 Nombres et calculs
+  'p6/grands-nombres-milliards': [numeration(['milliards', 'millions', 'mille', 'unités'], [7, 305, '000', '000']), numeration(['UMi', 'CM', 'DM', 'UM', 'C', 'D', 'U'], [2, 6, 8, 4, 0, 0, 0])],
+  'p6/encadrer-centieme-millieme': [pile('', numeration(['U', 'd', 'c', 'm'], ['0,', 8, 0, 0]), numeration(['U', 'd', 'c', 'm'], ['0,', 7, 5, 0]), numeration(['U', 'd', 'c', 'm'], ['0,', 8, 0, 5]), numeration(['U', 'd', 'c', 'm'], ['0,', 0, 7, 8])), null],
+  'p6/regularites-tables-suites': [tableau(0, 9, 0, 9, { marque: [9, 18, 27, 36, 45, 54, 63, 72, 81, 90] }), cote('3', fleche('× 2'), '6', fleche('× 2'), '12', fleche('× 2'), '24', fleche('× 2'), '<b>48</b>')],
+  'p6/calcul-mental': [avec('5 pizzas, 4 quarts dans chacune', tas('1f355', 5, 5)), null],
+  'p6/egalites-fausses-egalites': [null, null],
+  'p6/additions-soustractions-millieme': [poseeN([['', ' 12,500'], ['+', '  3,075'], ['+', '140,260'], ['', '155,835', true]], { sur: ['', '', '', '', '1', '', ''] }), posee('30,000', '7,465', '−', '22,535', { sur: ['2', '9', '', '9', '9', '10'], raye: [0, 1, 3, 4, 5] })],
+  'p6/multiplier-decimaux': [posee('1,35', '6', '×', '8,10'), posee('2,5', '0,8', '×', '2,00')],
+  'p6/diviser': [potence([['', '93,0'], ['−', '90  '], ['', ' 3 0', true], ['−', ' 3 0'], ['', '   0', true]], 15, '6,2'), potence([['', '57,6'], ['−', '54  '], ['', ' 3 6', true], ['−', ' 3 6'], ['', '   0', true]], 18, '3,2')],
+  'p6/estimer-calculatrice': [null, null],
+  'p6/problemes-plusieurs-etapes': [null, null],
 };
