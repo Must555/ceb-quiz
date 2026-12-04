@@ -9,13 +9,15 @@ export const { estJuste, explication, bravo } = P4;
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Le nom des cases, ce qu\'il y a dans une case', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'Un ou deux déplacements', emoji: '1f680' },
-  { nom: 'Défi', detail: 'Itinéraires, ma droite et ta droite', emoji: '1f3c6' },
+  { nom: 'Défi', detail: 'Itinéraires avec des repères, ma droite et ta droite', emoji: '1f3c6' },
 ];
-const NIV4 = [0, 0, 1]; // niveau de 4e utilisé pour chaque niveau de 3e
+const NIV4 = [0, 1, 1]; // niveau de 4e utilisé pour chaque niveau de 3e
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   for (let i = 0; i < 50; i++) {
     const q = P4.creerQuestion(NIV4[niveau] ?? 0, deja, rnd);
-    if ((q.genre ?? q.type) !== 'vue') return q;
+    const g = q.genre ?? q.type;
+    // Pas de « de face, de dos, de profil » (4e) ; itinéraires à 3 repères (« repere ») seulement au Défi.
+    if (g !== 'vue' && (g !== 'repere' || niveau === 2) && (g !== 'itin' || niveau > 0 || q.enonce.split('puis').length === 1)) return q;
   }
   return P4.creerQuestion(0, deja, rnd);
 }

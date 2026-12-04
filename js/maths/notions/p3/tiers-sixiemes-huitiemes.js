@@ -8,6 +8,7 @@ import { barreFraction, disqueFraction } from '../../dessins-p4.js';
 import { partage } from '../../dessins-mesures.js';
 import { frac, lireFraction } from '../p4/grandeurs.js';
 import { dessin, situation } from './commun.js';
+import { espacer } from '../../lettres.js';
 
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Quelle fraction est coloriée ?', emoji: '1f331' },
@@ -18,7 +19,7 @@ const DEN = [2, 3, 4, 6, 8];
 const NOM = { 2: ['demi', 'demis'], 3: ['tiers', 'tiers'], 4: ['quart', 'quarts'], 6: ['sixième', 'sixièmes'], 8: ['huitième', 'huitièmes'] };
 const lit = (k, n) => `${k === 1 ? 'un' : k} ${NOM[n][k > 1 ? 1 : 0]}`;
 // Fractions d'une mesure : [fraction, mesure, unité, résultat, unité du résultat] (résultats entiers seulement).
-const MESURES = [[1, 2, '1 m', 50, 'cm', 100], [1, 4, '1 m', 25, 'cm', 100], [3, 4, '1 m', 75, 'cm', 100], [1, 2, '1 l', 50, 'cl', 100], [1, 4, '1 l', 25, 'cl', 100], [3, 4, '1 l', 75, 'cl', 100], [1, 2, '1 kg', 500, 'g', 1000], [1, 4, '1 kg', 250, 'g', 1000], [1, 8, '1 kg', 125, 'g', 1000], [3, 4, '1 kg', 750, 'g', 1000], [1, 2, '1 h', 30, 'min', 60], [1, 4, '1 h', 15, 'min', 60]];
+const MESURES = [[1, 2, '1 m', 50, 'cm', 100], [1, 4, '1 m', 25, 'cm', 100], [3, 4, '1 m', 75, 'cm', 100], [1, 2, '1 l', 50, 'cl', 100], [1, 4, '1 l', 25, 'cl', 100], [3, 4, '1 l', 75, 'cl', 100], [1, 2, '1 kg', 500, 'g', 1000], [1, 4, '1 kg', 250, 'g', 1000], [3, 4, '1 kg', 750, 'g', 1000], [1, 2, '1 h', 30, 'min', 60], [1, 4, '1 h', 15, 'min', 60]];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['lire', 'lire', 'lire', 'egales', 'probleme'], ['mots', 'unite', 'lire', 'reste', 'probleme'], ['mesure', 'mesure', 'comparer', 'reste', 'probleme']][niveau];
@@ -26,7 +27,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const type = choisirType(rnd, types);
     if (type === 'lire') {
       const n = choisir(rnd, niveau ? DEN : [2, 3, 4]), k = rnd() < 0.15 ? n : entre(rnd, 1, n - 1), forme = choisir(rnd, ['disque', 'barre']);
-      const autres = k === n ? [`${n - 1}/${n}`, `1/${n}`] : [`${n}/${k}`, n - k !== k ? `${n - k}/${n}` : null, `${k}/${n < 8 ? n + 1 : n - 1}`].filter(Boolean);
+      const voisin = DEN[DEN.indexOf(n) + (n < 8 ? 1 : -1)], autres = k === n ? [`${n - 1}/${n}`, `1/${n}`] : [`${n}/${k}`, n - k !== k ? `${n - k}/${n}` : null, k <= voisin ? `${k}/${voisin}` : null].filter(Boolean);
       return { type, n, k, id: `li-${n}-${k}-${forme}`, enonce: `Quelle fraction est coloriée ?${dessin(forme === 'disque' ? disqueFraction(n, k) : barreFraction(n, k))}`, choix: melanger([`${k}/${n}`, ...melanger([...new Set(autres)], rnd).slice(0, 2)], rnd), bonne: `${k}/${n}`, frac: true };
     }
     if (type === 'egales') {
@@ -72,7 +73,7 @@ export function explication(q) {
   if (q.type === 'mots') return `<p>Le <b>dénominateur</b> (en bas, ${q.n}) dit en combien de parts on coupe ; le <b>numérateur</b> (en haut, ${q.k}) dit combien on en prend. Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'unite') return `<p>L'unité coupée en ${q.n} parts égales : il faut les ${q.n} parts. ${q.n}/${q.n} = 1. Réponse : <b>${q.n}</b>.</p>`;
   if (q.type === 'reste') return `<p>La barre entière, c'est ${q.n}/${q.n}. J'en ai ${q.k}/${q.n} : il manque ${q.n} − ${q.k} = ${q.n - q.k} parts, donc <b>${q.n - q.k}/${q.n}</b>.</p>`;
-  if (q.type === 'mesure') { const tot = MESURES.find((x) => x[0] === q.k && x[1] === q.n && x[2] === q.m)[5]; return `<p>${q.m} = ${tot} ${q.u}. Je partage en ${q.n} : ${tot} : ${q.n} = ${tot / q.n}${q.k > 1 ? ` ; j'en prends ${q.k} : ${tot / q.n} × ${q.k} = ${q.r}` : ''}. Réponse : <b>${q.r} ${q.u}</b>.</p>`; }
-  return `<p>Plus on coupe la tarte en parts, plus les parts sont petites. 1/${q.a} et 1/${q.b} : la plus grande part est <b>${q.bonne}</b> (coupé en moins de morceaux).</p>`;
+  if (q.type === 'mesure') { const tot = MESURES.find((x) => x[0] === q.k && x[1] === q.n && x[2] === q.m)[5]; return `<p>${q.m} = ${espacer(tot)} ${q.u}. Je partage en ${q.n} : ${espacer(tot)} : ${q.n} = ${tot / q.n}${q.k > 1 ? ` ; j'en prends ${q.k} : ${tot / q.n} × ${q.k} = ${q.r}` : ''}. Réponse : <b>${q.r} ${q.u}</b>.</p>`; }
+  return `<p>Plus on coupe la tarte en parts, plus les parts sont petites. 1/${q.a} et 1/${q.b} : la plus grande part est <b>${q.bonne}</b> (la tarte est coupée en moins de parts).</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

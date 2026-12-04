@@ -25,17 +25,17 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, quoi, u, g, id: `un-${quoi}`, enonce: `Quelle unité choisis-tu pour mesurer ${g === 'masse' ? 'la masse' : 'la capacité'} d'<b>${quoi}</b> ?`, choix: g === 'masse' ? ['kg', 'g'] : ['l', 'cl'], bonne: u };
     }
     if (type === 'bas' || type === 'haut') {
-      const [g, p] = choisir(rnd, [['l', 'cl'], ['kg', 'g']]), n = entre(rnd, 1, niveau ? 9 : 5), v = n * V[g];
+      const [g, p] = choisir(rnd, [['l', 'cl'], ['l', 'cl'], ['kg', 'g']]), n = g === 'kg' ? 1 : entre(rnd, 1, niveau ? 9 : 5), v = n * V[g]; // nombres jusqu'à 1 000 : 1 kg = 1 000 g
       const [de, vers] = type === 'bas' ? [g, p] : [p, g];
       return { type, g, p, v, de, vers, id: `${type}-${v}-${de}`, enonce: `Convertis :${grand(`${mes(v, de)} = … ${vers}`)}`, saisie: true, bonne: String(en(v, vers)), u: vers };
     }
     if (type === 'deux') {
-      const [g, p] = choisir(rnd, [['l', 'cl'], ['kg', 'g']]), v = entre(rnd, 1, 3) * V[g] + (g === 'l' ? 5 * entre(rnd, 1, 19) : 50 * entre(rnd, 1, 19)) * V[p];
+      const [g, p] = ['l', 'cl'], v = entre(rnd, 1, 8) * V[g] + 5 * entre(rnd, 1, 19) * V[p];
       return { type, g, p, v, id: `dx-${v}-${g}`, enonce: `Écris en ${p} :${grand(`${deux(v, g, p)} = … ${p}`)}`, saisie: true, bonne: String(en(v, p)), u: p };
     }
     if (type === 'verres') {
-      const [c, l] = choisir(rnd, niveau ? [[25, 1], [50, 1], [25, 2], [50, 2], [20, 1], [10, 1], [50, 3]] : [[25, 1], [50, 1], [50, 2]]);
-      return { type, c, l, id: `ve-${c}-${l}`, enonce: `Combien de verres de <b>${c} cl</b> faut-il pour remplir une bouteille de <b>${l} l</b> ?`, saisie: true, bonne: String((l * 100) / c) };
+      const [c, l, quoi, dans] = choisir(rnd, niveau ? [[25, 1, 'gobelets', 'une bouteille'], [20, 1, 'gobelets', 'une bouteille'], [25, 2, 'gobelets', 'une bouteille'], [50, 2, 'bouteilles', 'une carafe'], [50, 3, 'bouteilles', 'un seau'], [10, 1, 'petits verres', 'une bouteille']] : [[25, 1, 'gobelets', 'une bouteille'], [50, 1, 'petites bouteilles', 'une carafe'], [50, 2, 'bouteilles', 'une carafe']]);
+      return { type, c, l, quoi, id: `ve-${c}-${l}`, enonce: `Combien de ${quoi} de <b>${c} cl</b> faut-il pour remplir ${dans} de <b>${l} l</b> ?`, saisie: true, bonne: String((l * 100) / c) };
     }
     if (type === 'poids') {
       const poids = choisir(rnd, [[500, 200, 100], [500, 500], [200, 200, 100], [500, 200, 200, 100], [500, 100, 100, 50], [200, 100, 50]]), t = poids.reduce((a, b) => a + b, 0);
@@ -47,7 +47,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, quoi, id: `es-${quoi}`, enonce: `Quelle est la mesure la plus plausible pour <b>${quoi}</b> ?`, choix: [v, ...faux].sort((a, b) => a - b).map((x) => `${espacer(x)} ${u}`), bonne: `${espacer(v)} ${u}` };
     }
     if (type === 'comparer') {
-      const [g, p] = choisir(rnd, [['l', 'cl'], ['kg', 'g']]), b = entre(rnd, 1, 2) * V[g], a = rnd() < 0.2 ? b : b + choisir(rnd, [-1, 1]) * (g === 'l' ? 10 * entre(rnd, 1, 9) : 100 * entre(rnd, 1, 9)) * V[p];
+      const [g, p] = choisir(rnd, [['l', 'cl'], ['kg', 'g']]), b = (g === 'kg' ? 1 : entre(rnd, 1, 2)) * V[g], a = rnd() < 0.2 ? b : b + choisir(rnd, [-1, 1]) * (g === 'l' ? 10 * entre(rnd, 1, 9) : 100 * entre(rnd, 1, 9)) * V[p];
+      if (a / V[p] > 1000) return null; // nombres jusqu'à 1 000
       return { type, g, p, a, b, id: `co-${a}-${b}`, enonce: `Quel signe faut-il mettre ?${grand(`${mes(a, p)} … ${mes(b, g)}`)}`, choix: ['<', '>', '='], bonne: a < b ? '<' : a > b ? '>' : '=' };
     }
     const qui = prenom(rnd), s = choisir(rnd, ['bouteilles', 'pommes', 'sirop']);
@@ -67,7 +68,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 export function estJuste(q, r) {
   if (q.choix) return r === q.bonne;
   if (q.u) return egal(r, Number(q.bonne) * V[q.u], q.u);
-  const v = lireNombre(String(r ?? '').trim().replace(/\s*(verres?|cl|l|g|kg)\.?$/i, ''));
+  const v = lireNombre(String(r ?? '').trim().replace(/\s*(verres?|gobelets?|bouteilles?|petites bouteilles|petits verres|cl|l|g|kg|unités)\.?$/i, ''));
   return v !== null && v === Number(q.bonne);
 }
 
@@ -76,7 +77,7 @@ export function explication(q) {
   if (q.type === 'unite') return q.g === 'masse' ? `<p>${q.bonne === 'kg' ? 'Pour ce qui est lourd, on parle en <b>kilogrammes (kg)</b>.' : 'Pour ce qui est léger, on parle en <b>grammes (g)</b>.'}</p>` : `<p>${q.bonne === 'l' ? 'Pour un grand récipient, on parle en <b>litres (l)</b>.' : 'Pour une petite quantité, on parle en <b>centilitres (cl)</b>.'}</p>`;
   if (q.type === 'bas' || q.type === 'haut') { const rel = q.g === 'l' ? '1 l = 100 cl' : '1 kg = 1 000 g'; return `<p>${rel}. Donc ${mes(q.v, q.de)} = <b>${mes(q.v, q.vers)}</b>.</p>`; }
   if (q.type === 'deux') return `<p>${q.g === 'l' ? '1 l = 100 cl' : '1 kg = 1 000 g'} : ${deux(q.v, q.g, q.p)} = ${mes(Math.floor(q.v / V[q.g]) * V[q.g], q.p)} + ${mes(q.v % V[q.g], q.p)} = <b>${mes(q.v, q.p)}</b>.</p>`;
-  if (q.type === 'verres') return `<p>${q.l} l = ${q.l * 100} cl. ${q.l * 100} : ${q.c} = <b>${(q.l * 100) / q.c}</b> verres.</p>`;
+  if (q.type === 'verres') return `<p>${q.l} l = ${q.l * 100} cl. ${q.l * 100} : ${q.c} = <b>${(q.l * 100) / q.c}</b> ${q.quoi}.</p>`;
   if (q.type === 'poids') return `<p>J'additionne les poids : ${q.poids.join(' + ')} = <b>${q.t} g</b>.</p>`;
   if (q.type === 'estimer') return `<p>${q.quoi[0].toUpperCase() + q.quoi.slice(1)} : environ <b>${q.bonne}</b>. Les autres mesures sont bien trop petites ou bien trop grandes.</p>`;
   return `<p>J'écris les deux dans la même unité : ${mes(q.a, q.p)} et ${mes(q.b, q.p)}. Donc ${mes(q.a, q.p)} <b>${{ '<': '&lt;', '>': '&gt;', '=': '=' }[q.bonne]}</b> ${mes(q.b, q.g)}.</p>`;

@@ -39,7 +39,7 @@ export function litreKilo3(el) {
     const cl = v * 25, g = p * 100;
     const bouteille = `<svg viewBox="0 0 70 130" width="70" height="130" aria-hidden="true"><path d="M27 6 h16 v16 q20 10 20 30 v68 q0 6 -6 6 h-44 q-6 0 -6 -6 v-68 q0 -20 20 -30 z" fill="none" stroke="var(--txt)" stroke-width="2"/><rect x="8" y="${120 - (cl / 100) * 88}" width="54" height="${(cl / 100) * 88}" fill="#7fb8f0" opacity=".8"/></svg>`;
     el.innerHTML = `<div class="m-centre m-deux"><div class="fig-ab"><b>La bouteille de 1 l</b>${bouteille}<span>${pl(v, 'verre')} de 25 cl = ${cl} cl${cl === 100 ? ' = 1 l' : ''}</span>${reglageB('v', 'Verres', v, 0, 4)}</div>
-<div class="fig-ab"><b>La balance</b><span>${p ? `${p} poids` : 'aucun poids'} de 100 g = ${g} g${g === 1000 ? ' = 1 kg' : ''}</span>${reglageB('p', 'Poids de 100 g', p, 0, 10)}</div></div>
+<div class="fig-ab"><b>La balance</b><svg viewBox="0 0 170 60" width="170" height="60" aria-hidden="true"><path d="M5 52 h160 l-10 8 h-140 z" class="bal-p"/>${Array.from({ length: p }, (_, k) => `<rect x="${8 + (k % 5) * 32}" y="${k < 5 ? 30 : 6}" width="28" height="22" rx="3" fill="#9aa7b8" stroke="var(--txt)"/><text x="${22 + (k % 5) * 32}" y="${k < 5 ? 45 : 21}" class="kg-p" text-anchor="middle">100 g</text>`).join('')}</svg><span>${p ? `${p} poids` : 'aucun poids'} de 100 g = ${g} g${g === 1000 ? ' = 1 kg' : ''}</span>${reglageB('p', 'Poids de 100 g', p, 0, 10)}</div></div>
 <p class="bulle" aria-live="polite">${cl === 100 ? '4 verres de 25 cl remplissent la bouteille : 100 cl = 1 l.' : `Encore ${pl((100 - cl) / 25, 'verre')} pour remplir la bouteille (100 cl = 1 l).`} ${g === 1000 ? '10 poids de 100 g : 1 000 g = 1 kg.' : `Encore ${pl((1000 - g) / 100, 'poids')} de 100 g pour faire 1 kg (1 000 g).`.replace('poidss', 'poids')}</p>`;
   };
   clics(el, (d) => { if (d.c === 'v') v = borne(v + Number(d.d), 0, 4); if (d.c === 'p') p = borne(p + Number(d.d), 0, 10); afficher(); });
@@ -84,10 +84,10 @@ export function duree3(el) {
     const frise = `<svg viewBox="0 0 320 60" width="320" aria-hidden="true"><line x1="10" y1="30" x2="310" y2="30" class="dr-l"/>${[8, 9, 10, 11, 12].map((h) => `<line x1="${x(h * 60)}" y1="22" x2="${x(h * 60)}" y2="38" class="dr-t"/><text x="${x(h * 60)}" y="54" class="dr-n" text-anchor="middle">${h} h</text>`).join('')}<rect x="${x(t)}" y="20" width="${x(f) - x(t)}" height="20" rx="4" fill="#f6c445" opacity=".85"/></svg>`;
     el.innerHTML = `<div class="m-centre">${frise}</div>
 <p class="m-nb" aria-live="polite">De ${hm(t)} à ${hm(f)} : ${d} minutes</p>
-<div class="actions"><span>Début : ${btn('data-t="-5"', '−5 min')}${btn(`data-t="5" ${d <= 5 ? 'disabled' : ''}`, '+5 min')}</span><span>Fin : ${btn(`data-f="-5" ${d <= 5 ? 'disabled' : ''}`, '−5 min')}${btn(`data-f="5" ${d >= 60 ? 'disabled' : ''}`, '+5 min')}</span></div>
+<div class="actions"><span>Début : ${btn(`data-t="-5" ${d >= 60 ? 'disabled' : ''}`, '−5 min')}${btn(`data-t="5" ${d <= 5 ? 'disabled' : ''}`, '+5 min')}</span><span>Fin : ${btn(`data-f="-5" ${d <= 5 ? 'disabled' : ''}`, '−5 min')}${btn(`data-f="5" ${d >= 60 ? 'disabled' : ''}`, '+5 min')}</span></div>
 <p class="bulle">${f > hp && t < hp ? `J'avance par bonds : ${hm(t)} → ${hm(hp)} : ${hp - t} min ; ${hm(hp)} → ${hm(f)} : ${f - hp} min. ${hp - t} + ${f - hp} = ${d} min.` : `${hm(t)} + ${d} min = ${hm(f)}.`}</p>`;
   };
-  clics(el, (x) => { if (x.t) t = borne(t + Number(x.t), 8 * 60, f - 5); if (x.f) f = borne(f + Number(x.f), t + 5, Math.min(t + 60, 12 * 60)); afficher(); });
+  clics(el, (x) => { if (x.t) t = borne(t + Number(x.t), Math.max(8 * 60, f - 60), f - 5); // une activité jusqu'à une heure if (x.f) f = borne(f + Number(x.f), t + 5, Math.min(t + 60, 12 * 60)); afficher(); });
   afficher();
 }
 

@@ -101,7 +101,7 @@ export function symetrie3(el) {
 export function croise3(el) {
   const J = [{ forme: 'disque', couleur: 'rouge' }, { forme: 'carre', couleur: 'rouge' }, { forme: 'disque', couleur: 'bleu' }, { forme: 'triangle', couleur: 'jaune' }, { forme: 'disque', couleur: 'jaune' }, { forme: 'triangle', couleur: 'rouge' }, { forme: 'carre', couleur: 'bleu' }];
   const zone = (j) => (j.couleur === 'rouge' ? (j.forme === 'disque' ? 'AB' : 'A') : j.forme === 'disque' ? 'B' : 'dehors');
-  const NF = { disque: 'rond', carre: 'carré', triangle: 'triangle' }, OU = { A: 'dans « rouge » seulement', B: 'dans « rond » seulement', AB: 'au milieu : rouge ET rond', dehors: 'dehors : ni rouge ni rond' };
+  const NF = { disque: 'rond', carre: 'carré', triangle: 'triangulaire' }, OU = { A: 'dans « rouge » seulement', B: 'dans « rond » seulement', AB: 'au milieu : rouge ET rond', dehors: 'dehors : ni rouge ni rond' };
   let n = 0;
   const afficher = () => {
     const places = J.slice(0, n).map((j) => ({ ...j, grand: true, zone: zone(j) })), der = J[n - 1];

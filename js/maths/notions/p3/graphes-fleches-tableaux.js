@@ -13,14 +13,15 @@ export const NIVEAUX = [
   { nom: 'Entrainement', detail: 'Trouver la règle, compléter un tableau', emoji: '1f680' },
   { nom: 'Défi', detail: 'Le prix de 1, proportionnel ou pas ?', emoji: '1f3c6' },
 ];
-const CHOSES = [['paquets', 'biscuits'], ['boites', 'œufs'], ['sachets', 'billes'], ['bouteilles', 'litres'], ['tickets', 'euros'], ['bancs', 'enfants']];
+// Contextes et règles vraisemblables : [gauche, droite, règles possibles].
+const CHOSES = [['paquets', 'biscuits', [4, 5, 6, 8, 10]], ['boites', 'œufs', [6, 10]], ['sachets', 'billes', [5, 10]], ['bouteilles', 'litres', [2]], ['tickets', 'euros', [2, 3, 4, 5]], ['bancs', 'enfants', [2, 3, 4]], ['voitures', 'roues', [4]], ['mains', 'doigts', [5]], ['araignées', 'pattes', [8]]];
 const SIT = [['Le prix des pommes et le nombre de kilos achetés (même prix au kilo).', 'Oui', 'Pour 2 fois plus de kilos, on paie 2 fois plus.'], ['L\'âge d\'un enfant et sa taille.', 'Non', 'À 16 ans, on ne mesure pas 2 fois plus qu\'à 8 ans.'], ['Le nombre de tickets de bus et le prix à payer (même prix pour chaque ticket).', 'Oui', 'Chaque ticket coute pareil : 3 tickets coutent 3 fois plus qu\'un ticket.'], ['La pointure des chaussures et l\'âge.', 'Non', 'La pointure n\'augmente pas toujours du même nombre.'], ['Le nombre de voitures et le nombre de roues.', 'Oui', 'Chaque voiture a 4 roues : 2 fois plus de voitures, 2 fois plus de roues.'], ['Le nombre d\'heures de sommeil et l\'âge.', 'Non', 'On ne dort pas plus longtemps en grandissant.']];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['graphe', 'graphe', 'tableau', 'probleme'], ['regle', 'tableau', 'graphe', 'probleme'], ['un', 'propor', 'tableau', 'probleme']][niveau];
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types);
-    const k = entre(rnd, 2, niveau ? 10 : 5), [g, d] = choisir(rnd, CHOSES);
+    const [g, d, ks] = choisir(rnd, CHOSES), k = choisir(rnd, niveau ? ks : ks.filter((x) => x <= 5).concat(ks[0]).slice(0, 3));
     if (type === 'graphe') {
       const xs = melanger([1, 2, 3, 4, 5, 6, 10], rnd).slice(0, 4).sort((a, b) => a - b), trou = entre(rnd, 1, 3);
       if (xs[trou] * k > 100) return null;
@@ -28,12 +29,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'regle') {
       const xs = [2, 3, 5];
-      return { type, k, id: `re-${k}`, enonce: `Quelle est la règle de ce graphe fléché ?${dessin(grapheFleche(xs.map((x) => [x, x * k]), '?', { gauche: g, droite: d }))}`, choix: melanger([...new Set([`× ${k}`, `+ ${k}`, `× ${k + 1}`, `+ ${2 * k - 2}`])].slice(0, 4), rnd), bonne: `× ${k}` };
+      return { type, k, id: `re-${k}-${g}`, enonce: `Quelle est la règle de ce graphe fléché ?${dessin(grapheFleche(xs.map((x) => [x, x * k]), '?', { gauche: g, droite: d }))}`, choix: melanger([...new Set([`× ${k}`, `+ ${k}`, `× ${k + 1}`, `+ ${2 * k - 2}`])].slice(0, 4), rnd), bonne: `× ${k}` };
     }
     if (type === 'tableau') {
-      const xs = [1, 2, 3, 5], trou = entre(rnd, 1, 3), p = entre(rnd, 2, niveau ? 9 : 5);
+      const xs = [1, 2, 3, 5], trou = entre(rnd, 1, 3), [coin, ligne, p] = rnd() < 0.5 ? ['Cahiers', 'Prix (€)', entre(rnd, 2, niveau ? 9 : 5)] : choisir(rnd, [['Crêpes', 'Œufs', 2], ['Gâteaux', 'Pommes', 3], ['Pizzas', 'Tomates', 4], ['Gâteaux', 'Œufs', 3]]);
       if (xs[trou] * p > 100) return null;
-      return { type, p, xs, trou, id: `ta-${p}-${trou}`, enonce: `Complète le tableau :${dessin(tableau2(['Prix (€)'], xs.map(String), [xs.map((x, i) => (i === trou ? '…' : String(x * p)))], { coin: 'Cahiers' }))}`, saisie: true, bonne: String(xs[trou] * p) };
+      return { type, p, xs, trou, coin, ligne, id: `ta-${coin}-${ligne}-${p}-${trou}`, enonce: `Complète le tableau :${dessin(tableau2([ligne], xs.map(String), [xs.map((x, i) => (i === trou ? '…' : String(x * p)))], { coin }))}`, saisie: true, bonne: String(xs[trou] * p) };
     }
     if (type === 'un') {
       const n = entre(rnd, 2, 5), p = entre(rnd, 2, 9);
@@ -65,7 +66,7 @@ export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'graphe') return `<p>La règle est × ${q.k} : ${q.xs[q.trou]} × ${q.k} = <b>${q.xs[q.trou] * q.k}</b>.</p>`;
   if (q.type === 'regle') return `<p>2 × ${q.k} = ${2 * q.k}, 3 × ${q.k} = ${3 * q.k}, 5 × ${q.k} = ${5 * q.k} : la règle est <b>× ${q.k}</b>. Avec « + », l'écart ne serait pas de plus en plus grand.</p>`;
-  if (q.type === 'tableau') return `<p>1 cahier coute ${q.p} €. ${q.xs[q.trou]} cahiers : ${q.xs[q.trou]} × ${q.p} = <b>${q.xs[q.trou] * q.p} €</b>.</p>`;
+  if (q.type === 'tableau') return `<p>Pour 1, il faut ${q.p} (${q.ligne.toLowerCase()}). Pour ${q.xs[q.trou]} : ${q.xs[q.trou]} × ${q.p} = <b>${q.xs[q.trou] * q.p}</b>.</p>`;
   return `<p>Je cherche le prix de 1 : ${q.n * q.p} : ${q.n} = <b>${q.p} €</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

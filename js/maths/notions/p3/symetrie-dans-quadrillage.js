@@ -20,7 +20,7 @@ const taille = (c) => [Math.max(...c.map((p) => p[0])) + 1, Math.max(...c.map((p
 const OBJETS = [['les ailes d\'un papillon', 'Oui', 'Plié au milieu du corps, les deux ailes se recouvrent.'], ['la lettre A', 'Oui', 'Pliée au milieu, la lettre A se recouvre.'], ['la lettre F', 'Non', 'Aucun pli ne fait se recouvrir les deux moitiés de la lettre F.'], ['un cœur', 'Oui', 'Plié au milieu, le cœur se recouvre.'], ['le chiffre 7', 'Non', 'Aucun pli ne fait se recouvrir les deux moitiés du 7.'], ['un visage vu de face', 'Oui', 'Plié au milieu du nez, les deux moitiés du visage se recouvrent presque parfaitement.']];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
-  const types = [['case', 'case', 'objet'], ['complete', 'case', 'complete', 'objet'], ['sym', 'complete', 'sym', 'case']][niveau];
+  const types = [['case', 'objet', 'case', 'complete'], ['complete', 'case', 'complete', 'objet'], ['sym', 'complete', 'sym', 'case']][niveau];
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types);
     if (type === 'objet') {
@@ -29,7 +29,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'case') {
       const d = entre(rnd, 1, 5), l = entre(rnd, 0, H - 1), x = AXE - d;
-      return { type, d, id: `c-${d}-${l}`, enonce: `La case bleue est à <b>${d} carreau${d > 1 ? 'x' : ''}</b> à gauche de l'axe rouge. Où est la case symétrique ?${dessin(grilleMotifs([[[[x, l]], 'm-bleu']], { W, H, c: 22, axe: AXE }))}`, choix: [1, 2, 3, 4, 5].filter((k) => Math.abs(k - d) <= 2).slice(0, 3).map((k) => `à ${k} carreau${k > 1 ? 'x' : ''} à droite de l'axe`), bonne: `à ${d} carreau${d > 1 ? 'x' : ''} à droite de l'axe` };
+      return { type, d, id: `c-${d}-${l}`, enonce: `Compte les carreaux depuis l'axe rouge. Où est la case symétrique de la case bleue ?${dessin(grilleMotifs([[[[x, l]], 'm-bleu']], { W, H, c: 22, axe: AXE }))}`, choix: [1, 2, 3, 4, 5].filter((k) => Math.abs(k - d) <= 2).slice(0, 3).map((k) => `à ${k} carreau${k > 1 ? 'x' : ''} à droite de l'axe`), bonne: `à ${d} carreau${d > 1 ? 'x' : ''} à droite de l'axe` };
     }
     const m = motif(rnd), [w, h] = taille(m), d = entre(rnd, 0, 2), M = deplacer(m, AXE - d - w, entre(rnd, 0, H - h)), im = miroir(M);
     if (M.some(([a]) => a < 0)) return null;

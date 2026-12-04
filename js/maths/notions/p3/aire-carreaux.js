@@ -24,7 +24,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, n, id: `cp-${cases.map((c) => c.join('.')).sort().join('-')}`, enonce: `Combien de carreaux recouvre la figure bleue ?${dessin(quadrillage(cases, [], { W: 8, H: 5 }))}`, saisie: true, bonne: String(n) };
     }
     if (type === 'rectangle') {
-      const L = entre(rnd, 3, 7), l = entre(rnd, 2, 4);
+      const L = entre(rnd, 3, 7), l = entre(rnd, 2, Math.min(4, L));
       return { type, L, l, id: `re-${L}-${l}`, enonce: `Combien de carrés de 1 cm recouvrent ce rectangle ?${dessin(rectCarreaux(L, l, 30))}`, saisie: true, bonne: String(L * l) };
     }
     if (type === 'comparer') {
@@ -42,10 +42,10 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const choix = melanger(dims.slice(0, 3), rnd), best = choix.reduce((x, y) => (y[0] * y[1] > x[0] * x[1] ? y : x));
       return { type, p, choix: choix.map(([L, l]) => choixDessin(`${L} sur ${l}`, `<span class="ex-lot"><b>${L} sur ${l}</b>${rectCarreaux(L, l, 16)}</span>`)), bonne: `${best[0]} sur ${best[1]}`, dims: choix, id: `fi-${p}-${choix.map((d) => d.join('x')).join('-')}`, enonce: `Avec un fil de <b>${p} cm</b>, on forme ces rectangles (même périmètre : ${p} cm). <b>Lequel a la plus grande aire ?</b>` };
     }
-    const qui = prenom(rnd), L = entre(rnd, 3, 6), l = entre(rnd, 2, 4);
+    const qui = prenom(rnd), L = entre(rnd, 4, 7), l = entre(rnd, 2, L - 1);
     if (niveau < 2) return probleme({ id: `pb-c-${L}-${l}`, histoire: `${qui} pose des carrelages carrés sur un sol rectangulaire : ${L} carrelages sur la longueur et ${l} sur la largeur.`, question: 'Combien de carrelages pose-t-' + il(qui) + ' ?', calcul: `${L} × ${l}`, bonne: String(L * l), cherche: 'le nombre de carrelages : des rangées pareilles.', etapes: [`${l} rangées de ${L} carrelages`, `${L} × ${l} = ${L * l}`], phrase: `${qui} pose ${L * l} carrelages.` });
     const k = entre(rnd, 2, 4);
-    return probleme({ id: `pb-p-${L}-${l}-${k}`, histoire: `Un rectangle de ${L} carreaux sur ${l} est recouvert. ${qui} ajoute ${k} rangées de ${L} carreaux.`, question: 'Combien de carreaux y a-t-il maintenant ?', calcul: `${L} × ${l + k}`, implicites: [l + k], bonne: String(L * (l + k)), cherche: 'le nombre de carreaux : des rangées pareilles.', etapes: [`${l} + ${k} = ${l + k} rangées`, `${L} × ${l + k} = ${L * (l + k)}`], phrase: `Il y a ${L * (l + k)} carreaux.` });
+    return probleme({ id: `pb-p-${L}-${l}-${k}`, histoire: `Un sol est couvert de ${l} rangées de ${L} carreaux. ${qui} ajoute ${k} rangées de ${L} carreaux.`, question: 'Combien de carreaux y a-t-il maintenant ?', calcul: `${L} × ${l + k}`, implicites: [l + k], bonne: String(L * (l + k)), cherche: 'le nombre de carreaux : des rangées pareilles.', etapes: [`${l} + ${k} = ${l + k} rangées`, `${L} × ${l + k} = ${L * (l + k)}`], phrase: `Il y a ${L * (l + k)} carreaux.` });
   });
 }
 

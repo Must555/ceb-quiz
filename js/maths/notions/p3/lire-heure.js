@@ -43,11 +43,11 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'associer') {
       const m = t % 60, h = Math.floor(t / 60);
-      return { type, t, id: `as-${t}`, enonce: `Quelle horloge montre <b>${dite(t)}</b> ?`, choix: melanger([t, 60 * (m === 45 ? h + 1 : h) + (60 - m) % 60, 60 * (m === 45 ? h : h + 1) + m].filter((x, i, a) => x >= 60 && x < 13 * 60 && a.indexOf(x) === i), rnd).map((x) => choixDessin(hm(x), horloge(Math.floor(x / 60) % 12 || 12, x % 60))), bonne: hm(t) };
+      return { type, t, id: `as-${t}`, enonce: `Quelle horloge montre <b>${dite(t)}</b> ?`, choix: melanger([t, ...(m === 45 ? [60 * (h + 1) + 15, 60 * (h + 1) + 45] : m === 15 ? [60 * h + 45, 60 * (h - 1 || 12) + 15] : m === 30 ? [60 * (h % 12 + 1) + 30, 60 * h + 15] : [60 * (h % 12 + 1), 60 * h + 30])].filter((x, i, a) => x >= 60 && x < 13 * 60 && a.indexOf(x) === i), rnd).map((x) => choixDessin(hm(x), horloge(Math.floor(x / 60) % 12 || 12, x % 60))), bonne: hm(t) };
     }
     if (type === 'minutes') {
       const [quoi, v] = choisir(rnd, niveau === 0 ? [['une demi-heure', 30], ['une heure', 60]] : niveau === 1 ? [['un quart d\'heure', 15], ['une demi-heure', 30], ['une heure', 60], ['trois quarts d\'heure', 45]] : [['trois quarts d\'heure', 45], ['une heure et quart', 75], ['une heure et demie', 90], ['deux heures', 120]]);
-      return { type, quoi, v, id: `mi-${v}`, enonce: `Combien de minutes dure <b>${quoi}</b> ?`, saisie: true, bonne: String(v) };
+      return { type, quoi, v, id: `mi-${v}`, enonce: `Combien de minutes y a-t-il dans <b>${quoi}</b> ?`, saisie: true, bonne: String(v) };
     }
     if (type === 'apres') {
       const d = choisir(rnd, [15, 30, 45]), mot = { 15: 'un quart d\'heure', 30: 'une demi-heure', 45: 'trois quarts d\'heure' }[d];
@@ -58,10 +58,11 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const qui = prenom(rnd);
     if (niveau === 0) {
       const h = entre(rnd, 2, 9);
-      return probleme({ id: `pb-n-${h}`, histoire: `${qui} lit pendant une demi-heure tous les soirs, pendant ${h} soirs.`, question: 'Combien de minutes lit-' + il(qui) + ' en tout ?', calcul: `${h} × 30`, implicites: [30], bonne: String(h * 30), cherche: 'le temps de lecture, en minutes.', etapes: ['Une demi-heure = 30 minutes', `${h} × 30 = ${h * 30}`], phrase: `${qui} lit ${h * 30} minutes en tout.` });
+      return probleme({ id: `pb-n-${h}`, histoire: `${qui} lit une demi-heure chaque soir, pendant ${h} soirs.`, question: 'Combien de minutes lit-' + il(qui) + ' en tout ?', calcul: `${h} × 30`, implicites: [30], bonne: String(h * 30), cherche: 'le temps de lecture, en minutes.', etapes: ['Une demi-heure = 30 minutes', `${h} × 30 = ${h * 30}`], phrase: `${qui} lit ${h * 30} minutes en tout.` });
     }
-    const n = entre(rnd, 2, 4);
-    return probleme({ id: `pb-q-${n}`, histoire: `À la piscine, ${qui} nage ${n} fois un quart d'heure.`, question: 'Combien de minutes nage-t-' + il(qui) + ' ?', calcul: `${n} × 15`, implicites: [15], bonne: String(n * 15), cherche: 'le temps de nage, en minutes.', etapes: ['Un quart d\'heure = 15 minutes', `${n} × 15 = ${n * 15}`], phrase: `${qui} nage ${n * 15} minutes.` });
+    const n = entre(rnd, 2, 4), [lieu, verbe] = choisir(rnd, [['À la piscine', 'nage'], ['Au parc', 'court'], ['Au cours de piano', 'joue'], ['À l\'entrainement de foot', 'joue']]);
+    if (n * 15 > 60) return null;
+    return probleme({ id: `pb-q-${n}-${verbe}-${lieu}`, histoire: `${lieu}, ${qui} ${verbe} ${n} fois un quart d'heure.`, question: `Combien de minutes ${verbe}${/[td]$/.test(verbe) ? '' : '-t'}-${il(qui)} ?`, calcul: `${n} × 15`, implicites: [15], bonne: String(n * 15), cherche: 'le temps total, en minutes.', etapes: ['Un quart d\'heure = 15 minutes', `${n} × 15 = ${n * 15}`], phrase: `${qui} ${verbe} ${n * 15} minutes.` });
   });
 }
 

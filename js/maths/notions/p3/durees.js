@@ -11,7 +11,9 @@ export const NIVEAUX = [
   { nom: 'Entrainement', detail: 'Combien de temps ? À quelle heure ?', emoji: '1f680' },
   { nom: 'Défi', detail: 'Passer l\'heure pile, comparer', emoji: '1f3c6' },
 ];
-const ACTIVITES = [['se brosser les dents', 'min'], ['une nuit de sommeil', 'h'], ['les grandes vacances', 'jour'], ['cligner des yeux', 's'], ['un match de football', 'h'], ['lacer ses chaussures', 's'], ['faire ses devoirs', 'min'], ['l\'âge d\'un enfant', 'an'], ['une récréation', 'min'], ['un voyage en avion vers l\'Espagne', 'h'], ['éternuer', 's'], ['la vie d\'un chat', 'an']];
+// Activités et unités sans ambiguïté ; l'unité voisine (souvent possible aussi) n'est jamais proposée.
+const ACTIVITES = [['se brosser les dents', 'min'], ['une nuit de sommeil', 'h'], ['les grandes vacances', 'jour'], ['cligner des yeux', 's'], ['une journée d\'école', 'h'], ['éternuer', 's'], ['l\'âge d\'un enfant', 'an'], ['une récréation', 'min'], ['un film au cinéma', 'h'], ['taper dans ses mains', 's'], ['la vie d\'un chat', 'an'], ['un séjour à la mer d\'une semaine', 'jour']];
+const ORDRE = ['s', 'min', 'h', 'jour', 'an'];
 const NOMS = { s: 'secondes', min: 'minutes', h: 'heures', jour: 'jours', an: 'années' };
 const CONV = [['1 minute', 's', 60], ['1 heure', 'min', 60], ['1 jour', 'h', 24], ['1 semaine', 'jours', 7], ['1 an', 'jours (année non bissextile)', 365], ['2 minutes', 's', 120], ['2 heures', 'min', 120], ['une demi-heure', 'min', 30], ['2 jours', 'h', 48]];
 const FAIRE = ['La séance de piscine', 'Le dessin animé', 'La leçon de piano', 'La promenade', 'Le cours de gym', 'La séance de cinéma pour les petits'];
@@ -21,7 +23,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types);
     if (type === 'unite') {
-      const [quoi, u] = choisir(rnd, ACTIVITES), choix = melanger(['s', 'min', 'h', 'jour', 'an'].filter((x) => x !== u), rnd).slice(0, 2);
+      const [quoi, u] = choisir(rnd, ACTIVITES), i = ORDRE.indexOf(u), choix = melanger(ORDRE.filter((x, j) => Math.abs(j - i) >= 2), rnd).slice(0, 2);
       return { type, quoi, u, id: `un-${quoi}`, enonce: `En quelle unité mesures-tu la durée de : <b>${quoi}</b> ?`, choix: melanger([u, ...choix], rnd).map((x) => NOMS[x]), bonne: NOMS[u] };
     }
     if (type === 'conv') {
@@ -44,7 +46,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'comparer') {
       const [a, b] = melanger([...FAIRE], rnd), t1 = 60 * entre(rnd, 9, 11) + 5 * entre(rnd, 0, 6), d1 = 5 * entre(rnd, 4, 11), t2 = t1 + 60 + 5 * entre(rnd, 0, 6), d2 = d1 + choisir(rnd, [-1, 1]) * 5 * entre(rnd, 1, 3);
       if (d2 <= 0 || d2 > 60) return null;
-      return { type, a, b, t1, d1, t2, d2, id: `co-${t1}-${d1}-${d2}`, enonce: `${a} : de <b>${hm(t1)}</b> à <b>${hm(t1 + d1)}</b>. ${b} : de <b>${hm(t2)}</b> à <b>${hm(t2 + d2)}</b>. <b>Laquelle dure le plus longtemps ?</b>`, choix: [a.toLowerCase(), b.toLowerCase()], bonne: (d1 > d2 ? a : b).toLowerCase() };
+      return { type, a, b, t1, d1, t2, d2, id: `co-${t1}-${d1}-${d2}`, enonce: `${a} : de <b>${hm(t1)}</b> à <b>${hm(t1 + d1)}</b>. ${b} : de <b>${hm(t2)}</b> à <b>${hm(t2 + d2)}</b>. <b>Quelle activité dure le plus longtemps ?</b>`, choix: [a.toLowerCase(), b.toLowerCase()], bonne: (d1 > d2 ? a : b).toLowerCase() };
     }
     const qui = prenom(rnd);
     if (niveau < 2) {
@@ -75,6 +77,6 @@ export function explication(q) {
     if (q.t % 60 + q.d > 60) return `<p>J'avance par bonds : ${hm(q.t)} → ${hm(hp)} : ${hp - q.t} min ; ${hm(hp)} → ${hm(q.t + q.d)} : ${q.t + q.d - hp} min. ${hp - q.t} + ${q.t + q.d - hp} = ${q.d} min. ${q.type === 'duree' ? `Durée : <b>${q.d} minutes</b>` : `Fin : <b>${hm(q.t + q.d)}</b>`}.</p>`;
     return `<p>${hm(q.t)} + ${q.d} min = ${hm(q.t + q.d)}${q.t % 60 + q.d === 60 ? ' (l\'heure pile)' : ''}. ${q.type === 'duree' ? `Durée : <b>${q.d} minutes</b>` : `Fin : <b>${hm(q.t + q.d)}</b>`}.</p>`;
   }
-  return `<p>${q.a} dure ${q.d1} min ; ${q.b.toLowerCase()} dure ${q.d2} min. La plus longue : <b>${q.bonne}</b> (ce n'est pas celle qui finit le plus tard qui compte, c'est le temps entre le début et la fin).</p>`;
+  return `<p>${q.a} dure ${q.d1} min ; ${q.b.toLowerCase()} dure ${q.d2} min. L'activité la plus longue : <b>${q.bonne}</b> (ce n'est pas l'heure de fin qui compte, c'est le temps entre le début et la fin).</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

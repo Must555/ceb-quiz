@@ -16,11 +16,11 @@ export const NIVEAUX = [
   { nom: 'Défi', detail: 'Compter dans les ensembles, le diagramme', emoji: '1f3c6' },
 ];
 const FORMES = ['carre', 'disque', 'triangle'], COUL = ['rouge', 'bleu', 'jaune'];
-const NF = { carre: 'carré', disque: 'rond', triangle: 'triangle' }, NFP = { carre: 'carrés', disque: 'ronds', triangle: 'triangles' };
+const NF = { carre: 'carré', disque: 'rond', triangle: 'triangulaire' }, NFP = { carre: 'carrés', disque: 'ronds', triangle: 'triangles' };
 const ZONES = ['seulement dans « rouge »', 'seulement dans « rond »', 'au milieu, dans les deux', 'dehors, dans aucun'];
 const zoneDe = (j) => (j.couleur === 'rouge' ? (j.forme === 'disque' ? 'AB' : 'A') : j.forme === 'disque' ? 'B' : 'dehors');
 const ZTXT = { A: ZONES[0], B: ZONES[1], AB: ZONES[2], dehors: ZONES[3] };
-const tirer = (rnd) => ({ forme: choisir(rnd, FORMES), couleur: choisir(rnd, COUL), grand: true });
+const tirer = (rnd) => ({ forme: choisir(rnd, FORMES), couleur: choisir(rnd, COUL), grand: rnd() < 0.6 }); // la taille ne compte pas pour le tri
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['zone', 'zone', 'milieu'], ['arbre', 'zone', 'tableau', 'arbre'], ['compter', 'diagramme', 'tableau', 'arbre']][niveau];
@@ -28,7 +28,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const type = choisirType(rnd, types);
     if (type === 'zone') {
       const j = tirer(rnd), z = zoneDe(j);
-      return { type, j, z, id: `z-${j.forme}-${j.couleur}-${niveau}`, enonce: `On trie avec deux ensembles : « rouge » et « rond ». Où va ce jeton ?${dessin(jeton(j).replace('width="36" height="36"', 'width="56" height="56"'), venn('rouge', 'rond', []))}`, choix: ZONES, bonne: ZTXT[z] };
+      return { type, j, z, id: `z-${j.forme}-${j.couleur}-${j.grand}`, enonce: `On trie avec deux ensembles : « rouge » et « rond ». Où va ce jeton ?${dessin(jeton(j).replace('width="36" height="36"', 'width="56" height="56"'), venn('rouge', 'rond', []))}`, choix: ZONES, bonne: ZTXT[z] };
     }
     if (type === 'milieu') {
       const [q, r, autres, pq] = choisir(rnd, [['Dans les ensembles « rouge » et « rond », que veut dire le milieu (la partie commune) ?', 'rouge et rond', ['rouge mais pas rond', 'ni rouge ni rond'], 'Au milieu, on met ce qui est dans les deux ensembles : rouge ET rond.'], ['Dans les ensembles « rouge » et « rond », où va un jeton bleu et carré ?', 'dehors', ['au milieu', 'dans « rouge »'], 'Il n\'est ni rouge ni rond : il reste dehors, mais il fait partie du tri.']]);
@@ -36,7 +36,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'arbre') {
       const j = tirer(rnd), r = j.couleur === 'rouge', o = j.forme === 'disque', n = (r ? 0 : 2) + (o ? 0 : 1) + 1;
-      return { type, j, n, id: `a-${j.forme}-${j.couleur}`, enonce: `Dans quelle case de l'arbre va ce jeton ?${dessin(jeton(j).replace('width="36" height="36"', 'width="50" height="50"'), arbre2(['Est-il rouge ?', 'Est-il rond ?']))}`, choix: ['1', '2', '3', '4'], bonne: String(n) };
+      return { type, j, n, id: `a-${j.forme}-${j.couleur}-${j.grand}`, enonce: `Dans quelle case de l'arbre va ce jeton ?${dessin(jeton(j).replace('width="36" height="36"', 'width="50" height="50"'), arbre2(['Est-il rouge ?', 'Est-il rond ?']))}`, choix: ['1', '2', '3', '4'], bonne: String(n) };
     }
     if (type === 'tableau') {
       const t = COUL.map(() => FORMES.map(() => entre(rnd, 0, 5))), c = entre(rnd, 0, 2), f = entre(rnd, 0, 2);
