@@ -617,3 +617,4 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .classes.larges { grid-template-rows:auto auto auto auto; gap:10px; }
 @media (max-width: 760px) { .classes.larges { grid-template-columns:repeat(2,1fr) !important; } }
 .ecran-calc { font-family:ui-monospace, Menlo, monospace; background:#cfe3c6; color:#17301a; border-radius:6px; padding:1px 8px; letter-spacing:1px; }
+.g4-pointille { stroke:#e0533f; stroke-width:2; stroke-dasharray:6 5; fill:none; }
