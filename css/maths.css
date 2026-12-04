@@ -610,3 +610,9 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .p-cu { fill:#c87a4a; stroke:#7a4120; stroke-width:1.5; }
 .sy-grille { border-collapse:collapse; } .sy-grille td { padding:0; border:1px solid var(--ligne); } .sy-grille td.sy-axe { border-right:3px solid #e0533f; }
 .sy-c { display:block; width:34px; height:34px; border:0; padding:0; background:transparent; } .sy-b { cursor:pointer; } .sy-bleu { background:#7fb8f0; } .sy-orange { background:#f6a945; }
+
+/* Tableau de numération jusqu'aux milliards (6e) : 4 classes ; sur téléphone et tablette, 2 classes par ligne. */
+.classe.millions { --c:#2e8b57; } .classe.milliards { --c:#8a4fd8; }
+.lecture .chiffres .cl-mi { color:#2e8b57; } .lecture .chiffres .cl-md { color:#8a4fd8; }
+.classes.larges { grid-template-rows:auto auto auto auto; gap:10px; }
+@media (max-width: 760px) { .classes.larges { grid-template-columns:repeat(2,1fr) !important; } }

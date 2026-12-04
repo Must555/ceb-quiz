@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Nombres et calculs, notion 7. Rédigé le 04/12/2026 (lot P6 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "multiplier-decimaux",
+ "titre": "Multiplier des décimaux",
+ "emoji": "1f9ee",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Multiplier des nombres décimaux – Maths 6e primaire",
+  "description": "Multiplier avec un ou deux nombres décimaux : calculer sans la virgule, la placer dans le produit, estimer. Cours et exercices corrigés."
+ },
+ "objectifs": [
+  "calculer une multiplication avec un ou deux nombres décimaux ;",
+  "placer la virgule dans le produit ;",
+  "estimer le produit pour vérifier ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Prends 3 fois une barre de 2,4 (24 dixièmes) : 72 dixièmes, c'est 7,2. Change les nombres et regarde où va la virgule.",
+  "manip": "barres6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Je calcule <b>sans les virgules</b> : 24 × 35 = 840.",
+   "Je compte les chiffres <b>après la virgule</b> dans les deux facteurs : 1 + 1 = 2. Le produit en a autant : 8,40 = <b>8,4</b>.",
+   "J'estime pour vérifier : 2,4 × 3,5 ≈ 2 × 4 = 8. 8,4 est <b>plausible</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Un facteur décimal",
+   "etapes": [
+    "1,35 × 6.",
+    "135 × 6 = 810 ; 2 chiffres après la virgule."
+   ],
+   "resultat": "8,10 = 8,1"
+  },
+  {
+   "titre": "Deux facteurs décimaux",
+   "etapes": [
+    "0,8 × 2,5.",
+    "8 × 25 = 200 ; 1 + 1 = 2 chiffres après la virgule."
+   ],
+   "resultat": "2,00 = 2"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "La place de la virgule",
+   "texte": "1,2 × 1,3 = <u>1,56</u> ✓, pas <s>15,6</s> ✗ : le produit a 2 chiffres après la virgule."
+  },
+  {
+   "titre": "Multiplier peut rapetisser",
+   "texte": "20 × 0,5 = <u>10</u> ✓ : multiplier par un nombre plus petit que 1 donne un résultat plus petit."
+  }
+ ],
+ "parents": "Multiplier des nombres décimaux, produit limité à deux chiffres après la virgule ; estimer avant de calculer (bloc 3.2, p. 106)."
+}

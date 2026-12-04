@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P6, Nombres et calculs, notion 10. Rédigé le 04/12/2026 (lot P6 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "problemes-plusieurs-etapes",
+ "titre": "Problèmes en plusieurs étapes (3 calculs au plus)",
+ "emoji": "1f9e9",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Problèmes en plusieurs étapes – Maths 6e primaire",
+  "description": "Résoudre des problèmes en 2 ou 3 calculs : trouver les étapes, choisir les calculs, écrire la phrase-réponse. Exercices corrigés, CEB."
+ },
+ "objectifs": [
+  "trouver les étapes d'un problème (jusqu'à 3 calculs) et les mettre dans l'ordre ;",
+  "choisir le calcul de chaque étape ;",
+  "écrire une phrase-réponse précise, avec l'unité ;",
+  "vérifier que la réponse est plausible."
+ ],
+ "decouvrir": {
+  "consigne": "Lis le problème et range les étapes dans l'ordre : ce que je cherche d'abord, puis ensuite, puis à la fin.",
+  "manip": "etapes6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Je lis tout le problème, puis je repère <b>ce que je cherche</b> et les <b>données utiles</b>.",
+   "Pour chaque étape : une question, un calcul, un résultat.",
+   "Je termine par une <b>phrase-réponse</b> avec l'unité, et je vérifie qu'elle est <b>plausible</b>."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "3 étapes",
+   "etapes": [
+    "3 cahiers à 2,40 € et un stylo à 1,30 € ; je paie avec un billet de 20 €.",
+    "Les cahiers : 3 × 2,40 = 7,20 € ; tout : 7,20 + 1,30 = 8,50 € ; la monnaie : 20 − 8,50."
+   ],
+   "resultat": "On me rend 11,50 €"
+  },
+  {
+   "titre": "2 étapes",
+   "etapes": [
+    "24 élèves vont au musée.",
+    "Le bus coute 180 € pour toute la classe, et l'entrée 3,50 € par élève.",
+    "Le bus pour un élève : 180 : 24 = 7,50 € ; avec l'entrée : 7,50 + 3,50."
+   ],
+   "resultat": "Chaque élève paie 11 €"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Aller jusqu'au bout",
+   "texte": "dans le 1er exemple, 7,20 € n'est pas <s>la réponse</s> ✗ : c'est le prix des cahiers, une <u>étape</u> ✓."
+  },
+  {
+   "titre": "Les données inutiles",
+   "texte": "un nombre de l'énoncé ne sert pas toujours ; je garde seulement les <u>données utiles</u> ✓."
+  }
+ ],
+ "parents": "Résoudre des problèmes à plusieurs opérations successives (au maximum trois calculs consécutifs) ; traduire, estimer, calculer, communiquer le résultat, vérifier sa plausibilité ; associer un énoncé à un calcul (bloc 3.2, p. 106)."
+}

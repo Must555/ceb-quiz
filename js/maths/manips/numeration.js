@@ -3,7 +3,8 @@
 import { enLettres, espacer, chiffre, RANGS, SIGLES, singulier } from '../lettres.js';
 
 
-const NOMS_CLASSES = ['Classe des unités simples', 'Classe des mille'];
+const NOMS_CLASSES = ['Classe des unités simples', 'Classe des mille', 'Classe des millions', 'Classe des milliards'];
+const CL = ['simples', 'mille', 'millions', 'milliards'], CLC = ['cl-s', 'cl-m', 'cl-mi', 'cl-md'];
 
 // Chaque rang tourne comme une roue : + après 9 revient à 0, − avant 0 revient à 9 (les autres rangs ne bougent pas).
 // Demande de l'utilisateur (01/12/2026). On ne dépasse jamais le plus grand nombre de l'année (max).
@@ -21,8 +22,8 @@ export function etapeNumeration(valeur, r, d, max) {
 export function monter(el, { max = 100000, rangs = 6, affichage = 'lettres' } = {}) {
   const classes = Math.ceil(rangs / 3);
   const rang = (r) => `<div class="rang"><button type="button" data-r="${r}" data-d="1" aria-label="Ajouter : ${singulier(RANGS[r])}">+</button><abbr title="${RANGS[r]}">${SIGLES[r]}</abbr><output data-o="${r}">0</output><button type="button" data-r="${r}" data-d="-1" aria-label="Enlever : ${singulier(RANGS[r])}">−</button></div>`;
-  const classe = (k) => `<div class="classe ${k ? 'mille' : 'simples'}"><b>${NOMS_CLASSES[k]}</b><div class="rangs">${[2, 1, 0].map((i) => rang(k * 3 + i)).join('')}</div></div>`;
-  el.innerHTML = `<div class="classes" style="grid-template-columns:repeat(${classes},1fr)">${Array.from({ length: classes }, (_, i) => classe(classes - 1 - i)).join('')}</div>
+  const classe = (k) => `<div class="classe ${CL[k]}"><b>${NOMS_CLASSES[k]}</b><div class="rangs">${[2, 1, 0].map((i) => rang(k * 3 + i)).join('')}</div></div>`;
+  el.innerHTML = `<div class="classes${classes > 2 ? ' larges' : ''}" style="grid-template-columns:repeat(${classes},1fr)">${Array.from({ length: classes }, (_, i) => classe(classes - 1 - i)).join('')}</div>
 <div class="lecture" aria-live="polite"><div class="chiffres"></div><div class="lettres"></div></div>
 <p class="bulle"></p>
 <div class="actions"><button type="button" class="btn-l" data-a="hasard">🎲 Un nombre au hasard</button><button type="button" class="btn-l" data-a="zero">Remettre à zéro</button></div>`;
@@ -31,8 +32,10 @@ export function monter(el, { max = 100000, rangs = 6, affichage = 'lettres' } = 
   const afficher = () => {
     el.querySelectorAll('output').forEach((o) => { o.textContent = chiffre(valeur, Number(o.dataset.o)); });
     const m = Math.floor(valeur / 1000), s = valeur % 1000;
-    el.querySelector('.chiffres').innerHTML = m
-      ? `<span class="cl-m">${espacer(m)}</span> <span class="cl-s">${String(s).padStart(3, '0')}</span>`
+    // Au-delà de 2 classes (6e) : une couleur par classe.
+    const grp = espacer(valeur, '|').split('|'), n = grp.length;
+    el.querySelector('.chiffres').innerHTML = rangs > 6 ? grp.map((g, i) => `<span class="${CLC[n - 1 - i]}">${g}</span>`).join(' ')
+      : m ? `<span class="cl-m">${espacer(m)}</span> <span class="cl-s">${String(s).padStart(3, '0')}</span>`
       : `<span class="cl-s">${s}</span>`;
     if (affichage === 'decomposition') {
       const t = [5, 4, 3, 2, 1, 0].map((r) => [r, chiffre(valeur, r)]).filter(([, c]) => c > 0);

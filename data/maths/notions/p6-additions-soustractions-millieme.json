@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Nombres et calculs, notion 6. Rédigé le 04/12/2026 (lot P6 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "additions-soustractions-millieme",
+ "titre": "Additions et soustractions jusqu'au millième",
+ "emoji": "1f4dd",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Additions et soustractions jusqu'au millième – 6e",
+  "description": "Poser une addition de 3 nombres décimaux et une soustraction jusqu'au millième, virgule sous virgule ; la compensation. Exercices."
+ },
+ "objectifs": [
+  "poser et calculer une addition de 2 ou 3 nombres jusqu'au millième ;",
+  "poser une soustraction en complétant avec des zéros, avec des emprunts ;",
+  "calculer de tête une soustraction par compensation ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Pose l'opération dans le tableau : les virgules se mettent l'une sous l'autre, et des zéros remplissent les cases vides.",
+  "manip": "posee-decimaux",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "J'ajoute des <b>zéros</b> pour que tous les nombres aient autant de chiffres après la virgule : 12,5 devient 12,500.",
+   "La virgule du résultat se met <b>sous les autres virgules</b>.",
+   "Compensation : l'écart ne change pas si j'ajoute la même chose aux deux nombres : 7,25 − 1,99 = 7,26 − 2 = 5,26."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Addition de 3 nombres",
+   "etapes": [
+    "12,5 + 3,075 + 140,26.",
+    "12,500 + 3,075 + 140,260."
+   ],
+   "resultat": "155,835"
+  },
+  {
+   "titre": "Soustraction",
+   "etapes": [
+    "30 − 7,465.",
+    "30,000 − 7,465 (avec des emprunts)."
+   ],
+   "resultat": "22,535"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Virgule sous virgule",
+   "texte": "4,2 + 1,35 ne fait pas <s>1,77</s> ✗ (le 2 était sous le 5). 4,20 + 1,35 = <u>5,55</u> ✓."
+  },
+  {
+   "titre": "Compenser des deux côtés",
+   "texte": "pour 7,25 − 1,99, si j'ajoute 0,01 à 1,99, j'ajoute aussi 0,01 à 7,25 : <u>7,26 − 2</u> ✓, pas <s>7,24 − 2</s> ✗."
+  }
+ ],
+ "parents": "Additionner jusqu'à trois termes limités au millième ; soustraire des nombres limités au millième, par compensation ou emprunt (bloc 3.2, p. 106)."
+}

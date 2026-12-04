@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Nombres et calculs, notion 9. Rédigé le 04/12/2026 (lot P6 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "estimer-calculatrice",
+ "titre": "Estimer et utiliser la calculatrice",
+ "emoji": "1f3af",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Estimer et utiliser la calculatrice – Maths 6e",
+  "description": "Estimer l'ordre de grandeur, lire l'affichage de la calculatrice, vérifier avec l'opération inverse. Cours simple et exercices corrigés."
+ },
+ "objectifs": [
+  "estimer l'ordre de grandeur d'un résultat, aussi avec des nombres décimaux ;",
+  "utiliser la calculatrice et lire son affichage ;",
+  "vérifier un résultat avec l'opération inverse ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Tape un calcul sur la calculatrice. Avant d'appuyer sur « = », choisis l'estimation la plus proche. Puis vérifie avec l'opération inverse.",
+  "manip": "calculatrice6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "J'arrondis à des nombres faciles : 19,8 × 4,1 ≈ 20 × 4 = 80.",
+   "La calculatrice écrit la virgule avec un <b>point</b> : 12.5, c'est 12,5. Elle peut afficher beaucoup de chiffres : 10 ÷ 3 = 3.3333333 ; j'arrondis comme la question le demande (environ 3,33 €).",
+   "Pour vérifier : 45,6 : 8 = 5,7, car 5,7 × 8 = 45,6."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Estimer",
+   "etapes": [
+    "398 × 0,52.",
+    "398 ≈ 400 et 0,52 ≈ 0,5 ; 400 × 0,5 = 200."
+   ],
+   "resultat": "environ 200 (la calculatrice donne 206,96)"
+  },
+  {
+   "titre": "Plausible ?",
+   "etapes": [
+    "Hugo trouve 25,3 + 9,8 = 125,1.",
+    "J'estime : 25 + 10 = 35."
+   ],
+   "resultat": "pas plausible (le bon résultat est 35,1)"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le point de la calculatrice",
+   "texte": "7.05, ce n'est pas <s>7,5</s> ✗ : c'est <u>7,05</u> ✓."
+  },
+  {
+   "titre": "L'ordre des touches",
+   "texte": "pour 20 : 4, je tape <u>20 ÷ 4</u> ✓, pas <s>4 ÷ 20</s> ✗ (qui donne 0,2)."
+  }
+ ],
+ "parents": "Estimer l'ordre de grandeur avant de calculer ; utiliser la calculatrice selon l'opération et les nombres, et pour vérifier ; vérifier par les opérations réciproques (bloc 3.2, p. 106)."
+}
