@@ -4,112 +4,112 @@
   "t": "8 plus 5 : remplis d'abord le premier cadre de 10, puis mets le reste dans le deuxième cadre. Combien de jetons en tout ?"
  },
  "p1/additionner-soustraire-20/t2": {
-  "h": "50a55690",
-  "t": "Je passe par 10 : 8 plus 5 égale 8 plus 2 plus 3 égale 10 plus 3 égale 13 . Pour soustraire, je recule jusqu'à 10 : 13 moins 5 égale 13 moins 3 moins 2 égale 10 moins 2 égale 8 . Avec la dizaine, c'est facile : 10 plus 7 égale 17 et 17 moins 7 égale 10. le signe égal veut dire « est égal à » : 4 plus 3 égale 7. n'est pas égal à veut dire « n'est pas égal à » : 4 plus 3 n'est pas égal à 8. L'ordre de l'addition ne change rien : 2 plus 9 égale 9 plus 2. Je commence par le plus grand."
+  "h": "84db53ac",
+  "t": "Pour additionner, je passe par 10. Pour 8 plus 5 : 8 plus 2 égale 10. Il reste 3 : 10 plus 3 égale 13 . Pour soustraire, je recule jusqu'à 10. Pour 13 moins 5 : 13 moins 3 égale 10. Il reste 2 à enlever : 10 moins 2 égale 8 . Avec la dizaine, c'est facile : 10 plus 7 égale 17, et 17 moins 7 égale 10. le signe égal veut dire « est égal à » : 4 plus 3 égale 7. n'est pas égal à veut dire « n'est pas égal à » : 4 plus 3 n'est pas égal à 8. L'ordre de l'addition ne change rien : 2 plus 9 égale 9 plus 2. Je commence par le plus grand."
  },
  "p1/additionner-soustraire-20/t3": {
-  "h": "649a240a",
-  "t": "7 plus 6. 7 plus 3 égale 10. Il reste 3 à ajouter (6 égale 3 plus 3) : 10 plus 3 égale 13. 7 plus 6 égale 13. 15 moins 7. 15 moins 5 égale 10. Il reste 2 à enlever (7 égale 5 plus 2) : 10 moins 2 égale 8. 15 moins 7 égale 8. égale ou n'est pas égal à ? 6 plus 5 … 12. 6 plus 5 égale 11. 11 n'est pas égal à 12. 6 plus 5 n'est pas égal à 12."
+  "h": "9ee40f2b",
+  "t": "7 plus 6. D'abord, je vais jusqu'à 10 : 7 plus 3 égale 10. 6, c'est 3 et 3 : il reste 3 à ajouter. 10 plus 3 égale 13. 7 plus 6 égale 13. 15 moins 7. D'abord, je descends jusqu'à 10 : 15 moins 5 égale 10. 7, c'est 5 et 2 : il reste 2 à enlever. 10 moins 2 égale 8. 15 moins 7 égale 8. 6 plus 5 et 12 : égale ou n'est pas égal à ? Je calcule : 6 plus 5 égale 11. 11 n'est pas égal à 12. 6 plus 5 n'est pas égal à 12."
  },
  "p1/additionner-soustraire-20/t4": {
-  "h": "9793efdf",
-  "t": "Oublier le reste après 10. 8 plus 5 : 8 plus 2 égale 10, mais il reste encore 3 à ajouter : 13 , pas 10 . Croire que le signe égal veut dire « la réponse est ». le signe égal veut dire que les deux côtés valent autant : 8 égale 3 plus 5 est juste, comme 3 plus 5 égale 8."
+  "h": "cdfd8a5f",
+  "t": "Ne pas oublier le reste après 10. pour 8 plus 5, 8 plus 2 égale 10. Mais il reste encore 3 à ajouter. Le résultat est 13 , et pas 10 . Le signe égale veut dire « autant ». il veut dire que les deux côtés valent autant. 8 égale 3 plus 5 est juste, comme 3 plus 5 égale 8."
  },
  "p1/additions-10/t1": {
   "h": "ec4858d8",
   "t": "Choisis combien de jetons rouges tu mets dans la maison du 10. Les cases vides se remplissent en bleu. Rouges et bleus, ça fait toujours 10 !"
  },
  "p1/additions-10/t2": {
-  "h": "323fc883",
-  "t": "Les maisons du 10 : 1 plus 9, 2 plus 8, 3 plus 7, 4 plus 6, 5 plus 5. Je les connais par cœur ! L'ordre ne change rien : 3 plus 7 égale 7 plus 3 égale 10. Pour 2 plus 6, je pars du plus grand : 6… 7, 8 . le signe plus veut dire « ajouter » ; le signe égal veut dire « est égal à »."
+  "h": "f962e7f4",
+  "t": "Les maisons du 10 : 1 plus 9, 2 plus 8, 3 plus 7, 4 plus 6, 5 plus 5. Je les connais par cœur ! L'ordre ne change rien : 3 plus 7 égale 7 plus 3 égale 10. Pour 2 plus 6, je pars du plus grand nombre, 6. Puis j'avance de 2 : 7, 8 . le signe plus veut dire « ajouter ». le signe égal veut dire « est égal à »."
  },
  "p1/additions-10/t3": {
-  "h": "7448a572",
-  "t": "combien plus 4 égale 10. Je cherche le partenaire de 4 dans la maison du 10. 4 plus 6 égale 10. 6 plus 4 égale 10. 2 plus 5. Je pars de 5 : 6, 7. 2 plus 5 égale 7."
+  "h": "4c3e863c",
+  "t": "combien plus 4 égale 10. Je cherche le partenaire de 4 dans la maison du 10. 4 plus 6 égale 10. 6 plus 4 égale 10. 2 plus 5. Je pars du plus grand, 5. J'avance de 2 : 6, 7. 2 plus 5 égale 7."
  },
  "p1/additions-10/t4": {
-  "h": "ce7d92c0",
-  "t": "Recompter le nombre de départ. 5 plus 3 : je dis « 6, 7, 8 » , 8 . Si je dis « 5, 6, 7 », je trouve 7 . Se tromper de partenaire. Le partenaire de 3 pour faire 10, c'est 7 , pas 6 (3 plus 6 égale 9)."
+  "h": "75d6a30b",
+  "t": "Ne pas recompter le nombre de départ. pour 5 plus 3, je dis « 6, 7, 8 ». Je trouve 8 . Si je dis « 5, 6, 7 », je trouve 7 . Le bon partenaire. le partenaire de 3 pour faire 10, c'est 7 , et pas 6 , car 3 plus 6 égale 9."
  },
  "p1/avancer-reculer-piste/t1": {
   "h": "b6df10bb",
   "t": "Lance le dé : le pion avance. Touche « Recule de 2 » pour le faire reculer. Sur quelle case arrive-t-il ?"
  },
  "p1/avancer-reculer-piste/t2": {
-  "h": "0e386eaf",
-  "t": "Pour avancer de 3, je compte 3 cases vers la fin de la piste : 1, 2, 3. Je ne compte pas la case de départ. Pour reculer de 2, je compte 2 cases vers le début. Deux consignes : je fais la première, puis la deuxième, à partir de là où je suis arrivé."
+  "h": "a7958532",
+  "t": "Pour avancer de 3, je compte 3 cases vers la fin de la piste : 1, 2, 3. Je ne compte pas la case de départ. Pour reculer de 2, je compte 2 cases vers le début. Avec deux consignes, je fais la première. Puis je fais la deuxième, à partir de là où je suis arrivé."
  },
  "p1/avancer-reculer-piste/t3": {
-  "h": "71711dc9",
-  "t": "Avancer de 3. Le pion est sur la case 5. J'avance : 6, 7, 8. Il arrive sur la case 8. Deux consignes. Le pion est sur la case 4. Avance de 3, puis recule de 1. 4 , 7, puis 7 , 6. Il arrive sur la case 6."
+  "h": "ba69abf8",
+  "t": "Le pion est sur la case 5. Il avance de 3. J'avance case par case : 6, 7, 8. Il arrive sur la case 8. Le pion est sur la case 4. Il avance de 3, puis recule de 1. D'abord, il avance de 3 : de la case 4, il va à la case 7. Ensuite, il recule de 1 : de la case 7, il va à la case 6. Il arrive sur la case 6."
  },
  "p1/avancer-reculer-piste/t4": {
-  "h": "3ca4a07c",
-  "t": "Compter la case de départ. Sur la case 5, avancer de 3 : je dis « 6, 7, 8 » , 8 . Si je dis « 5, 6, 7 », j'arrive sur 7 . Oublier la deuxième consigne. Avance de 3, puis recule de 1 : je fais bien les deux."
+  "h": "d37d5126",
+  "t": "Ne pas compter la case de départ. sur la case 5, pour avancer de 3, je dis « 6, 7, 8 ». J'arrive sur la case 8 . Si je dis « 5, 6, 7 », j'arrive sur la case 7 . Faire les deux consignes. « avance de 3, puis recule de 1 » : je fais bien les deux, l'une après l'autre."
  },
  "p1/carre-rectangle-triangle-disque/t1": {
   "h": "e7fb8511",
   "t": "Touche une figure : elle te dit son nom. Puis assemble deux triangles ou deux carrés : que fabriques-tu ?"
  },
  "p1/carre-rectangle-triangle-disque/t2": {
-  "h": "1844877d",
-  "t": "Les mots de la leçon. figure : une forme plate, dessinée sur la feuille. côté : un bord tout droit de la figure. Le triangle a 3 côtés. Le carré a 4 côtés tous pareils. Le rectangle a 4 côtés : 2 longs et 2 courts, pareils deux à deux. Le disque est tout rond : il n'a pas de côté droit. Une figure tournée garde son nom : un carré posé sur la pointe reste un carré. Deux triangles pareils peuvent faire un carré ; deux carrés pareils font un rectangle."
+  "h": "79fdc45e",
+  "t": "Les mots de la leçon. figure : une forme plate, dessinée sur la feuille. côté : un bord tout droit de la figure. Le triangle a 3 côtés. Le carré a 4 côtés, tous pareils. Le rectangle a 4 côtés : 2 longs et 2 courts. Le disque est tout rond : il n'a pas de côté droit. Une figure tournée garde son nom. Un carré posé sur la pointe reste un carré. Un carré coupé par sa diagonale donne deux triangles pareils. Ces deux triangles, recollés, refont le carré. Deux carrés pareils, côte à côte, font un rectangle."
  },
  "p1/carre-rectangle-triangle-disque/t3": {
-  "h": "c36826e3",
-  "t": "La fenêtre. Elle a 4 côtés, 2 longs et 2 courts. C'est un rectangle. Deux carrés côte à côte. Je colle deux carrés pareils. J'obtiens 4 côtés : 2 longs et 2 courts. J'ai fait un rectangle."
+  "h": "b1fa5c29",
+  "t": "La fenêtre. Elle a 4 côtés : 2 longs et 2 courts. C'est un rectangle. Deux carrés côte à côte. Je colle deux carrés pareils. J'obtiens une figure à 4 côtés : 2 longs et 2 courts. J'ai fait un rectangle."
  },
  "p1/carre-rectangle-triangle-disque/t4": {
-  "h": "ce7a4261",
-  "t": "Le carré tourné. Posé sur la pointe, c'est toujours un carré : il a toujours 4 côtés pareils. Rond n'est pas disque si ce n'est pas plein. Le disque , c'est toute la surface ronde. Le bord seul, c'est un cercle (on le verra plus tard)."
+  "h": "6b02c940",
+  "t": "Le carré tourné. posé sur la pointe, c'est toujours un carré . Il a toujours 4 côtés pareils. Le disque est plein. le disque , c'est toute la surface ronde. Le bord seul, c'est un cercle : on le verra plus tard."
  },
  "p1/comparer/t1": {
   "h": "fbf29d52",
   "t": "Ajoute ou enlève des jetons de chaque côté. Le signe au milieu change : il s'ouvre toujours vers le plus grand tas."
  },
  "p1/comparer/t2": {
-  "h": "a20422e2",
-  "t": "7 est plus grand que 4 se lit « 7 est plus grand que 4 ». 4 est plus petit que 7 se lit « 4 est plus petit que 7 ». 5 égale 5 : il y en a autant des deux côtés. La bouche du crocodile s'ouvre vers le plus grand nombre ; la pointe montre le plus petit. Un nombre avec une dizaine est plus grand qu'un nombre sans dizaine : 11 est plus grand que 9."
+  "h": "c6a59767",
+  "t": "7 est plus grand que 4 se lit « 7 est plus grand que 4 ». 4 est plus petit que 7 se lit « 4 est plus petit que 7 ». 5 égale 5 : il y en a autant des deux côtés. La bouche du crocodile s'ouvre vers le plus grand nombre. La pointe montre le plus petit. Un nombre avec une dizaine est plus grand qu'un nombre sans dizaine : 11 est plus grand que 9."
  },
  "p1/comparer/t3": {
-  "h": "5024308d",
-  "t": "Comparer 12 et 15. Les deux ont 1 dizaine. Unités : 2 et 5. 2 est plus petit que 5. 12 est plus petit que 15. Comparer 9 et 11. 9 n'a pas de dizaine, 11 en a une. 9 est plus petit que 11."
+  "h": "fc7c2346",
+  "t": "Comparer 12 et 15. Les deux ont 1 dizaine. Je regarde les unités : 2 et 5. 2 est plus petit que 5. 12 est plus petit que 15. Comparer 9 et 11. 9 n'a pas de dizaine. 11 en a une. 9 est plus petit que 11."
  },
  "p1/comparer/t4": {
-  "h": "538a9927",
-  "t": "Retourner le signe. 8 est plus grand que 3 : la bouche s'ouvre vers 8. 8 est plus petit que 3, c'est faux, . Regarder seulement le gros chiffre. 11 est plus grand que 9 , même si 9 est un gros chiffre : 11 a une dizaine."
+  "h": "e6aa59f0",
+  "t": "Retourner le signe. j'écris 8 est plus grand que 3 , car la bouche s'ouvre vers 8. Pas 8 est plus petit que 3, c'est faux, . Regarder seulement le gros chiffre. 11 est plus grand que 9 , même si 9 est un gros chiffre. 11 a une dizaine."
  },
  "p1/compter-2-5/t1": {
   "h": "72a6c6cb",
   "t": "Choisis la taille du saut (2 ou 5) et fais sauter la grenouille sur la bande. Sur quels nombres tombe-t-elle ?"
  },
  "p1/compter-2-5/t2": {
-  "h": "f857cfbb",
-  "t": "Par 2 : 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. À chaque saut, je passe un nombre. Par 5 : 0, 5, 10, 15, 20. Pour compter des paires (2 chaussettes, 2 yeux), je compte par 2. Pour compter des mains , je compte par 5."
+  "h": "99834ec1",
+  "t": "Compter par 2 : 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. À chaque saut, je passe un nombre. Compter par 5 : 0, 5, 10, 15, 20. Pour compter des paires , comme 2 chaussettes ou 2 yeux, je compte par 2. Pour compter les doigts des mains , je compte par 5."
  },
  "p1/compter-2-5/t3": {
   "h": "c7b2cc05",
   "t": "Combien de chaussettes ? Il y a 4 paires. Je compte par 2 : 2, 4, 6, 8. Il y a 8 chaussettes. Combien de doigts ? Il y a 3 mains. Je compte par 5 : 5, 10, 15. Il y a 15 doigts."
  },
  "p1/compter-2-5/t4": {
-  "h": "abe7c7f6",
-  "t": "Oublier de sauter. Par 2, après 12 vient 14 , pas 13 : je passe un nombre. Donner le nombre de paquets. 3 mains, c'est 5, 10, 15 doigts . 3 , c'est le nombre de mains, pas de doigts."
+  "h": "ab8f7ed4",
+  "t": "Oublier de sauter. par 2, après 12 vient 14 , et pas 13 . Je passe un nombre. Donner le nombre de paquets. 3 mains, c'est 5, 10, 15 doigts . 3 , c'est le nombre de mains, et pas de doigts."
  },
  "p1/compter-20/t1": {
   "h": "90d401be",
   "t": "Touche plus pour ajouter un jeton et moins pour en enlever un. Écoute le nombre. Combien de jetons faut-il pour arriver à 20 ?"
  },
  "p1/compter-20/t2": {
-  "h": "bd6d0754",
-  "t": "Pour compter, je touche chaque objet une seule fois en disant un nombre : 1, 2, 3…. Le dernier nombre que je dis, c'est le nombre d'objets : 1, 2, 3, 4, 5 , il y a 5 pommes. La comptine : 1, 2, 3… 9, 10 , 11… 19, 20 , 21… 29, 30 , 31… 39. Après 19 vient 20 (vingt). Après 29 vient 30 (trente)."
+  "h": "ae50604b",
+  "t": "Pour compter, je touche chaque objet une seule fois , et je dis un nombre : 1, 2, 3…. Le dernier nombre que je dis, c'est le nombre d'objets. Je dis 1, 2, 3, 4, 5 : il y a 5 pommes. La comptine : 1, 2, 3… 9, 10 , 11… 19, 20 , 21… 29, 30 , 31… 39. Après 19 vient 20, vingt. Après 29 vient 30, trente."
  },
  "p1/compter-20/t3": {
-  "h": "573ab3d7",
-  "t": "Compter des étoiles. Je pose le doigt sur chaque étoile : 1, 2, 3, 4, 5, 6, 7. Le dernier nombre que j'ai dit est 7. Il y a 7 étoiles. Le nombre juste après 29. Je dis la comptine : 27, 28, 29…. Après 29 vient 30. Juste après 29, c'est 30."
+  "h": "7332394d",
+  "t": "Compter des étoiles. Je pose le doigt sur chaque étoile : 1, 2, 3, 4, 5, 6, 7. Le dernier nombre que j'ai dit est 7. Il y a 7 étoiles. Le nombre juste après 29. Je dis la comptine : 27, 28, 29… Après 29 vient 30. Juste après 29, c'est 30."
  },
  "p1/compter-20/t4": {
-  "h": "5701389e",
-  "t": "Compter deux fois le même objet. Si je compte un objet deux fois, je trouve trop : 8 au lieu de 7 . Astuce : je pousse ou je barre chaque objet compté. Dire « vingt-dix ». … 28, 29, 30 (trente). vingt-dix n'existe pas."
+  "h": "84da9c6d",
+  "t": "Compter deux fois le même objet. si je compte un objet deux fois, je trouve trop. Je trouve 8 au lieu de 7 . Une astuce : je pousse ou je barre chaque objet compté. Dire « vingt-dix ». après 28, 29, vient 30 , trente. Vingt-dix n'existe pas."
  },
  "p1/contour-surface/t1": {
   "h": "0261b168",
@@ -124,216 +124,216 @@
   "t": "Le terrain de foot. Les joueurs courent tout autour du terrain. Ils suivent la ligne du bord. Ils font le tour : c'est le contour. La nappe. La nappe couvre tout le dessus de la table. La nappe couvre la surface de la table."
  },
  "p1/contour-surface/t4": {
-  "h": "8ebe64ca",
-  "t": "Colorier le bord au lieu de l'intérieur. Si je repasse seulement sur le bord, je montre le contour . Pour la surface , je colorie tout l'intérieur . Croire que le contour est un point. Le contour fait tout le tour : je dois revenir à mon point de départ."
+  "h": "dcc8eeaf",
+  "t": "Colorier l'intérieur. si je repasse seulement sur le bord, je montre le contour . Pour la surface , je colorie tout l'intérieur . Le contour fait tout le tour. je suis le bord jusqu'à revenir à mon point de départ."
  },
  "p1/cube-pave-cylindre-boule/t1": {
   "h": "162cf136",
   "t": "Touche un solide pour voir son nom et des objets qui lui ressemblent. Touche « Rouler » : lequel roule ?"
  },
  "p1/cube-pave-cylindre-boule/t2": {
-  "h": "b91b791f",
-  "t": "Les mots de la leçon. solide : un objet qu'on peut prendre en main et qui n'est pas plat : un dé, une boite, un ballon. face : un côté plat du solide, sur lequel il peut se poser sans rouler. Le cube : toutes ses faces sont des carrés pareils (un dé). Le pavé : ses faces sont des rectangles (une boite à chaussures, une brique). Le cylindre : deux disques et un tour arrondi (une boite de conserve, un rouleau). La boule (on dit aussi la sphère ) : toute ronde, sans face plate (un ballon). Elle roule dans tous les sens."
+  "h": "5150503d",
+  "t": "Les mots de la leçon. solide : un objet qu'on peut prendre en main, et qui n'est pas plat, comme un dé, une boite ou un ballon. face : un côté plat du solide. Il peut se poser dessus sans rouler. Le cube : toutes ses faces sont des carrés pareils, comme un dé. Le pavé : ses faces sont des rectangles, comme une boite à chaussures ou une brique. Le cylindre : il a deux disques et un tour arrondi, comme une boite de conserve ou un rouleau. La boule , qu'on appelle aussi la sphère : elle est toute ronde, sans face plate, comme un ballon. Elle roule dans tous les sens."
  },
  "p1/cube-pave-cylindre-boule/t3": {
-  "h": "e32cafa6",
-  "t": "Le dé. Toutes ses faces sont des carrés pareils. Le dé est un cube. La boite de conserve. Dessus et dessous : deux disques. Autour : arrondi. C'est un cylindre."
+  "h": "0575c315",
+  "t": "Le dé. Toutes ses faces sont des carrés pareils. Le dé est un cube. La boite de conserve. Dessus et dessous, il y a deux disques. Autour, c'est arrondi. C'est un cylindre."
  },
  "p1/cube-pave-cylindre-boule/t4": {
-  "h": "f07d4467",
-  "t": "Cube ou pavé ? Si toutes les faces sont des carrés pareils , c'est un cube . S'il y a des rectangles allongés, c'est un pavé. Disque ou boule ? Le disque est une figure plate (dessinée). La boule est un solide qu'on peut prendre dans la main."
+  "h": "cdc6dfbd",
+  "t": "Cube ou pavé ? si toutes les faces sont des carrés pareils , c'est un cube . S'il y a des rectangles allongés, c'est un pavé. Disque ou boule ? le disque est une figure plate, dessinée sur la feuille. La boule est un solide, qu'on peut prendre dans la main."
  },
  "p1/decomposer-recomposer-nombres-20/t1": {
   "h": "f25b64e5",
   "t": "Touche la barre de jetons pour la couper en deux tas. Essaie tous les endroits : combien de façons trouves-tu pour faire 8 ?"
  },
  "p1/decomposer-recomposer-nombres-20/t2": {
-  "h": "bba4b559",
-  "t": "Un nombre peut se couper de plusieurs façons : 8 égale 7 plus 1 égale 6 plus 2 égale 5 plus 3 égale 4 plus 4. L'ordre ne change rien : 5 plus 3 égale 3 plus 5 égale 8. En plusieurs morceaux : 8 égale 2 plus 2 plus 2 plus 2, c'est 4 paquets de 2 . Jusqu'à 20, je pense à la dizaine : 16 égale 10 plus 6 ."
+  "h": "341c4097",
+  "t": "Un nombre peut se couper de plusieurs façons : 8 égale 7 plus 1 égale 6 plus 2 égale 5 plus 3 égale 4 plus 4. L'ordre ne change rien : 5 plus 3 égale 3 plus 5 égale 8. On peut aussi couper en plusieurs morceaux : 8 égale 2 plus 2 plus 2 plus 2. Ce sont 4 paquets de 2 . Jusqu'à 20, je pense à la dizaine : 16 égale 10 plus 6 ."
  },
  "p1/decomposer-recomposer-nombres-20/t3": {
-  "h": "aab8637f",
-  "t": "Compléter 9 égale 4 plus combien . J'ai 4 et il me faut 9. Je compte à partir de 4 : 5, 6, 7, 8, 9. J'ai dit 5 nombres. 9 égale 4 plus 5. 15 en paquets de 5. 5, 10, 15 : je fais 3 sauts de 5. 15 égale 3 paquets de 5."
+  "h": "d555fd43",
+  "t": "Compléter 9 égale 4 plus combien . J'ai 4, et il me faut 9. Je compte à partir de 4 : 5, 6, 7, 8, 9. J'ai dit 5 nombres. 9 égale 4 plus 5. 15 en paquets de 5. Je compte par 5 : 5, 10, 15. J'ai fait 3 sauts de 5. 15 égale 3 paquets de 5."
  },
  "p1/decomposer-recomposer-nombres-20/t4": {
-  "h": "f854efda",
-  "t": "Ajouter au lieu de compléter. 9 égale 4 plus combien : la réponse est 5 , pas 13 . Le total, c'est 9. Confondre les paquets. 12 égale 6 paquets de 2 . 2 , c'est la taille d'un paquet."
+  "h": "6c4e9571",
+  "t": "Compléter, et pas ajouter. pour 9 égale 4 plus combien , la réponse est 5 , et pas 13 . Le total, c'est 9. Le nombre de paquets. 12, ce sont 6 paquets de 2 . 2 , c'est la taille d'un paquet."
  },
  "p1/dizaines-unites-20/t1": {
   "h": "d41f47a6",
   "t": "Ajoute des cubes. Quand tu en as 10, touche « Grouper 10 cubes » : ils deviennent une barre de 10. Combien de barres et de cubes faut-il pour 15 ?"
  },
  "p1/dizaines-unites-20/t2": {
-  "h": "9f555fc9",
-  "t": "10 unités égale 1 dizaine . Une dizaine, c'est un paquet de 10. Dans 17 , le 1 compte les dizaines et le 7 compte les unités : 17 égale 1 dizaine et 7 unités. 20 égale 2 dizaines et 0 unité : deux paquets de 10, et rien en plus."
+  "h": "fe6355aa",
+  "t": "10 unités font 1 dizaine. Une dizaine, c'est un paquet de 10. Dans 17 , le 1 compte les dizaines, et le 7 compte les unités. 17, c'est 1 dizaine et 7 unités. 20, c'est 2 dizaines et 0 unité : deux paquets de 10, et rien en plus."
  },
  "p1/dizaines-unites-20/t3": {
-  "h": "5d5688df",
-  "t": "Combien de cubes ? Je vois 1 barre de 10 et 4 cubes. 1 dizaine et 4 unités, c'est 14. Il y a 14 cubes. Décomposer 19. 19, c'est 10 et 9. 1 paquet de 10 et 9 unités. 19 égale 1 dizaine et 9 unités."
+  "h": "9e8e3dcd",
+  "t": "Combien de cubes ? Je vois 1 barre de 10 et 4 cubes. 1 dizaine et 4 unités, c'est 14. Il y a 14 cubes. Décomposer 19. 19, c'est 10 et 9. C'est 1 paquet de 10 et 9 unités. 19 égale 1 dizaine et 9 unités."
  },
  "p1/dizaines-unites-20/t4": {
-  "h": "0f93243d",
-  "t": "Inverser dizaines et unités. 1 dizaine et 6 unités égale 16 , pas 61 : les dizaines s'écrivent à gauche. Compter la barre comme un seul cube. 1 barre et 3 cubes égale 13 , pas 4 : la barre vaut 10."
+  "h": "b97bd713",
+  "t": "Inverser dizaines et unités. 1 dizaine et 6 unités, c'est 16 , et pas 61 . Les dizaines s'écrivent à gauche. Compter la barre comme un seul cube. 1 barre et 3 cubes, c'est 13 , et pas 4 . La barre vaut 10."
  },
  "p1/durees/t1": {
   "h": "2c083d5b",
   "t": "Touche « Démarrer » : le sablier coule. Fais une action (compter jusqu'à 20, chanter, ranger ta trousse), puis touche « J'ai fini ». Combien de sabliers ton action a-t-elle duré ?"
  },
  "p1/durees/t2": {
-  "h": "1b624621",
-  "t": "Les mots de la leçon. durée : le temps que prend une action. durée de référence : toujours le même sablier (ou la même chanson), pour pouvoir comparer. Une durée , c'est le temps que prend une action. Dormir la nuit dure plus longtemps que se brosser les dents. Se brosser les dents dure moins longtemps . Pour mesurer une durée, j'utilise une durée de référence : un sablier , une chanson . Plus il faut de sabliers, plus l'action dure longtemps : 3 sabliers, c'est plus long que 2 sabliers."
+  "h": "5bae2a02",
+  "t": "Les mots de la leçon. durée : le temps que prend une action. durée de référence : toujours le même sablier, ou la même chanson, pour pouvoir comparer. Une durée , c'est le temps que prend une action. Dormir la nuit dure plus longtemps que se brosser les dents. Se brosser les dents dure moins longtemps . Pour mesurer une durée, j'utilise une durée de référence : un sablier ou une chanson . Plus il faut de sabliers, plus l'action dure longtemps. 3 sabliers, c'est plus long que 2 sabliers."
  },
  "p1/durees/t3": {
-  "h": "a7495555",
-  "t": "Ranger sa chambre ou mettre ses chaussures ? Pour mettre mes chaussures, il faut peu de temps. Pour ranger ma chambre, il en faut beaucoup plus. Ranger sa chambre dure plus longtemps. Le sablier. Léa range ses crayons : 2 sabliers. Hugo range ses livres : 4 sabliers. 4 sabliers, c'est plus que 2 sabliers. Hugo a mis plus longtemps que Léa."
+  "h": "fc6dea15",
+  "t": "Ranger sa chambre ou mettre ses chaussures ? Pour mettre mes chaussures, il faut peu de temps. Pour ranger ma chambre, il en faut beaucoup plus. Ranger sa chambre dure plus longtemps. Le sablier. Léa range ses crayons en 2 sabliers. Hugo range ses livres en 4 sabliers. 4 sabliers, c'est plus que 2 sabliers. Hugo a mis plus longtemps que Léa."
  },
  "p1/durees/t4": {
-  "h": "992f13aa",
-  "t": "Confondre « vite » et « longtemps ». Celui qui finit le plus vite a mis le moins de temps : 2 sabliers est plus court que 4 sabliers. Changer de sablier. Pour comparer, j'utilise le même sablier : 2 grands sabliers peuvent durer plus que 3 petits."
+  "h": "dd055fa4",
+  "t": "« Vite » et « longtemps ». celui qui finit le plus vite a mis le moins de temps. 2 sabliers , c'est plus court que 4 sabliers. Garder le même sablier. pour comparer, j'utilise le même sablier . 2 grands sabliers peuvent durer plus que 3 petits."
  },
  "p1/enigmes-logiques/t1": {
   "h": "41ddcd3a",
   "t": "Lis les indices. Touche une case pour mettre (oui) ou (non). Dans chaque ligne et chaque colonne, il n'y a qu'un seul ."
  },
  "p1/enigmes-logiques/t2": {
-  "h": "158d2fc7",
-  "t": "Dans le tableau, chaque ligne est un enfant et chaque colonne une chose. Un indice « oui » , je mets une coche et je barre ( ) le reste de la ligne et de la colonne. Un indice « non » , je mets une croix dans la case. Quand il ne reste qu'une case libre dans une ligne ou une colonne, c'est forcément ."
+  "h": "204280c6",
+  "t": "Dans le tableau, chaque ligne est un enfant, et chaque colonne est une chose. Un indice qui dit « oui » : je mets une coche . Puis je mets des croix dans le reste de la ligne et de la colonne. Un indice qui dit « non » : je mets une croix dans la case. Quand il ne reste qu'une case libre dans une ligne ou dans une colonne, c'est forcément une coche ."
  },
  "p1/enigmes-logiques/t3": {
-  "h": "8b07cf28",
-  "t": "Qui a le chat ? Léa n'a pas le chat. Hugo n'a pas le chat. Dans la colonne « chat », il reste la case de Zoé. Zoé a le chat. Qui a le lapin ? Léa a le chien : je mets une coche, et je barre le reste de sa ligne et de la colonne « chien ». Hugo n'a pas le chat. Il n'a pas le chien (c'est Léa). Il ne reste que le lapin pour Hugo. Hugo a le lapin, et Zoé a le chat."
+  "h": "40a81180",
+  "t": "Qui a le chat ? Léa n'a pas le chat. Hugo n'a pas le chat. Je mets une croix pour Léa et une croix pour Hugo dans la colonne « chat ». Il reste la case de Zoé. Zoé a le chat. Qui a le lapin ? Léa a le chien. Hugo n'a pas le chat. Léa a le chien : je mets une coche, puis des croix dans sa ligne et dans la colonne « chien ». Hugo n'a pas le chat, et il n'a pas le chien, car c'est Léa qui l'a. Il ne reste que le lapin pour Hugo. Hugo a le lapin, et Zoé a le chat."
  },
  "p1/enigmes-logiques/t4": {
-  "h": "0b84163d",
-  "t": "Deux dans une ligne. Chaque enfant n'a qu'une chose : deux « » dans la même ligne, c'est impossible . Oublier de barrer. Après une coche, je barre toute la ligne et toute la colonne : c'est ce qui fait avancer."
+  "h": "0c24ffd8",
+  "t": "Deux coches dans une ligne. chaque enfant n'a qu'une chose. Deux coches dans la même ligne, c'est impossible. Ne pas oublier les croix. après une coche, je mets des croix dans toute la ligne et toute la colonne . C'est ce qui fait avancer."
  },
  "p1/euro/t1": {
   "h": "ff9eccdf",
   "t": "Un prix s'affiche. Touche les pièces et les billets pour payer juste. Le total se calcule pendant que tu paies."
  },
  "p1/euro/t2": {
-  "h": "547456b3",
-  "t": "Le signe de l'euro s'écrit € . On écrit le nombre, puis € : 5 €. Les pièces : 1 € et 2 €. Les billets : 5 €, 10 € et 20 €. Pour compter mon argent, je commence par le plus grand : 10 € plus 5 € plus 2 € égale 17 € . Pour deux achats, j'additionne les prix. Pour savoir ce qu'il me reste, j'enlève le prix de ce que j'ai. Si 1 sucette coute 2 €, pour 3 sucettes je compte par 2 : 2, 4, 6. 3 sucettes coutent 6 € ."
+  "h": "fee850cb",
+  "t": "Le signe de l'euro s'écrit € . On écrit le nombre, puis € : 5 €. Les pièces : 1 € et 2 €. Les billets : 5 €, 10 € et 20 €. Pour compter mon argent, je commence par le plus grand : 10 € plus 5 € plus 2 € égale 17 € . Pour deux achats, j'additionne les prix. Pour savoir ce qu'il me reste, j'enlève le prix de ce que j'ai. Si 1 sucette coute 2 €, pour 3 sucettes, je compte par 2 : 2, 4, 6. 3 sucettes coutent 6 € ."
  },
  "p1/euro/t3": {
-  "h": "748f0c63",
-  "t": "Combien d'argent ? Un billet de 10 €, une pièce de 2 € et une pièce de 1 €. 10 plus 2 plus 1 égale 13. J'ai 13 €. Deux achats. Le ballon coute 8 € et le livre 6 €. 8 plus 6 égale 14. Je paie 14 €. La monnaie. J'ai 10 €. J'achète une balle à 7 €. 10 moins 7 égale 3. Il me reste 3 €."
+  "h": "c24f6837",
+  "t": "Un billet de 10 €, une pièce de 2 € et une pièce de 1 €. Je commence par le plus grand : 10 plus 2 plus 1 égale 13. J'ai 13 €. Le ballon coute 8 €, et le livre 6 €. Pour deux achats, j'additionne : 8 plus 6 égale 14. Je paie 14 €. J'ai 10 €. J'achète une balle à 7 €. J'enlève le prix de ce que j'ai : 10 moins 7 égale 3. Il me reste 3 €."
  },
  "p1/euro/t4": {
-  "h": "b7c2bc4f",
-  "t": "Compter les pièces au lieu des euros. Deux pièces de 2 €, c'est 4 € , pas 2 € : je compte ce que vaut chaque pièce. Oublier un des deux prix. Pour un livre à 6 € et un crayon à 3 €, je paie 6 plus 3 égale 9 € ."
+  "h": "f721c47f",
+  "t": "Compter ce que vaut chaque pièce. deux pièces de 2 €, c'est 4 € , et pas 2 € . Je compte ce que vaut chaque pièce. Ne pas oublier un prix. pour un livre à 6 € et un crayon à 3 €, je paie 6 plus 3 égale 9 € ."
  },
  "p1/faces-solides/t1": {
   "h": "0703a867",
   "t": "Choisis un solide, puis touche « Tamponner » : regarde l'empreinte de chacune de ses faces."
  },
  "p1/faces-solides/t2": {
-  "h": "642cc39c",
-  "t": "Une face , c'est une partie plate d'un solide. Quand je la pose dans la pâte à modeler, elle laisse une empreinte . Le cube laisse des carrés . Le pavé laisse des rectangles (et parfois des carrés). Le cylindre laisse des disques avec ses deux bouts. La boule n'a pas de face plate : elle ne laisse qu'un petit point. Pour dessiner les faces d'une boite, je pose chaque face sur la feuille et je trace son contour."
+  "h": "6df84742",
+  "t": "Une face , c'est une partie plate d'un solide. Quand je la pose dans la pâte à modeler, elle laisse une trace : une empreinte . Le cube laisse des carrés . Le pavé laisse des rectangles , et parfois des carrés. Le cylindre laisse des disques , avec ses deux bouts. La boule n'a pas de face plate : elle ne laisse qu'un petit point. Pour dessiner les faces d'une boite, je pose chaque face sur la feuille, et je trace son contour."
  },
  "p1/faces-solides/t3": {
   "h": "4a09a330",
   "t": "Le dé dans le sable. Le dé est un cube. Chaque face est un carré. Le dé laisse des carrés. Une empreinte ronde. Un disque, c'est le bout d'un cylindre. Le solide est un cylindre."
  },
  "p1/faces-solides/t4": {
-  "h": "e6560e7f",
-  "t": "La boule et le disque. Une boule ne laisse pas de disque : elle n'a pas de face plate. C'est le cylindre qui laisse des disques. Le pavé a deux sortes de faces. Une boite à chaussures laisse des rectangles longs et d'autres plus courts : toutes ses faces sont des rectangles."
+  "h": "d3605e26",
+  "t": "La boule et le disque. dire qu'une boule laisse un disque est faux : elle n'a pas de face plate. C'est le cylindre qui laisse des disques. Les deux sortes de faces du pavé. une boite à chaussures laisse des rectangles longs, et d'autres plus courts. Mais toutes ses faces sont des rectangles."
  },
  "p1/lire-ecrire-nombres-20/t1": {
   "h": "42f9139a",
   "t": "Choisis un nombre avec les flèches. Tu vois comment il s'écrit en chiffres, son nom et ses jetons. Touche pour l'écouter."
  },
  "p1/lire-ecrire-nombres-20/t2": {
-  "h": "339c7b74",
-  "t": "Les mots de la leçon. chiffres : 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 : ils sont comme les lettres. nombre : avec les chiffres, j'écris des nombres, comme on écrit des mots avec des lettres : 14 est un nombre écrit avec 2 chiffres. Avec 10 chiffres (0, 1, 2, 3, 4, 5, 6, 7, 8, 9), j'écris tous les nombres. 10, c'est 1 dizaine et 0 unité : le 0 dit qu'il n'y a rien en plus. 20, c'est 2 dizaines et 0 unité . 11 onze, 12 douze, 13 treize, 14 quatorze, 15 quinze, 16 seize, puis 17 dix-sept, 18 dix-huit, 19 dix-neuf. Je lis de gauche à droite : 1 puis 4, c'est 14 (quatorze). Après 20, on continue : 21 vingt-et-un, 22 vingt-deux… 30 trente, 31 trente-et-un… 39 trente-neuf."
+  "h": "56b943bf",
+  "t": "Les mots de la leçon. chiffres : 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Ils sont comme les lettres. nombre : avec les chiffres, j'écris des nombres, comme on écrit des mots avec des lettres. 14 est un nombre écrit avec 2 chiffres. Avec 10 chiffres (0, 1, 2, 3, 4, 5, 6, 7, 8, 9), j'écris tous les nombres. 10, c'est 1 dizaine et 0 unité . Le 0 dit qu'il n'y a rien en plus. 20, c'est 2 dizaines et 0 unité . 11 onze, 12 douze, 13 treize, 14 quatorze, 15 quinze, 16 seize. Puis 17 dix-sept, 18 dix-huit, 19 dix-neuf. Je lis de gauche à droite. 1 puis 4, c'est 14 , quatorze. Après 20, on continue : 21 vingt-et-un, 22 vingt-deux… 30 trente, 31 trente-et-un… 39 trente-neuf."
  },
  "p1/lire-ecrire-nombres-20/t3": {
-  "h": "1eb096ae",
-  "t": "Écrire « dix-sept » en chiffres. Dix-sept, c'est dix et sept. 1 dizaine et 7 unités : j'écris 1, puis 7. dix-sept égale 17. Lire 20. 2 dizaines et 0 unité. C'est vingt. 20 égale vingt."
+  "h": "57dc1b84",
+  "t": "Écrire « dix-sept » en chiffres. Dix-sept, c'est dix et sept. C'est 1 dizaine et 7 unités : j'écris 1, puis 7. dix-sept égale 17. Lire 20. 20, c'est 2 dizaines et 0 unité. C'est vingt. 20 égale vingt."
  },
  "p1/lire-ecrire-nombres-20/t4": {
-  "h": "119f4879",
-  "t": "Écrire les chiffres à l'envers. Douze s'écrit 12 , pas 21 : la dizaine (1) s'écrit d'abord, à gauche. Oublier le zéro. Dix s'écrit 10 . 1 , c'est un, pas dix : sans le 0, la dizaine devient une unité."
+  "h": "5f7cdb3b",
+  "t": "Écrire les chiffres à l'envers. douze s'écrit 12 , et pas 21 . La dizaine, le 1, s'écrit d'abord, à gauche. Oublier le zéro. dix s'écrit 10 . 1 , c'est un, et pas dix. Sans le 0, la dizaine devient une unité."
  },
  "p1/mesurer-etalon/t1": {
   "h": "2bd18c3d",
   "t": "Choisis un étalon, puis touche plus pour le poser le long du ruban, bout à bout. Combien en faut-il ? Essaie avec un autre étalon."
  },
  "p1/mesurer-etalon/t2": {
-  "h": "19ed6f3f",
-  "t": "Un étalon , c'est un objet qui sert à mesurer : un trombone, une gomme, un crayon, ma main…. Je pose l'étalon bout à bout , sans trou et sans le faire dépasser sur le côté, du début à la fin. Je compte : le ruban mesure 6 trombones . S'il reste un petit bout, je dis « un peu plus de 6 ». Avec un étalon plus grand , il en faut moins : 6 trombones, mais seulement 2 crayons."
+  "h": "92d28ece",
+  "t": "Un étalon , c'est un objet qui sert à mesurer : un trombone, une gomme, un crayon, ma main…. Je pose l'étalon bout à bout , du début à la fin. Je ne laisse pas de trou, et je ne le fais pas dépasser sur le côté. Puis je compte. Le ruban mesure 6 trombones . S'il reste un petit bout, je dis « un peu plus de 6 ». Avec un étalon plus grand , il en faut moins . Le ruban mesure 6 trombones, mais seulement 2 crayons."
  },
  "p1/mesurer-etalon/t3": {
-  "h": "c53c659b",
-  "t": "Mesurer la table avec les mains. Je pose mes mains l'une après l'autre, bout à bout. Je compte : 1, 2, 3, 4, 5, 6, 7. La table mesure 7 mains. Trombones ou crayons ? Le ruban mesure 8 trombones. Un crayon est plus long qu'un trombone : il en faut moins. Le ruban mesure moins de 8 crayons."
+  "h": "58ae81c4",
+  "t": "Mesurer la table avec les mains. Je pose mes mains l'une après l'autre, bout à bout. Je compte : 1, 2, 3, 4, 5, 6, 7. La table mesure 7 mains. Le ruban mesure 8 trombones. Et en crayons ? Un crayon est plus long qu'un trombone : il en faut moins. Le ruban mesure moins de 8 crayons."
  },
  "p1/mesurer-etalon/t4": {
-  "h": "b5e5f48a",
-  "t": "Laisser des trous. Si je laisse des trous entre les trombones, j'en compte trop peu. Je les pose bout à bout . Comparer des mesures faites avec des étalons différents. 5 crayons, c'est plus long que 5 trombones. Pour comparer deux mesures, il faut le même étalon ."
+  "h": "f3757f25",
+  "t": "Ne pas laisser de trous. si je laisse des trous entre les trombones, j'en compte trop peu. Je les pose bout à bout . Le même étalon. 5 crayons, c'est plus long que 5 trombones. Pour comparer deux mesures, il faut le même étalon ."
  },
  "p1/moitie-quart/t1": {
   "h": "fe683627",
   "t": "Choisis une forme et coupe-la en 2 ou en 4 parts égales. Touche les parts pour les colorier. Combien de parts faut-il pour refaire le tout ?"
  },
  "p1/moitie-quart/t2": {
-  "h": "def03f45",
-  "t": "Couper en deux parts égales , c'est couper en deux moitiés . Une moitié, c'est aussi un demi . Couper en quatre parts égales , c'est couper en quatre quarts . Les parts doivent être pareilles : sinon, ce ne sont pas des moitiés ni des quarts. 2 demis font le tout. 4 quarts font le tout. 2 quarts font une moitié."
+  "h": "af0cc8f9",
+  "t": "Couper en deux parts égales , c'est couper en deux moitiés . Une moitié, c'est aussi un demi . Couper en quatre parts égales , c'est couper en quatre quarts . Les parts doivent être pareilles . Sinon, ce ne sont pas des moitiés, ni des quarts. 2 demis font le tout. 4 quarts font le tout. 2 quarts font une moitié."
  },
  "p1/moitie-quart/t3": {
-  "h": "7259bafe",
-  "t": "La pizza en quatre. Je coupe la pizza en deux moitiés, puis chaque moitié encore en deux. J'ai 4 parts pareilles. Chaque part est un quart de la pizza. Refaire la tarte. J'ai mangé un quart de la tarte. Il reste 3 quarts. 1 quart plus 3 quarts égale la tarte entière."
+  "h": "79012032",
+  "t": "La pizza en quatre. Je coupe la pizza en deux moitiés. Puis je coupe chaque moitié encore en deux. J'ai 4 parts pareilles. Chaque part est un quart de la pizza. Refaire la tarte. J'ai mangé un quart de la tarte. Il reste 3 quarts. 1 quart et 3 quarts font 4 quarts. 1 quart plus 3 quarts égale la tarte entière."
  },
  "p1/moitie-quart/t4": {
-  "h": "0e314dfd",
-  "t": "Des parts pas égales. Un gâteau coupé en une grosse et une petite part n'est pas coupé en moitiés . Les deux parts doivent être pareilles . Un quart, ce n'est pas 4. Un quart , c'est une part sur quatre . Un quart, c'est plus petit qu'une moitié."
+  "h": "282e519b",
+  "t": "Des parts pareilles. un gâteau coupé en une grosse part et une petite part n'est pas coupé en moitiés. Dire que ce sont deux moitiés est faux. Les deux parts doivent être pareilles . Un quart, ce n'est pas 4. un quart , c'est une part sur quatre . Un quart est plus petit qu'une moitié."
  },
  "p1/plus-long-plus-lourd/t1": {
   "h": "6ec64d3e",
   "t": "Change la longueur des deux rubans avec plus et −. Touche « Aligner » : on compare toujours en partant du même endroit !"
  },
  "p1/plus-long-plus-lourd/t2": {
-  "h": "05610312",
-  "t": "Pour comparer deux longueurs, je mets les objets côte à côte , en partant du même endroit . Le ruban qui dépasse est le plus long ; l'autre est le plus court . S'ils s'arrêtent au même endroit, ils sont aussi longs . Sur une balance, le plateau qui descend porte l'objet le plus lourd . Celui qui monte porte le plus léger . Dans deux verres pareils, celui où l'eau monte le plus haut contient le plus d'eau."
+  "h": "7b3d5b62",
+  "t": "Pour comparer deux longueurs, je mets les objets côte à côte , en partant du même endroit . Le ruban qui dépasse est le plus long . L'autre est le plus court . S'ils s'arrêtent au même endroit, ils sont aussi longs . Sur une balance, le plateau qui descend porte l'objet le plus lourd . Le plateau qui monte porte le plus léger . Dans deux verres pareils, celui où l'eau monte le plus haut contient le plus d'eau."
  },
  "p1/plus-long-plus-lourd/t3": {
-  "h": "91d8b4ad",
-  "t": "Quel crayon est le plus long ? Je pose les deux crayons côte à côte, au même départ. Le crayon bleu dépasse. Le crayon bleu est le plus long. La balance. Le plateau de la pomme descend, celui de la plume monte. La pomme est plus lourde que la plume."
+  "h": "3f0283c5",
+  "t": "Quel crayon est le plus long ? Je pose les deux crayons côte à côte, au même départ. Le crayon bleu dépasse. Le crayon bleu est le plus long. La pomme et la plume sur la balance. Le plateau de la pomme descend. Celui de la plume monte. La pomme est plus lourde que la plume."
  },
  "p1/plus-long-plus-lourd/t4": {
-  "h": "96332d7d",
-  "t": "Oublier d'aligner. Un crayon placé plus loin semble plus long, mais il ne l'est pas forcément. Je mets toujours les deux au même départ . Gros ne veut pas dire lourd. Un gros ballon peut être plus léger qu'une petite pierre. Pour savoir, je soupèse ou j'utilise une balance."
+  "h": "f2595845",
+  "t": "Oublier d'aligner. un crayon placé plus loin semble plus long, mais il ne l'est pas forcément. Je mets toujours les deux crayons au même départ . Gros ne veut pas dire lourd. un gros ballon peut être plus léger qu'une petite pierre. Pour le savoir, je soupèse, ou j'utilise une balance."
  },
  "p1/problemes-addition-soustraction/t1": {
   "h": "a271c8eb",
   "t": "Écoute l'histoire, puis touche « Jouer l'histoire » pour la voir en images. Ensuite, choisis le bon calcul."
  },
  "p1/problemes-addition-soustraction/t2": {
-  "h": "dda81050",
-  "t": "1. J'écoute ou je lis l'histoire. 2. Je dessine. 3. J'écris le calcul. 4. Je réponds par une phrase. On ajoute , on reçoit ou on réunit , +. On enlève , on perd ou on donne , −. Je me demande toujours : qu'est-ce qu'on cherche ? Il en manque combien ? Combien de plus ? , je complète : 6 plus combien égale 11, ou je calcule 11 moins 6."
+  "h": "175a8185",
+  "t": "Pour un problème, je fais 4 choses. D'abord, j'écoute ou je lis l'histoire. Ensuite, je dessine. Puis j'écris le calcul. Enfin, je réponds par une phrase. On ajoute , on reçoit ou on réunit : je fais +. On enlève , on perd ou on donne : je fais −. Je me demande toujours : qu'est-ce qu'on cherche ? Il en manque combien ? Combien de plus ? Je complète, par exemple 6 plus combien égale 11. Ou je calcule 11 moins 6."
  },
  "p1/problemes-addition-soustraction/t3": {
-  "h": "cb9d8d16",
-  "t": "Les billes de Léa. Léa a 9 billes. Elle en perd 4. Combien de billes a-t-elle encore ? Elle perd des billes : j'enlève. 9 moins 4 égale 5. Léa a encore 5 billes. Le panier de fruits. Il y a 6 pommes et 7 poires dans le panier. Combien de fruits y a-t-il ? Je réunis : 6 plus 7 égale 13. Il y a 13 fruits dans le panier."
+  "h": "b8018589",
+  "t": "Léa a 9 billes. Elle en perd 4. Combien de billes a-t-elle encore ? Elle perd des billes : j'enlève. 9 moins 4 égale 5. Léa a encore 5 billes. Il y a 6 pommes et 7 poires dans le panier. Combien de fruits y a-t-il ? Je réunis les pommes et les poires : j'ajoute. 6 plus 7 égale 13. Il y a 13 fruits dans le panier."
  },
  "p1/problemes-addition-soustraction/t4": {
-  "h": "52aa2b51",
-  "t": "Répondre seulement par un nombre. « 5 » ne suffit pas. Je réponds par une phrase : Léa a encore 5 billes. Oublier ce qu'on cherche. Emma a 8 bonbons et elle en mange 3. On demande combien il en reste : 8 moins 3 égale 5 , pas 11 ."
+  "h": "b4326f47",
+  "t": "Répondre seulement par un nombre. « 5 » ne suffit pas. Je réponds par une phrase : Léa a encore 5 billes. Penser à ce qu'on cherche. Emma a 8 bonbons, et elle en mange 3. On demande combien il en reste : 8 moins 3 égale 5 , et pas 11 ."
  },
  "p1/quantites-coup-oeil/t1": {
   "h": "7e0b531a",
   "t": "Regarde bien : les points s'affichent deux secondes, puis ils disparaissent. Combien y en avait-il ? Touche « Encore » pour recommencer."
  },
  "p1/quantites-coup-oeil/t2": {
-  "h": "d91a2b10",
-  "t": "Les mots de la leçon. cadre de 10 : une boite de 10 cases, sur 2 lignes de 5, comme une boite de 10 œufs. Je n'ai pas besoin de compter un par un : je reconnais les dés et les doigts . Une main, c'est 5 doigts. Deux mains, c'est 10 doigts. Dans un cadre de 10 , une ligne pleine, c'est 5 ; le cadre plein, c'est 10. Une ligne pleine et 2 points, c'est 7 . Je peux aussi voir des paires : 2, 4, 6, 8…."
+  "h": "3b095395",
+  "t": "Les mots de la leçon. cadre de 10 : une boite de 10 cases, sur 2 lignes de 5, comme une boite de 10 œufs. Je n'ai pas besoin de compter un par un. Je reconnais les dés et les doigts d'un coup d'œil. Une main, c'est 5 doigts. Deux mains, c'est 10 doigts. Dans un cadre de 10 , une ligne pleine, c'est 5. Le cadre plein, c'est 10. Une ligne pleine et 2 points, c'est 7 . Je peux aussi voir des paires : 2, 4, 6, 8…."
  },
  "p1/quantites-coup-oeil/t3": {
   "h": "f1ccff11",
   "t": "Combien de doigts ? Je vois une main entière : 5. Et encore 3 doigts : 6, 7, 8. Il y a 8 doigts. Un cadre de 10 presque plein. Le cadre est plein, sauf une case. 10, moins 1, c'est 9. Il y a 9 points."
  },
  "p1/quantites-coup-oeil/t4": {
-  "h": "2286ce90",
-  "t": "Tout recompter depuis 1. Une main et 3 doigts : inutile de dire 1, 2, 3… Je pars de 5 : 6, 7, 8 . Compter les cases vides. Un cadre de 10 avec une case vide, c'est 9 points , pas 1 : je compte les points, pas les trous."
+  "h": "f67db05c",
+  "t": "Tout recompter depuis 1. pour une main et 3 doigts, je ne dis pas 1, 2, 3… Je pars de 5 : 6, 7, 8 . Compter les cases vides. un cadre de 10 avec une case vide, c'est 9 points , et pas 1 . Je compte les points, pas les trous."
  },
  "p1/ranger-placer-bande-numerique/t1": {
   "h": "565f7ea5",
@@ -344,540 +344,540 @@
   "t": "Sur la bande, les nombres sont rangés du plus petit au plus grand , de gauche à droite. Juste avant 13, c'est 12. Juste après 13, c'est 14. 13 est entre 12 et 14. Du plus petit au plus grand : 3, 8, 11, 17. Du plus grand au plus petit : 17, 11, 8, 3. 18 est plus près de 20 que de 10."
  },
  "p1/ranger-placer-bande-numerique/t3": {
-  "h": "9b42386e",
-  "t": "Ranger 14, 6, 19 et 10. Le plus petit est 6 : il n'a pas de dizaine. Puis 10, 14 et 19. 6, 10, 14, 19. Le nombre entre 15 et 17. Je dis la comptine : 15, 16, 17. 16."
+  "h": "c6b16811",
+  "t": "Ranger 14, 6, 19 et 10 du plus petit au plus grand. Le plus petit est 6 : il n'a pas de dizaine. Puis viennent 10, 14 et 19. 6, 10, 14, 19. Le nombre entre 15 et 17. Je dis la comptine : 15, 16, 17. Le nombre du milieu est 16. 16."
  },
  "p1/ranger-placer-bande-numerique/t4": {
-  "h": "c1c4f80d",
-  "t": "Confondre avant et après. Juste avant 10, c'est 9 , pas 11 . Oublier un nombre en rangeant. Je barre chaque nombre rangé et je vérifie que j'ai autant de nombres au début et à la fin."
+  "h": "bb9c621e",
+  "t": "Avant ou après. juste avant 10, c'est 9 , et pas 11 . Ne pas oublier un nombre. je barre chaque nombre rangé. À la fin, je vérifie que j'ai autant de nombres qu'au début."
  },
  "p1/situer/t1": {
   "h": "64a1f114",
   "t": "Choisis un mot : le cadeau va se placer à cet endroit. Écoute le mot avec ."
  },
  "p1/situer/t2": {
-  "h": "5773fedc",
-  "t": "Sur la table, sous la table, dans la boite, hors de la boite. À côté de la chaise, contre le mur (il le touche), entre deux arbres, autour de la table. Dans une file : le premier est au début, le dernier est à la fin. Celui qui est avant passe d'abord, celui qui est après passe ensuite."
+  "h": "c93e918a",
+  "t": "Sur la table, sous la table, dans la boite, hors de la boite. À côté de la chaise. Contre le mur : il le touche. Entre deux arbres. Autour de la table. Dans une file, le premier est au début, et le dernier est à la fin. Celui qui est avant passe d'abord. Celui qui est après passe ensuite."
  },
  "p1/situer/t3": {
-  "h": "6c868a29",
-  "t": "Où est le ballon ? Le ballon touche le dessus de la table. Le ballon est sur la table. La file du toboggan. Léa, puis Hugo, puis Zoé. Léa est au début, Zoé à la fin. Léa est la première, Zoé est la dernière."
+  "h": "fd72583d",
+  "t": "Où est le ballon ? Le ballon touche le dessus de la table. Le ballon est sur la table. La file du toboggan : Léa, puis Hugo, puis Zoé. Léa est au début de la file. Zoé est à la fin. Léa est la première, Zoé est la dernière."
  },
  "p1/situer/t4": {
-  "h": "1f8fd78d",
-  "t": "Confondre sur et sous. Le chat couché sous la table est en dessous d'elle ; sur la table, il serait dessus. Entre, c'est au milieu de deux. Le livre est entre les deux cahiers : il y a un cahier de chaque côté."
+  "h": "8443f7c1",
+  "t": "Sur ou sous. le chat couché sous la table est en dessous d'elle. Sur la table, il serait dessus. Entre, c'est au milieu de deux. le livre est entre les deux cahiers : il y a un cahier de chaque côté."
  },
  "p1/soustractions-10/t1": {
   "h": "9f0c4af1",
   "t": "Choisis combien de ballons tu as, puis combien s'envolent. Combien en reste-t-il ?"
  },
  "p1/soustractions-10/t2": {
-  "h": "ffeb7e65",
-  "t": "moins veut dire enlever : j'ai 8 ballons, 3 s'envolent, il en reste 5 . 8 moins 3 égale 5. Sur la bande, je recule : de 8, je recule de 3 , 7, 6, 5 . Les maisons du 10 m'aident : 10 moins 3 égale 7, car 3 plus 7 égale 10. Si j'enlève 0, rien ne change : 6 moins 0 égale 6. Si j'enlève tout, il ne reste rien : 6 moins 6 égale 0."
+  "h": "2adef039",
+  "t": "moins veut dire enlever . J'ai 8 ballons, 3 s'envolent : il en reste 5 . 8 moins 3 égale 5. Sur la bande, je recule . De 8, je recule de 3 : 7, 6, 5 . Les maisons du 10 m'aident : 10 moins 3 égale 7, car 3 plus 7 égale 10. Si j'enlève 0, rien ne change : 6 moins 0 égale 6. Si j'enlève tout, il ne reste rien : 6 moins 6 égale 0."
  },
  "p1/soustractions-10/t3": {
-  "h": "bd1a8c57",
-  "t": "9 moins 2. Je pars de 9 et je recule de 2 : 8, 7. 9 moins 2 égale 7. 10 moins combien égale 4. Combien faut-il enlever à 10 pour garder 4 ? 4 plus 6 égale 10, donc j'enlève 6. 10 moins 6 égale 4."
+  "h": "42ff1089",
+  "t": "9 moins 2. Je pars de 9, et je recule de 2 : 8, 7. 9 moins 2 égale 7. 10 moins combien égale 4. Combien faut-il enlever à 10 pour garder 4 ? 4 plus 6 égale 10, donc j'enlève 6. 10 moins 6 égale 4."
  },
  "p1/soustractions-10/t4": {
-  "h": "a392b580",
-  "t": "Recompter le nombre de départ. 7 moins 2 : je dis « 6, 5 » , 5 . Si je dis « 7, 6 », je trouve 6 . Ajouter au lieu d'enlever. 8 moins 3 égale 5 , pas 11 : le signe moins veut dire enlever."
+  "h": "22d3138d",
+  "t": "Ne pas recompter le nombre de départ. pour 7 moins 2, je dis « 6, 5 ». Je trouve 5 . Si je dis « 7, 6 », je trouve 6 . Enlever, et pas ajouter. 8 moins 3 égale 5 , et pas 11 . Le signe moins veut dire enlever."
  },
  "p1/trier-classer/t1": {
   "h": "9634c29b",
   "t": "Choisis une règle (la couleur ou la forme), puis touche chaque objet pour le ranger dans le bon ensemble."
  },
  "p1/trier-classer/t2": {
-  "h": "a20a72a0",
-  "t": "Les mots de la leçon. ensemble : un groupe d'objets entourés d'une ficelle parce qu'ils vont ensemble. ligne : les cases côte à côte, de gauche à droite (, ). colonne : les cases les unes sous les autres, de haut en bas (↓). Trier , c'est séparer ce qui a une chose et ce qui ne l'a pas : les rouges et les pas rouges. Classer , c'est faire des paquets selon un critère : par couleur , les rouges, les bleus, les jaunes. La règle (le critère) dit comment on a rangé : par couleur, par forme, par taille…. Dans un tableau à double entrée , je lis la ligne et la colonne : la case où elles se croisent donne la réponse."
+  "h": "93049953",
+  "t": "Les mots de la leçon. ensemble : un groupe d'objets entourés d'une ficelle, parce qu'ils vont ensemble. ligne : les cases côte à côte, de gauche à droite. colonne : les cases les unes sous les autres, de haut en bas. Trier , c'est séparer ce qui a une chose et ce qui ne l'a pas . Par exemple, les rouges et les pas rouges. Classer , c'est faire des paquets selon une règle. Par exemple, par couleur : les rouges, les bleus, les jaunes. La règle , on dit aussi le critère, dit comment on a rangé : par couleur, par forme, par taille…. Dans un tableau à double entrée , je lis la ligne et la colonne. La case où elles se croisent donne la réponse."
  },
  "p1/trier-classer/t3": {
-  "h": "dade42f9",
-  "t": "Trier les fruits. La pomme, la banane, la carotte, la poire. Fruits : pomme, banane, poire. Pas fruit : carotte. J'ai trié : fruits et pas fruits. Trouver la règle. D'un côté : un carré rouge, un disque rouge. De l'autre : un carré bleu, un disque bleu. La règle, c'est la couleur."
+  "h": "2b459866",
+  "t": "Trier la pomme, la banane, la carotte et la poire. La pomme, la banane et la poire sont des fruits. La carotte n'est pas un fruit. J'ai trié : les fruits et les pas fruits. D'un côté : un carré rouge, un disque rouge. De l'autre : un carré bleu, un disque bleu. Quelle est la règle ? D'un côté, tout est rouge. De l'autre, tout est bleu. Les formes sont mélangées. La règle, c'est la couleur."
  },
  "p1/trier-classer/t4": {
-  "h": "3f412c90",
-  "t": "Changer de règle en cours de route. Si je trie par couleur, je ne regarde que la couleur, pas la forme. Lire un tableau. Je cherche la ligne et la colonne , puis je descends et j'avance jusqu'à la case où elles se croisent."
+  "h": "911deef5",
+  "t": "Garder la même règle. si je trie par couleur, je regarde seulement la couleur, et pas la forme. Lire un tableau. je cherche la ligne et la colonne . Puis je suis la ligne et la colonne jusqu'à la case où elles se croisent."
  },
  "p2/acheter-100/t1": {
   "h": "da4c1657",
   "t": "Choisis des articles. Paie avec les billets et les pièces du porte-monnaie. Regarde la monnaie qu'on te rend."
  },
  "p2/acheter-100/t2": {
-  "h": "77d2660f",
-  "t": "Les mots de la leçon. prix : ce que coute un article. payer : donner l'argent. monnaie rendue : l'argent qui revient quand je donne trop. Pour le prix total , j'additionne les prix : 12 € plus 25 € égale 37 €. Pour savoir ce qu'on me rend , je calcule la différence entre ce que je donne et le prix : je donne 50 € pour 37 € , 50 moins 37 égale 13 € . « 2 € pour 1 cahier » : pour 3 cahiers, c'est 3 fois 2 €, donc 6 €."
+  "h": "3601d80d",
+  "t": "Les mots de la leçon. prix : ce que coute un article. payer : donner l'argent. monnaie rendue : l'argent qui revient quand je donne plus que le prix. Pour le prix total , j'additionne les prix : 12 € plus 25 € égale 37 €. Pour savoir ce qu'on me rend , je calcule la différence entre ce que je donne et le prix. Je donne 50 € pour 37 € : 50 moins 37 égale 13 € . « 2 € pour 1 cahier » : pour 3 cahiers, c'est 3 fois 2 €, donc 6 €."
  },
  "p2/acheter-100/t3": {
-  "h": "8d302d90",
-  "t": "Le total. Un livre à 15 € et un jeu à 32 €. 15 plus 32. 47 €. La monnaie. Je paie 20 € avec un billet de 50 €. 50 moins 20. On me rend 30 €."
+  "h": "5953e100",
+  "t": "Un livre à 15 € et un jeu à 32 €. Pour le total, j'additionne : 15 plus 32 égale 47. 47 €. Je paie 20 € avec un billet de 50 €. On me rend ce que j'ai donné en trop : 50 moins 20 égale 30. On me rend 30 €."
  },
  "p2/acheter-100/t4": {
-  "h": "8f1fe8ce",
-  "t": "Assez d'argent ? avec 40 €, je ne peux pas acheter un jeu à 45 € (il manque 5 €). Je vérifie que mon argent est égal au prix ou plus grand ; « c'est presque pareil » ne suffit pas. Le rendu. on me rend la différence (50 moins 37), pas le prix ."
+  "h": "961db9bd",
+  "t": "Assez d'argent ? avec 40 €, je ne peux pas acheter un jeu à 45 € : il manque 5 €. Mon argent doit être égal au prix, ou plus grand. Dire « c'est presque pareil » ne suffit pas. La monnaie rendue. on me rend la différence , 50 moins 37. On ne me rend pas le prix ."
  },
  "p2/additionner-soustraire-100/t1": {
   "h": "03a39c5a",
   "t": "Sur la bande des nombres, fais un grand saut de 10, puis des petits sauts de 1. Regarde où tu arrives."
  },
  "p2/additionner-soustraire-100/t2": {
-  "h": "a2c27d07",
-  "t": "Les dizaines se calculent comme les unités : 4 plus 3 égale 7, donc 40 plus 30 égale 70 . J'ajoute d'abord les dizaines , puis les unités : 34 plus 25 égale 34 plus 20 plus 5 égale 54 plus 5 égale 59 . Pour passer la dizaine , je vais jusqu'à la dizaine, puis je continue : 38 plus 5 égale 38 plus 2 plus 3 égale 40 plus 3 égale 43 . Je retire d'abord les dizaines, puis les unités : 67 moins 24 égale 67 moins 20 moins 4 égale 47 moins 4 égale 43 ."
+  "h": "ce2695cc",
+  "t": "Les dizaines se calculent comme les unités. 4 plus 3 égale 7, donc 40 plus 30 égale 70 . Pour additionner, j'ajoute d'abord les dizaines , puis les unités . Pour 34 plus 25 : 34 plus 20 égale 54, puis 54 plus 5 égale 59 . Pour passer la dizaine , je vais d'abord jusqu'à la dizaine, puis je continue. Pour 38 plus 5 : 38 plus 2 égale 40, puis 40 plus 3 égale 43 . Pour soustraire, j'enlève d'abord les dizaines, puis les unités. Pour 67 moins 24 : 67 moins 20 égale 47, puis 47 moins 4 égale 43 ."
  },
  "p2/additionner-soustraire-100/t3": {
-  "h": "8d7cea41",
-  "t": "Additionner. 46 plus 32. 46 plus 30 égale 76 ; 76 plus 2. 78. Soustraire en passant la dizaine. 52 moins 7. 52 moins 2 égale 50 ; 50 moins 5. 45."
+  "h": "0618cf13",
+  "t": "46 plus 32. D'abord, les dizaines : 46 plus 30 égale 76. Ensuite, les unités : 76 plus 2 égale 78. 78. 52 moins 7. Je descends d'abord jusqu'à 50 : 52 moins 2 égale 50. Il reste 5 à enlever : 50 moins 5 égale 45. 45."
  },
  "p2/additionner-soustraire-100/t4": {
-  "h": "bc1501ff",
-  "t": "Mélanger dizaines et unités. 30 plus 4 égale 34 , pas 70 : on n'ajoute pas des unités aux dizaines. Soustraire à l'envers. 52 moins 7 égale 45 ; on ne fait pas 7 moins 2 égale 5 , 55 ."
+  "h": "29e21b1e",
+  "t": "Les dizaines et les unités. 30 plus 4 égale 34 , et pas 70 . 4, ce sont des unités, et pas des dizaines. Soustraire dans le bon sens. 52 moins 7 égale 45 . On ne fait pas 7 moins 2 égale 5, donc 55 ."
  },
  "p2/comparer-ranger-encadrer/t1": {
   "h": "822b7952",
   "t": "Choisis deux nombres. Le signe <, > ou égale s'ouvre vers le plus grand. Quand ils sont proches, ils se placent aussi sur la bande."
  },
  "p2/comparer-ranger-encadrer/t2": {
-  "h": "132fe17f",
-  "t": "Les mots de la leçon. comparer : dire lequel est le plus grand, le plus petit, ou s'ils sont égaux. ranger : mettre dans l'ordre, du plus petit au plus grand (ou l'inverse). encadrer : trouver le nombre juste avant et le nombre juste après, comme un cadre autour d'une photo : 39 est plus petit que 40 est plus petit que 41. < se lit « est plus petit que » ; > « est plus grand que » ; égale « est égal à ». La pointe du signe est toujours tournée vers le plus petit nombre : 3 est plus petit que 8 ; 8 est plus grand que 3. Pour comparer, je regarde d'abord les dizaines . Si elles sont pareilles, je regarde les unités : 47 est plus petit que 52 ; 63 est plus grand que 61. Ranger dans l'ordre croissant , c'est du plus petit au plus grand."
+  "h": "75414ba6",
+  "t": "Les mots de la leçon. comparer : dire quel nombre est le plus grand, le plus petit, ou s'ils sont égaux. ranger : mettre dans l'ordre, du plus petit au plus grand, ou l'inverse. encadrer : trouver le nombre juste avant et le nombre juste après, comme un cadre autour d'une photo : 39 est plus petit que 40 est plus petit que 41. Le signe < se lit « est plus petit que ». Le signe > se lit « est plus grand que ». Le signe égale se lit « est égal à ». La pointe du signe est toujours tournée vers le plus petit nombre : 3 est plus petit que 8, et 8 est plus grand que 3. Pour comparer deux nombres, je regarde d'abord les dizaines . Si elles sont pareilles, je regarde les unités . Ainsi, 47 est plus petit que 52, et 63 est plus grand que 61. Ranger dans l'ordre croissant , c'est ranger du plus petit au plus grand."
  },
  "p2/comparer-ranger-encadrer/t3": {
-  "h": "302e0d4b",
-  "t": "Comparer. 58 et 85. 5 dizaines, c'est moins que 8 dizaines. 58 est plus petit que 85. Entre deux nombres. Un nombre entre 39 et 41. 39, 40, 41. 40."
+  "h": "cc4c6012",
+  "t": "Comparer 58 et 85. 58 a 5 dizaines. 85 a 8 dizaines. 5 dizaines, c'est moins que 8 dizaines. 58 est plus petit que 85. Quel nombre est entre 39 et 41 ? Je compte : 39, 40, 41. Le nombre du milieu est 40. 40."
  },
  "p2/comparer-ranger-encadrer/t4": {
-  "h": "40df2d9e",
-  "t": "Les mêmes chiffres. entre 27 et 72, le plus grand est 72 (7 dizaines), pas 27 : je compare d'abord les dizaines. Le sens du signe. « 15 est plus grand que 12 » s'écrit 15 est plus grand que 12 , pas 15 est plus petit que 12 ."
+  "h": "8aa2741f",
+  "t": "Les mêmes chiffres. entre 27 et 72, le plus grand est 72 , car il a 7 dizaines. Ce n'est pas 27 . Je compare d'abord les dizaines. Le sens du signe. « 15 est plus grand que 12 » s'écrit 15 est plus grand que 12 , et pas 15 est plus petit que 12 ."
  },
  "p2/compter-2-5-10/t1": {
   "h": "efbe4996",
   "t": "Choisis des paires, des mains ou des barres de 10. Touche « Encore un paquet » et compte avec moi."
  },
  "p2/compter-2-5-10/t2": {
-  "h": "85c7137b",
-  "t": "Par 2 : 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. Par 5 : 5, 10, 15, 20, 25, 30, 35, 40, 45, 50 (ça finit toujours par 5 ou par 0 ). Par 10 : 10, 20, 30… 90, 100 (ça finit toujours par 0 ). Pour compter beaucoup d'objets, je fais des paquets et je compte les paquets."
+  "h": "ae9c062d",
+  "t": "Compter par 2 : 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. Compter par 5 : 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. Les nombres finissent toujours par 5 ou par 0 . Compter par 10 : 10, 20, 30… 90, 100. Les nombres finissent toujours par 0 . Pour compter beaucoup d'objets, je fais des paquets , puis je compte les paquets."
  },
  "p2/compter-2-5-10/t3": {
-  "h": "d0899491",
-  "t": "Des mains. 6 mains. 5, 10, 15, 20, 25, 30. 30 doigts. Des barres et des cubes. 4 barres de 10 et 3 cubes. 10, 20, 30, 40, puis 41, 42, 43. 43 cubes."
+  "h": "5471f85e",
+  "t": "6 mains : combien de doigts ? Une main a 5 doigts. Je compte par 5, une fois pour chaque main : 5, 10, 15, 20, 25, 30. 30 doigts. 4 barres de 10 et 3 cubes. Je compte les barres par 10 : 10, 20, 30, 40. Puis les cubes un par un : 41, 42, 43. 43 cubes."
  },
  "p2/compter-2-5-10/t4": {
-  "h": "0699fd7e",
-  "t": "Changer de pas en route. par 5, après 25 vient 30 , pas 26 . Oublier les cubes seuls. 3 barres et 4 cubes font 34 , pas 30 ."
+  "h": "79dd77b0",
+  "t": "Garder le même saut. quand je compte par 5, après 25 vient 30 , et pas 26 . Ne pas oublier les cubes seuls. 3 barres et 4 cubes font 34 , et pas 30 ."
  },
  "p2/decomposer-nombres/t1": {
   "h": "bba6331f",
   "t": "Partage les barres et les cubes en deux tas. Regarde l'addition qui s'écrit. Essaie avec 100."
  },
  "p2/decomposer-nombres/t2": {
-  "h": "5862a221",
-  "t": "Les mots de la leçon. décomposer : casser un nombre en morceaux qui, ensemble, refont le nombre. 2 fois 50 : se lit « 2 fois 50 » : 2 paquets de 50. 76 égale 70 plus 6 égale 7 dizaines et 6 unités. Un nombre peut se casser de beaucoup de façons : 100 égale 80 plus 20 égale 50 plus 50 égale 60 plus 40 égale 90 plus 10. On peut aussi faire des paquets pareils : 100 égale 2 fois 50 ; 24 égale 2 fois 12 ; 48 égale 2 fois 24 ; 60 égale 5 fois 12 ; 45 égale 3 fois 15 ."
+  "h": "9a66fa9a",
+  "t": "Les mots de la leçon. décomposer : casser un nombre en morceaux qui, ensemble, refont le nombre. 2 fois 50 : se lit « 2 fois 50 ». Ce sont 2 paquets de 50. 76 égale 70 plus 6 . C'est 7 dizaines et 6 unités. Un nombre peut se casser de beaucoup de façons. Par exemple, 100 égale 80 plus 20 égale 50 plus 50 égale 60 plus 40 égale 90 plus 10. On peut aussi faire des paquets pareils . 100 égale 2 fois 50 . 24 égale 2 fois 12 . 48 égale 2 fois 24 . 60 égale 5 fois 12 . 45 égale 3 fois 15 ."
  },
  "p2/decomposer-nombres/t3": {
-  "h": "688972e0",
-  "t": "Dizaines et unités. 58. 5 dizaines et 8 unités. 58 égale 50 plus 8. Compléter 100. 100 égale 70 plus combien 7 dizaines ; il manque 3 dizaines. 100 égale 70 plus 30."
+  "h": "c2eead7e",
+  "t": "Décomposer 58. 58, ce sont 5 dizaines et 8 unités. 5 dizaines font 50. 58 égale 50 plus 8. 100 égale 70 plus combien : que faut-il ? 70, ce sont 7 dizaines. 100, ce sont 10 dizaines. Il manque 3 dizaines, c'est-à-dire 30. 100 égale 70 plus 30."
  },
  "p2/decomposer-nombres/t4": {
-  "h": "f227e60e",
-  "t": "Les dizaines en chiffres. 4 dizaines et 9 unités, c'est 40 plus 9 égale 49 , pas 4 plus 9 égale 13 . Compléter 100. 100 égale 65 plus 35 ; pas 45 (65 plus 45 égale 110)."
+  "h": "13896a72",
+  "t": "Les dizaines valent 10. 4 dizaines et 9 unités, c'est 40 plus 9 égale 49 . Ce n'est pas 4 plus 9 égale 13 . Compléter 100. 100 égale 65 plus 35 . Ce n'est pas 45 , car 65 plus 45 égale 110."
  },
  "p2/demi-quart-trois-quarts/t1": {
   "h": "174831ad",
   "t": "Coupe la pizza en 2, puis en 4. Colorie des parts. Regarde le nom de ce que tu as colorié."
  },
  "p2/demi-quart-trois-quarts/t2": {
-  "h": "99a142e3",
-  "t": "Les mots de la leçon. parts égales : des parts pareilles, de la même taille. tout : l'objet entier avant le partage (la pizza entière). En 2 parts égales : chaque part est un demi (on dit aussi la moitié ). 2 demis font le tout. En 4 parts égales : chaque part est un quart . 2 quarts font une moitié ; 4 quarts font le tout ; 3 quarts , c'est le tout moins un quart. Si les parts ne sont pas égales, ce ne sont pas des demis ni des quarts."
+  "h": "8802b3ec",
+  "t": "Les mots de la leçon. parts égales : des parts pareilles, de la même taille. tout : l'objet entier avant le partage, comme la pizza entière. Quand je coupe en 2 parts égales , chaque part est un demi . On dit aussi la moitié . 2 demis font le tout. Quand je coupe en 4 parts égales , chaque part est un quart . 2 quarts font une moitié. 4 quarts font le tout. 3 quarts , c'est le tout moins un quart. Si les parts ne sont pas égales, ce ne sont pas des demis, ni des quarts."
  },
  "p2/demi-quart-trois-quarts/t3": {
-  "h": "4c113291",
-  "t": "Un quart. Une tablette coupée en 4 parts égales ; je mange une part. J'ai mangé un quart de la tablette. Trois quarts. Une pizza en 4 parts égales ; on en a mangé 3. On a mangé trois quarts de la pizza."
+  "h": "925745fa",
+  "t": "Une tablette est coupée en 4 parts égales ; je mange une part. En 4 parts égales, chaque part est un quart. J'en mange une. J'ai mangé un quart de la tablette. Une pizza est coupée en 4 parts égales ; on en mange 3. Chaque part est un quart. On en mange 3 : 3 quarts. On a mangé trois quarts de la pizza."
  },
  "p2/demi-quart-trois-quarts/t4": {
-  "h": "71425c28",
-  "t": "Des parts égales. une pomme coupée en 2 morceaux de tailles différentes, ce ne sont pas des demis ; il faut deux parts pareilles . Un quart est plus petit qu'un demi. en coupant en 4 , les parts sont plus petites qu'en coupant en 2 ."
+  "h": "e8b88a1b",
+  "t": "Des parts égales. une pomme coupée en 2 morceaux de tailles différentes, ce n'est pas deux demis . Il faut deux parts pareilles . Un quart est plus petit qu'un demi. quand je coupe en 4 , les parts sont plus petites que quand je coupe en 2."
  },
  "p2/devant-derriere-droite-gauche/t1": {
   "h": "d4e4827b",
   "t": "Place le chat, le ballon et la boite dans la scène en suivant les consignes. Le personnage peut se retourner : regarde ce qui change pour lui."
  },
  "p2/devant-derriere-droite-gauche/t2": {
-  "h": "18c63db2",
-  "t": "Les mots de la leçon. devant ou derrière ; au-dessus ou en dessous : des mots contraires pour dire où est un objet. à droite ou à gauche : ma main droite est celle avec laquelle j'écris, pour la plupart des enfants. face à face : deux personnes se regardent. dos à dos : elles se tournent le dos. faire demi-tour : se retourner pour aller dans l'autre sens. « À droite » dépend de qui regarde : si le personnage me fait face, sa droite est de mon côté gauche. Pour suivre un trajet , je fais les consignes dans l'ordre : « avance de 3 pas, tourne à gauche, avance de 2 pas »."
+  "h": "48fed678",
+  "t": "Les mots de la leçon. devant et derrière, au-dessus et en dessous : des mots contraires pour dire où est un objet. à droite et à gauche : pour la plupart des enfants, la main droite est celle avec laquelle ils écrivent. face à face : deux personnes qui se regardent. dos à dos : deux personnes qui se tournent le dos. faire demi-tour : se retourner pour aller dans l'autre sens. « À droite » dépend de qui regarde . Si le personnage me fait face, sa droite est de mon côté gauche. Pour suivre un trajet , je fais les consignes dans l'ordre : « avance de 3 pas, tourne à gauche, avance de 2 pas »."
  },
  "p2/devant-derriere-droite-gauche/t3": {
-  "h": "0e1f99df",
-  "t": "Où est le ballon ? Le chat est sur la table, le ballon dessous. Le ballon est en dessous de la table. Sur la bande. Le jeton est sur la case 4 ; il avance de 3 cases. 4 plus 3. Il arrive sur la case 7."
+  "h": "08ce33cf",
+  "t": "Le chat est sur la table, et le ballon est dessous. Où est le ballon ? « Dessous » veut dire « en dessous ». Le ballon est en dessous de la table. Sur la bande, le jeton est sur la case 4. Il avance de 3 cases. Avancer de 3 cases, c'est ajouter 3. 4 plus 3 égale 7. Il arrive sur la case 7."
  },
  "p2/devant-derriere-droite-gauche/t4": {
-  "h": "aaa5f929",
-  "t": "La droite d'un autre. quand quelqu'un est face à moi , sa droite est à ma gauche ; je ne réponds pas avec ma droite à moi . L'ordre des consignes. « avance puis tourne » n'est pas pareil que « tourne puis avance » : je respecte l'ordre ."
+  "h": "feda73fb",
+  "t": "La droite d'un autre. quand quelqu'un est face à moi , sa droite est à ma gauche. Je ne réponds pas avec ma droite à moi . L'ordre des consignes. « avance, puis tourne » et « tourne, puis avance » ne mènent pas au même endroit. Dire que c'est pareil est faux : je respecte l'ordre ."
  },
  "p2/dizaines-unites/t1": {
   "h": "547f43c7",
   "t": "Ajoute des cubes. Quand tu en as 10, ils se regroupent en une barre de 10. Regarde le nombre changer."
  },
  "p2/dizaines-unites/t2": {
-  "h": "2417e89a",
-  "t": "10 unités égale 1 dizaine. Une barre de 10, c'est une dizaine. Dans 76 , le 7 est le chiffre des dizaines (7 barres) et le 6 celui des unités (6 cubes) : 76 égale 7 dizaines et 6 unités. Dans 40 , le 0 dit qu'il n'y a aucune unité en plus des 4 dizaines. 100 , c'est 10 dizaines : une centaine."
+  "h": "88226910",
+  "t": "10 unités font 1 dizaine. Une barre de 10 cubes, c'est une dizaine. Dans 76 , le 7 est le chiffre des dizaines : 7 barres. Le 6 est le chiffre des unités : 6 cubes. 76, c'est 7 dizaines et 6 unités. Dans 40 , le 0 dit qu'il n'y a aucune unité en plus des 4 dizaines. 100 , c'est 10 dizaines : une centaine."
  },
  "p2/dizaines-unites/t3": {
-  "h": "30310651",
-  "t": "Compter. 5 barres de 10 et 3 cubes. 5 dizaines et 3 unités. 53. Le zéro. 6 barres de 10, aucun cube. 6 dizaines et 0 unité. 60."
+  "h": "9606f0d3",
+  "t": "5 barres de 10 et 3 cubes. 5 barres, ce sont 5 dizaines. 3 cubes, ce sont 3 unités. 53. 6 barres de 10, et aucun cube. 6 barres, ce sont 6 dizaines. Il n'y a aucune unité : j'écris 0. 60."
  },
  "p2/dizaines-unites/t4": {
-  "h": "a16cee0f",
-  "t": "Oublier le zéro. 8 dizaines et 0 unité s'écrivent 80 , pas 8 . Plus de 9 cubes. 3 barres et 12 cubes, ce n'est pas 312 : 12 cubes égale 1 barre et 2 cubes, donc 42 ."
+  "h": "a802eeaa",
+  "t": "Ne pas oublier le zéro. 8 dizaines et 0 unité s'écrivent 80 , et pas 8 . Plus de 9 cubes. 3 barres et 12 cubes, ce n'est pas 312 . 12 cubes, c'est 1 barre et 2 cubes. J'ai donc 4 barres et 2 cubes : 42 ."
  },
  "p2/doubles-moities/t1": {
   "h": "1ef925cc",
   "t": "Mets des pommes dans le premier tas : le deuxième tas devient pareil. C'est le double. Touche « Partager en deux » pour faire deux tas égaux : c'est la moitié."
  },
  "p2/doubles-moities/t2": {
-  "h": "ac243a55",
-  "t": "Le double d'un nombre, c'est ce nombre deux fois : double de 7 égale 7 plus 7 égale 14 . La moitié d'un nombre, c'est une des deux parts égales : moitié de 14 égale 7 . Les doubles à savoir : 1 plus 1 égale 2 ; 2 plus 2 égale 4 ; 3 plus 3 égale 6 ; 4 plus 4 égale 8 ; 5 plus 5 égale 10 ; 6 plus 6 égale 12 ; 7 plus 7 égale 14 ; 8 plus 8 égale 16 ; 9 plus 9 égale 18 ; 10 plus 10 égale 20. Le double et la moitié se défont : le double de 6 est 12, la moitié de 12 est 6."
+  "h": "96c07bb4",
+  "t": "Le double d'un nombre, c'est ce nombre deux fois . Le double de 7, c'est 7 plus 7 égale 14 . La moitié d'un nombre, c'est une des deux parts égales . La moitié de 14, c'est 7 . Les doubles à savoir : 1 plus 1 égale 2 ; 2 plus 2 égale 4 ; 3 plus 3 égale 6 ; 4 plus 4 égale 8 ; 5 plus 5 égale 10 ; 6 plus 6 égale 12 ; 7 plus 7 égale 14 ; 8 plus 8 égale 16 ; 9 plus 9 égale 18 ; 10 plus 10 égale 20. Le double et la moitié se défont. Le double de 6 est 12, et la moitié de 12 est 6."
  },
  "p2/doubles-moities/t3": {
-  "h": "b4b36d2b",
-  "t": "Le double. Le double de 8. 8 plus 8. 16. Presque un double. 7 plus 8. C'est le double de 7, et encore 1. 14 plus 1. 15."
+  "h": "4de6a4c7",
+  "t": "Le double de 8. Le double, c'est 8 deux fois : 8 plus 8 égale 16. 16. 7 plus 8. 7 plus 8, c'est presque un double. 7 plus 7 égale 14, et il reste encore 1. 14 plus 1 égale 15. 15."
  },
  "p2/doubles-moities/t4": {
-  "h": "d5a6fc2a",
-  "t": "Double ou moitié. la moitié de 10, c'est 5 ; 20 , c'est le double. Ajouter 2. le double de 9, c'est 9 plus 9 égale 18 , pas 11 (9 plus 2)."
+  "h": "b7a84691",
+  "t": "Double ou moitié. la moitié de 10, c'est 5 . 20 , c'est le double de 10. Le double n'est pas « plus 2 ». le double de 9, c'est 9 plus 9 égale 18 . Ce n'est pas 11 , qui est 9 plus 2."
  },
  "p2/egalites-operation-inverse/t1": {
   "h": "425599d7",
   "t": "Mets des calculs sur les deux plateaux de la balance. Si elles valent la même chose, la balance est droite : =."
  },
  "p2/egalites-operation-inverse/t2": {
-  "h": "45d8fb0b",
-  "t": "Les mots de la leçon. égalité : un calcul avec égale dont les deux côtés valent autant, comme une balance bien droite. opération inverse : l'opération qui défait la première : j'ajoute 5, puis j'enlève 5, et je reviens au départ. le signe égal veut dire « vaut autant que » : 15 plus 5 égale 20 et 4 fois 5 égale 20, donc 15 plus 5 égale 4 fois 5 . Pour trouver le nombre qui manque, je me demande combien il manque : 12 plus combien égale 19 , de 12 à 19, il manque 7 . L'addition et la soustraction se défont : si 34 plus 18 égale 52, alors 52 moins 18 égale 34. Pour vérifier 52 moins 18 égale 34, je calcule 34 plus 18 : si je retrouve 52, c'est juste."
+  "h": "db858134",
+  "t": "Les mots de la leçon. égalité : un calcul avec le signe =, dont les deux côtés valent autant, comme une balance bien droite. opération inverse : l'opération qui défait la première. J'ajoute 5, puis j'enlève 5 : je reviens au départ. Le signe égale veut dire « vaut autant que ». 15 plus 5 fait 20, et 4 fois 5 fait 20 aussi. Donc 15 plus 5 égale 4 fois 5 . Pour trouver le nombre qui manque, je me demande combien il manque . Pour 12 plus combien égale 19 : de 12 à 19, il manque 7 . L'addition et la soustraction se défont. Si 34 plus 18 égale 52, alors 52 moins 18 égale 34. Pour vérifier 52 moins 18 égale 34, je calcule 34 plus 18 . Si je retrouve 52, c'est juste."
  },
  "p2/egalites-operation-inverse/t3": {
-  "h": "59c7b2ec",
-  "t": "Même valeur. 6 plus 4 égale 2 fois combien 6 plus 4 égale 10 ; 2 fois 5 égale 10. 6 plus 4 égale 2 fois 5. Vérifier. 45 moins 12 égale 33 ? 33 plus 12 égale 45. C'est juste."
+  "h": "80d088e2",
+  "t": "6 plus 4 égale 2 fois combien : quel nombre manque ? À gauche, 6 plus 4 égale 10. À droite, je cherche 2 fois combien font 10 : 2 fois 5 égale 10. 6 plus 4 égale 2 fois 5. 45 moins 12 égale 33 : est-ce juste ? Je vérifie avec une addition : 33 plus 12 égale 45. Je retrouve 45. C'est juste."
  },
  "p2/egalites-operation-inverse/t4": {
-  "h": "1b7d467e",
-  "t": "Le signe égale n'est pas « la réponse ». dans 9 égale 4 plus combien , il manque 5 , pas 13 . Vérifier avec la même opération. pour vérifier 52 moins 18 égale 34, je fais 34 plus 18 , pas 52 moins 18 une deuxième fois."
+  "h": "1bcc164f",
+  "t": "Le signe égale n'est pas « la réponse ». dans 9 égale 4 plus combien , il manque 5 , car 4 plus 5 égale 9. Ce n'est pas 13 . Vérifier avec l'opération inverse. pour vérifier 52 moins 18 égale 34, je fais 34 plus 18 . Refaire 52 moins 18 une deuxième fois ne vérifie rien."
  },
  "p2/enigmes-logiques/t1": {
   "h": "0c0f5d41",
   "t": "Lis les indices. Touche les cases : , puis , puis vide. Trouve qui a quel animal."
  },
  "p2/enigmes-logiques/t2": {
-  "h": "f1b6eb22",
-  "t": "Les mots de la leçon. indice : une petite phrase qui aide à trouver la réponse. énigme : un problème à résoudre en réfléchissant avec les indices. Le tableau a 3 lignes (les enfants) et 3 colonnes (les animaux) : 9 cases. Chaque enfant a un seul animal, et chaque animal va à un seul enfant. « Léa n'a pas le chat » : je mets une croix dans la case Léa-chat. « Léa a le chien » : je mets une coche dans la case Léa-chien, et dans le reste de sa ligne et de sa colonne. Quand une ligne a 2 croix , la dernière case est forcément ."
+  "h": "baf988aa",
+  "t": "Les mots de la leçon. indice : une petite phrase qui aide à trouver la réponse. énigme : un problème à résoudre en réfléchissant avec les indices. Le tableau a 3 lignes , pour les enfants, et 3 colonnes , pour les animaux. Cela fait 9 cases. Chaque enfant a un seul animal. Chaque animal va à un seul enfant. « Léa n'a pas le chat » : je mets une croix dans la case Léa-chat. « Léa a le chien » : je mets une coche dans la case Léa-chien. Puis je mets des croix dans le reste de sa ligne et de sa colonne. Quand une ligne a déjà 2 croix , la dernière case est forcément une coche ."
  },
  "p2/enigmes-logiques/t3": {
-  "h": "dd8d2519",
-  "t": "une croix. « Tom n'a pas le lapin. ». dans la case Tom-lapin. La dernière case. Dans la ligne de Zoé, il y a pour le chat et pour le chien. Zoé a le lapin."
+  "h": "f608fb37",
+  "t": "L'indice dit : « Théo n'a pas le lapin. ». « N'a pas » : je mets une croix. Une croix dans la case Théo-lapin. Dans la ligne de Zoé, il y a une croix pour le chat et une croix pour le chien. Zoé doit avoir un animal. Il ne reste que le lapin. Zoé a le lapin."
  },
  "p2/enigmes-logiques/t4": {
-  "h": "ab4ac227",
-  "t": "Deviner. je ne mets une coche que quand c'est sûr , pas au hasard . La colonne aussi. une coche met des croix dans sa ligne et dans sa colonne ."
+  "h": "8fbe3273",
+  "t": "Ne pas deviner. je ne mets une coche que quand c'est sûr . Je ne mets rien au hasard . La colonne aussi. une coche met des croix dans sa ligne et dans sa colonne ."
  },
  "p2/ensembles-arbre-tableau-diagramme/t1": {
   "h": "9a673b54",
   "t": "Un jeton apparait. Pose-toi la question « Est-il rouge ? ». Si oui, range-le dans l'ensemble « rouge » ; si non, en dehors. Quand tous les jetons sont rangés, place-les dans le tableau : sur la ligne de leur forme et dans la colonne de leur couleur."
  },
  "p2/ensembles-arbre-tableau-diagramme/t2": {
-  "h": "e72143d6",
-  "t": "Les mots de la leçon. trier : séparer en deux groupes : ceux qui ont un caractère et ceux qui ne l'ont pas (rouge ou pas rouge). classer : ranger en plusieurs groupes (rouge, bleu, jaune). critère : la question qu'on se pose pour trier (« est-il rouge ? »). ensemble : un groupe entouré d'un trait. Dans un arbre , je suis le chemin des réponses : oui d'un côté, non de l'autre. Dans un tableau à double entrée , chaque case est au croisement d'une ligne et d'une colonne : je lis les deux. Dans un diagramme à bandes , plus la bande est longue, plus il y en a. Je lis le nombre au bout de la bande."
+  "h": "e8bab2bb",
+  "t": "Les mots de la leçon. trier : séparer en deux groupes : ceux qui ont une propriété et ceux qui ne l'ont pas, par exemple rouge ou pas rouge. classer : ranger en plusieurs groupes, par exemple rouge, bleu et jaune. critère : la question qu'on se pose pour trier, comme « Est-il rouge ? ». ensemble : un groupe entouré d'un trait. Dans un arbre , je suis le chemin des réponses : oui d'un côté, non de l'autre. Dans un tableau à double entrée , chaque case est au croisement d'une ligne et d'une colonne . Je lis les deux. Dans un diagramme à bandes , plus la bande est longue, plus il y en a. Je lis le nombre au bout de la bande."
  },
  "p2/ensembles-arbre-tableau-diagramme/t3": {
-  "h": "63c4dc75",
-  "t": "Trouver le critère. Dans le groupe 1 : la pomme, la fraise, la tomate. Elles sont toutes rouges. Dans le groupe 2 : la banane, le citron. Aucun n'est rouge. Le critère : « Est-il rouge ? ». Lire le diagramme. On a demandé aux enfants quel animal ils ont. Je suis la bande « chat » jusqu'à son bout. Elle s'arrête au 6. 6 enfants ont un chat."
+  "h": "97fa1ff9",
+  "t": "Le groupe 1 : la pomme, la fraise, la tomate. Le groupe 2 : la banane, le citron. Quel est le critère ? Dans le groupe 1, tous les fruits sont rouges. Dans le groupe 2, aucun n'est rouge. Le critère : « Est-il rouge ? ». On a demandé aux enfants quel animal ils ont. La bande « chat » s'arrête au 6. Je suis la bande « chat » jusqu'à son bout, et je lis le nombre : 6. 6 enfants ont un chat."
  },
  "p2/ensembles-arbre-tableau-diagramme/t4": {
-  "h": "1ac27f78",
-  "t": "Un seul critère. pour trier, je me pose une seule question à la fois ; je ne mélange pas couleur et forme . Le tableau. je lis la case au croisement de la ligne et la colonne , pas la première case venue ."
+  "h": "965b8e3f",
+  "t": "Un seul critère. pour trier, je me pose une seule question à la fois. Mélanger la couleur et la forme en même temps ne marche pas. Lire le tableau. je lis la case au croisement de la ligne et de la colonne , et pas la première case venue ."
  },
  "p2/estimer-mesure/t1": {
   "h": "c15f0730",
   "t": "Choisis un objet. Trois mesures te sont proposées : touche celle qui est possible, puis vérifie."
  },
  "p2/estimer-mesure/t2": {
-  "h": "3837cbfc",
-  "t": "Les mots de la leçon. estimer : donner une mesure à peu près, sans mesurer, en réfléchissant. estimation : elle n'est pas exacte, mais elle doit être possible. Des objets de référence m'aident : un doigt fait environ 1 cm de large ; une latte, 30 cm ; une porte, 2 m de haut ; un paquet de sucre, 1 kg ; une brique de lait, 1 l. Je compare l'objet à un objet de référence : « plus grand que la latte, plus petit que la porte »."
+  "h": "cde15454",
+  "t": "Les mots de la leçon. estimer : donner une mesure à peu près, sans mesurer, en réfléchissant. estimation : une mesure à peu près. Elle n'est pas exacte, mais elle doit être possible. Des objets que je connais m'aident. Un doigt fait environ 1 cm de large. Une latte fait 30 cm. Une porte fait 2 m de haut. Un paquet de sucre pèse 1 kg. Une brique de lait contient 1 l. Je compare l'objet à un objet que je connais : « plus grand que la latte, plus petit que la porte »."
  },
  "p2/estimer-mesure/t3": {
-  "h": "53e64fb8",
-  "t": "Longueur. Un crayon mesure 2 cm, 15 cm ou 3 m ? Plus petit qu'une latte de 30 cm, plus grand qu'un doigt. 15 cm. Masse. Un chat pèse 4 kg, 40 kg ou 400 kg ? Un enfant de 7 ans pèse environ 25 kg ; le chat est plus léger. 4 kg."
+  "h": "f678f609",
+  "t": "Un crayon mesure-t-il 2 cm, 15 cm ou 3 m ? Un crayon est plus petit qu'une latte de 30 cm. Il est plus grand qu'un doigt. 15 cm. Un chat pèse-t-il 4 kg, 40 kg ou 400 kg ? Un enfant de 7 ans pèse environ 25 kg. Un chat est beaucoup plus léger qu'un enfant. 4 kg."
  },
  "p2/estimer-mesure/t4": {
-  "h": "9e80e71b",
-  "t": "L'unité. une table mesure environ 1 m de long, pas 1 cm : regarder l'unité autant que le nombre. Estimer n'est pas deviner. je compare à un objet que je connais ; je ne réponds pas au hasard ."
+  "h": "4a9a2194",
+  "t": "Regarder l'unité. une table mesure environ 1 m de long, et pas 1 cm . Je regarde l'unité autant que le nombre. Estimer n'est pas deviner. je compare à un objet que je connais . Je ne réponds pas au hasard ."
  },
  "p2/figures/t1": {
   "h": "bc352313",
   "t": "Choisis une figure. Touche « Les côtés », « Les sommets », puis « Les angles droits » : ils s'allument et se comptent."
  },
  "p2/figures/t2": {
-  "h": "25d6b7bf",
-  "t": "Les mots de la leçon. côté : un trait droit du bord de la figure. sommet : un coin, là où deux côtés se rejoignent. angle droit : un coin bien carré, comme le coin d'une feuille ou d'une porte : je le vérifie avec le coin d'une feuille. Le triangle a 3 côtés et 3 sommets. Le carré et le rectangle ont 4 côtés, 4 sommets et 4 angles droits . Le carré a 4 côtés de même longueur . Le rectangle a 2 grands côtés et 2 petits côtés. Le cercle , c'est le trait rond ; le disque , c'est la surface ronde , tout l'intérieur (comme une crêpe). Ils n'ont ni côté droit ni sommet."
+  "h": "8274c321",
+  "t": "Les mots de la leçon. côté : un trait droit du bord de la figure. sommet : un coin, là où deux côtés se rejoignent. angle droit : un coin bien carré, comme le coin d'une feuille ou d'une porte. Je le vérifie avec le coin d'une feuille. Le triangle a 3 côtés et 3 sommets. Le carré et le rectangle ont 4 côtés, 4 sommets et 4 angles droits . Le carré a 4 côtés de même longueur . Le rectangle a 2 grands côtés et 2 petits côtés. Le cercle , c'est le trait rond . Le disque , c'est la surface ronde , tout l'intérieur, comme une crêpe. Ils n'ont ni côté droit, ni sommet."
  },
  "p2/figures/t3": {
-  "h": "85faa812",
-  "t": "Compter. Une figure a 3 côtés et 3 sommets. C'est un triangle. Carré ou rectangle. 4 angles droits, 2 côtés longs et 2 côtés courts. C'est un rectangle."
+  "h": "b1368f44",
+  "t": "Une figure a 3 côtés et 3 sommets. Une figure à 3 côtés, c'est un triangle. C'est un triangle. Une figure a 4 angles droits, 2 côtés longs et 2 côtés courts. 4 angles droits : c'est un carré ou un rectangle. Ses côtés ne sont pas tous égaux : ce n'est pas un carré. C'est un rectangle."
  },
  "p2/figures/t4": {
-  "h": "58c91d52",
-  "t": "Carré « penché ». un carré posé sur la pointe reste un carré : tourner une figure ne change pas son nom. Ce n'est pas une autre figure . Cercle ou disque. le trait rond est le cercle ; l'intérieur colorié est le disque , pas le cercle ."
+  "h": "a14ba8f5",
+  "t": "Le carré « penché ». un carré posé sur la pointe reste un carré . Tourner une figure ne change pas son nom. Dire que c'est une autre figure est faux. Cercle ou disque. le trait rond est le cercle . L'intérieur colorié est le disque , et pas le cercle ."
  },
  "p2/kilo-litre/t1": {
   "h": "3c616bd6",
   "t": "Pose un objet sur la balance, puis ajoute des poids de 1 kg de l'autre côté jusqu'à ce qu'elle soit droite. Remplis aussi le seau avec la bouteille de 1 litre."
  },
  "p2/kilo-litre/t2": {
-  "h": "9f8fcd0d",
-  "t": "Les mots de la leçon. peser : trouver la masse d'un objet. kilogramme (kg) : on dit aussi « un kilo » : l'unité de masse. Un paquet de sucre pèse à peu près 1 kg. Le litre ( l ) est l'unité de capacité : ce qu'il faut de liquide pour remplir une brique de lait. La balance est droite (en équilibre ) quand les deux plateaux pèsent autant. kg pour ce qu'on pèse (pommes de terre, un sac) ; l pour ce qu'on verse (eau, lait, jus)."
+  "h": "7e2ee570",
+  "t": "Les mots de la leçon. peser : trouver la masse d'un objet. kilogramme (kg) : on dit aussi « un kilo ». C'est l'unité de masse. Un paquet de sucre pèse à peu près 1 kg. Le litre ( l ) est l'unité de capacité . C'est ce qu'il faut de liquide pour remplir une brique de lait. La balance est droite , on dit en équilibre , quand les deux plateaux pèsent autant. J'utilise les kg pour ce qu'on pèse, comme des pommes de terre ou un sac. J'utilise les l pour ce qu'on verse, comme l'eau, le lait ou le jus."
  },
  "p2/kilo-litre/t3": {
-  "h": "fac5e1ed",
-  "t": "La balance. Le sac est d'un côté ; avec 3 poids de 1 kg de l'autre, la balance est droite. Le sac pèse 3 kg. Remplir. Il faut verser 5 bouteilles de 1 litre pour remplir le seau. Le seau contient 5 litres."
+  "h": "e739a674",
+  "t": "Le sac est d'un côté de la balance. Avec 3 poids de 1 kg de l'autre côté, la balance est droite. La balance est droite : les deux côtés pèsent autant. 3 poids de 1 kg font 3 kg. Le sac pèse 3 kg. Il faut verser 5 bouteilles de 1 litre pour remplir le seau. Chaque bouteille contient 1 litre. 5 bouteilles, ce sont 5 litres. Le seau contient 5 litres."
  },
  "p2/kilo-litre/t4": {
-  "h": "c569b0fa",
-  "t": "kg ou l. le lait se mesure en litres , pas en kilos quand on le verse. L'équilibre. si le plateau du sac descend encore, le sac pèse plus que les poids, pas moins ."
+  "h": "14819566",
+  "t": "kg ou l. quand on le verse, le lait se mesure en litres , et pas en kilos . L'équilibre. si le plateau du sac descend encore, le sac pèse plus que les poids, et pas moins ."
  },
  "p2/lire-heure/t1": {
   "h": "00f37b3f",
   "t": "Fais tourner les aiguilles avec les boutons. Regarde l'écran : il affiche la même heure."
  },
  "p2/lire-heure/t2": {
-  "h": "87a9f6da",
-  "t": "Les mots de la leçon. petite aiguille : sur l'horloge, elle montre les heures. grande aiguille : elle montre les minutes. écran : l'heure s'y écrit avec des chiffres : 9:30. Heure pile : la grande aiguille est sur le 12 . La petite aiguille montre l'heure : sur le 3, il est 3 heures . Sur l'écran, le nombre avant les deux points, ce sont les heures ; le nombre après , ce sont les minutes : 7:45 se lit « 7 heures 45 ». Une journée a deux fois 12 heures : 3 heures de l'après-midi s'écrit 15:00 sur l'écran."
+  "h": "e6746216",
+  "t": "Les mots de la leçon. petite aiguille : sur l'horloge, elle montre les heures. grande aiguille : elle montre les minutes. écran : l'heure s'y écrit avec des chiffres, comme 9:30. Heure pile : la grande aiguille est sur le 12 . La petite aiguille montre l'heure. Si elle est sur le 3, il est 3 heures . Sur l'écran, le nombre avant les deux points, ce sont les heures . Le nombre après , ce sont les minutes . 7:45 se lit « 7 heures 45 ». Une journée a deux fois 12 heures. 3 heures de l'après-midi s'écrit 15:00 sur l'écran."
  },
  "p2/lire-heure/t3": {
-  "h": "26e4efb4",
-  "t": "L'horloge. La grande aiguille est sur le 12, la petite sur le 8. Il est 8 heures. L'écran. 10:15. 10 avant les deux points, 15 après. 10 heures 15."
+  "h": "d5801e89",
+  "t": "La grande aiguille est sur le 12, la petite sur le 8. La grande aiguille sur le 12 : c'est une heure pile. La petite aiguille sur le 8 : il est 8 heures. Il est 8 heures. L'écran affiche 10:15. Avant les deux points, il y a 10 : ce sont les heures. Après, il y a 15 : ce sont les minutes. 10 heures 15."
  },
  "p2/lire-heure/t4": {
-  "h": "f2dcdec2",
-  "t": "Les deux aiguilles. c'est la petite qui donne l'heure ; la grande sur le 12 ne veut pas dire 12 heures. L'ordre sur l'écran. 6:30, c'est 6 heures 30 , pas 30 heures 6 ."
+  "h": "b65099f9",
+  "t": "Les deux aiguilles. c'est la petite aiguille qui donne l'heure. Quand la grande est sur le 12, il n'est pas 12 heures pour autant. L'ordre sur l'écran. 6:30, c'est 6 heures 30 , et pas 30 heures 6 ."
  },
  "p2/longueur-largeur-hauteur/t1": {
   "h": "0db7e573",
   "t": "Fais grandir la boite avec les boutons. Regarde : sa longueur, sa largeur et sa hauteur s'allument chacune d'une couleur."
  },
  "p2/longueur-largeur-hauteur/t2": {
-  "h": "4714711c",
-  "t": "Les mots de la leçon. longueur : le côté le plus long (la longueur d'une table). largeur : l'autre côté, plus court. hauteur : de bas en haut (la hauteur d'une armoire). épaisseur : ce qui est fin ou épais (l'épaisseur d'un livre). profondeur : de devant jusqu'au fond (la profondeur d'un tiroir). La masse , c'est ce qui rend un objet lourd ou léger . La capacité , c'est ce qu'un récipient peut contenir (une bouteille vide, à moitié pleine, pleine). Pour comparer des longueurs, je pose les objets côte à côte , en partant du même point. Pour comparer des masses, je soupèse (un objet dans chaque main) ou j'utilise une balance : le plateau le plus lourd descend."
+  "h": "b342a120",
+  "t": "Les mots de la leçon. longueur : le côté le plus long, comme la longueur d'une table. largeur : l'autre côté, plus court. hauteur : de bas en haut, comme la hauteur d'une armoire. épaisseur : ce qui est fin ou épais, comme l'épaisseur d'un livre. profondeur : de devant jusqu'au fond, comme la profondeur d'un tiroir. Pour comparer des longueurs, je pose les objets côte à côte , en partant du même point. La masse , c'est ce qui rend un objet lourd ou léger . Pour comparer des masses, je soupèse : je prends un objet dans chaque main. Ou j'utilise une balance : le plateau le plus lourd descend. La capacité , c'est ce qu'un récipient peut contenir . Une bouteille peut être vide, à moitié pleine ou pleine."
  },
  "p2/longueur-largeur-hauteur/t3": {
-  "h": "fab64e2d",
-  "t": "Comparer. Le crayon et la latte, posés côte à côte au même départ. La latte dépasse. La latte est plus longue. La balance. La pomme d'un côté, la cerise de l'autre. Le plateau de la pomme descend. La pomme est plus lourde."
+  "h": "e6d76f48",
+  "t": "Le crayon et la latte, posés côte à côte au même départ. Je regarde l'autre bout. La latte dépasse le crayon. La latte est plus longue. La pomme d'un côté de la balance, la cerise de l'autre. Le plateau de la pomme descend. Le plateau qui descend est le plus lourd. La pomme est plus lourde."
  },
  "p2/longueur-largeur-hauteur/t4": {
-  "h": "41120c19",
-  "t": "Grand n'est pas toujours lourd. un gros ballon peut être plus léger qu'une petite pierre ; on ne devine pas à la taille . Le même départ. pour comparer deux crayons, je les aligne au même point de départ , pas n'importe comment ."
+  "h": "a6ddbb49",
+  "t": "Gros n'est pas toujours lourd. un gros ballon peut être plus léger qu'une petite pierre. Je ne devine pas à la taille : je soupèse ou j'utilise la balance. Le même départ. pour comparer deux crayons, je les aligne au même point de départ , et pas n'importe comment ."
  },
  "p2/metre-centimetre/t1": {
   "h": "d74ea238",
   "t": "Pose l'objet contre la latte, au 0. Lis le nombre au bout de l'objet. Essaie aussi avec le mètre."
  },
  "p2/metre-centimetre/t2": {
-  "h": "c7e344df",
-  "t": "Les mots de la leçon. mesurer : trouver combien de fois une unité tient dans une longueur. centimètre (cm) : une petite unité : à peu près la largeur d'un doigt. mètre (m) : une grande unité : à peu près un grand pas d'adulte. 1 m égale 100 cm. Je mesure en cm les petites choses (un crayon, un livre) et en m les grandes (la classe, un couloir). Avec la latte, je pose le début de l'objet sur le 0 , puis je lis le nombre au bout."
+  "h": "5014001b",
+  "t": "Les mots de la leçon. mesurer : trouver combien de fois une unité tient dans une longueur. centimètre (cm) : une petite unité. C'est à peu près la largeur d'un doigt. mètre (m) : une grande unité. C'est à peu près un grand pas d'adulte. 1 m égale 100 cm. Je mesure en cm les petites choses, comme un crayon ou un livre. Je mesure en m les grandes choses, comme la classe ou un couloir. Avec la latte, je pose le début de l'objet sur le 0 . Puis je lis le nombre au bout de l'objet."
  },
  "p2/metre-centimetre/t3": {
-  "h": "7b954fa4",
-  "t": "Lire la latte. Le crayon part du 0 et s'arrête au 14. Le crayon mesure 14 cm. Choisir l'unité. La longueur d'une piscine. C'est très long. en mètres (m)."
+  "h": "434ae14f",
+  "t": "Le crayon part du 0 de la latte et s'arrête au 14. Il commence au 0 : je lis le nombre au bout. Le crayon mesure 14 cm. Quelle unité pour la longueur d'une piscine ? Une piscine est très longue. Le centimètre est trop petit. En mètres (m)."
  },
  "p2/metre-centimetre/t4": {
-  "h": "f11c6e3c",
-  "t": "Partir du 0. si le crayon commence au 2 et finit au 9, il mesure 7 cm , pas 9 cm . Le bon nombre de centimètres. 1 m, c'est 100 cm , pas 10 cm ."
+  "h": "2d64d4f2",
+  "t": "Partir du 0. si le crayon commence au 2 et finit au 9, il mesure 7 cm , car 9 moins 2 égale 7. Il ne mesure pas 9 cm . Le bon nombre de centimètres. 1 m, c'est 100 cm , et pas 10 cm ."
  },
  "p2/multiplication/t1": {
   "h": "9f1c9e4e",
   "t": "Choisis le nombre de paquets et le nombre d'objets par paquet. Regarde l'addition et la multiplication s'écrire."
  },
  "p2/multiplication/t2": {
-  "h": "1cf22c4d",
-  "t": "4 paquets de 3 , c'est 3 plus 3 plus 3 plus 3 égale 12. Je l'écris 4 fois 3 égale 12 (« 4 fois 3 »). le signe fois se lit « fois ». Le premier nombre dit combien de paquets , le second combien dans chaque paquet . L'ordre ne change pas le résultat : 4 fois 3 égale 3 fois 4 égale 12 (des lignes ou des colonnes, c'est le même nombre de points)."
+  "h": "b82819a0",
+  "t": "4 paquets de 3 , c'est 3 plus 3 plus 3 plus 3 égale 12. Je l'écris 4 fois 3 égale 12 , et je lis « 4 fois 3 égale 12 ». Le signe fois se lit « fois ». Le premier nombre dit combien de paquets il y a. Le second dit combien il y a dans chaque paquet . L'ordre ne change pas le résultat : 4 fois 3 égale 3 fois 4 égale 12. Que je compte les points par lignes ou par colonnes, il y en a autant."
  },
  "p2/multiplication/t3": {
-  "h": "d9d86e82",
-  "t": "Des boites d'œufs. 3 boites de 6 œufs. 6 plus 6 plus 6. 3 fois 6 égale 18 œufs. Un tableau de points. 2 lignes de 5 points. 5 plus 5. 2 fois 5 égale 10 points."
+  "h": "936f9074",
+  "t": "3 boites de 6 œufs. Chaque boite a 6 œufs. J'ajoute 3 fois 6 : 6 plus 6 plus 6 égale 18. 3 fois 6 égale 18 œufs. 2 lignes de 5 points. Chaque ligne a 5 points. J'ajoute 2 fois 5 : 5 plus 5 égale 10. 2 fois 5 égale 10 points."
  },
  "p2/multiplication/t4": {
-  "h": "72e0d067",
-  "t": "plus ou fois . 4 paquets de 3, ce n'est pas 4 plus 3 égale 7 mais 4 fois 3 égale 12 . Des paquets pas pareils. 2 plus 5 plus 3 ne s'écrit pas avec fois : les paquets doivent être pareils ."
+  "h": "47dfe98f",
+  "t": "plus ou fois . 4 paquets de 3, ce n'est pas 4 plus 3 égale 7 . C'est 4 fois 3 égale 12 . Des paquets pareils. 2 plus 5 plus 3, ce sont des paquets différents. Dire que ça s'écrit avec fois est faux : pour fois , les paquets doivent être pareils ."
  },
  "p2/nombres-100/t1": {
   "h": "126eda33",
   "t": "Choisis un nombre avec les flèches. Tu vois son nom, son écriture en chiffres, ses barres de 10 et ses cubes. Touche pour l'écouter."
  },
  "p2/nombres-100/t2": {
-  "h": "2f50ee81",
-  "t": "Les dizaines se disent : dix, vingt, trente, quarante, cinquante, soixante, septante , quatre-vingts , nonante , cent . Je lis d'abord les dizaines, puis les unités : 47 se dit quarante-sept ; 71 se dit septante-et-un ; 92 se dit nonante-deux . Un nombre peut dire combien il y a d'objets (12 pommes), la place (le 3e de la file) ou servir de numéro (le bus 71)."
+  "h": "bd407923",
+  "t": "Les dizaines se disent : dix, vingt, trente, quarante, cinquante, soixante, septante , quatre-vingts , nonante , cent . Pour dire un nombre, je dis d'abord les dizaines, puis les unités. 47 se dit quarante-sept . 71 se dit septante-et-un . 92 se dit nonante-deux . Un nombre peut dire combien il y a d'objets : 12 pommes. Il peut dire la place : le 3e de la file. Il peut aussi être un numéro : le bus 71."
  },
  "p2/nombres-100/t3": {
-  "h": "96f3757b",
-  "t": "Écrire. Quatre-vingt-six. Quatre-vingts, c'est 8 dizaines ; et six. 86. Lire. 75. 7 dizaines, c'est septante ; et 5. septante-cinq."
+  "h": "3d5e651c",
+  "t": "Écrire quatre-vingt-six. Quatre-vingts, ce sont 8 dizaines : j'écris 8. Puis six unités : j'écris 6. 86. Lire 75. 7 dizaines, c'est septante. Puis 5 unités : cinq. septante-cinq."
  },
  "p2/nombres-100/t4": {
-  "h": "cfe68ef3",
-  "t": "L'ordre des chiffres. soixante-huit s'écrit 68 , pas 86 : le chiffre des dizaines vient en premier. Septante, nonante. 70 se dit septante et 90 nonante en Belgique ; « soixante-dix » et « quatre-vingt-dix » se disent en France."
+  "h": "f2f8144e",
+  "t": "L'ordre des chiffres. soixante-huit s'écrit 68 , et pas 86 . J'écris d'abord le chiffre des dizaines. Septante, nonante. en Belgique, 70 se dit septante , et 90 se dit nonante . En France, on dit « soixante-dix » et « quatre-vingt-dix »."
  },
  "p2/pair-impair/t1": {
   "h": "181fcf80",
   "t": "Choisis un nombre de jetons. Ils se rangent deux par deux. Reste-t-il un jeton tout seul ?"
  },
  "p2/pair-impair/t2": {
-  "h": "483e5c5f",
-  "t": "Un nombre est pair si je peux faire des paires sans qu'il reste d'objet seul : 8 égale 4 paires. Un nombre est impair s'il reste un objet seul : 7 égale 3 paires et 1. Un nombre est pair s'il finit par 0, 2, 4, 6 ou 8 . Il est impair s'il finit par 1, 3, 5, 7 ou 9 ."
+  "h": "3a854b4d",
+  "t": "Un nombre est pair si je peux faire des paires sans qu'il reste d'objet seul. 8, ce sont 4 paires : 8 est pair. Un nombre est impair s'il reste un objet seul. 7, ce sont 3 paires et 1 objet seul : 7 est impair. Pour aller plus vite, je regarde le dernier chiffre. Un nombre est pair s'il finit par 0, 2, 4, 6 ou 8 . Il est impair s'il finit par 1, 3, 5, 7 ou 9 ."
  },
  "p2/pair-impair/t3": {
-  "h": "e768d553",
-  "t": "Des paires. 9 chaussettes. 4 paires, et il en reste 1. 9 est impair. Le dernier chiffre. 36. Il finit par 6. 36 est pair."
+  "h": "20e1f88e",
+  "t": "9 chaussettes. Je fais des paires : 4 paires, et il reste 1 chaussette seule. 9 est impair. 36. Je regarde le dernier chiffre : 6. Les nombres qui finissent par 6 sont pairs. 36 est pair."
  },
  "p2/pair-impair/t4": {
-  "h": "0e207a98",
-  "t": "Regarder le premier chiffre. 52 est pair (il finit par 2) ; le 5 du début ne compte pas, il n'est pas impair . Le zéro. 30 finit par 0, il est pair ."
+  "h": "0eafe7e1",
+  "t": "Regarder le dernier chiffre. 52 est pair , car il finit par 2. Le 5 du début ne compte pas. Dire que 52 est impair est faux. Le zéro. 30 finit par 0. Il est pair ."
  },
  "p2/perimetre/t1": {
   "h": "a227d1b8",
   "t": "Touche « Déplier » : le contour du rectangle se déroule et devient une ligne droite. Compte les carreaux."
  },
  "p2/perimetre/t2": {
-  "h": "16dd0666",
-  "t": "Les mots de la leçon. contour : le bord d'une figure, comme la clôture autour d'un jardin. surface : tout l'intérieur, comme la pelouse du jardin. Le périmètre , c'est la longueur du contour : je fais le tour et j'additionne la longueur de tous les côtés. Un rectangle de 4 carreaux sur 2 : 4 plus 2 plus 4 plus 2 égale 12 carreaux de contour."
+  "h": "b29aaa1d",
+  "t": "Les mots de la leçon. contour : le bord d'une figure, comme la clôture autour d'un jardin. surface : tout l'intérieur, comme la pelouse du jardin. Le périmètre , c'est la longueur du contour . Je fais le tour de la figure, et j'additionne la longueur de tous les côtés. Par exemple, un rectangle de 4 carreaux sur 2 : 4 plus 2 plus 4 plus 2 égale 12 carreaux de contour."
  },
  "p2/perimetre/t3": {
-  "h": "1e21d47b",
-  "t": "Un carré. Chaque côté mesure 3 cm. 3 plus 3 plus 3 plus 3. 12 cm. Un rectangle. 5 carreaux de long et 2 de large. 5 plus 2 plus 5 plus 2. 14 carreaux."
+  "h": "7f656db5",
+  "t": "Un carré dont chaque côté mesure 3 cm. Un carré a 4 côtés. J'additionne les 4 côtés : 3 plus 3 plus 3 plus 3 égale 12. 12 cm. Un rectangle de 5 carreaux de long et 2 de large. Un rectangle a 2 longueurs et 2 largeurs. J'additionne : 5 plus 2 plus 5 plus 2 égale 14. 14 carreaux."
  },
  "p2/perimetre/t4": {
-  "h": "d4317a2a",
-  "t": "Contour ou surface. le périmètre se mesure sur le bord , pas en comptant les carreaux de l'intérieur . Tous les côtés. un rectangle a 4 côtés ; je n'additionne pas seulement 2 côtés ."
+  "h": "5fe5cfe6",
+  "t": "Le bord, et pas l'intérieur. le périmètre se mesure sur le bord . On ne compte pas les carreaux de l'intérieur . Tous les côtés. un rectangle a 4 côtés . Je n'additionne pas seulement 2 côtés ."
  },
  "p2/problemes/t1": {
   "h": "d4b87627",
   "t": "Lis l'histoire. Touche le dessin qui la raconte, puis l'opération qui va avec. La réponse s'affiche."
  },
  "p2/problemes/t2": {
-  "h": "82b83daf",
-  "t": "Les mots de la leçon. énoncé : le texte du problème, l'histoire que je lis. opération : le calcul que je choisis : +, moins ou fois . plus : on ajoute , on réunit (en tout, ensemble, il reçoit…). moins : on enlève , on compare (il donne, il perd, combien de plus combien ). fois : des paquets pareils (3 sachets de 5 billes…). Je réponds avec une phrase et le nom de ce que je compte (billes, €, cm) : « Léa a 12 billes. »."
+  "h": "a734f16b",
+  "t": "Les mots de la leçon. énoncé : le texte du problème, l'histoire que je lis. opération : le calcul que je choisis : +, moins ou fois . Je choisis plus quand on ajoute ou qu'on réunit : en tout, ensemble, il reçoit…. Je choisis moins quand on enlève ou qu'on compare : il donne, il perd, combien de plus combien . Je choisis fois quand il y a des paquets pareils : 3 sachets de 5 billes…. Je réponds avec une phrase , et avec le nom de ce que je compte (billes, €, cm). Par exemple : « Léa a 12 billes. »."
  },
  "p2/problemes/t3": {
-  "h": "4618c913",
-  "t": "Choisir l'opération. Tom a 25 billes. Il en gagne 8. Combien en a-t-il maintenant ? Il en gagne : j'ajoute. 25 plus 8. Tom a 33 billes. Inventer. Une histoire pour 20 moins 6. Je pars de 20 et j'enlève 6. Il y a 20 oiseaux sur le fil ; 6 s'envolent. Combien en reste-t-il ? ."
+  "h": "5dcaf1ff",
+  "t": "Théo a 25 billes. Il en gagne 8. Combien en a-t-il maintenant ? Il en gagne : il en a plus qu'avant. J'ajoute : 25 plus 8 égale 33. Théo a 33 billes. Inventer une histoire pour 20 moins 6. Je pars de 20, et j'enlève 6. Il me faut une histoire où quelque chose s'en va. Il y a 20 oiseaux sur le fil. 6 s'envolent. Combien en reste-t-il ? ."
  },
  "p2/problemes/t4": {
-  "h": "9ed724ab",
-  "t": "Les mots qui trompent. « Léa a 5 billes de plus que Tom, qui en a 12 » : Léa en a 12 plus 5 égale 17 , pas 12 moins 5 . La phrase réponse. je réponds « Il en reste 14. » , et pas seulement 14 sans dire de quoi."
+  "h": "b6744118",
+  "t": "Les mots qui trompent. « Léa a 5 billes de plus que Théo, qui en a 12. » Léa en a plus que Théo : 12 plus 5 égale 17 . Ce n'est pas 12 moins 5 . La phrase-réponse. je réponds « Il en reste 14. » , et pas seulement 14 , sans dire de quoi."
  },
  "p2/reperer-dans-quadrillage/t1": {
   "h": "91245f86",
   "t": "Déplace le jeton avec les flèches. Regarde sa ligne et sa colonne s'allumer."
  },
  "p2/reperer-dans-quadrillage/t2": {
-  "h": "2fd3d61f",
-  "t": "Les mots de la leçon. quadrillage : des cases rangées comme sur un damier. ligne : les cases côte à côte, de gauche à droite (comme une ligne d'écriture). colonne : les cases les unes au-dessus des autres (comme une colonne de bâtiment). Pour dire où est un objet, je compte : « 3e colonne en partant de la gauche, 2e ligne en partant du bas ». Un repère , c'est un objet qu'on voit bien et qui aide à se retrouver : « je passe devant l'arbre, puis je tourne à la fontaine ». Vu du dessus , c'est comme un oiseau qui regarde d'en haut : on voit le dessus des objets."
+  "h": "691249ad",
+  "t": "Les mots de la leçon. quadrillage : des cases rangées comme sur un damier. ligne : les cases côte à côte, de gauche à droite, comme une ligne d'écriture. colonne : les cases les unes au-dessus des autres, comme une colonne de bâtiment. Pour dire où est un objet, je compte les colonnes et les lignes : « 3e colonne en partant de la gauche, 2e ligne en partant du bas ». Un repère , c'est un objet qu'on voit bien et qui aide à se retrouver : « je passe devant l'arbre, puis je tourne à la fontaine ». Vu du dessus , c'est comme un oiseau qui regarde d'en haut : on voit le dessus des objets."
  },
  "p2/reperer-dans-quadrillage/t3": {
-  "h": "add25ca7",
-  "t": "Aller de la maison à l'étoile. Je pars de la maison. Je compte 2 cases vers la droite (les cases colorées). Puis 1 case vers le haut. 2 cases vers la droite, puis 1 case vers le haut. Ligne ou colonne. Les 5 cases colorées sont côte à côte. Elles vont de gauche à droite. C'est une ligne."
+  "h": "c8df1391",
+  "t": "Aller de la maison à l'étoile. Je pars de la maison. Je compte 2 cases vers la droite : ce sont les cases colorées. Puis je monte d'1 case. 2 cases vers la droite, puis 1 case vers le haut. Les 5 cases colorées sont côte à côte, de gauche à droite. Des cases côte à côte, de gauche à droite, forment une ligne. C'est une ligne."
  },
  "p2/reperer-dans-quadrillage/t4": {
-  "h": "9d896deb",
-  "t": "Ligne ou colonne. ce qui monte de bas en haut, c'est une colonne , pas une ligne . Compter depuis le bon côté. je compte les colonnes depuis la gauche et les lignes depuis le bas , comme le dit la consigne."
+  "h": "8997104a",
+  "t": "Ligne ou colonne. des cases qui montent de bas en haut forment une colonne , et pas une ligne . Compter depuis le bon côté. je compte les colonnes depuis la gauche , et les lignes depuis le bas , comme le dit la consigne."
  },
  "p2/secondes-minutes/t1": {
   "h": "1960b6f9",
   "t": "Lance le chronomètre. La trotteuse fait un tour complet en 60 secondes : c'est 1 minute. Essaie de taper dans tes mains pendant 10 secondes."
  },
  "p2/secondes-minutes/t2": {
-  "h": "ad560cac",
-  "t": "Les mots de la leçon. durée : le temps que dure quelque chose. seconde (s) : très courte : le temps de dire « un crocodile ». trotteuse : la fine aiguille qui avance d'un petit trait à chaque seconde. 1 minute (min) égale 60 secondes. Une minute, c'est le temps de se brosser les dents à moitié. 1 heure (h) égale 60 minutes. Un quart d'heure, c'est 15 minutes (une récréation). Pour une action très courte, je compte en secondes ; pour une action plus longue, en minutes ."
+  "h": "bb1a69ca",
+  "t": "Les mots de la leçon. durée : le temps que dure quelque chose. seconde (s) : un temps très court, le temps de dire « un crocodile ». trotteuse : la fine aiguille qui avance d'un petit trait à chaque seconde. 1 minute (min) égale 60 secondes. Une minute, c'est le temps de se brosser les dents à moitié. 1 heure (h) égale 60 minutes. Un quart d'heure, c'est 15 minutes , comme une récréation. Pour une action très courte, je compte en secondes . Pour une action plus longue, en minutes ."
  },
  "p2/secondes-minutes/t3": {
-  "h": "1bada34f",
-  "t": "Choisir l'unité. Le temps pour lacer ses chaussures. C'est court. quelques secondes. Convertir. 1 minute et 10 secondes. 60 plus 10. 70 secondes."
+  "h": "1d9b6013",
+  "t": "Combien de temps pour lacer ses chaussures ? C'est une action courte. Les secondes conviennent. Quelques secondes. 1 minute et 10 secondes : combien de secondes ? 1 minute, ce sont 60 secondes. J'ajoute les 10 secondes : 60 plus 10 égale 70. 70 secondes."
  },
  "p2/secondes-minutes/t4": {
-  "h": "54247878",
-  "t": "1 minute. 1 minute, c'est 60 secondes , pas 100 secondes . L'unité qui va. un film dure plus d'une heure , pas 90 secondes ."
+  "h": "64c27d5b",
+  "t": "1 minute. 1 minute, c'est 60 secondes , et pas 100 secondes . L'unité qui va. un film dure plus d'une heure . Il ne dure pas 90 secondes ."
  },
  "p2/solides/t1": {
   "h": "ac2392c9",
   "t": "Fais tourner le cube et la boite. Touche « Les faces », « Les arêtes », puis « Les sommets » : ils s'allument. Compte-les."
  },
  "p2/solides/t2": {
-  "h": "b1bb2cc2",
-  "t": "Les mots de la leçon. solide : un objet qu'on peut prendre en main (une boite, une balle, une boite de conserve), pas un dessin plat. face : une surface plate du solide, comme le dessus d'une table. arête : le bord où deux faces se touchent, comme le bord d'une table. sommet : une pointe, un coin où plusieurs arêtes se rejoignent. Le cube a 6 faces carrées , toutes pareilles (comme un dé). Il a 12 arêtes et 8 sommets. Le pavé (on dit aussi parallélépipède rectangle) a 6 faces rectangulaires (comme une boite à chaussures). Il a aussi 12 arêtes et 8 sommets. Le cylindre (une boite de conserve) a 2 faces plates en forme de disque. La sphère (une balle) n'a ni face plate, ni arête, ni sommet. L' empreinte d'une face, c'est la trace qu'elle laisse quand on la pose dans le sable ou sur de la peinture : un carré pour le cube, un disque pour le cylindre."
+  "h": "23096af7",
+  "t": "Les mots de la leçon. solide : un objet qu'on peut prendre en main, comme une boite, une balle ou une boite de conserve. Ce n'est pas un dessin plat. face : une surface plate du solide, comme le dessus d'une table. arête : le bord où deux faces se touchent, comme le bord d'une table. sommet : une pointe, un coin où plusieurs arêtes se rejoignent. Le cube a 6 faces carrées , toutes pareilles, comme un dé. Il a 12 arêtes et 8 sommets. Le pavé a 6 faces rectangulaires, comme une boite à chaussures. On l'appelle aussi parallélépipède rectangle. Il a aussi 12 arêtes et 8 sommets. Le cylindre , comme une boite de conserve, a 2 faces plates en forme de disque. La sphère , comme une balle, n'a ni face plate, ni arête, ni sommet. L' empreinte d'une face, c'est la trace qu'elle laisse quand on la pose dans le sable ou sur de la peinture. Le cube laisse un carré. Le cylindre laisse un disque."
  },
  "p2/solides/t3": {
-  "h": "ba64249d",
-  "t": "Compter les faces. Un dé : dessus, dessous, devant, derrière, gauche, droite. 6 faces. L'empreinte. Je pose la boite de conserve sur la peinture, sur son fond. Un disque."
+  "h": "30b7b6d2",
+  "t": "Combien de faces a un dé ? Je compte : le dessus, le dessous, le devant, le derrière, la gauche, la droite. 6 faces. Je pose la boite de conserve sur la peinture, sur son fond. Quelle empreinte ? Le fond de la boite de conserve est rond et plat. Un disque."
  },
  "p2/solides/t4": {
-  "h": "6e60ef34",
-  "t": "Les faces cachées. un cube dessiné ne montre que 3 faces, mais il en a 6 , pas 3 . La sphère. elle roule et n'a aucune face plate , ni arête, ni sommet ; dire qu'elle a une face est faux."
+  "h": "1c107fda",
+  "t": "Les faces cachées. un cube dessiné ne montre que 3 faces. Mais il en a 6 , et pas 3 . La sphère. elle roule, et elle n'a aucune face plate , ni arête, ni sommet. Dire qu'elle a une face est faux."
  },
  "p2/tableau-nombres-100/t1": {
   "h": "d36a42ce",
   "t": "Une case s'allume. Touche , pour avancer de 1, ↓ pour descendre d'une ligne. Regarde ce qui change dans le nombre."
  },
  "p2/tableau-nombres-100/t2": {
-  "h": "04d15bed",
-  "t": "Dans le tableau, chaque ligne a 10 cases . Vers la droite : plus 1 (le chiffre des unités augmente). Vers la gauche : moins 1. Vers le bas : plus 10 (le chiffre des dizaines augmente). Vers le haut : moins 10. Dans une même colonne, tous les nombres finissent par le même chiffre : 4, 14, 24, 34…."
+  "h": "b402ebf8",
+  "t": "Dans le tableau, chaque ligne a 10 cases . Quand je vais d'une case vers la droite , j'ajoute 1. Vers la gauche , j'enlève 1. Quand je descends d'une case vers le bas , j'ajoute 10. Vers le haut , j'enlève 10. Dans une même colonne, tous les nombres finissent par le même chiffre : 4, 14, 24, 34…."
  },
  "p2/tableau-nombres-100/t3": {
-  "h": "1d0490f0",
-  "t": "En dessous. La case sous 37. Une ligne plus bas, c'est 10 de plus. 47. Juste avant. Le nombre juste avant 60. 60 moins 1. 59."
+  "h": "f4ea940c",
+  "t": "La case sous 37. Descendre d'une ligne, c'est ajouter 10. 37 plus 10 égale 47. 47. Le nombre juste avant 60. Juste avant, c'est 1 de moins. 60 moins 1 égale 59. 59."
  },
  "p2/tableau-nombres-100/t4": {
-  "h": "e4dc4cae",
-  "t": "Changer de ligne. après 30 vient 31 , au début de la ligne suivante ; pas 21 . En dessous. sous 45, c'est 55 (plus 10), pas 46 (plus 1)."
+  "h": "50a32403",
+  "t": "Changer de ligne. après 30 vient 31 . 31 est au début de la ligne suivante. Ce n'est pas 21 . En dessous. sous 45, c'est 55 , car on ajoute 10. Ce n'est pas 46 : 46, c'est la case à droite."
  },
  "p2/tables-2-5-10/t1": {
   "h": "d140e22e",
   "t": "Choisis une table. Ses nombres s'allument dans le tableau des nombres. Que remarques-tu ?"
  },
  "p2/tables-2-5-10/t2": {
-  "h": "fd0d4dbe",
-  "t": "Les mots de la leçon. table de 5 : la liste des résultats quand je multiplie par 5 : 1 fois 5, 2 fois 5, 3 fois 5… (5, 10, 15…). régularité : quelque chose qui revient toujours pareil, comme « ça finit par 0 ou par 5 ». Table de 2 : 2, 4, 6… 20 — ce sont les nombres pairs . 7 fois 2 égale le double de 7 égale 14. Table de 5 : 5, 10, 15… 50 — ils finissent par 5 ou 0 . Table de 10 : 10, 20, 30… 100 — ils finissent par 0 : 6 fois 10 égale 60 (6 dizaines). fois 20 , c'est le double de fois 10 : 3 fois 20 égale 2 fois 30 égale 60 ."
+  "h": "2c6c0013",
+  "t": "Les mots de la leçon. table de 5 : la liste des résultats quand je multiplie par 5 : 1 fois 5, 2 fois 5, 3 fois 5… Cela donne 5, 10, 15…. régularité : quelque chose qui revient toujours pareil, comme « ça finit par 0 ou par 5 ». La table de 2 : 2, 4, 6… jusqu'à 20. Ce sont les nombres pairs . 7 fois 2, c'est le double de 7 : 14. La table de 5 : 5, 10, 15… jusqu'à 50. Les résultats finissent par 5 ou par 0 . La table de 10 : 10, 20, 30… jusqu'à 100. Les résultats finissent par 0 . 6 fois 10 égale 60 : ce sont 6 dizaines. Multiplier par 20 , c'est le double de multiplier par 10 . 3 fois 10 égale 30, et le double de 30 est 60 . Donc 3 fois 20 égale 60."
  },
  "p2/tables-2-5-10/t3": {
-  "h": "dab7e668",
-  "t": "Table de 5. 7 fois 5. 5, 10, 15, 20, 25, 30, 35. 35. fois 20. 4 fois 20. 4 fois 10 égale 40 ; le double de 40. 80."
+  "h": "f2c722e7",
+  "t": "7 fois 5. Je compte par 5, sept fois : 5, 10, 15, 20, 25, 30, 35. 35. 4 fois 20. D'abord, 4 fois 10 égale 40. Ensuite, je prends le double de 40 : 80. 80."
  },
  "p2/tables-2-5-10/t4": {
-  "h": "e6a0eaff",
-  "t": "fois 10. 8 fois 10 égale 80 , pas 18 (8 plus 10). Table de 5 et chiffre des unités. 6 fois 5 égale 30 ; un nombre de la table de 5 ne finit jamais par 2 ."
+  "h": "8d5dd29b",
+  "t": "fois 10. 8 fois 10 égale 80 , et pas 18 . 18, c'est 8 plus 10. La table de 5. 6 fois 5 égale 30 . Un nombre de la table de 5 finit toujours par 0 ou par 5. Il ne finit jamais par 2 ."
  },
  "p2/tables-addition/t1": {
   "h": "05254361",
   "t": "Mets des jetons rouges et des jetons bleus dans le cadre de 10. Regarde l'addition. Échange les couleurs : le total ne change pas."
  },
  "p2/tables-addition/t2": {
-  "h": "cfa84bf6",
-  "t": "Les mots de la leçon. les amis de 10 : deux nombres qui, ensemble, font 10 : 3 et 7, 4 et 6 (en 1re, on les appelait les maisons du 10). n'est pas égal à : se lit « n'est pas égal à ». Les amis de 10 : 1 plus 9, 2 plus 8, 3 plus 7, 4 plus 6, 5 plus 5. L'ordre ne change pas le résultat : 3 plus 8 égale 8 plus 3 égale 11. Je commence par le plus grand. Pour passer 10 , je complète d'abord jusqu'à 10 : 8 plus 5 égale 8 plus 2 plus 3 égale 10 plus 3 égale 13 . n'est pas égal à se lit « n'est pas égal à » : 6 plus 3 n'est pas égal à 10."
+  "h": "feb0fa40",
+  "t": "Les mots de la leçon. les amis de 10 : deux nombres qui, ensemble, font 10, comme 3 et 7, ou 4 et 6. En 1re, on les appelait les maisons du 10. n'est pas égal à : ce signe se lit « n'est pas égal à ». Les amis de 10 : 1 plus 9, 2 plus 8, 3 plus 7, 4 plus 6, 5 plus 5. L'ordre ne change pas le résultat : 3 plus 8 égale 8 plus 3 égale 11. Je commence par le plus grand nombre. Pour passer 10 , je complète d'abord jusqu'à 10. Pour 8 plus 5 : 8 plus 2 égale 10, et il reste 3. 10 plus 3 égale 13 . Le signe n'est pas égal à se lit « n'est pas égal à » : 6 plus 3 n'est pas égal à 10."
  },
  "p2/tables-addition/t3": {
-  "h": "611f06d8",
-  "t": "Passer 10. 7 plus 6. 7 plus 3 égale 10, il reste 3. 10 plus 3. 13. Le nombre caché. 9 plus combien égale 15. De 9 à 10 : 1 ; de 10 à 15 : 5. 1 plus 5. 9 plus 6 égale 15."
+  "h": "65225d21",
+  "t": "7 plus 6. D'abord, je vais jusqu'à 10 : 7 plus 3 égale 10. Il reste 3 à ajouter. 10 plus 3 égale 13. 13. 9 plus combien égale 15 : quel nombre manque ? De 9 à 10, il y a 1. De 10 à 15, il y a 5. 1 plus 5 égale 6. 9 plus 6 égale 15."
  },
  "p2/tables-addition/t4": {
-  "h": "35ef636a",
-  "t": "Compter le premier nombre. 8 plus 3, je compte 9, 10, 11 , 11 ; si je dis « 8, 9, 10 », je trouve 10 . égale ou n'est pas égal à . 4 plus 5 et 3 plus 6, c'est pareil (9) : 4 plus 5 égale 3 plus 6 ."
+  "h": "89aeaa6e",
+  "t": "Compter à partir du nombre suivant. pour 8 plus 3, je compte 9, 10, 11. Le résultat est 11 . Si je dis « 8, 9, 10 », je trouve 10 . égale ou n'est pas égal à . 4 plus 5 et 3 plus 6 font tous les deux 9. Donc 4 plus 5 égale 3 plus 6 ."
  },
  "p2/tracer-latte/t1": {
   "h": "7682ae79",
   "t": "Plie la feuille le long du trait. Si les deux moitiés se superposent exactement, le trait est un axe de symétrie."
  },
  "p2/tracer-latte/t2": {
-  "h": "7c88d86f",
-  "t": "Les mots de la leçon. droite : un trait bien droit qu'on trace avec une latte (une règle). point : un petit endroit marqué, un petit rond. se superposer : tomber exactement l'un sur l'autre. Pour tracer par deux points : je pose la latte contre les deux points , je tiens bien la latte, et je trace. Un axe de symétrie , c'est la ligne de pliage qui partage une figure en deux moitiés pareilles qui se superposent, comme les deux ailes d'un papillon. Si je plie une feuille en deux et que je découpe, la forme ouverte est symétrique : le pli est son axe."
+  "h": "8e51ca9d",
+  "t": "Les mots de la leçon. droite : un trait bien droit qu'on trace avec une latte. point : un petit endroit marqué, comme un petit rond. se superposer : tomber exactement l'un sur l'autre. Pour tracer un trait qui passe par deux points, je pose la latte contre les deux points . Je tiens bien la latte. Puis je trace. Un axe de symétrie , c'est la ligne de pliage qui partage une figure en deux moitiés pareilles . Quand on plie, elles se superposent, comme les deux ailes d'un papillon. Si je plie une feuille en deux et que je découpe, la forme ouverte est symétrique : le pli est son axe."
  },
  "p2/tracer-latte/t3": {
-  "h": "345f66b1",
-  "t": "Le pli. Je plie un cœur en deux par le milieu, les deux moitiés tombent l'une sur l'autre. Le pli est un axe de symétrie. Le rectangle. Je plie un rectangle par le milieu, dans le sens de la longueur. Les moitiés se superposent. C'est un axe de symétrie."
+  "h": "f814f5f6",
+  "t": "Je plie un cœur en deux par le milieu, et les deux moitiés tombent l'une sur l'autre. Les deux moitiés se superposent exactement. Le pli est un axe de symétrie. Je plie un rectangle par le milieu, dans le sens de la longueur. Les deux moitiés se superposent. C'est un axe de symétrie."
  },
  "p2/tracer-latte/t4": {
-  "h": "00447b20",
-  "t": "Partager en deux. un trait qui coupe une figure en deux parts n'est pas toujours un axe : il faut que les parts se superposent en pliant , pas qu'elles aient seulement la même taille . La latte bouge. si la latte glisse, le trait n'est pas droit ; je la tiens bien avec l'autre main."
+  "h": "d10fc7da",
+  "t": "Partager en deux ne suffit pas. un trait qui coupe une figure en deux parts n'est pas toujours un axe. Il faut que les parts se superposent en pliant . Avoir seulement la même taille ne suffit pas. La latte qui bouge. si la latte glisse, le trait n'est pas droit. Je tiens bien la latte avec l'autre main."
  },
  "p3/additions-soustractions-ecrites/t1": {
   "h": "85756d99",
