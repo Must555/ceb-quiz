@@ -87,7 +87,7 @@ export function duree3(el) {
 <div class="actions"><span>Début : ${btn(`data-t="-5" ${d >= 60 ? 'disabled' : ''}`, '−5 min')}${btn(`data-t="5" ${d <= 5 ? 'disabled' : ''}`, '+5 min')}</span><span>Fin : ${btn(`data-f="-5" ${d <= 5 ? 'disabled' : ''}`, '−5 min')}${btn(`data-f="5" ${d >= 60 ? 'disabled' : ''}`, '+5 min')}</span></div>
 <p class="bulle">${f > hp && t < hp ? `J'avance par bonds : ${hm(t)} → ${hm(hp)} : ${hp - t} min ; ${hm(hp)} → ${hm(f)} : ${f - hp} min. ${hp - t} + ${f - hp} = ${d} min.` : `${hm(t)} + ${d} min = ${hm(f)}.`}</p>`;
   };
-  clics(el, (x) => { if (x.t) t = borne(t + Number(x.t), Math.max(8 * 60, f - 60), f - 5); // une activité jusqu'à une heure if (x.f) f = borne(f + Number(x.f), t + 5, Math.min(t + 60, 12 * 60)); afficher(); });
+  clics(el, (x) => { if (x.t) t = borne(t + Number(x.t), Math.max(8 * 60, f - 60), f - 5); /* une activité jusqu'à une heure */ if (x.f) f = borne(f + Number(x.f), t + 5, Math.min(t + 60, 12 * 60)); afficher(); });
   afficher();
 }
 

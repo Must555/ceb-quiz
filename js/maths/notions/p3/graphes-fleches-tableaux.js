@@ -47,7 +47,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const qui = prenom(rnd);
     if (niveau < 2) {
       const n = entre(rnd, 2, 9), c = choisir(rnd, [2, 3, 4, 5]);
-      return probleme({ id: `pb-b-${n}-${c}`, histoire: `Une bouteille contient ${c} litres d'eau. ${qui} remplit un bidon avec ${n} bouteilles.`, question: 'Combien de litres y a-t-il dans le bidon ?', calcul: `${n} × ${c}`, bonne: String(n * c), cherche: 'le nombre de litres pour toutes les bouteilles.', etapes: [`1 bouteille → ${c} l`, `${n} bouteilles → ${n} × ${c} = ${n * c} l`], phrase: `Il y a ${n * c} litres dans le bidon.` });
+      return probleme({ id: `pb-b-${n}-${c}`, histoire: `Un arrosoir contient ${c} litres d'eau. ${qui} vide ${n} arrosoirs dans un grand bac.`, question: 'Combien de litres y a-t-il dans le bac ?', calcul: `${n} × ${c}`, bonne: String(n * c), cherche: 'le nombre de litres pour tous les arrosoirs.', etapes: [`1 arrosoir → ${c} l`, `${n} arrosoirs → ${n} × ${c} = ${n * c} l`], phrase: `Il y a ${n * c} litres dans le bac.` });
     }
     const a = entre(rnd, 2, 4), p = entre(rnd, 2, 6), b = entre(rnd, 5, 9);
     if (b * p > 100) return null;
