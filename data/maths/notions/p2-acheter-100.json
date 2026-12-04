@@ -4,7 +4,7 @@
  "id": "acheter-100",
  "titre": "Acheter jusqu'à 100 €",
  "emoji": "1f4b6",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Acheter jusqu'à 100 € – Maths 2e primaire",
   "description": "Compter l'argent, payer avec des billets et des pièces, calculer le total et la monnaie rendue. Cours simple et exercices corrigés."
@@ -22,25 +22,23 @@
  },
  "retiens": {
   "points": [
-   "Pour le <b>prix total</b>, j'additionne les prix : 12 € + 25 € = 37 €.",
-   "Pour savoir <b>ce qu'on me rend</b>, je calcule la différence entre ce que je donne et le prix : je donne 50 € pour 37 € → 50 − 37 = <b>13 €</b>.",
-   "« <b>2 € pour 1 cahier</b> » : pour 3 cahiers, c'est 3 fois 2 €, donc 6 €."
+   "Pour le <b>prix total</b>, j'additionne les prix : 12 € + 25 € = 37 €.",
+   "Pour savoir <b>ce qu'on me rend</b>, je calcule la différence entre ce que je donne et le prix. Je donne 50 € pour 37 € : 50 − 37 = <b>13 €</b>.",
+   "« <b>2 € pour 1 cahier</b> » : pour 3 cahiers, c'est 3 fois 2 €, donc 6 €."
   ]
  },
  "exemples": [
   {
-   "titre": "Le total",
+   "titre": "Un livre à 15 € et un jeu à 32 €",
    "etapes": [
-    "un livre à 15 € et un jeu à 32 €.",
-    "15 + 32."
+    "Pour le total, j'additionne : 15 + 32 = 47."
    ],
    "resultat": "47 €"
   },
   {
-   "titre": "La monnaie",
+   "titre": "Je paie 20 € avec un billet de 50 €",
    "etapes": [
-    "je paie 20 € avec un billet de 50 €.",
-    "50 − 20."
+    "On me rend ce que j'ai donné en trop : 50 − 20 = 30."
    ],
    "resultat": "On me rend 30 €"
   }
@@ -48,11 +46,11 @@
  "pieges": [
   {
    "titre": "Assez d'argent ?",
-   "texte": "avec 40 €, je <u>ne peux pas</u> ✓ acheter un jeu à 45 € (il manque 5 €). Je vérifie que mon argent est égal au prix ou plus grand ; « <s>c'est presque pareil</s> » ✗ ne suffit pas."
+   "texte": "avec 40 €, je <u>ne peux pas</u> ✓ acheter un jeu à 45 € : il manque 5 €. Mon argent doit être égal au prix, ou plus grand. Dire « <s>c'est presque pareil</s> » ✗ ne suffit pas."
   },
   {
-   "titre": "Le rendu",
-   "texte": "on me rend la <u>différence</u> ✓ (50 − 37), pas <s>le prix</s> ✗."
+   "titre": "La monnaie rendue",
+   "texte": "on me rend la <u>différence</u> ✓, 50 − 37. On ne me rend pas <s>le prix</s> ✗."
   }
  ],
  "parents": "Utiliser l'euro ; résoudre des problèmes d'achats (3 articles au plus, prix entiers jusqu'à 100 €) ; déterminer une quantité dans une situation « nombre de … pour … » (blocs 2.2, p. 41 et 2.5, p. 42)."

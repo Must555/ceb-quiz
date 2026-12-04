@@ -4,7 +4,7 @@
  "id": "estimer-mesure",
  "titre": "Estimer une mesure",
  "emoji": "1f3af",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Estimer une mesure – Maths 2e primaire",
   "description": "Choisir une mesure possible pour un objet : longueur, masse, durée, avec des repères de tous les jours. Cours et exercices corrigés."
@@ -22,36 +22,36 @@
  },
  "retiens": {
   "points": [
-   "Des <b>objets de référence</b> m'aident : un doigt fait environ 1 cm de large ; une latte, 30 cm ; une porte, 2 m de haut ; un paquet de sucre, 1 kg ; une brique de lait, 1 l.",
-   "Je compare l'objet à un objet de référence : « plus grand que la latte, plus petit que la porte »."
+   "Des <b>objets que je connais</b> m'aident. Un doigt fait environ 1 cm de large. Une latte fait 30 cm. Une porte fait 2 m de haut. Un paquet de sucre pèse 1 kg. Une brique de lait contient 1 l.",
+   "Je compare l'objet à un objet que je connais : « plus grand que la latte, plus petit que la porte »."
   ]
  },
  "exemples": [
   {
-   "titre": "Longueur",
+   "titre": "Un crayon mesure-t-il 2 cm, 15 cm ou 3 m ?",
    "etapes": [
-    "un crayon mesure 2 cm, 15 cm ou 3 m ?",
-    "Plus petit qu'une latte de 30 cm, plus grand qu'un doigt."
+    "Un crayon est plus petit qu'une latte de 30 cm.",
+    "Il est plus grand qu'un doigt."
    ],
    "resultat": "15 cm"
   },
   {
-   "titre": "Masse",
+   "titre": "Un chat pèse-t-il 4 kg, 40 kg ou 400 kg ?",
    "etapes": [
-    "un chat pèse 4 kg, 40 kg ou 400 kg ?",
-    "Un enfant de 7 ans pèse environ 25 kg ; le chat est plus léger."
+    "Un enfant de 7 ans pèse environ 25 kg.",
+    "Un chat est beaucoup plus léger qu'un enfant."
    ],
    "resultat": "4 kg"
   }
  ],
  "pieges": [
   {
-   "titre": "L'unité",
-   "texte": "une table mesure environ <u>1 m</u> ✓ de long, pas <s>1 cm</s> ✗ : regarder l'unité autant que le nombre."
+   "titre": "Regarder l'unité",
+   "texte": "une table mesure environ <u>1 m</u> ✓ de long, et pas <s>1 cm</s> ✗. Je regarde l'unité autant que le nombre."
   },
   {
    "titre": "Estimer n'est pas deviner",
-   "texte": "je <u>compare à un objet que je connais</u> ✓ ; je ne réponds pas <s>au hasard</s> ✗."
+   "texte": "je <u>compare à un objet que je connais</u> ✓. Je ne réponds pas <s>au hasard</s> ✗."
   }
  ],
  "parents": "Choisir parmi plusieurs estimations la plus plausible (m, cm, kg, secondes) et justifier ; estimer puis mesurer ; établir une collection d'objets de référence (bloc 2.2, p. 41)."

@@ -4,7 +4,7 @@
  "id": "nombres-100",
  "titre": "Les nombres jusqu'à 100 : lire, dire, écrire",
  "emoji": "1f4af",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Les nombres jusqu'à 100 – Maths 2e primaire",
   "description": "Lire, dire et écrire les nombres jusqu'à 100 (septante, quatre-vingts, nonante). Cours simple et exercices corrigés."
@@ -22,25 +22,25 @@
  },
  "retiens": {
   "points": [
-   "Les dizaines se disent : dix, vingt, trente, quarante, cinquante, soixante, <b>septante</b>, <b>quatre-vingts</b>, <b>nonante</b>, <b>cent</b>.",
-   "Je lis d'abord les dizaines, puis les unités : 47 se dit <b>quarante-sept</b> ; 71 se dit <b>septante-et-un</b> ; 92 se dit <b>nonante-deux</b>.",
-   "Un nombre peut dire <b>combien</b> il y a d'objets (12 pommes), <b>la place</b> (le 3e de la file) ou servir de <b>numéro</b> (le bus 71)."
+   "Les dizaines se disent : dix, vingt, trente, quarante, cinquante, soixante, <b>septante</b>, <b>quatre-vingts</b>, <b>nonante</b>, <b>cent</b>.",
+   "Pour dire un nombre, je dis d'abord les dizaines, puis les unités. 47 se dit <b>quarante-sept</b>. 71 se dit <b>septante-et-un</b>. 92 se dit <b>nonante-deux</b>.",
+   "Un nombre peut dire <b>combien</b> il y a d'objets : 12 pommes. Il peut dire <b>la place</b> : le 3e de la file. Il peut aussi être un <b>numéro</b> : le bus 71."
   ]
  },
  "exemples": [
   {
-   "titre": "Écrire",
+   "titre": "Écrire quatre-vingt-six",
    "etapes": [
-    "quatre-vingt-six.",
-    "Quatre-vingts, c'est 8 dizaines ; et six."
+    "Quatre-vingts, ce sont 8 dizaines : j'écris 8.",
+    "Puis six unités : j'écris 6."
    ],
    "resultat": "86"
   },
   {
-   "titre": "Lire",
+   "titre": "Lire 75",
    "etapes": [
-    "75.",
-    "7 dizaines, c'est septante ; et 5."
+    "7 dizaines, c'est septante.",
+    "Puis 5 unités : cinq."
    ],
    "resultat": "septante-cinq"
   }
@@ -48,11 +48,11 @@
  "pieges": [
   {
    "titre": "L'ordre des chiffres",
-   "texte": "soixante-huit s'écrit <u>68</u> ✓, pas <s>86</s> ✗ : le chiffre des dizaines vient en premier."
+   "texte": "soixante-huit s'écrit <u>68</u> ✓, et pas <s>86</s> ✗. J'écris d'abord le chiffre des dizaines."
   },
   {
    "titre": "Septante, nonante",
-   "texte": "70 se dit <u>septante</u> ✓ et 90 <u>nonante</u> ✓ en Belgique ; « soixante-dix » et « quatre-vingt-dix » se disent en France."
+   "texte": "en Belgique, 70 se dit <u>septante</u> ✓, et 90 se dit <u>nonante</u> ✓. En France, on dit « soixante-dix » et « quatre-vingt-dix »."
   }
  ],
  "parents": "Utiliser les nombres pour exprimer une quantité, une position, un numéro ; associer le nom d'un nombre jusqu'à 100 à son écriture chiffrée ; dire, lire et écrire les nombres jusqu'à 100 (bloc 3.1, p. 43-44)."

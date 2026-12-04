@@ -4,7 +4,7 @@
  "id": "longueur-largeur-hauteur",
  "titre": "Longueur, largeur, hauteur : comparer",
  "emoji": "1f4e6",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Longueur, largeur, hauteur – Maths 2e primaire",
   "description": "Comparer des longueurs, des largeurs et des hauteurs, ranger des objets, comparer des masses à la balance. Cours et exercices corrigés."
@@ -22,37 +22,37 @@
  },
  "retiens": {
   "points": [
-   "La <b>masse</b>, c'est ce qui rend un objet <b>lourd ou léger</b>. La <b>capacité</b>, c'est ce qu'un récipient peut <b>contenir</b> (une bouteille vide, à moitié pleine, pleine).",
    "Pour comparer des longueurs, je pose les objets <b>côte à côte</b>, en partant du même point.",
-   "Pour comparer des masses, je <b>soupèse</b> (un objet dans chaque main) ou j'utilise une <b>balance</b> : le plateau le plus lourd descend."
+   "La <b>masse</b>, c'est ce qui rend un objet <b>lourd ou léger</b>. Pour comparer des masses, je <b>soupèse</b> : je prends un objet dans chaque main. Ou j'utilise une <b>balance</b> : le plateau le plus lourd descend.",
+   "La <b>capacité</b>, c'est ce qu'un récipient peut <b>contenir</b>. Une bouteille peut être vide, à moitié pleine ou pleine."
   ]
  },
  "exemples": [
   {
-   "titre": "Comparer",
+   "titre": "Le crayon et la latte, posés côte à côte au même départ",
    "etapes": [
-    "le crayon et la latte, posés côte à côte au même départ.",
-    "La latte dépasse."
+    "Je regarde l'autre bout.",
+    "La latte dépasse le crayon."
    ],
    "resultat": "La latte est plus longue"
   },
   {
-   "titre": "La balance",
+   "titre": "La pomme d'un côté de la balance, la cerise de l'autre",
    "etapes": [
-    "la pomme d'un côté, la cerise de l'autre.",
-    "Le plateau de la pomme descend."
+    "Le plateau de la pomme descend.",
+    "Le plateau qui descend est le plus lourd."
    ],
    "resultat": "La pomme est plus lourde"
   }
  ],
  "pieges": [
   {
-   "titre": "Grand n'est pas toujours lourd",
-   "texte": "un gros ballon peut être <u>plus léger</u> ✓ qu'une petite pierre ; on ne <s>devine pas à la taille</s> ✗."
+   "titre": "Gros n'est pas toujours lourd",
+   "texte": "un gros ballon peut être <u>plus léger</u> ✓ qu'une petite pierre. Je ne <s>devine pas à la taille</s> ✗ : je soupèse ou j'utilise la balance."
   },
   {
    "titre": "Le même départ",
-   "texte": "pour comparer deux crayons, je les aligne <u>au même point de départ</u> ✓, pas <s>n'importe comment</s> ✗."
+   "texte": "pour comparer deux crayons, je les aligne <u>au même point de départ</u> ✓, et pas <s>n'importe comment</s> ✗."
   }
  ],
  "parents": "Vocabulaire des grandeurs (longueur, largeur, épaisseur, profondeur, hauteur, contour ; masse, capacité) ; comparer deux objets ; comparer à un objet de référence ; classer selon la masse ; choisir une action pour comparer des masses (bloc 2.1, p. 39)."

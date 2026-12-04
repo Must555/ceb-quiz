@@ -4,7 +4,7 @@
  "id": "metre-centimetre",
  "titre": "Le mètre et le centimètre",
  "emoji": "1f4cf",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Le mètre et le centimètre – Maths 2e primaire",
   "description": "Mesurer avec la latte en partant du 0, choisir le mètre ou le centimètre, 1 m = 100 cm. Cours simple et exercices corrigés."
@@ -23,35 +23,35 @@
  "retiens": {
   "points": [
    "<b>1 m = 100 cm.</b>",
-   "Je mesure en <b>cm</b> les petites choses (un crayon, un livre) et en <b>m</b> les grandes (la classe, un couloir).",
-   "Avec la latte, je pose le début de l'objet <b>sur le 0</b>, puis je lis le nombre au bout."
+   "Je mesure en <b>cm</b> les petites choses, comme un crayon ou un livre. Je mesure en <b>m</b> les grandes choses, comme la classe ou un couloir.",
+   "Avec la latte, je pose le début de l'objet <b>sur le 0</b>. Puis je lis le nombre au bout de l'objet."
   ]
  },
  "exemples": [
   {
-   "titre": "Lire la latte",
+   "titre": "Le crayon part du 0 de la latte et s'arrête au 14",
    "etapes": [
-    "le crayon part du 0 et s'arrête au 14."
+    "Il commence au 0 : je lis le nombre au bout."
    ],
    "resultat": "Le crayon mesure 14 cm"
   },
   {
-   "titre": "Choisir l'unité",
+   "titre": "Quelle unité pour la longueur d'une piscine ?",
    "etapes": [
-    "la longueur d'une piscine.",
-    "C'est très long."
+    "Une piscine est très longue.",
+    "Le centimètre est trop petit."
    ],
-   "resultat": "en mètres (m)"
+   "resultat": "En mètres (m)"
   }
  ],
  "pieges": [
   {
    "titre": "Partir du 0",
-   "texte": "si le crayon commence au 2 et finit au 9, il mesure <u>7 cm</u> ✓, pas <s>9 cm</s> ✗."
+   "texte": "si le crayon commence au 2 et finit au 9, il mesure <u>7 cm</u> ✓, car 9 − 2 = 7. Il ne mesure pas <s>9 cm</s> ✗."
   },
   {
    "titre": "Le bon nombre de centimètres",
-   "texte": "1 m, c'est <u>100 cm</u> ✓, pas <s>10 cm</s> ✗."
+   "texte": "1 m, c'est <u>100 cm</u> ✓, et pas <s>10 cm</s> ✗."
   }
  ],
  "parents": "Utiliser et symboliser le mètre et le centimètre ; mesurer une longueur en m ou en cm ; distinguer grandeur, mesure et unité (bloc 2.2, p. 40-41)."

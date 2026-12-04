@@ -4,7 +4,7 @@
  "id": "figures",
  "titre": "Les figures : côtés, sommets, angles droits ; le cercle",
  "emoji": "1f53a",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Les figures : côtés, sommets, cercle – Maths 2e",
   "description": "Carré, rectangle, triangle, disque et cercle : compter les côtés, les sommets et les angles droits. Cours et exercices corrigés."
@@ -22,35 +22,37 @@
  },
  "retiens": {
   "points": [
-   "Le <b>triangle</b> a 3 côtés et 3 sommets. Le <b>carré</b> et le <b>rectangle</b> ont 4 côtés, 4 sommets et <b>4 angles droits</b>.",
+   "Le <b>triangle</b> a 3 côtés et 3 sommets.",
+   "Le <b>carré</b> et le <b>rectangle</b> ont 4 côtés, 4 sommets et <b>4 angles droits</b>.",
    "Le <b>carré</b> a 4 côtés <b>de même longueur</b>. Le <b>rectangle</b> a 2 grands côtés et 2 petits côtés.",
-   "Le <b>cercle</b>, c'est le <b>trait rond</b> ; le <b>disque</b>, c'est la <b>surface ronde</b>, tout l'intérieur (comme une crêpe). Ils n'ont ni côté droit ni sommet."
+   "Le <b>cercle</b>, c'est le <b>trait rond</b>. Le <b>disque</b>, c'est la <b>surface ronde</b>, tout l'intérieur, comme une crêpe. Ils n'ont ni côté droit, ni sommet."
   ]
  },
  "exemples": [
   {
-   "titre": "Compter",
+   "titre": "Une figure a 3 côtés et 3 sommets",
    "etapes": [
-    "une figure a 3 côtés et 3 sommets."
+    "Une figure à 3 côtés, c'est un triangle."
    ],
    "resultat": "C'est un triangle"
   },
   {
-   "titre": "Carré ou rectangle",
+   "titre": "Une figure a 4 angles droits, 2 côtés longs et 2 côtés courts",
    "etapes": [
-    "4 angles droits, 2 côtés longs et 2 côtés courts."
+    "4 angles droits : c'est un carré ou un rectangle.",
+    "Ses côtés ne sont pas tous égaux : ce n'est pas un carré."
    ],
    "resultat": "C'est un rectangle"
   }
  ],
  "pieges": [
   {
-   "titre": "Carré « penché »",
-   "texte": "un carré posé sur la pointe reste un <u>carré</u> ✓ : tourner une figure ne change pas son nom. Ce n'est pas <s>une autre figure</s> ✗."
+   "titre": "Le carré « penché »",
+   "texte": "un carré posé sur la pointe reste un <u>carré</u> ✓. Tourner une figure ne change pas son nom. Dire que c'est <s>une autre figure</s> ✗ est faux."
   },
   {
    "titre": "Cercle ou disque",
-   "texte": "le trait rond est le <u>cercle</u> ✓ ; l'intérieur colorié est le <u>disque</u> ✓, pas <s>le cercle</s> ✗."
+   "texte": "le trait rond est le <u>cercle</u> ✓. L'intérieur colorié est le <u>disque</u> ✓, et pas <s>le cercle</s> ✗."
   }
  ],
  "parents": "Identifier carré, rectangle, triangle, disque, cercle ; énoncer leurs composantes (côtés, sommets, angles droits) et caractéristiques ; comparer carré et rectangle ; construire un carré, un rectangle ou un triangle en assemblant des figures (bloc 1.2, p. 37-38)."

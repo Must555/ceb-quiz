@@ -4,7 +4,7 @@
  "id": "dizaines-unites",
  "titre": "Dizaines et unités ; le zéro",
  "emoji": "1f9f1",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Dizaines et unités ; le zéro – Maths 2e primaire",
   "description": "Dizaines et unités jusqu'à 100, barres de 10 et cubes, le rôle du zéro dans 40 et dans 100. Cours et exercices corrigés."
@@ -22,38 +22,38 @@
  },
  "retiens": {
   "points": [
-   "<b>10 unités = 1 dizaine.</b> Une barre de 10, c'est une dizaine.",
-   "Dans <b>76</b>, le 7 est le chiffre des <b>dizaines</b> (7 barres) et le 6 celui des <b>unités</b> (6 cubes) : 76 = 7 dizaines et 6 unités.",
+   "<b>10 unités font 1 dizaine.</b> Une barre de 10 cubes, c'est une dizaine.",
+   "Dans <b>76</b>, le 7 est le chiffre des <b>dizaines</b> : 7 barres. Le 6 est le chiffre des <b>unités</b> : 6 cubes. 76, c'est 7 dizaines et 6 unités.",
    "Dans <b>40</b>, le <b>0</b> dit qu'il n'y a <b>aucune unité</b> en plus des 4 dizaines.",
-   "<b>100</b>, c'est <b>10 dizaines</b> : une centaine."
+   "<b>100</b>, c'est <b>10 dizaines</b> : une centaine."
   ]
  },
  "exemples": [
   {
-   "titre": "Compter",
+   "titre": "5 barres de 10 et 3 cubes",
    "etapes": [
-    "5 barres de 10 et 3 cubes.",
-    "5 dizaines et 3 unités."
+    "5 barres, ce sont 5 dizaines.",
+    "3 cubes, ce sont 3 unités."
    ],
    "resultat": "53"
   },
   {
-   "titre": "Le zéro",
+   "titre": "6 barres de 10, et aucun cube",
    "etapes": [
-    "6 barres de 10, aucun cube.",
-    "6 dizaines et 0 unité."
+    "6 barres, ce sont 6 dizaines.",
+    "Il n'y a aucune unité : j'écris 0."
    ],
    "resultat": "60"
   }
  ],
  "pieges": [
   {
-   "titre": "Oublier le zéro",
-   "texte": "8 dizaines et 0 unité s'écrivent <u>80</u> ✓, pas <s>8</s> ✗."
+   "titre": "Ne pas oublier le zéro",
+   "texte": "8 dizaines et 0 unité s'écrivent <u>80</u> ✓, et pas <s>8</s> ✗."
   },
   {
    "titre": "Plus de 9 cubes",
-   "texte": "3 barres et 12 cubes, ce n'est pas <s>312</s> ✗ : 12 cubes = 1 barre et 2 cubes, donc <u>42</u> ✓."
+   "texte": "3 barres et 12 cubes, ce n'est pas <s>312</s> ✗. 12 cubes, c'est 1 barre et 2 cubes. J'ai donc 4 barres et 2 cubes : <u>42</u> ✓."
   }
  ],
  "parents": "Utiliser les noms des rangs (unité, dizaine) ; représenter les nombres de 20 à 100 en dizaines et unités ; expliquer le rôle du zéro dans l'écriture des dizaines et de 100 (bloc 3.1, p. 43-44)."
