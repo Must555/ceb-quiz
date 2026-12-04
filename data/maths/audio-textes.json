@@ -1940,544 +1940,544 @@
   "t": "Choisis un article et une remise. La caisse calcule la remise, puis le prix à payer."
  },
  "p5/achats/t2": {
-  "h": "36dbf4aa",
-  "t": "Une remise (ou réduction) de 25 % : je calcule 25 % du prix, puis je l' enlève du prix. 25 % de 40 € égale 10 € ; je paie 40 € moins 10 € égale 30 € . Une remise de 50 %, c'est payer la moitié du prix. « Prix à partir de 15 € » : 15 € est le prix le plus bas ; certains articles coutent plus cher. « Jusqu'à 70 % de remise » : 70 % est la plus grande remise ; beaucoup d'articles ont une remise plus petite. « 1 plus 1 gratuit » : j'en paie 1, j'en reçois 2. « Le 2e à moitié prix » : le deuxième coute la moitié. Bénéfice : je revends plus cher que j'ai acheté. Perte : je revends moins cher."
+  "h": "c1694236",
+  "t": "Une remise , ou réduction, est l'argent qu'on retire du prix. Avec une remise de 25 % sur 40 €, je calcule d'abord la remise : 25 % de 40 €, c'est 10 €. Puis je l' enlève du prix : 40 € moins 10 € égale 30 € . Une remise de 50 %, c'est payer la moitié du prix. « Prix à partir de 15 € » : 15 € est le prix le plus bas . Certains articles coutent plus cher. « Jusqu'à 70 % de remise » : 70 % est la remise la plus grande . Beaucoup d'articles ont une remise plus petite. « 1 plus 1 gratuit » : j'en paie 1 et j'en reçois 2. « Le 2e à moitié prix » : le deuxième article coute la moitié de son prix. Bénéfice : je revends plus cher que j'ai acheté. Perte : je revends moins cher."
  },
  "p5/achats/t3": {
-  "h": "784a3983",
-  "t": "Remise. Un jeu à 60 €, remise de 20 %. 10 % égale 6 €, 20 % égale 12 €. 60 € moins 12 € égale 48 €. Je paie 48 €. À partir de. « T-shirts à partir de 8 € ». Un T-shirt peut couter 8 €, 10 € ou 12 €, mais jamais 6 €. 8 € est le prix le plus bas."
+  "h": "5e0dcd90",
+  "t": "Un jeu à 60 €, avec une remise de 20 %. D'abord, 10 % de 60 €, c'est 6 €. 20 %, c'est 2 fois 6 égale 12 € : c'est la remise. Ensuite, je l'enlève du prix : 60 € moins 12 € égale 48 €. Je paie 48 €. « T-shirts à partir de 8 € ». Un T-shirt peut couter 8 €, 10 € ou 12 €, mais jamais moins de 8 €, par exemple pas 6 €. 8 € est le prix le plus bas."
  },
  "p5/achats/t4": {
-  "h": "a88cfdfc",
-  "t": "Le prix ou la remise. remise de 25 % sur 40 € : je paie 30 € ; 10 € est la remise, pas le prix à payer. Jusqu'à 70 %. tous les articles n'ont pas 70 % de remise : 70 % est la remise la plus grande ."
+  "h": "237df582",
+  "t": "Le prix ou la remise. avec une remise de 25 % sur 40 €, je paie 30 € . 10 € , c'est la remise, pas le prix à payer. Jusqu'à 70 %. tous les articles n'ont pas 70 % de remise . 70 % est la remise la plus grande ."
  },
  "p5/additions-soustractions-decimaux/t1": {
   "h": "99a4b8b8",
   "t": "Pose l'opération : aligne les virgules, ajoute les zéros qui manquent, puis calcule colonne par colonne, en commençant par la droite."
  },
  "p5/additions-soustractions-decimaux/t2": {
-  "h": "2f0550df",
-  "t": "Les mots de la leçon. retenue : quand une colonne fait 10 ou plus, la dizaine en trop part dans la colonne de gauche ; je l'écris en petit au-dessus. emprunt : quand le chiffre du haut est trop petit, je prends 1 dans la colonne de gauche ; il vaut 10 dans ma colonne. différence : le résultat d'une soustraction. Je place les nombres virgule sous virgule : les millièmes sous les millièmes, les dixièmes sous les dixièmes, les unités sous les unités. J'ajoute des zéros à la fin pour que tous les nombres aient autant de chiffres après la virgule. Je calcule comme avec les nombres entiers, de droite à gauche, avec les retenues (ou les emprunts), puis je remets la virgule à sa place. Pour vérifier une soustraction, j'additionne le résultat et le nombre que j'ai enlevé : je dois retrouver le nombre de départ. Pour compléter à 1 : 0,75 plus 0,25 égale 1 ; 0,4 plus 0,6 égale 1."
+  "h": "b04ec270",
+  "t": "Les mots de la leçon. retenue : quand une colonne fait 10 ou plus, la dizaine en trop part dans la colonne de gauche. Je l'écris en petit au-dessus. emprunt : quand le chiffre du haut est trop petit, je prends 1 dans la colonne de gauche. Il vaut 10 dans ma colonne. différence : le résultat d'une soustraction. Je place les nombres virgule sous virgule . Ainsi, les unités sont sous les unités, les dixièmes sous les dixièmes, les centièmes sous les centièmes. J'ajoute des zéros à la fin, pour que tous les nombres aient autant de chiffres après la virgule. Je calcule comme avec des nombres entiers : de droite à gauche, avec les retenues ou les emprunts. Puis je remets la virgule sous les autres virgules. Pour vérifier une soustraction, j'additionne le résultat et le nombre que j'ai enlevé. Je dois retrouver le nombre de départ. Pour compléter à 1 : 0,75 plus 0,25 égale 1 ; 0,4 plus 0,6 égale 1."
  },
  "p5/additions-soustractions-decimaux/t3": {
-  "h": "1f412dc2",
-  "t": "Additionner. 12,5 plus 3,075 plus 0,46. J'écris 12,500 plus 3,075 plus 0,460. Je calcule colonne par colonne. 16,035. Soustraire. 8 moins 2,35. J'écris 8,00 moins 2,35. 8,00 moins 2,35 égale 5,65. Je vérifie : 5,65 plus 2,35 égale 8. 5,65."
+  "h": "e95beb69",
+  "t": "12,5 plus 3,075 plus 0,46. Je pose les nombres virgule sous virgule. J'ajoute des zéros pour avoir 3 chiffres après la virgule : 12,500 ; 3,075 ; 0,460. J'additionne colonne par colonne, de droite à gauche. 16,035. 8 moins 2,35. J'écris 8 avec deux chiffres après la virgule : 8,00. Je soustrais : 8,00 moins 2,35 égale 5,65. Je vérifie : 5,65 plus 2,35 égale 8. 5,65."
  },
  "p5/additions-soustractions-decimaux/t4": {
-  "h": "f7d7ab21",
-  "t": "Aligner à droite. Pour 4,5 plus 1,25, j'aligne les virgules , pas les derniers chiffres (sinon j'ajoute des dixièmes à des centièmes). Le nombre entier. Pour 8 moins 2,35, j'écris 8,00 , pas 0,08 (le 8 est sous les unités, pas sous les centièmes)."
+  "h": "e70eb3c4",
+  "t": "Aligner les virgules. pour 4,5 plus 1,25, j'aligne les virgules , et pas les derniers chiffres . Sinon, j'ajoute des dixièmes à des centièmes. Un nombre sans virgule. pour 8 moins 2,35, j'écris 8,00 , et pas 0,08 . Le 8 est un nombre d'unités : il va sous les unités."
  },
  "p5/aires/t1": {
   "h": "a62fb73f",
   "t": "Colorie des petits carrés de 1 cm² dans ce carré de 1 dm². Combien en faut-il pour colorier tout le grand carré ?"
  },
  "p5/aires/t2": {
-  "h": "10a8eb4d",
-  "t": "L' aire , c'est la place qu'occupe une surface. On la mesure avec des carrés : 1 cm² est un carré de 1 cm de côté. Les unités d'aire, de la plus grande à la plus petite : m², dm², cm², mm² . Un carré de 1 dm de côté contient 10 rangées de 10 carrés de 1 cm : 1 dm² égale 100 cm² . De même, 1 m² égale 100 dm² et 1 cm² égale 100 mm² . Pour passer à l'unité d'aire juste plus petite, je multiplie par 100 (pas par 10). Je choisis l'unité qui convient : un timbre se mesure en cm², une feuille en dm², le sol d'une classe en m²."
+  "h": "975503ea",
+  "t": "L' aire , c'est la place que prend une surface. On la mesure avec des carrés. 1 cm² est l'aire d'un carré de 1 cm de côté. Les unités d'aire, de la plus grande à la plus petite, sont m², dm², cm², mm² . Un carré de 1 dm de côté contient 10 rangées de 10 carrés de 1 cm. Cela fait 100 carrés : 1 dm² égale 100 cm² . De la même façon, 1 m² égale 100 dm² et 1 cm² égale 100 mm² . Pour passer à l'unité d'aire juste plus petite, je multiplie par 100 , et pas par 10. Je choisis l'unité qui convient. Un timbre se mesure en cm², une feuille en dm², le sol d'une classe en m²."
  },
  "p5/aires/t3": {
-  "h": "d56f8300",
-  "t": "Convertir. 3 dm² égale 3 fois 100 cm². 3 dm² égale 300 cm². Choisir l'unité. La surface d'une table de la classe : environ 50 dm², c'est-à-dire un demi-mètre carré. On l'exprime en dm² (ou en m²)."
+  "h": "df58f8cd",
+  "t": "3 dm², combien de cm² ? 1 dm², c'est 100 cm². Pour 3 dm², il y a 3 fois plus : 3 fois 100 égale 300. 3 dm² égale 300 cm². Quelle unité pour la surface d'une table de la classe ? Une table fait environ 50 dm², c'est-à-dire un demi-mètre carré. Le cm² serait trop petit. On l'exprime en dm² (ou en m²)."
  },
  "p5/aires/t4": {
-  "h": "92126627",
-  "t": "fois 10 au lieu de fois 100. 1 dm² égale 100 cm² , pas 10 cm² : un carré de 1 dm de côté contient 10 rangées de 10 petits carrés. Longueur ou aire. 1 m égale 100 cm, mais 1 m² égale 10000 cm² (100 fois 100), pas 100 cm² ."
+  "h": "f3613880",
+  "t": "100, et pas 10. 1 dm² égale 100 cm² , et pas 10 cm² . Un carré de 1 dm de côté contient 10 rangées de 10 petits carrés. Longueur ou aire. 1 m égale 100 cm. Mais 1 m² égale 10000 cm² , car 100 fois 100 égale 10000. Ce n'est pas 100 cm² ."
  },
  "p5/calcul-mental/t1": {
   "h": "5c650ab1",
   "t": "Choisis une astuce dans la machine et un nombre : la machine montre les étapes du calcul."
  },
  "p5/calcul-mental/t2": {
-  "h": "ade10eb4",
-  "t": "Multiplier par 0,1 , c'est diviser par 10. Multiplier par 0,5 , c'est prendre la moitié. Multiplier par 0,25 , c'est prendre le quart (la moitié de la moitié). Multiplier par 9 : je multiplie par 10, puis je retire le nombre une fois. Multiplier par 99 : je multiplie par 100, puis je retire le nombre une fois. Multiplier par 11 : je multiplie par 10, puis j'ajoute le nombre une fois. Multiplier par 101 : je multiplie par 100, puis j'ajoute le nombre une fois. Multiplier par 110 : je multiplie par 100, puis j'ajoute le nombre multiplié par 10. Multiplier par 25 : je multiplie par 100, puis je divise par 4. Diviser par 25 : je divise par 100, puis je multiplie par 4. Diviser par 50 : je divise par 100, puis je multiplie par 2. Je connais les décompositions de 100 : 100 égale 25 plus 75 égale 4 fois 25 égale 2 fois 50 égale 5 fois 20. Un calcul connu en donne d'autres : si 5 fois 12 égale 60, alors 0,5 fois 12 égale 6 et 5 fois 1,2 égale 6. fois 10, fois 100, fois 1000 : chaque chiffre glisse de 1, 2 ou 3 rangs vers la gauche : 3,45 fois 100 égale 345. : 10, : 100, : 1000 : il glisse vers la droite : 27,5 divisé par 10 égale 2,75. Diviser de tête : j'utilise les tables (4200 divisé par 7 égale 600, car 42 divisé par 7 égale 6) ou je décompose (96 divisé par 4 égale 80 : 4 plus 16 divisé par 4 égale 20 plus 4 égale 24). Pour un nombre caché ( combien fois 8 égale 4800), j'utilise l'opération inverse : 4800 divisé par 8 égale 600."
+  "h": "b07cff31",
+  "t": "Multiplier par 0,1 , c'est diviser par 10. Multiplier par 0,5 , c'est prendre la moitié. Multiplier par 0,25 , c'est prendre le quart : la moitié de la moitié. Multiplier par 9 : je multiplie par 10, puis j'enlève le nombre une fois. Multiplier par 99 : je multiplie par 100, puis j'enlève le nombre une fois. Multiplier par 11 : je multiplie par 10, puis j'ajoute le nombre une fois. Multiplier par 101 : je multiplie par 100, puis j'ajoute le nombre une fois. Multiplier par 110 : je multiplie par 100, puis j'ajoute le nombre multiplié par 10. Multiplier par 25 : je multiplie par 100, puis je divise par 4. Car 25, c'est 100 divisé par 4. Diviser par 25 : je divise par 100, puis je multiplie par 4. Diviser par 50 : je divise par 100, puis je multiplie par 2. Je connais les décompositions de 100 : 25 plus 75 égale 100 ; 4 fois 25 égale 100 ; 2 fois 50 égale 100 ; 5 fois 20 égale 100. Un calcul connu en donne d'autres. Si 5 fois 12 égale 60, alors 0,5 fois 12 égale 6, et 5 fois 1,2 égale 6. Multiplier par 10, 100 ou 1000 : chaque chiffre glisse de 1, 2 ou 3 rangs vers la gauche. 3,45 fois 100 égale 345. Diviser par 10, 100 ou 1000 : chaque chiffre glisse vers la droite. 27,5 divisé par 10 égale 2,75. Diviser de tête : j'utilise les tables. 4200 divisé par 7 égale 600, car 42 divisé par 7 égale 6. Ou je découpe le nombre : 96 : 4, c'est 80 divisé par 4 égale 20, plus 16 divisé par 4 égale 4, donc 24. Pour trouver un nombre caché , j'utilise l'opération inverse. Pour combien fois 8 égale 4800, je calcule 4800 divisé par 8 égale 600."
  },
  "p5/calcul-mental/t3": {
-  "h": "8d317a83",
-  "t": "fois 99. 34 fois 99 égale 34 fois 100 moins 34 égale 3400 moins 34. 3366. : 25. 700 divisé par 25 égale 700 : 100 fois 4 égale 7 fois 4. 28."
+  "h": "a5710891",
+  "t": "34 fois 99. Je multiplie par 100 : 34 fois 100 égale 3400. Puis j'enlève 34 une fois : 3400 moins 34 égale 3366. 3366. 700 divisé par 25. Je divise par 100 : 700 divisé par 100 égale 7. Puis je multiplie par 4 : 7 fois 4 égale 28. 28."
  },
  "p5/calcul-mental/t4": {
-  "h": "eb8af69b",
-  "t": "fois 9. 15 fois 9 égale 150 moins 15 égale 135 , pas 150 moins 9 égale 141 : je retire le nombre, pas 9. fois 0,5. 48 fois 0,5 égale 24 (la moitié), pas 240 : multiplier par 0,5 donne un résultat plus petit."
+  "h": "ba765ddb",
+  "t": "Multiplier par 9. 15 fois 9, c'est 150 moins 15 égale 135 , et pas 150 moins 9 égale 141 . J'enlève le nombre lui-même, pas 9. Multiplier par 0,5. 48 fois 0,5 égale 24 , c'est la moitié. Ce n'est pas 240 : quand on multiplie par 0,5, le résultat est plus petit."
  },
  "p5/cercle/t1": {
   "h": "40fba9b0",
   "t": "Ouvre le compas : l'écart entre la pointe et la mine, c'est le rayon. Fais tourner le compas : il trace un cercle."
  },
  "p5/cercle/t2": {
-  "h": "1422678e",
-  "t": "Les mots de la leçon. cercle : la ligne ronde, le bord ; le disque, c'est tout l'intérieur (comme une crêpe). centre : le point du milieu, où on pique la pointe du compas. rayon : un trait du centre jusqu'au cercle, comme un rayon de roue de vélo. diamètre : un trait qui traverse tout le cercle en passant par le centre : 2 rayons bout à bout. arc : un morceau de cercle, tracé avec le compas sans faire le tour complet. [AB] : le segment, le trait droit, qui va du point A au point B. Tous les points du cercle sont à la même distance du centre . Le rayon va du centre au cercle. Le diamètre traverse le cercle en passant par le centre : diamètre égale 2 fois rayon . Pour tracer un cercle de 3 cm de rayon, j' ouvre le compas de 3 cm , je pique la pointe au centre et je tourne. Triangle équilatéral au compas : je trace [AB] ; j'ouvre le compas de la longueur AB ; je trace un arc depuis A, puis depuis B ; les arcs se croisent en C. Triangle isocèle : même méthode, mais j'ouvre le compas d'une autre longueur que AB (par exemple 5 cm), et je garde la même ouverture pour les deux arcs : AC égale BC égale 5 cm."
+  "h": "32d57ad6",
+  "t": "Les mots de la leçon. cercle : la ligne ronde, le bord. Le disque, c'est tout l'intérieur, comme une crêpe. centre : le point du milieu, où on pique la pointe du compas. rayon : un trait qui va du centre jusqu'au cercle, comme un rayon de roue de vélo. diamètre : un trait qui traverse tout le cercle en passant par le centre. Il est fait de 2 rayons bout à bout. arc : un morceau de cercle, tracé au compas sans faire le tour complet. [AB] : le segment, c'est-à-dire le trait droit, qui va du point A au point B. Tous les points du cercle sont à la même distance du centre . Le rayon va du centre au cercle. Le diamètre traverse le cercle en passant par le centre. Diamètre égale 2 fois rayon . Pour tracer un cercle de 3 cm de rayon, j' ouvre le compas de 3 cm . Je pique la pointe au centre, et je tourne. Tracer un triangle équilatéral au compas : d'abord, je trace [AB]. Ensuite, j'ouvre le compas de la longueur AB. Puis je trace un arc depuis A, et un arc depuis B. Les deux arcs se croisent en C. Tracer un triangle isocèle : même méthode, mais j'ouvre le compas d'une autre longueur que AB, par exemple 5 cm. Je garde la même ouverture pour les deux arcs. Alors AC égale BC égale 5 cm."
  },
  "p5/cercle/t3": {
-  "h": "405e1416",
-  "t": "Diamètre. Le rayon mesure 4 cm. Diamètre égale 2 fois 4. 8 cm. Ouverture. Je veux un cercle de 10 cm de diamètre. Rayon égale 10 divisé par 2. J'ouvre le compas de 5 cm."
+  "h": "cd0705fb",
+  "t": "Le rayon mesure 4 cm. Combien mesure le diamètre ? Le diamètre, c'est 2 rayons : 2 fois 4 égale 8. 8 cm. Je veux un cercle de 10 cm de diamètre. De combien j'ouvre le compas ? J'ouvre le compas de la longueur du rayon. Le rayon est la moitié du diamètre : 10 divisé par 2 égale 5. J'ouvre le compas de 5 cm."
  },
  "p5/cercle/t4": {
-  "h": "c01bc4cc",
-  "t": "L'ouverture du compas. pour un cercle de 10 cm de diamètre, j'ouvre de 5 cm (le rayon), pas de 10 cm . Le diamètre passe par le centre. un segment qui relie deux points du cercle sans passer par le centre n'est pas un diamètre."
+  "h": "23fe0661",
+  "t": "L'ouverture du compas. pour un cercle de 10 cm de diamètre, j'ouvre le compas de 5 cm , le rayon. Pas de 10 cm . Le diamètre passe par le centre. un segment qui relie deux points du cercle sans passer par le centre n'est pas un diamètre."
  },
  "p5/comparer-encadrer-dixieme/t1": {
   "h": "96cd375e",
   "t": "Place deux nombres dans l'abaque, virgule sous virgule, et compare-les rang par rang, en partant de la gauche. Puis coupe la barre de 1 en dixièmes."
  },
  "p5/comparer-encadrer-dixieme/t2": {
-  "h": "ceca5c45",
-  "t": "Pour comparer, je compare d'abord les parties entières . Si elles sont égales, je compare les dixièmes , puis les centièmes, puis les millièmes. Je peux ajouter des zéros à la fin pour avoir autant de chiffres après la virgule : 12,6 égale 12,600, donc 12,006 est plus petit que 12,6. Encadrer au dixième : je cherche les deux dixièmes qui entourent le nombre : 4,3 est plus petit que 4,37 est plus petit que 4,4. Arrondir au dixième : je garde le dixième le plus proche : 4,37 est plus près de 4,4 que de 4,3. Intercaler : entre deux nombres décimaux, il y en a toujours d'autres. Entre 3,4 et 3,5, j'écris 3,40 et 3,50 : 3,41 ; 3,45 ; 3,49… sont entre les deux. Décomposer 1 : 1 égale 0,3 plus 0,7 égale 0,25 plus 0,75 ; 1 égale 10 fois 0,1 égale 4 fois 0,25 égale 2 fois 0,5."
+  "h": "2b49e585",
+  "t": "Pour comparer deux nombres décimaux, je compare d'abord les parties entières . Si elles sont égales, je compare les dixièmes . Puis, si besoin, les centièmes, puis les millièmes. Je peux ajouter des zéros à la fin pour avoir autant de chiffres après la virgule. 12,6, c'est 12,600. Donc 12,006 est plus petit que 12,6. Encadrer au dixième , c'est trouver les deux dixièmes qui entourent le nombre : 4,3 est plus petit que 4,37 est plus petit que 4,4. Arrondir au dixième , c'est garder le dixième le plus proche. 4,37 est plus près de 4,4 que de 4,3 : l'arrondi est 4,4. Intercaler , c'est écrire un nombre entre deux autres. Entre deux nombres décimaux, il y en a toujours d'autres. Entre 3,4 et 3,5, j'écris 3,40 et 3,50 : alors 3,41 ; 3,45 ; 3,49 sont entre les deux. Décomposer 1 , c'est l'écrire de plusieurs façons : 0,3 plus 0,7 égale 1 ; 0,25 plus 0,75 égale 1 ; 10 fois 0,1 égale 1 ; 4 fois 0,25 égale 1 ; 2 fois 0,5 égale 1."
  },
  "p5/comparer-encadrer-dixieme/t3": {
-  "h": "e85d07d7",
-  "t": "Comparer. 3,45 et 3,5. Mêmes unités (3). Dixièmes : 4 est plus petit que 5. 3,45 est plus petit que 3,5. Encadrer. 8,72 est entre 8,7 et 8,8. Il est plus près de 8,7. 8,7 est plus petit que 8,72 est plus petit que 8,8 ; arrondi au dixième : 8,7."
+  "h": "39a0b504",
+  "t": "Comparer 3,45 et 3,5. Les parties entières sont égales : 3. Je compare les dixièmes : 4 dixièmes et 5 dixièmes. 4 est plus petit que 5. 3,45 est plus petit que 3,5. Encadrer 8,72 au dixième, puis l'arrondir. 8,72 est entre 8,7 et 8,8. Il est plus près de 8,7, car 8,72 n'est qu'à 2 centièmes de 8,7. 8,7 est plus petit que 8,72 est plus petit que 8,8 ; arrondi au dixième : 8,7."
  },
  "p5/comparer-encadrer-dixieme/t4": {
-  "h": "0f59c64b",
-  "t": "Le nombre le plus long. 3,45 a plus de chiffres que 3,5, mais 3,45 est plus petit que 3,5 , pas 3,45 est plus grand que 3,5 : je compare rang par rang. Décomposer 1. 0,3 plus 0,7 égale 1 ; mais 0,3 plus 0,07 égale 1 (0,37) : j'additionne des dixièmes avec des dixièmes."
+  "h": "b108402b",
+  "t": "Le nombre le plus long n'est pas le plus grand. 3,45 a plus de chiffres que 3,5. Pourtant, 3,45 est plus petit que 3,5 . Je compare rang par rang, en commençant par la gauche. Des dixièmes avec des dixièmes. 0,3 plus 0,7 égale 1 . Mais 0,3 plus 0,07 ne fait pas 1 : cela fait 0,37. 0,07, ce sont des centièmes."
  },
  "p5/compter-dixiemes/t1": {
   "h": "4778eb93",
   "t": "Choisis un pas et saute sur la droite de 0 à 2. Compte combien de sauts il faut pour arriver à 1."
  },
  "p5/compter-dixiemes/t2": {
-  "h": "96a4480d",
-  "t": "Pour compter par 0,1, j'ajoute 1 dixième à chaque fois : 0,8 ; 0,9 ; 1 ; 1,1. Pour compter par 0,5, j'ajoute une demi-unité : 0 ; 0,5 ; 1 ; 1,5 ; 2. Pour compter par 0,25, j'ajoute un quart : 0 ; 0,25 ; 0,5 ; 0,75 ; 1. Il faut 4 sauts pour faire 1. Pour compter par 0,125, j'ajoute un huitième : 0,125 ; 0,25 ; 0,375 ; 0,5. Il faut 8 sauts pour faire 1. Pour trouver la règle d'une suite, je calcule l'écart entre deux nombres qui se suivent, et je vérifie qu'il est toujours le même."
+  "h": "90b7df24",
+  "t": "Compter par 0,1 , c'est ajouter 1 dixième à chaque fois : 0,8 ; 0,9 ; 1 ; 1,1. Compter par 0,5 , c'est ajouter une demi-unité à chaque fois : 0 ; 0,5 ; 1 ; 1,5 ; 2. Compter par 0,25 , c'est ajouter un quart à chaque fois : 0 ; 0,25 ; 0,5 ; 0,75 ; 1. Il faut 4 sauts pour arriver à 1. Compter par 0,125 , c'est ajouter un huitième à chaque fois : 0,125 ; 0,25 ; 0,375 ; 0,5. Il faut 8 sauts pour arriver à 1. Pour trouver la règle d'une suite, je calcule l'écart entre deux nombres qui se suivent. Puis je vérifie que l'écart est toujours le même."
  },
  "p5/compter-dixiemes/t3": {
-  "h": "4d1cd24e",
-  "t": "Continuer une suite. 1,25 ; 1,5 ; 1,75 ; … L'écart est 0,25. 1,75 plus 0,25 égale 2. Le nombre suivant est 2. Combien de sauts ? Je compte par 0,2 de 0 à 1 : 0,2 ; 0,4 ; 0,6 ; 0,8 ; 1. 5 sauts."
+  "h": "2d2512d8",
+  "t": "Continuer la suite 1,25 ; 1,5 ; 1,75 ; …. De 1,25 à 1,5, l'écart est 0,25. De 1,5 à 1,75, aussi. J'ajoute encore 0,25 : 1,75 plus 0,25 égale 2. Le nombre suivant est 2. Combien de sauts de 0,2 pour aller de 0 à 1 ? Je compte : 0,2 ; 0,4 ; 0,6 ; 0,8 ; 1. J'ai fait un saut pour chaque nombre. 5 sauts."
  },
  "p5/compter-dixiemes/t4": {
-  "h": "35ce0af6",
-  "t": "Après 0,9. En comptant par 0,1, après 0,9 vient 1 , pas 0,10 : 10 dixièmes font 1 unité. Après 0,75. En comptant par 0,25, après 0,75 vient 1 , pas 0,100 ."
+  "h": "a5ba8857",
+  "t": "Après 0,9. en comptant par 0,1, après 0,9 vient 1 , et pas 0,10 . 10 dixièmes font 1 unité. Après 0,75. en comptant par 0,25, après 0,75 vient 1 , et pas 0,100 . 4 quarts font 1 unité."
  },
  "p5/decimaux-millieme/t1": {
   "h": "d0907c05",
   "t": "Agrandis la droite avec la loupe : entre deux unités, il y a 10 dixièmes ; entre deux dixièmes, 10 centièmes ; entre deux centièmes, 10 millièmes."
  },
  "p5/decimaux-millieme/t2": {
-  "h": "8803b92a",
-  "t": "Un nombre décimal a une partie entière (avant la virgule) et une partie décimale (après la virgule). Après la virgule : les dixièmes , puis les centièmes , puis les millièmes . 1 unité égale 10 dixièmes égale 100 centièmes égale 1000 millièmes. 3,045 se lit « 3 unités et 45 millièmes » (ou « trois virgule zéro quarante-cinq »). Les zéros à la fin de la partie décimale ne changent rien : 12,6 égale 12,60 égale 12,600. Mais un zéro à l'intérieur compte : 12,06 n'est pas 12,6. Sur une droite graduée, je regarde d'abord ce que vaut un petit trait : je compte les intervalles (les petits sauts) entre deux nombres écrits."
+  "h": "e9e0b4fa",
+  "t": "Un nombre décimal a deux parties. La partie entière est avant la virgule. La partie décimale est après la virgule. Après la virgule, on trouve d'abord les dixièmes , puis les centièmes , puis les millièmes . 1 unité, c'est 10 dixièmes, ou 100 centièmes, ou 1000 millièmes. 3,045 se lit « 3 unités et 45 millièmes », ou « trois virgule zéro quarante-cinq ». Un zéro à la fin de la partie décimale ne change rien : 12,6 égale 12,60 égale 12,600. Mais un zéro à l'intérieur compte : 12,06 n'est pas 12,6. Sur une droite graduée, je cherche d'abord ce que vaut un petit trait . Pour cela, je compte les petits sauts entre deux nombres écrits."
  },
  "p5/decimaux-millieme/t3": {
-  "h": "964ec83f",
-  "t": "Lire un nombre. 7,308 : 7 unités, 3 dixièmes, 0 centième, 8 millièmes. 7 unités et 308 millièmes. Lire la droite. Entre 2,4 et 2,5, il y a 10 petits intervalles : chaque petit trait ajoute 0,01. La flèche est sur le 3e trait après 2,4. La flèche montre 2,43."
+  "h": "801e09fd",
+  "t": "Lire 7,308. 7 est la partie entière. Après la virgule : 3 dixièmes, 0 centième, 8 millièmes. Les trois chiffres après la virgule font 308 millièmes. 7 unités et 308 millièmes. Lire la droite. Entre 2,4 et 2,5, il y a 10 petits intervalles. Chaque petit trait ajoute donc 0,01. La flèche est sur le 3e trait après 2,4 : 2,41 ; 2,42 ; 2,43. La flèche montre 2,43."
  },
  "p5/decimaux-millieme/t4": {
-  "h": "8c5b2f89",
-  "t": "Le zéro qui garde la place. 4 unités et 5 centièmes s'écrit 4,05 , pas 4,5 : il n'y a pas de dixième, je mets un zéro. Un petit trait égale 1. Un petit trait vaut toujours 1 . Avant de lire, je cherche ce que vaut un petit trait : ici, il vaut 0,01."
+  "h": "33c1d7f6",
+  "t": "Le zéro qui garde la place. 4 unités et 5 centièmes s'écrit 4,05 , et pas 4,5 . Il n'y a pas de dixième : j'écris un 0 à sa place. Un petit trait ne vaut pas toujours 1. avant de lire, je cherche ce que vaut un petit trait . Sur la droite de l'exemple, il vaut 0,01, et pas 1 ."
  },
  "p5/division-ecrite/t1": {
   "h": "5ce0ca8b",
   "t": "Suis la division posée étape par étape : combien de fois le diviseur ? Je multiplie, je soustrais, j'abaisse le chiffre suivant."
  },
  "p5/division-ecrite/t2": {
-  "h": "63a27046",
-  "t": "Le signe « : » (deux-points) se lit divisé par : 857 : 6, c'est « 857 divisé par 6 ». Sur la calculatrice, la même opération s'écrit ÷ . Les mots : dans 857 : 6, 857 est le dividende , 6 le diviseur ; le résultat est le quotient , et ce qui reste est le reste . Je commence par la gauche : je prends assez de chiffres pour que le diviseur y aille au moins une fois. À chaque étape : combien de fois ? je multiplie , je soustrais , j' abaisse le chiffre suivant. Le reste est toujours plus petit que le diviseur . Je vérifie : quotient fois diviseur plus reste égale dividende. C'est aussi comme ça que je trouve un dividende caché : combien divisé par 6 égale 142, donc 142 fois 6 égale 852. Un diviseur caché (852 divisé par combien égale 142) : je cherche combien de fois 142 dans 852 ; j'essaie : 142 fois 6 égale 852, donc c'est 6."
+  "h": "51504c8a",
+  "t": "Les mots de la leçon. dividende : le nombre qu'on partage. Dans 857 : 6, c'est 857. diviseur : le nombre par lequel on divise. Dans 857 : 6, c'est 6. quotient : le résultat de la division. reste : ce qui reste quand on ne peut plus partager. Le signe « : » se lit divisé par . 857 : 6 se lit « 857 divisé par 6 ». Sur la calculatrice, on tape ÷ pour la même opération. Je commence par la gauche du dividende. Je prends assez de chiffres pour que le diviseur y aille au moins une fois. À chaque étape, je fais 4 choses. Je cherche combien de fois le diviseur y va. Je multiplie . Je soustrais . Puis j' abaisse le chiffre suivant. Le reste est toujours plus petit que le diviseur . Pour vérifier, je calcule quotient fois diviseur plus reste. Je dois retrouver le dividende. Cela sert aussi pour un dividende caché . Pour combien divisé par 6 égale 142, je calcule 142 fois 6 égale 852. Pour un diviseur caché , comme 852 divisé par combien égale 142, j'essaie des nombres. 142 fois 6 égale 852 : le diviseur est 6."
  },
  "p5/division-ecrite/t3": {
-  "h": "6000e1c0",
-  "t": "Poser 857 divisé par 6. 8 divisé par 6 , 1, reste 2. J'abaisse le 5 , 25. 25 divisé par 6 , 4, reste 1. J'abaisse le 7 , 17. 17 divisé par 6 , 2, reste 5. quotient 142, reste 5. Vérifier. 142 fois 6 plus 5 égale 852 plus 5 égale 857. C'est juste."
+  "h": "37156a63",
+  "t": "Poser 857 divisé par 6. Dans 8, combien de fois 6 ? 1 fois, il reste 2. J'abaisse le 5 : j'ai 25. Dans 25, combien de fois 6 ? 4 fois, il reste 1. J'abaisse le 7 : j'ai 17. Dans 17, combien de fois 6 ? 2 fois, il reste 5. quotient 142, reste 5. Vérifier 857 divisé par 6. Je calcule quotient fois diviseur plus reste : 142 fois 6 égale 852, et 852 plus 5 égale 857. Je retrouve le dividende. C'est juste."
  },
  "p5/division-ecrite/t4": {
-  "h": "a0e73b2c",
-  "t": "Le zéro au quotient. 624 : 3 : 6 divisé par 3 , 2 ; 2 divisé par 3 , 0 (je l'écris !) ; 24 divisé par 3 , 8. Quotient 208 , pas 28 . Un reste trop grand. Si mon reste est plus grand que le diviseur, le diviseur y allait encore une fois : je recommence l'étape."
+  "h": "482bb3ae",
+  "t": "Le zéro au quotient. pour 624 : 3, dans 6, il y a 2 fois 3. J'abaisse le 2 : dans 2, il n'y a pas 3. J'écris 0 au quotient. J'abaisse le 4 : dans 24, il y a 8 fois 3. Le quotient est 208 , et pas 28 . Un reste trop grand. si mon reste est plus grand que le diviseur, c'est que le diviseur y allait encore une fois . Je recommence l'étape."
  },
  "p5/durees/t1": {
   "h": "a6a6803e",
   "t": "Choisis l'heure de départ, puis la durée. L'aiguille avance : à quelle heure arrives-tu ?"
  },
  "p5/durees/t2": {
-  "h": "1a19f7e2",
-  "t": "Les mots de la leçon. durée : le temps que dure quelque chose. heure pile : l'heure juste, avec 0 minute (10 h 00). 1 heure égale 60 minutes . Une demi-heure égale 30 min ; un quart d'heure égale 15 min. Pour trouver l' heure d'arrivée , j'ajoute la durée en passant par l'heure pile : 9 h 45 plus 35 min , 9 h 45 plus 15 min égale 10 h, puis plus 20 min égale 10 h 20 . Pour trouver une durée , je compte jusqu'à l'heure pile, puis après : de 9 h 45 à 10 h 20, c'est 15 min plus 20 min égale 35 min . Pour trouver l' heure de départ , je recule de la durée : arrivée 10 h 20, durée 35 min , départ 9 h 45 . Un projet se compte en jours et en fractions de jour : une demi-journée, c'est un matin ou un après-midi d'école."
+  "h": "ae1f66d7",
+  "t": "Les mots de la leçon. durée : le temps que dure quelque chose. heure pile : l'heure juste, avec 0 minute, comme 10 h 00. 1 heure égale 60 minutes . Une demi-heure égale 30 min. Un quart d'heure égale 15 min. Pour trouver l' heure d'arrivée , j'ajoute la durée en passant par l'heure pile. Par exemple, 9 h 45 plus 35 min : d'abord 9 h 45 plus 15 min égale 10 h. Il reste 20 min : 10 h plus 20 min égale 10 h 20 . Pour trouver une durée , je compte jusqu'à l'heure pile, puis après. De 9 h 45 à 10 h, il y a 15 min. De 10 h à 10 h 20, il y a 20 min. En tout : 15 plus 20 égale 35 min . Pour trouver l' heure de départ , je recule de la durée. J'arrive à 10 h 20 après 35 min de trajet : je suis parti à 9 h 45 . Un projet se compte en jours et en morceaux de jour. Une demi-journée, c'est un matin ou un après-midi d'école."
  },
  "p5/durees/t3": {
-  "h": "5a1d9010",
-  "t": "Arrivée. Le bus part à 14 h 50 et roule 25 min. 14 h 50 plus 10 min égale 15 h ; plus 15 min. 15 h 15. Durée. Le film commence à 18 h 40 et finit à 19 h 25. 20 min plus 25 min. 45 min."
+  "h": "d59da95c",
+  "t": "Le bus part à 14 h 50 et roule 25 min. À quelle heure arrive-t-il ? D'abord, jusqu'à l'heure pile : 14 h 50 plus 10 min égale 15 h. Il reste 15 min : 15 h plus 15 min égale 15 h 15. 15 h 15. Le film commence à 18 h 40 et finit à 19 h 25. Combien de temps dure-t-il ? De 18 h 40 à 19 h, il y a 20 min. De 19 h à 19 h 25, il y a 25 min. En tout : 20 plus 25 égale 45. 45 min."
  },
  "p5/durees/t4": {
-  "h": "1729f4ad",
-  "t": "100 minutes dans une heure. 9 h 45 plus 35 min égale 10 h 20 , pas 9 h 80 : après 59 minutes, on passe à l'heure suivante. Soustraire les heures. de 9 h 50 à 10 h 10, il y a 20 min , pas 1 h ."
+  "h": "940d968f",
+  "t": "Une heure a 60 minutes. 9 h 45 plus 35 min égale 10 h 20 , et pas 9 h 80 . Après 59 minutes, on passe à l'heure suivante. Compter les minutes, pas les heures. de 9 h 50 à 10 h 10, il y a 20 min , et pas 1 h . L'heure change, mais il ne s'est passé que 20 minutes."
  },
  "p5/eau/t1": {
   "h": "da5cd126",
   "t": "Remplis d'eau un cube de 10 cm de côté (1 dm³). Verse-le dans une bouteille d'un litre, puis pose-la sur la balance. Que remarques-tu ?"
  },
  "p5/eau/t2": {
-  "h": "0c02f70d",
-  "t": "Un cube de 1 dm de côté (10 cm) a un volume de 1 dm³ . Rempli d'eau, il contient 1 litre . 1 litre d'eau pèse 1 kg (sans compter le récipient). Pour l'eau : 1 dm³ égale 1 l égale 1 kg . Donc 5 l d'eau pèsent 5 kg, et 0,5 l (une demi-bouteille) pèse 0,5 kg égale 500 g. C'est vrai pour l' eau : 1 litre d'huile pèse moins de 1 kg ; 1 litre de sable pèse plus de 1 kg."
+  "h": "4600f29d",
+  "t": "Un cube de 1 dm de côté (10 cm) a un volume de 1 dm³ . Rempli d'eau, il contient 1 litre . 1 litre d'eau pèse 1 kg , sans compter le récipient. Pour l'eau, on retient donc : 1 dm³ égale 1 l égale 1 kg . Ainsi, 5 l d'eau pèsent 5 kg. Une demi-bouteille de 0,5 l pèse 0,5 kg, c'est-à-dire 500 g. Cela n'est vrai que pour l' eau . 1 litre d'huile pèse moins de 1 kg. 1 litre de sable pèse plus de 1 kg."
  },
  "p5/eau/t3": {
-  "h": "acfb4cef",
-  "t": "Un seau. Un seau contient 8 l d'eau. L'eau pèse 8 kg. Des bouteilles. 6 bouteilles de 1,5 l d'eau. 6 fois 1,5 égale 9 l. L'eau pèse 9 kg."
+  "h": "883457b3",
+  "t": "Un seau contient 8 l d'eau. Combien pèse l'eau ? 1 litre d'eau pèse 1 kg. 8 litres pèsent donc 8 kg. L'eau pèse 8 kg. 6 bouteilles de 1,5 l d'eau. D'abord, combien de litres en tout ? 6 fois 1,5 égale 9 l. Ensuite, 9 litres d'eau pèsent 9 kg. L'eau pèse 9 kg."
  },
  "p5/eau/t4": {
-  "h": "42254dcc",
-  "t": "Toutes les matières. 1 l d'eau pèse 1 kg ; mais 1 l de sable ne pèse pas 1 kg : le lien est vrai pour l'eau . Le récipient. un seau de 8 l d'eau pèse un peu plus que 8 kg : le seau lui-même a une masse."
+  "h": "84f56b36",
+  "t": "Seulement pour l'eau. 1 l d'eau pèse 1 kg . Mais 1 l de sable ne pèse pas 1 kg : il pèse plus. Ce lien n'est vrai que pour l'eau . Le récipient. un seau de 8 l d'eau pèse un peu plus que 8 kg , car le seau lui-même a une masse."
  },
  "p5/echelles-cartes/t1": {
   "h": "96745f32",
   "t": "Mesure un meuble sur le plan de la chambre avec la latte. Le plan est à l'échelle 1/50 : la vraie longueur s'affiche."
  },
  "p5/echelles-cartes/t2": {
-  "h": "caba27ce",
-  "t": "Les mots de la leçon. plan : un dessin vu du dessus d'un endroit petit : une chambre, une maison, un quartier. carte : un dessin vu du dessus d'un grand endroit : une région, un pays. échelle : elle dit combien de fois le dessin est plus petit que la réalité. Une échelle s'écrit comme une fraction : à l'échelle 1/50 , 1 cm sur le plan représente 50 cm dans la réalité. À l'échelle 1/1 , le dessin a la taille réelle. À 1/20 , la réalité est 20 fois plus grande ; à 1/100 , 100 fois plus grande. Pour trouver la vraie longueur , je multiplie la longueur sur le plan par le nombre de l'échelle : 4 cm à 1/50 , 4 fois 50 cm égale 200 cm égale 2 m . Sur une carte, l' échelle linéaire est une petite barre : par exemple « 1 cm 5 km ». Je compte combien de fois elle entre dans la distance."
+  "h": "d18b85d4",
+  "t": "Les mots de la leçon. plan : un dessin vu du dessus d'un petit endroit, comme une chambre, une maison ou un quartier. carte : un dessin vu du dessus d'un grand endroit, comme une région ou un pays. échelle : elle dit combien de fois le dessin est plus petit que la réalité. Une échelle s'écrit comme une fraction. À l'échelle 1/50 , 1 cm sur le plan représente 50 cm dans la réalité. À l'échelle 1/1 , le dessin a la taille réelle. À 1/20 , la réalité est 20 fois plus grande. À 1/100 , elle est 100 fois plus grande. Pour trouver la vraie longueur , je multiplie la longueur sur le plan par le nombre de l'échelle. 4 cm à l'échelle 1/50 : 4 fois 50 égale 200 cm, c'est-à-dire 2 m . Sur une carte, l' échelle linéaire est une petite barre, par exemple « 1 cm 5 km ». Je compte combien de fois elle entre dans la distance."
  },
  "p5/echelles-cartes/t3": {
-  "h": "407904c2",
-  "t": "Plan. Une table mesure 3 cm sur un plan à l'échelle 1/50. 3 fois 50 cm égale 150 cm. La table mesure 1,5 m. Carte. Sur la carte, 1 cm 5 km. Deux villages sont à 7 cm. 7 fois 5 km. 35 km."
+  "h": "a6e5da2a",
+  "t": "Une table mesure 3 cm sur un plan à l'échelle 1/50. Quelle est sa vraie longueur ? 1 cm représente 50 cm. Pour 3 cm : 3 fois 50 égale 150 cm. 150 cm, c'est 1,5 m. La table mesure 1,5 m. Sur la carte, 1 cm représente 5 km. Deux villages sont à 7 cm. Quelle est la vraie distance ? Chaque centimètre représente 5 km. Pour 7 cm : 7 fois 5 égale 35. 35 km."
  },
  "p5/echelles-cartes/t4": {
-  "h": "81d92037",
-  "t": "Diviser au lieu de multiplier. à l'échelle 1/100, 3 cm sur le plan valent 300 cm égale 3 m dans la réalité, pas 0,03 cm . Oublier l'unité. 1/50 veut dire 1 cm , 50 cm , pas 50 m ."
+  "h": "d72eb5b4",
+  "t": "Multiplier, et pas diviser. à l'échelle 1/100, 3 cm sur le plan valent 300 cm égale 3 m dans la réalité, et pas 0,03 cm . La réalité est plus grande que le dessin. Ne pas changer l'unité. à 1/50, 1 cm représente 50 cm , et pas 50 m ."
  },
  "p5/enigmes-logiques/t1": {
   "h": "3bbd5692",
   "t": "Lis les indices et touche les cases : , puis , puis vide. Quand une ligne a son , les autres cases de la ligne et de la colonne deviennent ."
  },
  "p5/enigmes-logiques/t2": {
-  "h": "aa9bf560",
-  "t": "Le tableau a 5 lignes et 5 colonnes : 25 cases. Chaque personne n'a qu' une réponse, et chaque réponse ne va qu'à une personne. Un indice « Zoé ne joue pas au foot » donne une croix . Un indice « Zoé joue au tennis » donne une coche . Quand je place une coche , je mets une croix dans le reste de sa ligne et de sa colonne. Quand une ligne a 4 croix , la dernière case est forcément ."
+  "h": "ce8d69d9",
+  "t": "Le tableau a 5 lignes et 5 colonnes : 25 cases. Chaque personne n'a qu' une réponse, et chaque réponse ne va qu'à une personne. Un indice comme « Zoé ne joue pas au foot » me fait mettre une croix . Un indice comme « Zoé joue au tennis » me fait mettre une coche . Quand je mets une coche , je mets des croix dans le reste de sa ligne et dans le reste de sa colonne. Quand une ligne a déjà 4 croix , la dernière case est forcément une coche ."
  },
  "p5/enigmes-logiques/t3": {
-  "h": "bf8daf03",
-  "t": "une coche. « Hugo joue de la guitare ». dans la case Hugo-guitare, ailleurs dans sa ligne et sa colonne. La dernière case. Dans la ligne de Lucie, il y a déjà 4 croix ; il reste la case « piano ». Lucie joue du piano."
+  "h": "29ad8c17",
+  "t": "L'indice dit : « Hugo joue de la guitare ». Je mets une coche dans la case Hugo-guitare. Hugo ne fait rien d'autre, et personne d'autre ne joue de la guitare. Une coche dans la case Hugo-guitare, des croix ailleurs dans sa ligne et dans sa colonne. Dans la ligne de Lucie, il y a déjà 4 croix ; il reste la case « piano ». Lucie doit avoir une réponse, et c'est la seule case libre. Lucie joue du piano."
  },
  "p5/enigmes-logiques/t4": {
-  "h": "c80f6aee",
-  "t": "Deviner. je ne mets une coche que quand c'est sûr ; sinon, je laisse la case vide et je cherche un autre indice ; je ne mets rien au hasard . Oublier la colonne. une coche élimine les autres cases de sa ligne et de sa colonne ."
+  "h": "25f9619c",
+  "t": "Ne pas deviner. je ne mets une coche que quand c'est sûr . Sinon, je laisse la case vide et je cherche un autre indice. Je ne mets rien au hasard . Penser à la colonne. une coche élimine les autres cases de sa ligne et de sa colonne ."
  },
  "p5/estimer-calculatrice/t1": {
   "h": "cd78898a",
   "t": "Arrondis les nombres pour estimer le résultat, puis compare avec la calculatrice. Repère le résultat qui ne peut pas être juste."
  },
  "p5/estimer-calculatrice/t2": {
-  "h": "9fd56939",
-  "t": "Les mots de la leçon. estimer : trouver le résultat à peu près, avec des nombres ronds. le signe environ : se lit « environ » : 398, c'est environ 400. plausible : possible, raisonnable : qui ressemble à ce qu'on attendait. opération inverse : l'opération qui défait la première : fois est défaite par :, plus par −. Pour estimer , j'arrondis les nombres à des nombres « ronds » faciles à calculer : 398 plus 205, c'est environ 400 plus 200 égale 600. Un résultat est plausible s'il est proche de mon estimation. S'il en est très loin, je me suis sans doute trompé (une touche, une virgule, une retenue). La calculatrice est utile pour les grands calculs (4528 fois 37). Pour 300 fois 2 ou 50 : 10, le calcul mental est plus rapide. Je vérifie avec l'opération inverse : si 1200 divisé par 4 égale 300, alors 300 fois 4 doit faire 1200."
+  "h": "92bddc02",
+  "t": "Les mots de la leçon. estimer : trouver le résultat à peu près, avec des nombres ronds. le signe environ : ce signe se lit « environ ». 398, c'est environ 400 veut dire « 398, c'est environ 400 ». opération inverse : l'opération qui défait la première. La division défait la multiplication. La soustraction défait l'addition. Pour estimer , je remplace les nombres par des nombres ronds, faciles à calculer. Pour 398 plus 205 : 398 est proche de 400, et 205 est proche de 200. 400 plus 200 égale 600. Si mon résultat est proche de mon estimation, il est sans doute juste. S'il en est très loin, je me suis sans doute trompé : une touche, une virgule ou une retenue. La calculatrice est utile pour les grands calculs, comme 4528 fois 37. Pour 300 fois 2 ou 50 : 10, le calcul mental est plus rapide. Je vérifie avec l'opération inverse. Si 1200 divisé par 4 égale 300, alors 300 fois 4 doit faire 1200."
  },
  "p5/estimer-calculatrice/t3": {
-  "h": "267e220e",
-  "t": "Estimer. 49 fois 21, c'est environ 50 fois 20 égale 1000. Le résultat est proche de 1000 (il fait 1029). Un résultat impossible. La calculatrice affiche 12,5 plus 7,8 égale 90,5. J'estime : 13 plus 8 égale 21. 90,5 est impossible : j'ai oublié la virgule (78 au lieu de 7,8) ; je recommence."
+  "h": "5f4f548d",
+  "t": "Estimer 49 fois 21. 49 est proche de 50, et 21 est proche de 20. 50 fois 20 égale 1000. Le vrai résultat est 1029. Le résultat est proche de 1000. La calculatrice affiche 12,5 plus 7,8 égale 90,5. Est-ce possible ? J'estime : 12,5 est proche de 13, et 7,8 est proche de 8. 13 plus 8 égale 21. 90,5 est très loin de 21. J'ai sans doute oublié la virgule : j'ai tapé 78 au lieu de 7,8. 90,5 est impossible : je recommence."
  },
  "p5/estimer-calculatrice/t4": {
-  "h": "1243c4fb",
-  "t": "Croire la machine sans réfléchir. Même avec une calculatrice, j'estime d'abord : si je tape mal une touche, la machine donne quand même le bon résultat : elle calcule ce que j'ai tapé. Arrondir trop loin. Pour 38 fois 6, j'arrondis à 40 fois 6 égale 240 , pas à 100 fois 6 : l'estimation doit rester proche."
+  "h": "b46853d8",
+  "t": "Croire la machine sans réfléchir. même avec une calculatrice, j'estime d'abord . Si je tape mal une touche, la machine ne donne pas quand même le bon résultat : elle calcule ce que j'ai tapé. Arrondir trop loin. pour 38 fois 6, j'arrondis à 40 fois 6 égale 240 , et pas à 100 fois 6 . L'estimation doit rester proche du vrai calcul."
  },
  "p5/fraction-decimal-pourcentage/t1": {
   "h": "9e091ea2",
   "t": "Colorie une part du carré de 100 cases. Elle s'écrit de trois façons : en fraction, en nombre décimal et en pourcentage."
  },
  "p5/fraction-decimal-pourcentage/t2": {
-  "h": "a2f87b61",
-  "t": "Une même part peut s'écrire de trois façons : 3/4 égale 75/100 égale 0,75 égale 75 % . Pour passer au pourcentage, je cherche la fraction sur 100 : 1/4 égale 25/100 égale 25 % ; 1/5 égale 20/100 égale 20 %. Les parts à connaitre : 1/2 égale 0,5 égale 50 % ; 1/4 égale 0,25 égale 25 % ; 3/4 égale 0,75 égale 75 % ; 1/10 égale 0,1 égale 10 % ; 1/5 égale 0,2 égale 20 % . Pour comparer, j'écris les parts de la même façon, par exemple toutes en pourcentage."
+  "h": "fdc4d81e",
+  "t": "Une même part peut s'écrire de plusieurs façons : 3/4 égale 75/100 égale 0,75 égale 75 % . Pour écrire un pourcentage, je cherche la fraction sur 100 . 1/4 égale 25/100 égale 25 %. 1/5 égale 20/100 égale 20 %. À connaitre : 1/2 égale 0,5 égale 50 % ; 1/4 égale 0,25 égale 25 % ; 3/4 égale 0,75 égale 75 % ; 1/10 égale 0,1 égale 10 % ; 1/5 égale 0,2 égale 20 % . Pour comparer deux parts, je les écris de la même façon, par exemple toutes en pourcentage."
  },
  "p5/fraction-decimal-pourcentage/t3": {
-  "h": "95cb59d6",
-  "t": "Trois écritures. 2/5 égale 40/100. 2/5 égale 0,4 égale 40 %. Comparer. 0,3 et 1/4. 0,3 égale 30 % et 1/4 égale 25 %. 0,3 est plus grand que 1/4."
+  "h": "c5029aa4",
+  "t": "2/5 : en nombre décimal et en pourcentage. Je cherche la fraction sur 100 : je multiplie en haut et en bas par 20. 2/5 égale 40/100. 40 centièmes, c'est 0,40, donc 0,4, et c'est 40 %. 2/5 égale 0,4 égale 40 %. Comparer 0,3 et 1/4. J'écris les deux en pourcentage. 0,3 égale 30/100 égale 30 %. 1/4 égale 25 %. 30 % est plus grand que 25 %. 0,3 est plus grand que 1/4."
  },
  "p5/fraction-decimal-pourcentage/t4": {
-  "h": "a9d4522e",
-  "t": "Le chiffre recopié. 1/4, ce n'est pas 4 % ni 0,4 : c'est 25 % et 0,25 . 0,5 n'est pas 5 %. 0,5 égale 50 % , pas 5 % ."
+  "h": "e28d459f",
+  "t": "Ne pas recopier le chiffre. 1/4, ce n'est pas 4 % , ni 0,4 . C'est 25 % et 0,25 . 0,5 n'est pas 5 %. 0,5 égale 50/100 égale 50 % , et pas 5 % ."
  },
  "p5/fractions-plus-grandes-1/t1": {
   "h": "10fdb530",
   "t": "Coupe les barres en parts égales et colorie des parts. Quand tu dépasses une barre entière, continue sur la barre suivante."
  },
  "p5/fractions-plus-grandes-1/t2": {
-  "h": "6ba8820f",
-  "t": "Les mots de la leçon. fraction : un nombre qui dit quelle part on prend d'une chose coupée en parts égales : 3/4, c'est 3 parts d'une pizza coupée en 4. l'unité : ici, la chose entière (la barre, la pizza). entier : un nombre sans virgule ni fraction (1, 2, 3…). simplifier : écrire la même part avec moins de morceaux, plus grands : 2/4 de pizza égale 1/2 pizza. Le dénominateur (en bas) dit en combien de parts égales on coupe l'unité. Le numérateur (en haut) dit combien de parts on prend. Si le numérateur est plus petit que le dénominateur, la fraction est plus petite que 1 (3/4). S'il est égal , elle vaut 1 (4/4). S'il est plus grand , elle est plus grande que 1 (7/4). 7/4 égale 4/4 plus 3/4 égale 1 plus 3/4 : une unité entière et 3 quarts. Additionner (même dénominateur) : j'additionne les numérateurs : 3/4 plus 2/4 égale 5/4. Multiplier par un entier : 3 fois 2/5 égale 6/5. Puis je simplifie si je peux : 6/4 égale 3/2. Ranger : même dénominateur , le plus grand numérateur gagne (5/8 est plus grand que 3/8) ; même numérateur , le plus petit dénominateur gagne (3/4 est plus grand que 3/8, car les quarts sont plus grands que les huitièmes)."
+  "h": "46a95d0f",
+  "t": "Les mots de la leçon. fraction : un nombre qui dit quelle part on prend d'une chose coupée en parts égales. 3/4, ce sont 3 parts d'une pizza coupée en 4. unité : ici, la chose entière : la barre, la pizza. entier : un nombre sans virgule ni fraction, comme 1, 2 ou 3. simplifier : écrire la même part avec moins de morceaux, plus grands. 2/4 de pizza, c'est 1/2 pizza. Le dénominateur , en bas, dit en combien de parts égales on coupe l'unité. Le numérateur , en haut, dit combien de parts on prend. Si le numérateur est plus petit que le dénominateur, la fraction est plus petite que 1 : 3/4. S'il est égal , elle vaut 1 : 4/4. S'il est plus grand , elle est plus grande que 1 : 7/4. 7/4, c'est 4/4 et encore 3/4 : 1 plus 3/4 . Une unité entière et 3 quarts. Additionner des fractions de même dénominateur : j'additionne les numérateurs. 3/4 plus 2/4 égale 5/4. Multiplier par un entier : je multiplie le numérateur. 3 fois 2/5 égale 6/5. Puis je simplifie si je peux : 6/4 égale 3/2. Ranger : si le dénominateur est le même, la plus grande fraction a le plus grand numérateur : 5/8 est plus grand que 3/8. Si le numérateur est le même, la plus grande a le plus petit dénominateur : 3/4 est plus grand que 3/8, car un quart est plus grand qu'un huitième."
  },
  "p5/fractions-plus-grandes-1/t3": {
-  "h": "bc0d563a",
-  "t": "Plus grand que 1. 9/4 égale 4/4 plus 4/4 plus 1/4. 9/4 égale 2 plus 1/4. Additionner. 3/4 plus 3/4 égale 6/4 égale 3/2. 3/2 égale 1 plus 1/2."
+  "h": "018b3bb8",
+  "t": "9/4, combien d'unités ? 4 quarts font une unité. Dans 9 quarts, il y a 2 fois 4 quarts, et il reste 1 quart : 9/4 égale 4/4 plus 4/4 plus 1/4. 9/4 égale 2 plus 1/4. 3/4 plus 3/4. J'additionne les numérateurs : 3 plus 3 égale 6. Cela fait 6/4. Je simplifie : 6/4 égale 3/2. Et 3/2, c'est 2/2 plus 1/2. 3/2 égale 1 plus 1/2."
  },
  "p5/fractions-plus-grandes-1/t4": {
-  "h": "09749266",
-  "t": "Additionner les dénominateurs. 1/4 plus 2/4 égale 3/4 , pas 3/8 : des quarts plus des quarts donnent des quarts. Même numérateur. 3/8 est plus petit que 3/4 : un huitième est plus petit qu'un quart. Ne pas croire que 3/8 est plus grand que 3/4 parce que 8 est plus grand que 4."
+  "h": "0e63f8dc",
+  "t": "On n'additionne pas les dénominateurs. 1/4 plus 2/4 égale 3/4 , et pas 3/8 . Des quarts plus des quarts donnent des quarts. Même numérateur. 3/8 est plus petit que 3/4 , car un huitième est plus petit qu'un quart. Je ne crois pas que 3/8 est plus grand que 3/4 parce que 8 est plus grand que 4."
  },
  "p5/frises-pavages-rosaces/t1": {
   "h": "004b4a88",
   "t": "Choisis « frise » ou « rosace », puis un mouvement ou un nombre de motifs. Regarde la frise ou la rosace se construire."
  },
  "p5/frises-pavages-rosaces/t2": {
-  "h": "50d69eaa",
-  "t": "Les mots de la leçon. motif : le petit dessin qu'on répète. chevauchement : deux pièces qui passent l'une sur l'autre. hexagone régulier : une figure à 6 côtés tous égaux, comme une alvéole de ruche. pivoter : tourner autour d'un point, comme l'aiguille d'une horloge. Une frise répète un motif sur une bande , en le faisant glisser, se retourner ou pivoter. Un pavage recouvre une surface sans trou et sans chevauchement . Le carré, le rectangle, le triangle et l'hexagone régulier pavent ; le disque, non. Une rosace répète un motif en le faisant pivoter autour d'un point (le centre), toujours du même angle. Pour une rosace de 4 motifs, chaque motif fait un quart de tour de plus que le précédent."
+  "h": "6c5c3ed9",
+  "t": "Les mots de la leçon. motif : le petit dessin qu'on répète. chevauchement : deux pièces qui passent l'une sur l'autre. hexagone régulier : une figure à 6 côtés tous égaux, comme une alvéole de ruche. pivoter : tourner autour d'un point, comme l'aiguille d'une horloge. Une frise répète un motif sur une bande . Le motif peut glisser, se retourner ou pivoter. Un pavage recouvre une surface sans trou et sans chevauchement . Le carré, le rectangle, le triangle et l'hexagone régulier peuvent paver. Le disque, non. Une rosace répète un motif en le faisant pivoter autour d'un point , le centre. Il tourne chaque fois du même angle. Pour une rosace de 4 motifs, chaque motif a fait un quart de tour de plus que le précédent."
  },
  "p5/frises-pavages-rosaces/t3": {
-  "h": "729634b0",
-  "t": "Rosace. Un motif répété en faisant 6 fois le même petit tour. Une rosace de 6 motifs. Pavage. Des disques posés côte à côte. Il reste des trous : ce n'est pas un pavage."
+  "h": "fc06281d",
+  "t": "Un motif est répété 6 fois, en tournant chaque fois du même petit tour autour d'un point. Le motif tourne autour d'un point : c'est une rosace. Il y a 6 motifs. Une rosace de 6 motifs. Des disques posés côte à côte : est-ce un pavage ? Entre les disques, il reste des trous. Un pavage ne doit laisser aucun trou. Ce n'est pas un pavage."
  },
  "p5/frises-pavages-rosaces/t4": {
-  "h": "582bbc5b",
-  "t": "Frise ou rosace. dans une frise, le motif avance sur une bande ; dans une rosace, il tourne autour d'un point . Paver. des figures qui se chevauchent ne forment pas un pavage, même sans trou."
+  "h": "f049a68b",
+  "t": "Frise ou rosace. dans une frise, le motif avance sur une bande . Dans une rosace, il tourne autour d'un point . Paver sans chevaucher. des figures qui se chevauchent ne forment pas un pavage, même s'il n'y a pas de trou."
  },
  "p5/millenaire/t1": {
   "h": "eab1fba9",
   "t": "Lance le chronomètre et arrête-le. Lis ton temps : secondes, puis centièmes de seconde. Essaie de t'arrêter pile à 5 secondes."
  },
  "p5/millenaire/t2": {
-  "h": "86f77191",
-  "t": "1 millénaire égale 10 siècles égale 1000 ans . 1 siècle égale 10 décennies égale 100 ans. Nous vivons au 3e millénaire (de l'an 2001 à l'an 3000) et au 21e siècle (de 2001 à 2100). 1 seconde égale 10 dixièmes égale 100 centièmes de seconde. Sur un chronomètre, 12,47 s se lit « 12 secondes et 47 centièmes ». Pour ranger des temps de course, je compare d'abord les secondes, puis les centièmes. Le plus petit temps est le plus rapide."
+  "h": "4ba1cf07",
+  "t": "1 millénaire égale 10 siècles égale 1000 ans . 1 siècle égale 10 décennies égale 100 ans . Nous vivons au 3e millénaire , qui va de l'an 2001 à l'an 3000. Nous vivons aussi au 21e siècle , qui va de 2001 à 2100. 1 seconde égale 10 dixièmes de seconde égale 100 centièmes de seconde . Sur un chronomètre, 12,47 s se lit « 12 secondes et 47 centièmes ». Pour ranger des temps de course, je compare d'abord les secondes, puis les centièmes. Le plus petit temps est le plus rapide."
  },
  "p5/millenaire/t3": {
-  "h": "11055245",
-  "t": "Siècle et millénaire. L'an 1492 est dans le 15e siècle (de 1401 à 1500) et dans le 2e millénaire (de 1001 à 2000). 15e siècle, 2e millénaire. Écart. Au 60 m, Léa court en 9,82 s, Hugo en 10,05 s. De 9,82 à 10 : 18 centièmes ; de 10 à 10,05 : 5 centièmes. Léa est plus rapide de 23 centièmes."
+  "h": "631a7797",
+  "t": "L'an 1492 : quel siècle ? quel millénaire ? Le 15e siècle va de 1401 à 1500 : 1492 est dedans. Le 2e millénaire va de 1001 à 2000 : 1492 est dedans aussi. 15e siècle, 2e millénaire. Au 60 m, Léa court en 9,82 s, et Hugo en 10,05 s. Quel est l'écart ? Je passe par 10 s. De 9,82 à 10, il y a 18 centièmes. De 10 à 10,05, il y a 5 centièmes. En tout : 18 plus 5 égale 23 centièmes. Léa est plus rapide de 23 centièmes."
  },
  "p5/millenaire/t4": {
-  "h": "4f79b2ae",
-  "t": "Le plus grand gagne. à la course, le plus petit temps gagne , pas le plus grand . Les centièmes. 12,5 s égale 12 secondes et 50 centièmes , pas 12 secondes et 5 centièmes ."
+  "h": "0da01888",
+  "t": "Le plus petit temps gagne. à la course, c'est le plus petit temps qui gagne , et pas le plus grand . Les centièmes. 12,5 s, c'est 12 secondes et 50 centièmes , et pas 12 secondes et 5 centièmes . 5 dixièmes font 50 centièmes."
  },
  "p5/multiplication-ecrite/t1": {
   "h": "d8570732",
   "t": "Suis la multiplication posée étape par étape : d'abord par les unités, puis par les dizaines (avec un zéro), puis on additionne."
  },
  "p5/multiplication-ecrite/t2": {
-  "h": "38e76880",
-  "t": "Les mots de la leçon. facteurs : les nombres qu'on multiplie (346 et 27). produit : le résultat d'une multiplication. multiplicateur : le nombre par lequel on multiplie (27 dans 346 fois 27). Pour 346 fois 27, je multiplie d'abord 346 par les unités (7) : 2422. Puis je multiplie 346 par les dizaines (2 dizaines, donc 20) : je commence la ligne par un zéro , puis j'écris 346 fois 2 , 6920. J' additionne les deux lignes : 2422 plus 6920 égale 9342. Avant de calculer, j' estime : 346 fois 27, c'est environ 350 fois 30 égale 10500. Mon résultat doit être proche. Les mots : 346 et 27 sont les facteurs , 9342 est le produit . Un facteur caché se trouve avec l'opération inverse : combien fois 7 égale 2863, donc je calcule 2863 divisé par 7 égale 409."
+  "h": "3d2d53c7",
+  "t": "Les mots de la leçon. facteurs : les nombres qu'on multiplie. Dans 346 fois 27, ce sont 346 et 27. produit : le résultat d'une multiplication. multiplicateur : le nombre par lequel on multiplie. Dans 346 fois 27, c'est 27. Pour calculer 346 fois 27, je suis 4 étapes. D'abord , j'estime. 346 est proche de 350, et 27 est proche de 30. 350 fois 30 égale 10500. Mon résultat devra être proche de 10500. Ensuite , je multiplie 346 par les unités de 27, c'est-à-dire par 7. J'écris le résultat sur une première ligne : 2422. Puis , je multiplie 346 par les dizaines de 27, c'est-à-dire par 2 dizaines, donc par 20. Je commence la ligne par un zéro , car je multiplie par des dizaines. Puis j'écris 346 fois 2 : la ligne donne 6920. Enfin , j' additionne les deux lignes : 2422 plus 6920 égale 9342. C'est assez proche de 10500. Pour trouver un facteur caché , j'utilise l'opération inverse. Pour combien fois 7 égale 2863, je calcule 2863 divisé par 7 égale 409."
  },
  "p5/multiplication-ecrite/t3": {
-  "h": "1b33778a",
-  "t": "Poser 58 fois 34. 58 fois 4 égale 232. 58 fois 30 égale 1740 (zéro, puis 58 fois 3). 232 plus 1740 égale 1972. 58 fois 34 égale 1972. Estimer. 412 fois 19, c'est environ 400 fois 20 égale 8000. Je calcule : 7828. C'est proche de 8000. Le résultat est plausible."
+  "h": "e5d2d9cb",
+  "t": "Poser 58 fois 34. D'abord, par les unités : 58 fois 4 égale 232. Ensuite, par les dizaines : j'écris un zéro, puis 58 fois 3. La ligne donne 1740. Enfin, j'additionne : 232 plus 1740 égale 1972. 58 fois 34 égale 1972. Estimer 412 fois 19. 412 est proche de 400, et 19 est proche de 20. 400 fois 20 égale 8000. Je calcule et je trouve 7828. C'est proche de 8000. Le résultat est sans doute juste."
  },
  "p5/multiplication-ecrite/t4": {
-  "h": "f0e5fa15",
-  "t": "Oublier le zéro. Dans la 2e ligne, je multiplie par des dizaines : je commence par un zéro . Sans lui, la ligne est 10 fois trop petite . Les retenues. J' ajoute la retenue après avoir multiplié , pas avant (7 fois 4 plus 2 égale 30, pas 7 fois 6)."
+  "h": "d9c2cde5",
+  "t": "Le zéro de la 2e ligne. dans la 2e ligne, je multiplie par des dizaines. Je commence donc par un zéro . Sans lui, la ligne est 10 fois trop petite . La retenue s'ajoute après. j' ajoute la retenue après avoir multiplié , et pas avant . Avec une retenue de 2 : 7 fois 4 égale 28, puis 28 plus 2 égale 30. Ce n'est pas 7 fois 6."
  },
  "p5/nombres-million/t1": {
   "h": "11d1a3ab",
   "t": "Fais tourner les chiffres du tableau. Le nombre s'écrit en chiffres et en lettres. Regarde ce qui change quand tu passes d'une classe à l'autre."
  },
  "p5/nombres-million/t2": {
-  "h": "bbf2a76b",
-  "t": "Les mots de la leçon. rang : la place d'un chiffre dans le nombre (unités, dizaines, centaines…). Chaque rang a sa colonne dans le tableau. classe : un groupe de trois rangs : la classe des unités, la classe des mille. Les chiffres sont groupés par classes de trois : la classe des mille et la classe des unités . Un million (1000000), c'est mille fois mille. Dans chaque classe, il y a les centaines , les dizaines et les unités . Pour lire un grand nombre, je lis chaque classe, puis son nom : 245318 se lit « deux-cent-quarante-cinq-mille-trois-cent-dix-huit ». J'écris en laissant un petit espace entre les classes : 245318, pas 245318. Le zéro garde la place d'un rang vide : dans 304050, il n'y a ni dizaine de mille, ni centaine, ni unité. Sur une droite graduée , je cherche d'abord ce que vaut un petit trait : de 340000 à 350000, il y a 10 petits intervalles, donc un petit trait vaut 1000. Mille ne prend jamais de « s ». Cent et vingt prennent un « s » quand il y a un nombre devant eux (deux-cents égale 2 fois 100) et qu'ils sont à la fin du nombre, sans autre nombre après : deux-cents, quatre-vingts ; mais deux-cent-mille, quatre-vingt-trois. On relie tous les mots par des traits d'union."
+  "h": "1785f97d",
+  "t": "Les mots de la leçon. rang : la place d'un chiffre dans le nombre : les unités, les dizaines, les centaines… Chaque rang a sa colonne dans le tableau. classe : un groupe de 3 rangs. Il y a la classe des unités et la classe des mille. Un grand nombre se lit par paquets de 3 chiffres, en partant de la droite. Le paquet de droite est la classe des unités , le suivant est la classe des mille . Dans chaque classe, il y a les centaines , les dizaines et les unités . Pour lire 245318, je lis le paquet de gauche puis le mot « mille » : « deux-cent-quarante-cinq-mille ». Puis je lis le paquet de droite : « trois-cent-dix-huit ». J'écris un petit espace entre les deux classes : 245318, et pas 245318. Un million s'écrit 1000000 : c'est mille fois mille. Le zéro garde la place d'un rang vide. Dans 304050, il n'y a aucune dizaine de mille, aucune centaine et aucune unité : on écrit 0 à ces places. Sur une droite graduée, je cherche d'abord ce que vaut un petit trait. De 340000 à 350000, il y a 10 petits intervalles : un petit trait vaut 1000. L'orthographe : mille ne prend jamais de « s ». Cent et vingt prennent un « s » quand un nombre les multiplie et que rien ne les suit : deux-cents, quatre-vingts. Mais on écrit deux-cent-mille et quatre-vingt-trois. On relie tous les mots par des traits d'union."
  },
  "p5/nombres-million/t3": {
-  "h": "131c53a3",
-  "t": "Lire un nombre. 607040 : la classe des mille contient 607, la classe des unités contient 040. six-cent-sept-mille-quarante. Décomposer. 352406 égale 300000 plus 50000 plus 2000 plus 400 plus 6. 3 centaines de mille, 5 dizaines de mille, 2 unités de mille, 4 centaines et 6 unités."
+  "h": "014a9ccc",
+  "t": "Lire 607040. Je fais les deux paquets : 607 | 040. La classe des mille contient 607 : « six-cent-sept-mille ». La classe des unités contient 040, c'est-à-dire 40 : « quarante ». six-cent-sept-mille-quarante. Décomposer 352406. Je regarde chaque chiffre et son rang : 352406 égale 300000 plus 50000 plus 2000 plus 400 plus 6. Il n'y a pas de dizaine : le 0 garde sa place. 3 centaines de mille, 5 dizaines de mille, 2 unités de mille, 4 centaines et 6 unités."
  },
  "p5/nombres-million/t4": {
-  "h": "7db45030",
-  "t": "Oublier les zéros. « Quatre-cent-mille-cinq » s'écrit 400005 , pas 4005 : la classe des unités a toujours trois chiffres. Mille au pluriel. On écrit trois-mille , pas trois-milles ."
+  "h": "5e2412c5",
+  "t": "Ne pas oublier les zéros. « quatre-cent-mille-cinq » s'écrit 400005 , et pas 4005 . La classe des unités a toujours trois chiffres : 005. Mille ne prend pas de « s ». on écrit trois-mille , et pas trois-milles ."
  },
  "p5/notations/t1": {
   "h": "90a456db",
   "t": "Touche un symbole : ce qu'il désigne s'allume sur la figure."
  },
  "p5/notations/t2": {
-  "h": "8dc04500",
-  "t": "Les mots de la leçon. point : un endroit précis, marqué d'une petite croix ou d'un petit rond, et nommé par une majuscule (A). droite : un trait tout droit qui ne s'arrête jamais, des deux côtés ; on n'en dessine qu'un morceau. On la nomme par une minuscule (a). segment : un morceau de droite entre deux points, comme le côté d'un carré. Ses deux bouts s'appellent ses extrémités. parallèles : deux droites qui gardent toujours le même écart et ne se croisent jamais, comme les rails d'un train. perpendiculaires : deux droites qui se croisent en formant un angle droit, comme le coin d'une feuille. A (lettre majuscule) : le point A. a (lettre minuscule) : la droite a. [AB] : le segment d'extrémités A et B. // : « est parallèle à ». ⊥ : « est perpendiculaire à ». Exemple : dans le rectangle ABCD, [AB] // [DC] et [AB] ⊥ [BC]."
+  "h": "7001b263",
+  "t": "Les mots de la leçon. point : un endroit précis, marqué d'une petite croix ou d'un petit rond. On le nomme par une lettre majuscule, comme A. droite : un trait tout droit qui ne s'arrête jamais, des deux côtés. On n'en dessine qu'un morceau. On la nomme par une lettre minuscule, comme a. segment : un morceau de droite entre deux points, comme le côté d'un carré. Ses deux bouts s'appellent ses extrémités. parallèles : deux droites qui gardent toujours le même écart et ne se croisent jamais, comme les rails d'un train. perpendiculaires : deux droites qui se croisent en formant un angle droit, comme le coin d'une feuille. A , en majuscule, désigne le point A. a , en minuscule, désigne la droite a. [AB] désigne le segment dont les extrémités sont A et B. // veut dire « est parallèle à ». ⊥ veut dire « est perpendiculaire à ». Par exemple, dans le rectangle ABCD, [AB] // [DC] : le côté AB est parallèle au côté DC. Et [AB] ⊥ [BC] : le côté AB est perpendiculaire au côté BC."
  },
  "p5/notations/t3": {
-  "h": "810a91ae",
-  "t": "Lire. « a ⊥ b ». La droite a est perpendiculaire à la droite b. Écrire. Le segment d'extrémités E et F est parallèle au segment d'extrémités G et H. [EF] // [GH]."
+  "h": "f156dddc",
+  "t": "Lire « a ⊥ b ». A et b sont en minuscule : ce sont des droites. Le signe ⊥ veut dire « est perpendiculaire à ». La droite a est perpendiculaire à la droite b. Écrire : le segment d'extrémités E et F est parallèle au segment d'extrémités G et H. J'écris chaque segment entre crochets, et le signe // entre les deux. [EF] // [GH]."
  },
  "p5/notations/t4": {
-  "h": "91d8fce6",
-  "t": "Majuscule ou minuscule. A est un point , a est une droite ; ne pas écrire a pour un point. // ou ⊥. // veut dire parallèle (deux traits qui ne se croisent jamais) ; ⊥ veut dire perpendiculaire (un angle droit)."
+  "h": "11a13513",
+  "t": "Majuscule ou minuscule. A est un point , et a est une droite . Je n'écris pas a pour un point. // ou ⊥. // veut dire parallèle : deux traits qui ne se croisent jamais. ⊥ veut dire perpendiculaire : deux traits qui forment un angle droit."
  },
  "p5/perimetre-polygone/t1": {
   "h": "43f8035d",
   "t": "Découpe le triangle du parallélogramme et fais-le glisser de l'autre côté. Quelle figure obtiens-tu ? Son aire a-t-elle changé ?"
  },
  "p5/perimetre-polygone/t2": {
-  "h": "246c8cf7",
-  "t": "Les mots de la leçon. polygone : une figure plate fermée dont tous les bords sont des traits droits (triangle, carré, hexagone). Le disque n'en est pas un. périmètre : la longueur du tour, comme la clôture autour d'un jardin. aire : la place que prend la surface : le nombre de carrés qu'il faut pour la couvrir, comme les dalles d'une cuisine. base : le côté sur lequel la figure est posée. hauteur : la distance tout droit (à angle droit) entre la base et le côté d'en face. Le périmètre , c'est la longueur du tour : j'additionne les longueurs de tous les côtés. Rectangle : (longueur plus largeur) fois 2. Carré : côté fois 4. Aire du rectangle égale longueur fois largeur. Aire du carré égale côté fois côté. Aire du parallélogramme égale base fois hauteur . La hauteur est le trait perpendiculaire à la base, pas le côté penché. Quand je découpe le triangle et le glisse de l'autre côté, le parallélogramme devient un rectangle de même aire : la base devient la longueur, la hauteur devient la largeur. Deux figures peuvent avoir la même aire et des périmètres différents."
+  "h": "39f38dc8",
+  "t": "Les mots de la leçon. polygone : une figure plate et fermée dont tous les bords sont des traits droits, comme le triangle, le carré ou l'hexagone. Le disque n'en est pas un. périmètre : la longueur du tour, comme la clôture autour d'un jardin. aire : la place que prend la surface : le nombre de carrés qu'il faut pour la couvrir, comme les dalles d'une cuisine. base : le côté sur lequel la figure est posée. hauteur : la distance tout droit, à angle droit, entre la base et le côté d'en face. Pour trouver le périmètre , j'additionne les longueurs de tous les côtés. Pour un rectangle : (longueur plus largeur) fois 2. Pour un carré : côté fois 4. Aire du rectangle égale longueur fois largeur. Aire du carré égale côté fois côté. Je découpe un triangle d'un côté du parallélogramme, et je le fais glisser de l'autre côté. J'obtiens un rectangle de même aire. Sa longueur est la base du parallélogramme, et sa largeur est la hauteur. Donc aire du parallélogramme égale base fois hauteur . La hauteur est le trait à angle droit avec la base, et pas le côté penché. Deux figures peuvent avoir la même aire, mais des périmètres différents."
  },
  "p5/perimetre-polygone/t3": {
-  "h": "cf2f38e7",
-  "t": "Parallélogramme. Base 8 cm, hauteur 5 cm, côté penché 6 cm. Le côté penché ne sert pas pour l'aire. Aire égale 8 fois 5. 40 cm². Même aire. Un rectangle de 6 cm sur 4 cm et un rectangle de 12 cm sur 2 cm ont tous les deux 24 cm². Périmètres : 20 cm et 28 cm. Même aire, pas le même périmètre."
+  "h": "2fff0ca3",
+  "t": "Un parallélogramme : base 8 cm, hauteur 5 cm, côté penché 6 cm. Pour l'aire, je prends la base et la hauteur. Le côté penché ne sert pas. 8 fois 5 égale 40. 40 cm². Un rectangle de 6 cm sur 4 cm, et un rectangle de 12 cm sur 2 cm. Aires : 6 fois 4 égale 24 cm², et 12 fois 2 égale 24 cm². Périmètres : (6 plus 4) fois 2 égale 20 cm, et (12 plus 2) fois 2 égale 28 cm. Même aire, mais pas le même périmètre."
  },
  "p5/perimetre-polygone/t4": {
-  "h": "60ce3654",
-  "t": "Le côté penché. l'aire du parallélogramme est base fois hauteur , pas base fois côté penché . Unités. un périmètre s'écrit en cm , une aire en cm² ; ne pas écrire 40 cm pour une aire."
+  "h": "376479ab",
+  "t": "Le côté penché. l'aire du parallélogramme est base fois hauteur , et pas base fois côté penché . Les unités. un périmètre s'écrit en cm , une aire en cm² . Pour une aire, je n'écris pas 40 cm ."
  },
  "p5/plans-itineraires/t1": {
   "h": "81c67cac",
   "t": "Donne des ordres au robot : avance, tourne à gauche, tourne à droite. Son chemin se trace sur le plan. Passe par l'école, le parc, le marché et la piscine."
  },
  "p5/plans-itineraires/t2": {
-  "h": "e783da4e",
-  "t": "Une case se nomme par sa lettre (colonne) puis son chiffre (ligne) : C4. Pour décrire un itinéraire , je dis les déplacements et les points de repère : « Je pars de la gare, je passe devant l'école, je tourne à gauche au parc… ». Sur un plan, « tourner à droite » dépend du sens dans lequel on avance : je me mets à la place du personnage . Quand une personne est face à moi , sa droite est de mon côté gauche, et sa gauche de mon côté droit."
+  "h": "fe533953",
+  "t": "Une case se nomme par sa lettre, qui donne la colonne, puis par son chiffre, qui donne la ligne : C4. Pour décrire un itinéraire , je dis les déplacements et les points de repère : « Je pars de la gare, je passe devant l'école, je tourne à gauche au parc… ». Sur un plan, « tourner à droite » dépend du sens dans lequel on avance. Je me mets à la place du personnage . Quand une personne est face à moi , sa main droite est de mon côté gauche, et sa main gauche de mon côté droit."
  },
  "p5/plans-itineraires/t3": {
-  "h": "473e46d6",
-  "t": "Une case. La piscine est dans la colonne D, à la ligne 2. D2. Face à face. Tom est face à moi et lève la main droite. Je vois cette main à ma gauche. Sa droite est à ma gauche."
+  "h": "44c6a063",
+  "t": "Dans quelle case est la piscine ? La piscine est dans la colonne D et à la ligne 2. J'écris la lettre, puis le chiffre. D2. Théo est face à moi et lève la main droite. De quel côté je la vois ? Théo me regarde : sa droite est de l'autre côté que la mienne. Je vois donc sa main droite à ma gauche. Sa droite est à ma gauche."
  },
  "p5/plans-itineraires/t4": {
-  "h": "bff511a8",
-  "t": "La lettre d'abord. la case s'écrit C4 , pas 4C : d'abord la lettre. Ma droite ou la sienne. si le robot avance vers le bas du plan, « tourner à droite » l'envoie vers la gauche du plan , pas vers la droite du plan ."
+  "h": "d4280d82",
+  "t": "La lettre d'abord. la case s'écrit C4 , et pas 4C . J'écris d'abord la lettre. Sa droite ou la mienne. si le robot avance vers le bas du plan, « tourner à droite » l'envoie vers la gauche du plan , et pas vers la droite du plan . Je me mets à sa place."
  },
  "p5/pourcentages/t1": {
   "h": "23078fa9",
   "t": "Colorie des cases dans le carré de 100 cases. Le pourcentage colorié s'affiche. Colorie la moitié, puis le quart, puis le dixième."
  },
  "p5/pourcentages/t2": {
-  "h": "50397433",
-  "t": "Pour cent veut dire « sur 100 » : 25 % égale 25/100, c'est 25 parts sur 100. 50 % , c'est la moitié : je divise par 2. 25 % , c'est le quart : je divise par 4. 10 % , c'est le dixième : je divise par 10. 20 % , c'est 2 fois 10 % : je divise par 10, puis je multiplie par 2. 100 % , c'est le tout."
+  "h": "d66f5609",
+  "t": "Pour cent veut dire « sur 100 ». 25 % se lit « 25 pour cent » et veut dire 25 parts sur 100. 50 % , c'est la moitié : je divise par 2. 25 % , c'est le quart : je divise par 4. 10 % , c'est le dixième : je divise par 10. 20 % , c'est 2 fois 10 % : je divise par 10, puis je multiplie par 2. 100 % , c'est le tout."
  },
  "p5/pourcentages/t3": {
-  "h": "8da1867f",
-  "t": "25 %. 25 % de 60 élèves égale 60 divisé par 4. 15 élèves. 20 %. 20 % de 80 € : 10 % égale 8 €, donc 20 % égale 2 fois 8 €. 16 €."
+  "h": "d929f5d7",
+  "t": "25 % de 60 élèves. 25 %, c'est le quart. Je divise par 4 : 60 divisé par 4 égale 15. 15 élèves. 20 % de 80 €. D'abord, 10 % de 80 €, c'est 80 divisé par 10 égale 8 €. Ensuite, 20 %, c'est 2 fois plus : 2 fois 8 égale 16. 16 €."
  },
  "p5/pourcentages/t4": {
-  "h": "0e68e6f5",
-  "t": "25 % n'est pas 25. 25 % de 40 égale 10 (le quart), pas 25 . 20 % n'est pas : 20. 20 % de 50 égale 10 (10 % égale 5, donc 20 % égale 10), pas 2,5 (50 divisé par 20)."
+  "h": "a4b18161",
+  "t": "25 % ne veut pas dire 25. 25 % de 40 égale 10 , car c'est le quart de 40. Ce n'est pas 25 . 20 % ne veut pas dire « diviser par 20 ». 20 % de 50 égale 10 , car 10 % égale 5, donc 20 % égale 10. Ce n'est pas 2,5 , qui est 50 divisé par 20."
  },
  "p5/prefixes-conversions/t1": {
   "h": "01b4ffb4",
   "t": "Écris une mesure dans l'abaque : un chiffre par colonne. Choisis le mètre, le gramme ou le litre : les préfixes restent les mêmes."
  },
  "p5/prefixes-conversions/t2": {
-  "h": "868c0cde",
-  "t": "Les mots de la leçon. abaque : un tableau avec une colonne par unité (km, hm, dam, m, dm, cm, mm) et un seul chiffre par colonne. convertir : écrire la même mesure avec une autre unité, comme 1 € égale 100 centimes. préfixe : le petit mot devant l'unité (kilo, centi, milli) qui dit combien de fois l'unité. Les préfixes disent combien de fois l'unité : kilo égale 1000 ; hecto égale 100 ; déca égale 10 ; déci égale un dixième ; centi égale un centième ; milli égale un millième. Ils servent pour le mètre (km, hm, dam, m, dm, cm, mm), le gramme (kg, hg, dag, g, dg, cg, mg) et le litre (hl, dal, l, dl, cl, ml). Dans l'abaque, chaque colonne vaut 10 fois la colonne de droite. Je place le chiffre des unités dans la colonne de l'unité donnée, puis je lis dans la nouvelle unité. Avec une virgule : 2,5 kg égale 2500 g ; 35 cl égale 0,35 l ; 1 m 4 cm égale 1,04 m . Pour comparer deux mesures, je les écris d'abord dans la même unité ."
+  "h": "c8b94034",
+  "t": "Les mots de la leçon. abaque : un tableau avec une colonne par unité (km, hm, dam, m, dm, cm, mm) et un seul chiffre par colonne. convertir : écrire la même mesure avec une autre unité, comme 1 € égale 100 centimes. préfixe : le petit mot au début de l'unité, comme kilo, centi ou milli. Il dit la taille de l'unité. Les préfixes disent combien de fois l'unité. Kilo veut dire 1000 fois. Hecto , 100 fois. Déca , 10 fois. Déci veut dire un dixième. Centi , un centième. Milli , un millième. On les utilise avec le mètre (km, hm, dam, m, dm, cm, mm), avec le gramme (kg, hg, dag, g, dg, cg, mg) et avec le litre (hl, dal, l, dl, cl, ml). Dans l'abaque, chaque colonne vaut 10 fois la colonne de droite. Pour convertir, j'écris le chiffre des unités dans la colonne de l'unité donnée. Puis je lis le nombre dans la nouvelle unité, en ajoutant des zéros s'il le faut. Avec une virgule : 2,5 kg égale 2500 g ; 35 cl égale 0,35 l ; 1 m 4 cm égale 1,04 m . Pour comparer deux mesures, je les écris d'abord dans la même unité ."
  },
  "p5/prefixes-conversions/t3": {
-  "h": "a130cf12",
-  "t": "Convertir. 2,5 kg. Le 2 dans la colonne kg, le 5 dans la colonne hg ; je lis en g en complétant par des zéros. 2500 g. Comparer. 750 ml et 0,8 l. 0,8 l égale 800 ml. 750 est plus petit que 800. 750 ml < 0,8 l."
+  "h": "f866a88a",
+  "t": "2,5 kg, combien de grammes ? J'écris le 2 dans la colonne des kg, et le 5 dans la colonne des hg. Je complète par des zéros jusqu'à la colonne des g. Je lis : 2500. 2500 g. Comparer 750 ml et 0,8 l. J'écris les deux en ml : 0,8 l égale 800 ml. Je compare : 750 est plus petit que 800. 750 ml < 0,8 l."
  },
  "p5/prefixes-conversions/t4": {
-  "h": "69f044da",
-  "t": "Le zéro oublié. 1 m 4 cm égale 1,04 m , pas 1,4 m : les centimètres sont dans la 2e colonne après la virgule. Comparer sans convertir. 0,8 l n'est pas plus petit que 750 ml (même si 0,8 est plus petit que 750) : je convertis avant de comparer : 0,8 l égale 800 ml."
+  "h": "83d9f92c",
+  "t": "Le zéro oublié. 1 m 4 cm égale 1,04 m , et pas 1,4 m . Les centimètres sont dans la 2e colonne après la virgule : il n'y a aucun décimètre, donc un 0. Comparer sans convertir. 0,8 l n'est pas plus petit que 750 ml , même si 0,8 est plus petit que 750. Je convertis avant de comparer : 0,8 l égale 800 ml."
  },
  "p5/prismes-pyramides-developpements/t1": {
   "h": "26bc3a5a",
   "t": "Choisis un prisme ou une pyramide. Compte ses faces, ses arêtes et ses sommets, puis vérifie avec les boutons."
  },
  "p5/prismes-pyramides-developpements/t2": {
-  "h": "79ab7a79",
-  "t": "Les mots de la leçon. face : une surface plate d'un solide, comme le dessus d'une boite. arête : le bord où deux faces se touchent, comme le bord d'une table. sommet : une pointe, un coin où plusieurs arêtes se rejoignent, comme le coin d'une boite. polyèdre : un solide dont toutes les faces sont plates, sans aucune partie arrondie (un dé, une boite). Le cylindre (une boite de conserve), le cône (un cornet de glace) et la sphère (une boule) ne sont pas des polyèdres : ils ont des parties arrondies. base : la face qui donne son nom au solide ; souvent celle sur laquelle on le pose. prisme droit : deux bases pareilles, l'une en face de l'autre (comme le sol et le plafond), reliées par des rectangles debout : une boite de Toblerone (bases en triangle) ou un crayon à 6 pans (bases en hexagone). pyramide : une seule base, et des triangles qui montent se rejoindre en une pointe, comme les pyramides d'Égypte. développement : le solide déplié à plat, comme une boite en carton qu'on ouvre et qu'on aplatit. Un polyèdre n'a que des faces planes (cube, pavé, prisme, pyramide). Le cylindre, le cône et la sphère ne sont pas des polyèdres. Ici, les prismes sont des prismes droits . Un prisme droit a deux bases identiques et parallèles ; ses autres faces sont des rectangles . Une pyramide a une base ; ses autres faces sont des triangles qui se rejoignent en un même sommet. Le nom vient de la base : prisme droit à base triangulaire (5 faces, 9 arêtes, 6 sommets) ; pyramide à base carrée (5 faces, 8 arêtes, 5 sommets). Un assemblage de 3 cubes, vu de face, de dessus ou de côté, montre un carré , un rectangle ou une forme en L ."
+  "h": "ef639475",
+  "t": "Les mots de la leçon. face : une surface plate d'un solide, comme le dessus d'une boite. arête : le bord où deux faces se touchent, comme le bord d'une table. sommet : une pointe, un coin où plusieurs arêtes se rejoignent, comme le coin d'une boite. polyèdre : un solide dont toutes les faces sont plates, sans aucune partie arrondie, comme un dé ou une boite. Le cylindre (une boite de conserve), le cône (un cornet de glace) et la sphère (une boule) ne sont pas des polyèdres : ils ont des parties arrondies. base : la face qui donne son nom au solide. C'est souvent celle sur laquelle on le pose. prisme droit : un solide avec deux bases pareilles, l'une en face de l'autre, comme le sol et le plafond. Elles sont reliées par des rectangles debout. Par exemple, une boite de Toblerone (bases en triangle) ou un crayon à 6 pans (bases en hexagone). pyramide : un solide avec une seule base, et des triangles qui montent se rejoindre en une pointe, comme les pyramides d'Égypte. développement : le solide déplié à plat, comme une boite en carton qu'on ouvre et qu'on aplatit. Un polyèdre n'a que des faces plates. Le cube, le pavé, le prisme et la pyramide sont des polyèdres. Le cylindre, le cône et la sphère ne sont pas des polyèdres. Ici, les prismes sont des prismes droits . Un prisme droit a deux bases pareilles et parallèles. Ses autres faces sont des rectangles . Une pyramide a une seule base . Ses autres faces sont des triangles , qui se rejoignent en un même sommet. Le nom du solide vient de sa base. Un prisme droit à base triangulaire a 5 faces, 9 arêtes et 6 sommets. Une pyramide à base carrée a 5 faces, 8 arêtes et 5 sommets. Un assemblage de 3 cubes, vu de face, de dessus ou de côté, peut montrer un carré , un rectangle ou une forme en L ."
  },
  "p5/prismes-pyramides-developpements/t3": {
-  "h": "8c3d2286",
-  "t": "Prisme. 2 triangles et 3 rectangles. Un prisme droit à base triangulaire. Pyramide. Une base carrée et 4 triangles. 5 faces."
+  "h": "36798732",
+  "t": "Un solide a 2 triangles et 3 rectangles. Lequel ? Deux faces pareilles en triangle : ce sont les deux bases. Les autres faces sont des rectangles : c'est un prisme droit. Un prisme droit à base triangulaire. Une pyramide à base carrée : combien de faces ? Elle a 1 base carrée, et 1 triangle sur chacun des 4 côtés de la base : 1 plus 4 égale 5. 5 faces."
  },
  "p5/prismes-pyramides-developpements/t4": {
-  "h": "f002c439",
-  "t": "Les faces latérales. une pyramide a des faces latérales triangulaires , un prisme droit des faces rectangulaires ; ne pas les confondre. Le cône. il a une pointe, mais dire « c'est une pyramide » est faux : il n'est pas un polyèdre , sa surface est courbe."
+  "h": "eb79c036",
+  "t": "Les faces sur les côtés. une pyramide a des faces triangulaires sur les côtés, et un prisme droit des faces rectangulaires . Je ne les confonds pas. Le cône. il a une pointe, mais dire « c'est une pyramide » est faux. Il n'est pas un polyèdre , car il a une surface arrondie."
  },
  "p5/proportionnalite/t1": {
   "h": "6464d98f",
   "t": "Change le nombre de paquets : le graphe fléché calcule le nombre de biscuits. Puis règle la vitesse du vélo : la distance suit la durée."
  },
  "p5/proportionnalite/t2": {
-  "h": "24438dcc",
-  "t": "Les mots de la leçon. grandeur : une chose qu'on peut compter ou mesurer : un nombre de paquets, un prix, une distance, une durée. proportionnel : quand l'un est 2 fois plus grand, l'autre aussi ; 3 fois plus grand, l'autre aussi : si j'achète 3 fois plus, je paie 3 fois plus. vitesse constante : le vélo roule toujours aussi vite, sans accélérer ni ralentir. Deux grandeurs sont proportionnelles quand on passe de l'une à l'autre en multipliant toujours par le même nombre : 1 paquet , 6 biscuits, 2 paquets , 12, 5 paquets , 30 (× 6). Un graphe fléché montre ce lien : chaque flèche porte « fois 6 ». « Nombre de… pour… » : 6 biscuits pour 1 paquet, c'est le nombre pour 1 ; ensuite je multiplie. Distance et durée : à vitesse constante, un vélo qui fait 15 km en 1 heure fait 30 km en 2 heures et 7,5 km en une demi-heure. Si le lien est un « plus » (j'ajoute toujours le même nombre), ce n'est pas de la proportionnalité : mon âge et celui de mon frère."
+  "h": "47553ac1",
+  "t": "Les mots de la leçon. grandeur : une chose qu'on peut compter ou mesurer, comme un nombre de paquets, un prix, une distance ou une durée. proportionnel : quand l'un devient 2 fois plus grand, l'autre aussi ; quand l'un devient 3 fois plus grand, l'autre aussi. Si j'achète 3 fois plus, je paie 3 fois plus. vitesse constante : le vélo roule toujours aussi vite, sans accélérer ni ralentir. Deux grandeurs sont proportionnelles quand on passe de l'une à l'autre en multipliant toujours par le même nombre . 1 paquet contient 6 biscuits, 2 paquets en contiennent 12, 5 paquets en contiennent 30 : on multiplie toujours par 6. Un graphe fléché montre ce lien : chaque flèche porte « fois 6 ». « 6 biscuits par paquet », c'est le nombre pour 1. Je le trouve d'abord, puis je multiplie. Distance et durée : à vitesse constante, un vélo qui fait 15 km en 1 heure fait 30 km en 2 heures, et 7,5 km en une demi-heure. Si on ajoute toujours le même nombre, ce n'est pas de la proportionnalité. Par exemple, mon âge et celui de mon frère."
  },
  "p5/proportionnalite/t3": {
-  "h": "4fff15e2",
-  "t": "Tableau. 3 kg de pommes coutent 6 €. 1 kg coute 2 € ; 5 kg coutent 5 fois 2 €. 5 kg coutent 10 €. Pas proportionnel. À 10 ans, Zoé mesure 1,40 m ; à 20 ans, elle ne mesurera pas 2,80 m. L'âge et la taille ne sont pas proportionnels."
+  "h": "dfe7c5c4",
+  "t": "3 kg de pommes coutent 6 €. Combien coutent 5 kg ? D'abord, le prix de 1 kg : 6 divisé par 3 égale 2 €. Ensuite, le prix de 5 kg : 5 fois 2 égale 10 €. 5 kg coutent 10 €. À 10 ans, Zoé mesure 1,40 m. Mesurera-t-elle 2,80 m à 20 ans ? Non : une personne grandit de moins en moins, puis s'arrête de grandir. 2 fois plus vieille ne veut pas dire 2 fois plus grande. L'âge et la taille ne sont pas proportionnels."
  },
  "p5/proportionnalite/t4": {
-  "h": "e0e1cc54",
-  "t": "Ajouter au lieu de multiplier. 2 kg , 4 €, donc 4 kg , 8 € (× 2), pas 6 € (plus 2). Tout n'est pas proportionnel. le prix d'un trajet en taxi (prise en charge plus prix au km), l'âge et la taille : je vérifie le lien avant de calculer."
+  "h": "736f8a1f",
+  "t": "Multiplier, et pas ajouter. si 2 kg coutent 4 €, alors 4 kg coutent 8 € . Il y a 2 fois plus de kg : je multiplie par 2. Ce n'est pas 6 € , en ajoutant 2. Tout n'est pas proportionnel. le prix d'un taxi (un prix de départ, puis un prix par km), ou la taille et l'âge, ne sont pas proportionnels. Je vérifie le lien avant de calculer."
  },
  "p5/quadrilateres-trapeze/t1": {
   "h": "789bfd97",
   "t": "Touche « Changer la figure » : un ou plusieurs sommets bougent. Regarde ses côtés parallèles, ses côtés égaux, ses angles droits : son nom change."
  },
  "p5/quadrilateres-trapeze/t2": {
-  "h": "8f1943d4",
-  "t": "Les mots de la leçon. quadrilatère : une figure à 4 côtés droits (quadri veut dire 4). côtés opposés : deux côtés qui se font face et ne se touchent pas. parallèles : deux droites qui gardent toujours le même écart et ne se croisent jamais, comme les rails d'un train. isocèle : qui a deux côtés de même longueur (iso veut dire « pareil »). diagonale : un trait qui relie deux sommets qui ne se touchent pas, d'un coin au coin d'en face. médiane : un trait qui relie les milieux de deux côtés opposés. axe de symétrie : une ligne de pliage qui partage la figure en deux moitiés qui se superposent, comme les ailes d'un papillon. Un trapèze a deux côtés parallèles : ce sont ses bases . Ses deux autres côtés ne sont pas parallèles. Trapèze isocèle : les deux côtés non parallèles ont la même longueur ; il a un axe de symétrie. Trapèze rectangle : c'est un trapèze qui a deux angles droits (un de ses côtés est perpendiculaire aux deux bases) ; il n'a pas d'axe de symétrie. Un parallélogramme a ses côtés opposés parallèles deux à deux. Un rectangle est un parallélogramme avec 4 angles droits ; un losange , un parallélogramme avec 4 côtés égaux ; un carré est à la fois un rectangle et un losange. Axes de symétrie : carré 4 (2 diagonales, 2 médianes) ; rectangle 2 (les médianes) ; losange 2 (les diagonales) ; parallélogramme : aucun. Les diagonales se coupent en leur milieu dans le parallélogramme, le rectangle, le losange et le carré ; elles ont la même longueur dans le rectangle et le carré ; elles sont perpendiculaires dans le losange et le carré."
+  "h": "f6b84648",
+  "t": "Les mots de la leçon. quadrilatère : une figure à 4 côtés droits. « Quadri » veut dire 4. côtés opposés : deux côtés qui se font face et ne se touchent pas. parallèles : deux droites qui gardent toujours le même écart et ne se croisent jamais, comme les rails d'un train. isocèle : qui a deux côtés de même longueur. « Iso » veut dire pareil. diagonale : un trait qui relie deux sommets qui ne se touchent pas, d'un coin au coin d'en face. médiane : un trait qui relie les milieux de deux côtés opposés. axe de symétrie : une ligne de pliage qui partage la figure en deux moitiés qui se superposent, comme les ailes d'un papillon. Un trapèze a deux côtés parallèles : ce sont ses bases . Ses deux autres côtés ne sont pas parallèles. Un trapèze isocèle a ses deux côtés non parallèles de même longueur. Il a un axe de symétrie. Un trapèze rectangle a deux angles droits : un de ses côtés est perpendiculaire aux deux bases. Il n'a pas d'axe de symétrie. Un parallélogramme a ses côtés opposés parallèles, deux à deux. Un rectangle est un parallélogramme avec 4 angles droits. Un losange est un parallélogramme avec 4 côtés égaux. Un carré est à la fois un rectangle et un losange. Les axes de symétrie : le carré en a 4 (ses 2 diagonales et ses 2 médianes). Le rectangle en a 2 (ses médianes). Le losange en a 2 (ses diagonales). Le parallélogramme n'en a aucun. Les diagonales : elles se coupent en leur milieu dans le parallélogramme, le rectangle, le losange et le carré. Elles ont la même longueur dans le rectangle et le carré. Elles sont perpendiculaires dans le losange et le carré."
  },
  "p5/quadrilateres-trapeze/t3": {
-  "h": "819db41b",
-  "t": "Qui suis-je ? J'ai deux côtés parallèles, et les deux autres ont la même longueur. Le trapèze isocèle. La famille. Un carré a 4 angles droits et 4 côtés égaux. C'est aussi un rectangle et un losange."
+  "h": "edaad480",
+  "t": "Qui suis-je ? J'ai deux côtés parallèles, et mes deux autres côtés ont la même longueur. Deux côtés parallèles : c'est un trapèze. Les deux autres côtés sont de même longueur : il est isocèle. Le trapèze isocèle. Un carré a 4 angles droits et 4 côtés égaux. Quels autres noms a-t-il ? Il a 4 angles droits : c'est un rectangle. Il a 4 côtés égaux : c'est un losange. C'est aussi un rectangle et un losange."
  },
  "p5/quadrilateres-trapeze/t4": {
-  "h": "62809eb6",
-  "t": "Le carré et le rectangle. un carré est un rectangle particulier (il a 4 angles droits) ; « un carré n'est pas un rectangle » est faux. Les diagonales du losange. elles ne sont pas de même longueur en général ; elles sont perpendiculaires ."
+  "h": "bfeefeed",
+  "t": "Le carré et le rectangle. un carré est un rectangle particulier , car il a 4 angles droits. Dire « un carré n'est pas un rectangle » est faux. Les diagonales du losange. elles ne sont pas de même longueur , en général. Mais elles sont perpendiculaires ."
  },
  "p5/reconnaitre-mouvement/t1": {
   "h": "dcb3ffd1",
   "t": "Choisis un mouvement : le motif glisse, se retourne, fait un demi-tour, double ou devient deux fois plus petit."
  },
  "p5/reconnaitre-mouvement/t2": {
-  "h": "b7ebfabe",
-  "t": "Les mots de la leçon. image : la figure qu'on obtient après le mouvement. axe de symétrie : la ligne de pliage, comme le pli d'un papillon découpé dans une feuille pliée. demi-tour : un tour à moitié : la figure se retrouve la tête en bas. Glisser : le motif se déplace sans tourner ni se retourner. Pivoter : il tourne autour d'un point ; le demi-tour le met la tête en bas. Retourner : on le voit comme dans un miroir. Symétrie : chaque case de l'image est à la même distance de l'axe que la case de départ, de l'autre côté. Agrandir deux fois : chaque longueur est multipliée par 2 . Réduire de moitié : chaque longueur est divisée par 2 . La forme reste la même."
+  "h": "cf3f5c78",
+  "t": "Les mots de la leçon. image : la figure qu'on obtient après le mouvement. axe de symétrie : la ligne de pliage, comme le pli d'un papillon découpé dans une feuille pliée. demi-tour : la moitié d'un tour. La figure se retrouve la tête en bas. Glisser : le motif se déplace sans tourner et sans se retourner. Pivoter : le motif tourne autour d'un point. Après un demi-tour , il a la tête en bas. Retourner : on voit le motif comme dans un miroir. Symétrie : chaque case de l'image est à la même distance de l'axe que la case de départ, mais de l'autre côté. Agrandir deux fois : chaque longueur est multipliée par 2 . Réduire de moitié : chaque longueur est divisée par 2 . Dans les deux cas, la forme reste la même."
  },
  "p5/reconnaitre-mouvement/t3": {
-  "h": "9a2f5513",
-  "t": "Symétrie. Une case est à 2 cases à gauche de l'axe. Son image est à 2 cases à droite de l'axe. Agrandir. Un rectangle de 3 carreaux sur 2, agrandi deux fois. 6 carreaux sur 4."
+  "h": "ab12fde8",
+  "t": "Une case est à 2 cases à gauche de l'axe. Où est son image ? L'image est à la même distance de l'axe, mais de l'autre côté. Son image est à 2 cases à droite de l'axe. Un rectangle de 3 carreaux sur 2, agrandi deux fois. Je multiplie chaque longueur par 2 : 3 fois 2 égale 6, et 2 fois 2 égale 4. 6 carreaux sur 4."
  },
  "p5/reconnaitre-mouvement/t4": {
-  "h": "8e7b47ec",
-  "t": "Retourner ou demi-tour. un demi-tour met le motif la tête en bas ; il ne le montre pas comme dans un miroir : ça, c'est le retournement. Agrandir deux fois. un carré de 2 carreaux de côté devient un carré de 4 carreaux de côté , pas de 3 (on multiplie, on n'ajoute pas)."
+  "h": "9db50dc7",
+  "t": "Retourner ou faire un demi-tour. un demi-tour met le motif la tête en bas . Il ne le montre pas comme dans un miroir : ça, c'est le retournement. Agrandir deux fois. un carré de 2 carreaux de côté devient un carré de 4 carreaux de côté , et pas de 3 . On multiplie par 2, on n'ajoute pas 1."
  },
  "p5/resoudre-problemes/t1": {
   "h": "5afce47b",
   "t": "Lis le problème : le schéma en barres se construit étape par étape. Que faut-il chercher d'abord ? Et ensuite ?"
  },
  "p5/resoudre-problemes/t2": {
-  "h": "7ddafe1a",
-  "t": "Les mots de la leçon. nombre intermédiaire : un résultat dont j'ai besoin pour continuer, mais qui n'est pas encore la réponse. schéma en barres : un dessin de bandes dont la longueur montre les quantités. parenthèses : ( ) : on calcule d'abord ce qui est dedans. Je lis le problème et je cherche ce qu'on me demande . Souvent, il faut d'abord trouver un nombre intermédiaire . Je fais un schéma (des barres) ou un petit dessin pour voir les étapes. Le signe égale veut dire « vaut autant que » : 12 fois 3 égale 72 : 2, car les deux côtés valent 36. Le signe n'est pas égal à veut dire « ne vaut pas ». Je n'enchaine pas des calculs avec égale s'ils ne valent pas la même chose : 64 plus 56 égale 120 fois 3 est faux (120 n'est pas égal à 360). J'écris : 64 plus 56 égale 120, puis 120 fois 3 égale 360, ou (64 plus 56) fois 3 égale 360. Les parenthèses disent ce qu'on calcule en premier. J'écris toujours une phrase réponse et je vérifie que le résultat est plausible."
+  "h": "f0466432",
+  "t": "Les mots de la leçon. nombre intermédiaire : un résultat dont j'ai besoin pour continuer, mais qui n'est pas encore la réponse. schéma en barres : un dessin de bandes, dont la longueur montre les quantités. parenthèses : les signes ( ). On calcule d'abord ce qui est dedans. D'abord , je lis le problème et je cherche ce qu'on me demande . Ensuite , je cherche ce que je dois trouver avant : souvent, un nombre intermédiaire . Un schéma en barres m'aide à voir les étapes. Puis , je fais les calculs dans l'ordre. Enfin , j'écris une phrase-réponse , et je vérifie que le résultat est possible. Le signe égale veut dire « vaut autant que ». 12 fois 3 égale 72 : 2 est vrai, car les deux côtés valent 36. Le signe n'est pas égal à veut dire « ne vaut pas autant que ». Je n'enchaine pas des calculs avec égale s'ils ne valent pas la même chose. Écrire 64 plus 56 égale 120 fois 3 est faux , car 120 ne vaut pas 360. J'écris deux calculs : 64 plus 56 égale 120, puis 120 fois 3 égale 360. Ou j'utilise des parenthèses : (64 plus 56) fois 3 égale 360."
  },
  "p5/resoudre-problemes/t3": {
-  "h": "beeecdb6",
-  "t": "Un problème en deux étapes. L'école a 124 élèves. 38 vont à la piscine, les autres font du sport dans la cour, en équipes de 6. 124 moins 38 égale 86 élèves dans la cour. 86 divisé par 6 égale 14, reste 2. 14 équipes complètes, et 2 élèves de plus. Corriger une fausse égalité. 25 fois 4 égale 100 plus 50 égale 150 est faux : 25 fois 4 ne vaut pas 150. 25 fois 4 égale 100, puis 100 plus 50 égale 150 ; ou (25 fois 4) plus 50 égale 150."
+  "h": "0ebb5b3a",
+  "t": "L'école a 124 élèves. 38 vont à la piscine. Les autres font du sport dans la cour, en équipes de 6. Combien d'équipes ? D'abord, combien d'élèves sont dans la cour ? 124 moins 38 égale 86. Ensuite, combien d'équipes de 6 ? 86 divisé par 6 égale 14, il reste 2. 14 équipes complètes, et 2 élèves de plus. Corriger 25 fois 4 égale 100 plus 50 égale 150. C'est faux, car 25 fois 4 vaut 100, et pas 150. J'écris deux calculs, ou j'utilise des parenthèses. 25 fois 4 égale 100, puis 100 plus 50 égale 150 ; ou (25 fois 4) plus 50 égale 150."
  },
  "p5/resoudre-problemes/t4": {
-  "h": "c735fe74",
-  "t": "Répondre trop vite. Je réponds à la question posée , pas au résultat du premier calcul . L'égalité-flèche. Le signe égale n'est pas une flèche « et ensuite » : 10 plus 5 égale 15 moins 3 égale 12, c'est faux, (15 n'est pas égal à 12). J'écris deux égalités : 10 plus 5 égale 15, puis 15 moins 3 égale 12."
+  "h": "f9d2a562",
+  "t": "Répondre trop vite. je réponds à la question posée , et pas avec le résultat du premier calcul . Le signe égale n'est pas une flèche. 10 plus 5 égale 15 moins 3 égale 12, c'est faux, est faux, car 15 ne vaut pas 12. J'écris deux égalités : 10 plus 5 égale 15, puis 15 moins 3 égale 12."
  },
  "p5/triangles-selon-angles-cotes/t1": {
   "h": "1ed1bff7",
   "t": "Déplace un sommet du triangle. Les angles et les côtés égaux s'affichent, avec les deux noms du triangle."
  },
  "p5/triangles-selon-angles-cotes/t2": {
-  "h": "1c166786",
-  "t": "Les mots de la leçon. angle aigu : un angle plus fermé que le coin d'une feuille (que l'angle droit). angle obtus : un angle plus ouvert que l'angle droit, comme un livre bien ouvert. sommet : un coin du triangle, là où deux côtés se rejoignent. côté opposé : le côté en face d'un sommet, celui qui ne le touche pas. Selon ses angles : acutangle (3 angles aigus), rectangle (un angle droit), obtusangle (un angle obtus). Selon ses côtés : scalène (3 côtés de longueurs différentes), isocèle (au moins 2 côtés de même longueur), équilatéral (3 côtés de même longueur). Un triangle a toujours deux noms : par exemple « rectangle isocèle ». Un triangle ne peut avoir qu' un seul angle droit ou obtus. Un triangle équilatéral a 3 angles égaux : il est toujours acutangle. La hauteur d'un triangle part d'un sommet et tombe perpendiculairement sur le côté opposé."
+  "h": "c145d124",
+  "t": "Les mots de la leçon. angle aigu : un angle plus fermé que l'angle droit, plus fermé que le coin d'une feuille. angle obtus : un angle plus ouvert que l'angle droit, comme un livre bien ouvert. sommet : un coin du triangle, là où deux côtés se rejoignent. côté opposé : le côté en face d'un sommet, celui qui ne le touche pas. Selon ses angles , un triangle est acutangle (3 angles aigus), rectangle (un angle droit) ou obtusangle (un angle obtus). Selon ses côtés , un triangle est scalène (3 côtés de longueurs différentes), isocèle (au moins 2 côtés de même longueur) ou équilatéral (3 côtés de même longueur). Un triangle a donc toujours deux noms , par exemple « rectangle isocèle ». Un triangle ne peut avoir qu' un seul angle droit, ou un seul angle obtus. Un triangle équilatéral a 3 angles égaux : il est toujours acutangle. La hauteur d'un triangle part d'un sommet et tombe à angle droit sur le côté opposé."
  },
  "p5/triangles-selon-angles-cotes/t3": {
-  "h": "b79c545f",
-  "t": "Deux noms. Un triangle a un angle droit et deux côtés de 4 cm. Rectangle isocèle. Possible ? Un triangle avec deux angles droits. Impossible."
+  "h": "1087ff65",
+  "t": "Un triangle a un angle droit et deux côtés de 4 cm. Quels sont ses deux noms ? Il a un angle droit : il est rectangle. Il a deux côtés égaux : il est isocèle. Rectangle isocèle. Un triangle avec deux angles droits, est-ce possible ? Avec deux angles droits, les deux côtés partiraient tout droit, l'un à côté de l'autre, et ne se rejoindraient jamais. Impossible."
  },
  "p5/triangles-selon-angles-cotes/t4": {
-  "h": "9c45cb11",
-  "t": "Rectangle. le mot « rectangle » parle ici d'un angle droit , pas d'une figure à 4 côtés . Équilatéral et isocèle. un triangle équilatéral est aussi isocèle (il a au moins 2 côtés égaux)."
+  "h": "0a5ff33a",
+  "t": "Le mot « rectangle ». pour un triangle, « rectangle » veut dire qu'il a un angle droit . Ce n'est pas une figure à 4 côtés . Équilatéral et isocèle. un triangle équilatéral est aussi isocèle , car il a au moins 2 côtés égaux."
  },
  "p5/trois-ensembles-croisent/t1": {
   "h": "43f99c7b",
   "t": "Range chaque enfant dans les ensembles : sport, musique, lecture. Certains vont dans deux ou trois ensembles à la fois."
  },
  "p5/trois-ensembles-croisent/t2": {
-  "h": "f7454e2d",
-  "t": "Les mots de la leçon. ensemble : un groupe d'objets ou de personnes, entouré d'une ligne fermée. zone : une partie du dessin, délimitée par les lignes. effectif : le nombre de personnes (ou d'objets) dans un groupe. Trois ensembles qui se croisent forment 7 zones à l'intérieur des cercles (plus l'extérieur, pour ce qui n'est dans aucun) : dans un seul ensemble, dans deux à la fois, ou dans les trois (au centre). « Dans A et B » : la zone où A et B se croisent. « Dans A mais pas dans B » : la partie de A en dehors de B. Un diagramme à bandes peut être vertical ou horizontal : la longueur de la bande donne l'effectif. Je lis l' échelle avant de compter. Dans un diagramme circulaire , le disque entier représente tout le groupe : une moitié du disque, c'est la moitié du groupe ; un quart , le quart."
+  "h": "6227317a",
+  "t": "Les mots de la leçon. ensemble : un groupe d'objets ou de personnes, entouré d'une ligne fermée. zone : une partie du dessin, limitée par les lignes. effectif : le nombre de personnes ou d'objets dans un groupe. Trois ensembles qui se croisent forment 7 zones à l'intérieur des cercles . Il y a les zones d'un seul ensemble, les zones de deux ensembles à la fois, et la zone du centre, dans les trois. À l'extérieur, on met ce qui n'est dans aucun ensemble. « Dans A et dans B » : c'est la zone où A et B se croisent. « Dans A mais pas dans B » : c'est la partie de A qui est en dehors de B. Un diagramme à bandes peut être vertical ou horizontal. La longueur de la bande donne l'effectif. Je lis l' échelle avant de compter. Dans un diagramme circulaire , le disque entier représente tout le groupe. Une moitié du disque, c'est la moitié du groupe. Un quart du disque, c'est le quart du groupe."
  },
  "p5/trois-ensembles-croisent/t3": {
-  "h": "79816c5f",
-  "t": "Trois ensembles. Léa fait du sport et de la musique, mais ne lit pas. Elle est dans la zone sport-musique, hors de lecture. Circulaire. 24 élèves ; la part « vélo » est un quart du disque. 24 divisé par 4. 6 élèves viennent à vélo."
+  "h": "42f238dd",
+  "t": "Léa fait du sport et de la musique, mais elle ne lit pas. Où va-t-elle ? Elle va dans la zone où sport et musique se croisent. Comme elle ne lit pas, elle reste en dehors de l'ensemble lecture. Dans la zone sport-musique, hors de lecture. 24 élèves ; la part « vélo » est un quart du disque. Combien viennent à vélo ? Un quart du groupe : je divise par 4. 24 divisé par 4 égale 6. 6 élèves viennent à vélo."
  },
  "p5/trois-ensembles-croisent/t4": {
-  "h": "34e703da",
-  "t": "Compter deux fois. un enfant au centre compte dans les trois ensembles, mais c'est un seul enfant ; je ne l'additionne pas trois fois au total. L'échelle. si un carreau vaut 2 élèves, une bande de 5 carreaux fait 10 élèves , pas 5 ."
+  "h": "ebadce63",
+  "t": "Ne pas compter deux fois. un enfant au centre est dans les trois ensembles, mais c'est un seul enfant . Pour le total, je ne le compte pas trois fois . L'échelle. si un carreau vaut 2 élèves, une bande de 5 carreaux fait 10 élèves , et pas 5 ."
  },
  "p5/volume-boite/t1": {
   "h": "a0aa4256",
   "t": "Remplis la boite de petits cubes de 1 cm³, couche par couche. Combien de cubes dans une couche ? Combien de couches ?"
  },
  "p5/volume-boite/t2": {
-  "h": "6431e65c",
-  "t": "Pour trouver le volume d'une boite, je compte les cubes de la couche du fond , puis je multiplie par le nombre de couches . La couche du fond : nombre de rangées fois nombre de cubes par rangée. Une boite de 5 cm de long, 3 cm de large et 4 cm de haut : 5 fois 3 égale 15 cubes dans une couche, 4 couches : 15 fois 4 égale 60 cm³ . Avant de mesurer, j' estime : une boite d'allumettes fait environ 20 cm³ ; une boite à chaussures, environ 6000 cm³."
+  "h": "5c9f1f4f",
+  "t": "Pour trouver le volume d'une boite, je la remplis de petits cubes, couche par couche . D'abord , je compte les cubes de la couche du fond : nombre de rangées fois nombre de cubes par rangée. Ensuite , je multiplie par le nombre de couches . Par exemple, une boite de 5 cm de long, 3 cm de large et 4 cm de haut. La couche du fond a 5 fois 3 égale 15 cubes. Il y a 4 couches : 15 fois 4 égale 60 cm³ . Avant de mesurer, j' estime . Une boite d'allumettes fait environ 20 cm³. Une boite à chaussures fait environ 6000 cm³."
  },
  "p5/volume-boite/t3": {
-  "h": "ce651f29",
-  "t": "Couches. La couche du fond a 4 rangées de 6 cubes ; il y a 3 couches. 4 fois 6 égale 24 ; 24 fois 3 égale 72. 72 cm³. Combien de couches ? Une boite de 90 cm³ dont la couche du fond a 30 cubes. 90 divisé par 30 égale 3. 3 couches."
+  "h": "98cb7f70",
+  "t": "La couche du fond a 4 rangées de 6 cubes ; il y a 3 couches. D'abord, la couche du fond : 4 fois 6 égale 24 cubes. Ensuite, 3 couches : 24 fois 3 égale 72 cubes. 72 cm³. Une boite de 90 cm³ dont la couche du fond a 30 cubes : combien de couches ? Je cherche combien de fois 30 cubes il y a dans 90 cubes : 90 divisé par 30 égale 3. 3 couches."
  },
  "p5/volume-boite/t4": {
-  "h": "b937a19a",
-  "t": "Compter les faces. je ne compte pas seulement les cubes que je vois : les cubes cachés à l'intérieur comptent aussi . Additionner au lieu de multiplier. 5 cm, 3 cm et 4 cm ne donnent pas 5 plus 3 plus 4 égale 12 cm³ , mais 15 cubes fois 4 couches égale 60 cm³ ."
+  "h": "64c9209c",
+  "t": "Les cubes cachés comptent. je ne compte pas seulement les cubes que je vois . Les cubes cachés à l'intérieur comptent aussi . Multiplier, et pas additionner. 5 cm, 3 cm et 4 cm ne donnent pas 5 plus 3 plus 4 égale 12 cm³ . C'est 15 cubes par couche fois 4 couches égale 60 cm³ ."
  },
  "p5/volume/t1": {
   "h": "4a8ffcf2",
   "t": "Construis avec des petits cubes de 1 cm³. Ajoute ou retire des cubes : le volume s'affiche. Fais deux constructions différentes qui ont le même volume."
  },
  "p5/volume/t2": {
-  "h": "d686c814",
-  "t": "Le volume d'un objet, c'est la place qu'il occupe . Pour comparer deux volumes, je peux regarder, poser côte à côte, emboiter, ou verser le contenu de l'un dans l'autre. Le cm³ (centimètre cube) est un petit cube de 1 cm de côté. Un volume de 12 cm³, c'est la place de 12 petits cubes. Deux objets de formes différentes peuvent avoir le même volume . Je choisis l'estimation la plus plausible : un dé à jouer fait environ 4 cm³ ; une gomme, environ 10 cm³."
+  "h": "89c36931",
+  "t": "Le volume d'un objet, c'est la place qu'il occupe . Pour comparer deux volumes, je peux regarder, poser les objets côte à côte, les emboiter, ou verser le contenu de l'un dans l'autre. Le cm³ (centimètre cube) est le volume d'un petit cube de 1 cm de côté. Un volume de 12 cm³, c'est la place de 12 petits cubes. Deux objets de formes différentes peuvent avoir le même volume . Pour estimer, je compare à des objets connus. Un dé à jouer fait environ 4 cm³. Une gomme fait environ 10 cm³."
  },
  "p5/volume/t3": {
-  "h": "e1370814",
-  "t": "Compter. Une construction de 2 étages de 6 cubes. 12 cm³. Même volume. Une tour de 8 cubes et un bloc de 2 fois 2 fois 2 cubes. Les deux font 8 cm³."
+  "h": "54fe97b2",
+  "t": "Une construction de 2 étages de 6 cubes. Chaque étage a 6 cubes. Pour 2 étages : 6 fois 2 égale 12 cubes de 1 cm³. 12 cm³. Une tour de 8 cubes, et un bloc de 2 cubes sur 2 cubes sur 2 cubes. La tour a 8 cubes. Le bloc a 2 fois 2 égale 4 cubes par étage, et 2 étages : 4 fois 2 égale 8 cubes. Les deux font 8 cm³."
  },
  "p5/volume/t4": {
-  "h": "37d3cbf1",
-  "t": "La plus haute. la construction la plus haute n'est pas toujours la plus volumineuse : je compte les cubes, je ne regarde pas seulement la hauteur . cm² ou cm³. une surface se mesure en cm² (des carrés), un volume en cm³ (des cubes) ."
+  "h": "1f17c4d4",
+  "t": "La plus haute n'est pas toujours la plus grosse. la construction la plus haute n'a pas toujours le plus grand volume. Je compte les cubes, et je ne regarde pas seulement la hauteur . cm² ou cm³. une surface se mesure en cm² , avec des carrés. Un volume se mesure en cm³ , avec des cubes."
  },
  "p6/additions-soustractions-millieme/t1": {
   "h": "07875bc8",
@@ -2788,8 +2788,8 @@
   "t": "Choisis une table : elle se colorie dans le tableau des nombres jusqu'à 100. Regarde le dessin qu'elle fait, et la somme des chiffres de chaque résultat."
  },
  "p6/regularites-tables-suites/t2": {
-  "h": "58ee2986",
-  "t": "Les mots de la leçon. régularité : quelque chose qui se répète. Par exemple, les résultats de la table de 5 finissent toujours par 0 ou par 5. suite de nombres : des nombres qui changent toujours de la même façon. Ce qui fait passer d'un nombre au suivant s'appelle la **règle**, par exemple « plus 0,25 » ou « fois 2 ». Dans la table de 2 , tous les résultats sont pairs : ils finissent par 0, 2, 4, 6 ou 8. Dans la table de 5 , ils finissent par 0 ou par 5. Dans la table de 10 , ils finissent par 0. Dans la table de 9 , si j'additionne les chiffres d'un résultat, je trouve 9. Par exemple, pour 63 : 6 plus 3 égale 9. Dans la table de 3 , la somme des chiffres fait 3, 6 ou 9. Par exemple, pour 27 : 2 plus 7 égale 9. Les résultats de la table de 6 sont le double de ceux de la table de 3 : 3 fois 4 égale 12, et 6 fois 4 égale 24. C'est pareil pour la table de 8 et la table de 4. Dans la table de 8 , le dernier chiffre revient toujours dans le même ordre : 8, 6, 4, 2, 0. Regarde : 8, 16, 24, 32, 40, puis 48, 56…. Pour trouver la règle d'une suite, je regarde comment on passe d'un nombre au suivant. Je vérifie sur plusieurs nombres, pas seulement sur les deux premiers. Dans 1,25 ; 1,5 ; 1,75 ; 2, on ajoute chaque fois 0,25."
+  "h": "1186863e",
+  "t": "Les mots de la leçon. régularité : quelque chose qui se répète. Par exemple, les résultats de la table de 5 finissent toujours par 0 ou par 5. suite de nombres : des nombres qui changent toujours de la même façon. Ce qui fait passer d'un nombre au suivant s'appelle la règle, par exemple « plus 0,25 » ou « fois 2 ». Dans la table de 2 , tous les résultats sont pairs : ils finissent par 0, 2, 4, 6 ou 8. Dans la table de 5 , ils finissent par 0 ou par 5. Dans la table de 10 , ils finissent par 0. Dans la table de 9 , si j'additionne les chiffres d'un résultat, je trouve 9. Par exemple, pour 63 : 6 plus 3 égale 9. Dans la table de 3 , la somme des chiffres fait 3, 6 ou 9. Par exemple, pour 27 : 2 plus 7 égale 9. Les résultats de la table de 6 sont le double de ceux de la table de 3 : 3 fois 4 égale 12, et 6 fois 4 égale 24. C'est pareil pour la table de 8 et la table de 4. Dans la table de 8 , le dernier chiffre revient toujours dans le même ordre : 8, 6, 4, 2, 0. Regarde : 8, 16, 24, 32, 40, puis 48, 56…. Pour trouver la règle d'une suite, je regarde comment on passe d'un nombre au suivant. Je vérifie sur plusieurs nombres, pas seulement sur les deux premiers. Dans 1,25 ; 1,5 ; 1,75 ; 2, on ajoute chaque fois 0,25."
  },
  "p6/regularites-tables-suites/t3": {
   "h": "ba2bf5f8",
