@@ -3,7 +3,7 @@
 // Les chemins d'images (absolus sur le disque au moment de la génération) sont rendus relatifs par maths.mjs.
 import { grilleNC, latte, balanceKg, bouteilles, formeAxe, rectCarreaux } from '../js/maths/dessins-p2.js';
 import { horloge, ecran, rectangleQuadrille } from '../js/maths/dessins-p4.js';
-import { rangees } from '../js/maths/dessins-p3.js';
+import { rangees, blocs, droite } from '../js/maths/dessins-p3.js';
 import { tableau } from '../js/maths/notions/p2/commun.js';
 import { diagramme } from '../js/maths/dessins-geo4.js';
 import { objets, cadres, mains, barres, bande } from '../js/maths/dessins.js';
@@ -44,6 +44,15 @@ function bandesNommees(liste, U = 26) {
   const s = liste.map(([nom, l, c], i) => `<text x="0" y="${20 + i * 34}" class="ex-nom">${nom}</text><rect x="70" y="${4 + i * 34}" width="${l * U}" height="22" rx="5" fill="${COULEURS[c]}"/>`).join('');
   const w = 76 + Math.max(...liste.map((x) => x[1])) * U;
   return `<svg viewBox="0 0 ${w} ${liste.length * 34}" width="${w}" aria-hidden="true"><line x1="70" y1="0" x2="70" y2="${liste.length * 34}" stroke="var(--txt)" stroke-dasharray="3 3"/>${s}</svg>`;
+}
+// Opération posée : haut, bas (chiffres alignés à droite), signe, résultat ; sur (petits chiffres rouges au-dessus de
+// chaque colonne : retenues ou chiffres après l'emprunt) ; raye : colonnes du haut barrées (emprunt).
+function posee(haut, bas, signe, res, { sur = [], raye = [] } = {}) {
+  const n = Math.max(String(haut).length, String(bas).length, String(res).length);
+  const cols = (v) => String(v).padStart(n, ' ').split('');
+  const ligne = (cells, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
+  const s = Array.from({ length: n }, (_, i) => sur[i - (n - sur.length)] ?? '');
+  return `<table class="ex-pose" aria-hidden="true">${ligne(['', ...s], 'r')}${ligne(['', ...cols(haut).map((c, i) => (raye.includes(i - (n - String(haut).length)) ? `<span class="ex-raye">${c}</span>` : c))])}${ligne([signe, ...cols(bas)])}${ligne(['', ...cols(res)], 't')}</table>`;
 }
 // Balance avec deux images : penche 'g' (gauche plus lourd), 'd' ou '='.
 function balanceImg(g, d, penche) {
@@ -142,4 +151,36 @@ export default {
   'p2/tables-2-5-10': [cote(mains(10), mains(10), mains(10), mains(5)), cote(...[1, 2, 3, 4].map(() => `<span class="ex-groupe">${barres(2, 0)}</span>`))],
   'p2/tables-addition': [cadres(7, 6), bande(8, 16, { marque: [9, 10, 15], sauts: [[9, 10], [10, 15]] })],
   'p2/tracer-latte': [formeAxe('coeur', 'v'), formeAxe('rectangle', 'h')],
+  // ------------------------------------------------------------------ P3
+  'p3/additions-soustractions-ecrites': [posee(456, 278, '+', 734, { sur: ['1', '1', ''] }), posee(700, 245, '−', 455, { sur: ['6', '9', '10'], raye: [0, 1, 2] })],
+  'p3/calcul-mental': [null, cote(rangees(40, 10), fleche('+'), rangees(20, 5))],
+  'p3/comparer-ranger-encadrer': [pile('', avec('706', blocs(7, 0, 6, { t: 3.4 })), avec('760', blocs(7, 6, 0, { t: 3.4 }))), droite(500, 600, 10, { ecrits: [500, 600], points: { 581: 581 } })],
+  'p3/compter-10-20-25-50': [droite(375, 500, 25, { ecrits: [375, 400, 425], cache: [450, 475, 500] }), droite(0, 1000, 200, { ecrits: [0, 200, 400, 600, 800, 1000] })],
+  'p3/decomposer-nombres-1000': [droite(600, 1000, 50, { ecrits: [650, 700, 1000] }), droite(0, 1000, 250, { ecrits: [0, 250, 500, 750, 1000] })],
+  'p3/division-signe': [rangees(24, 6), rangees(30, 5)],
+  'p3/double-moitie-quadruple-quart': [cote(...[1, 2, 3, 4].map(() => `<span class="ex-groupe">${blocs(0, 2, 5)}</span>`)), avec('200', partage('rectangle', 4, [0]))],
+  'p3/droite-graduee-1000': [droite(500, 560, 10, { ecrits: [500], fleche: 530 }), droite(0, 200, 50, { ecrits: [0, 200] })],
+  'p3/estimer-verifier-resoudre-problemes': [droite(100, 600, 100, { ecrits: [100, 200, 300, 400, 500, 600], points: { 315: 315 } }), posee(248, 263, '+', 511, { sur: ['1', '1', ''] })],
+  'p3/multiples-diviseurs': [rangees(18, 6), rangees(14, 4)],
+  'p3/multiplier-diviser-10-100': [null, null],
+  'p3/nombres-1000': [blocs(6, 7, 2, { t: 3.4 }), blocs(4, 0, 9, { t: 3.4 })],
+  'p3/parentheses-egalites-fausses-egalites': [null, null],
+  'p3/suites-nombres': [droite(920, 990, 10, { ecrits: [960, 970, 980, 990], cache: [930, 940, 950] }), null],
+  'p3/tables-3-4-6': [cote(rangees(18, 9), fleche('+'), rangees(18, 9)), rangees(42, 6)],
+  // ------------------------------------------------------------------ P3
+  'p3/additions-soustractions-ecrites': [posee(456, 278, '+', 734, { sur: ['1', '1', ''] }), posee(700, 245, '−', 455, { sur: ['6', '9', '10'], raye: [0, 1, 2] })],
+  'p3/calcul-mental': [null, cote(rangees(40, 10), fleche('+'), rangees(20, 5))],
+  'p3/comparer-ranger-encadrer': [pile('', avec('706', blocs(7, 0, 6, { t: 3.4 })), avec('760', blocs(7, 6, 0, { t: 3.4 }))), droite(500, 600, 10, { ecrits: [500, 600], points: { 581: 581 } })],
+  'p3/compter-10-20-25-50': [droite(375, 500, 25, { ecrits: [375, 400, 425], cache: [450, 475, 500] }), droite(0, 1000, 200, { ecrits: [0, 200, 400, 600, 800, 1000] })],
+  'p3/decomposer-nombres-1000': [droite(600, 1000, 50, { ecrits: [650, 700, 1000] }), droite(0, 1000, 250, { ecrits: [0, 250, 500, 750, 1000] })],
+  'p3/division-signe': [rangees(24, 6), rangees(30, 5)],
+  'p3/double-moitie-quadruple-quart': [cote(...[1, 2, 3, 4].map(() => `<span class="ex-groupe">${blocs(0, 2, 5)}</span>`)), avec('200', partage('rectangle', 4, [0]))],
+  'p3/droite-graduee-1000': [droite(500, 560, 10, { ecrits: [500], fleche: 530 }), droite(0, 200, 50, { ecrits: [0, 200] })],
+  'p3/estimer-verifier-resoudre-problemes': [droite(100, 600, 100, { ecrits: [100, 200, 300, 400, 500, 600], points: { 315: 315 } }), posee(248, 263, '+', 511, { sur: ['1', '1', ''] })],
+  'p3/multiples-diviseurs': [rangees(18, 6), rangees(14, 4)],
+  'p3/multiplier-diviser-10-100': [null, null],
+  'p3/nombres-1000': [blocs(6, 7, 2, { t: 3.4 }), blocs(4, 0, 9, { t: 3.4 })],
+  'p3/parentheses-egalites-fausses-egalites': [null, null],
+  'p3/suites-nombres': [droite(920, 990, 10, { ecrits: [960, 970, 980, 990], cache: [930, 940, 950] }), null],
+  'p3/tables-3-4-6': [cote(rangees(18, 9), fleche('+'), rangees(18, 9)), rangees(42, 6)],
 };

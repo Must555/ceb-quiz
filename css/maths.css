@@ -599,3 +599,7 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .ex-dessin .ex-nom { font:600 15px system-ui, sans-serif; fill:var(--txt); }
 .ex-boites > span { border:2px solid var(--bleu-v); border-radius:8px; padding:3px 6px; }
 .ex-groupe { display:inline-block; border:2px dashed var(--bleu-v); border-radius:10px; padding:4px; } .ex-groupe svg { max-height:110px; width:auto; }
+.ex-pose { border-collapse:collapse; font:700 1.5rem/1.3 ui-monospace, monospace; } .ex-pose td { width:1.3em; text-align:center; padding:0 2px; }
+.ex-pose .r td { color:#e0533f; font-size:.85rem; line-height:1; } .ex-pose tr.t td { border-top:3px solid var(--txt); }
+.ex-raye { text-decoration:line-through; text-decoration-color:#e0533f; text-decoration-thickness:3px; }
+.ex-dessin .droite3 { width:min(100%, 360px); height:auto; }
