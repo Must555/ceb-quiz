@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = '2f1ed0a4060f';
+const VERSION = 'bd3966a32dd3';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -478,6 +478,16 @@ const FICHIERS = [
  "data/maths/notions/p5-trois-ensembles-croisent.json",
  "data/maths/notions/p5-volume-boite.json",
  "data/maths/notions/p5-volume.json",
+ "data/maths/notions/p6-additions-soustractions-millieme.json",
+ "data/maths/notions/p6-calcul-mental.json",
+ "data/maths/notions/p6-diviser.json",
+ "data/maths/notions/p6-egalites-fausses-egalites.json",
+ "data/maths/notions/p6-encadrer-centieme-millieme.json",
+ "data/maths/notions/p6-estimer-calculatrice.json",
+ "data/maths/notions/p6-grands-nombres-milliards.json",
+ "data/maths/notions/p6-multiplier-decimaux.json",
+ "data/maths/notions/p6-problemes-plusieurs-etapes.json",
+ "data/maths/notions/p6-regularites-tables-suites.json",
  "data/maths/plan.json",
  "data/maths/types-exercices.json",
  "data/modeles/familles-fr.json",
@@ -862,6 +872,16 @@ const FICHIERS = [
  "js/maths/notions/p5/trois-ensembles-croisent.js",
  "js/maths/notions/p5/volume-boite.js",
  "js/maths/notions/p5/volume.js",
+ "js/maths/notions/p6/additions-soustractions-millieme.js",
+ "js/maths/notions/p6/calcul-mental.js",
+ "js/maths/notions/p6/diviser.js",
+ "js/maths/notions/p6/egalites-fausses-egalites.js",
+ "js/maths/notions/p6/encadrer-centieme-millieme.js",
+ "js/maths/notions/p6/estimer-calculatrice.js",
+ "js/maths/notions/p6/grands-nombres-milliards.js",
+ "js/maths/notions/p6/multiplier-decimaux.js",
+ "js/maths/notions/p6/problemes-plusieurs-etapes.js",
+ "js/maths/notions/p6/regularites-tables-suites.js",
  "js/maths/outils.js",
  "js/maths/page-annee.js",
  "js/maths/page-fiche.js",

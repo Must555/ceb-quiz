@@ -86,6 +86,6 @@ export function explication(q) {
   }
   if (q.type === 'astuce') return `<p>« ${NOM[q.a]} » : <b>${q.bonne}</b>. ${q.a.startsWith('d') ? `Diviser par ${NOM[q.a].slice(2)}, c'est chercher combien de fois ${NOM[q.a].slice(2)} il y a dans le nombre.` : q.a === 'x250' ? '250 = 1 000 : 4.' : `Multiplier par ${NOM[q.a].slice(2)}, c'est prendre une partie du nombre.`}</p>`;
   if (q.type === 'connu') return `<p>${q.pq} Réponse : <b>${q.bonne}</b>.</p>`;
-  return q.add ? `<p>Il manque ${q.bonne} pour aller de ${dec(q.a)} à 1 : ${dec(q.a)} + ${q.bonne} = 1.</p>` : `<p>${q.f} × ${q.bonne} = 1.</p>`;
+  return q.add ? `<p>Il manque ${q.bonne} pour aller de ${dec(q.a)} à 1 : ${dec(q.a)} + <b>${q.bonne}</b> = 1.</p>` : `<p>Il faut ${q.f} fois ce nombre pour faire 1 : ${q.f} × <b>${q.bonne}</b> = 1 (1 : ${q.f} = ${q.bonne}).</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

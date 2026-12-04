@@ -47,7 +47,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const apres = tri([...vs].sort((a, b) => Number(dec(a).split(',')[1] ?? 0) - Number(dec(b).split(',')[1] ?? 0))); // erreur : les chiffres après la virgule lus comme un entier
       const cands = [...new Set([bon, parLongueur, apres].map((t) => t.map(dec).join(' ; ')))];
       if (cands.length < 3) return null;
-      return { type, vs, croissant, id: `r-${[...vs].sort().join('.')}-${croissant}`, enonce: `Range ces nombres du plus ${croissant ? 'petit au plus grand' : 'grand au plus petit'} :${grand(melanger([...vs], rnd).map(dec).join(' ; '))}`, choix: melanger(cands, rnd), bonne: cands[0] };
+      return { type, vs, croissant, id: `r-${[...vs].sort().join('.')}-${croissant}`, enonce: `Range ces nombres du plus ${croissant ? 'petit au plus grand' : 'grand au plus petit'} :${grand(melanger([...vs], rnd).map(dec).join(' ; '))}`, choix: melanger([...cands], rnd), bonne: cands[0] };
     }
     if (type === 'encadrer') {
       const u = niveau === 0 ? choisir(rnd, [100, 10]) : choisir(rnd, niveau === 1 ? [10, 10, 1] : [10, 1, 1]), quoi = rnd() < 0.5 ? 'bas' : 'haut';
