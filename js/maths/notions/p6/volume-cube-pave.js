@@ -27,6 +27,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types), u = choisir(rnd, ['cm', 'm', 'dm']);
     const L = entre(rnd, 3, niveau ? 15 : 8), l = entre(rnd, 2, niveau ? 10 : 6), h = entre(rnd, 2, niveau ? 12 : 6), V = L * l * h;
+    if (l >= L && type !== 'cube') return null; // la largeur est plus petite que la longueur
     if (type === 'pave') return { type, L, l, h, u, V, id: `p-${L}-${l}-${h}-${u}`, enonce: `Quel est le volume de ce pavé, en ${u}³ ?${dessin(pave(L, l, h, u))}`, saisie: true, bonne: e(V) };
     if (type === 'cube') { const c = entre(rnd, 2, niveau ? 12 : 6); return { type, c, u, V: c ** 3, id: `c-${c}-${u}`, enonce: `Un cube a des arêtes de <b>${c} ${u}</b>. <b>Quel est son volume, en ${u}³ ?</b>`, saisie: true, bonne: e(c ** 3) }; }
     if (type === 'couche') { // le volume n'est pas une couche

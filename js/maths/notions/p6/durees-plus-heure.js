@@ -21,15 +21,15 @@ function bonds(t1, t2) {
   if (t2 > t) out.push(`${hm(t)} → ${hm(t2)} : ${duree(t2 - t)}`);
   return out;
 }
-// [activité, verbe du début, verbe de la fin, durée la plus longue vraisemblable (min)]
-const ACT = [['le film', 'commence', 'finit', 170], ['le match', 'commence', 'finit', 120], ['la visite du musée', 'commence', 'finit', 180], ['le trajet en train', 'part', 'arrive', 300], ['la randonnée', 'commence', 'finit', 300]];
+// [activité, verbe du début, verbe de la fin, durée la plus longue vraisemblable (min), heure de début la plus tôt]
+const ACT = [['le film', 'commence', 'finit', 170, 10], ['le match', 'commence', 'finit', 120, 9], ['la visite du musée', 'commence', 'finit', 180, 10], ['le trajet en train', 'part', 'arrive', 300, 6], ['la randonnée', 'commence', 'finit', 300, 8]];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['duree', 'minutes', 'fin', 'minutes', 'duree'], ['duree', 'fin', 'debut', 'minutes', 'horaire'], ['horaire', 'duree', 'debut', 'fin', 'piege', 'horaire']][niveau];
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types), pas = niveau === 0 ? 15 : 5;
-    const [act, v1, v2, dmax] = choisir(rnd, ACT);
-    const t1 = 60 * entre(rnd, 7, 16) + pas * entre(rnd, 0, 60 / pas - 1), d = pas * entre(rnd, Math.ceil(65 / pas), Math.floor(Math.min(dmax, niveau ? 300 : 180) / pas)), t2 = t1 + d;
+    const [act, v1, v2, dmax, tot] = choisir(rnd, ACT);
+    const t1 = 60 * entre(rnd, tot, 16) + pas * entre(rnd, 0, 60 / pas - 1), d = pas * entre(rnd, Math.ceil(65 / pas), Math.floor(Math.min(dmax, niveau ? 300 : 180) / pas)), t2 = t1 + d;
     if (t2 > 22 * 60) return null;
     if (type === 'duree') return { type, t1, t2, d, id: `d-${t1}-${t2}`, enonce: `${act[0].toUpperCase() + act.slice(1)} ${v1} à <b>${hm(t1)}</b> et ${v2} à <b>${hm(t2)}</b>. <b>Combien de temps dure-t-${act.startsWith('la') ? 'elle' : 'il'} ?</b>`, saisie: true, bonne: duree(d) };
     if (type === 'fin') return { type, t1, t2, d, id: `f-${t1}-${d}`, enonce: `${act[0].toUpperCase() + act.slice(1)} ${v1} à <b>${hm(t1)}</b> et dure <b>${duree(d)}</b>. <b>À quelle heure ${act.startsWith('le trajet') ? 'arrive-t-il' : `finit-${act.startsWith('la') ? 'elle' : 'il'}`} ?</b>`, saisie: true, bonne: hm(t2) };
@@ -43,7 +43,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'piege') { // la soustraction « en colonnes » : 12 h 15 − 10 h 45 ≠ 1 h 70
       const a = 60 * entre(rnd, 8, 15) + choisir(rnd, [40, 45, 50]), b = a + 60 * entre(rnd, 1, 2) + choisir(rnd, [-25, -20, -30]);
-      const dd = b - a, faux = `${Math.floor(b / 60) - Math.floor(a / 60)} h ${100 + (b % 60) - (a % 60)} min`;
+      const dd = b - a, faux = `${Math.floor(b / 60) - Math.floor(a / 60) - 1} h ${100 + (b % 60) - (a % 60)} min`; // l'heure « empruntée » comptée pour 100 min
       if (dd < 61 || b % 60 >= a % 60) return null;
       return { type, t1: a, t2: b, d: dd, id: `p-${a}-${b}`, enonce: `Combien de temps y a-t-il de <b>${hm(a)}</b> à <b>${hm(b)}</b> ?`, choix: melanger([duree(dd), faux, duree(dd + 40)], rnd), bonne: duree(dd) };
     }
@@ -59,6 +59,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 export function estJuste(q, r) {
   if (q.choix) return r === q.bonne;
+  if (/h\s*([6-9]\d|\d{3,})/i.test(String(r ?? ''))) return false; // « 1 h 75 » : jamais plus de 59 min après les heures
   if (q.type === 'fin' || q.type === 'debut') return lireHeure(r) === (q.type === 'fin' ? q.t2 : q.t1);
   if (q.type === 'minutes') return lireDuree(r) === q.m;
   return lireDuree(r) === q.d;

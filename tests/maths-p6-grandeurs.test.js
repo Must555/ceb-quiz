@@ -102,3 +102,16 @@ test('proportionnalité : tableaux recalculés ; rapport en fraction ; graphe fl
 test('fractions : résultats irréductibles quand on demande de simplifier', () => {
   for (const q of questions('fractions-equivalentes')) if (q.type === 'simplifier') { const f = lireFraction(q.bonne); assert.ok(f && pgcd(f[0], f[1]) === 1, q.id); }
 });
+
+test('relecture : pas de « 1/1 », pas de point décimal, millièmes au plus, durée « 1 h 75 » refusée, côté penché réel', () => {
+  const sans = (h) => h.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ');
+  for (const id of IDS) for (const q of questions(id, 150)) {
+    const m = mods[id], ex = sans(`${q.enonce} ${m.explication(q)} ${(q.etapes ?? []).join(' ')} ${q.phrase ?? ''}`);
+    assert.doesNotMatch(String(q.bonne), /\/1$/, `${id} : ${q.bonne}`);
+    assert.doesNotMatch(ex, /\d\.\d/, `${id} : point décimal : ${ex}`);
+    for (const x of ex.match(/\d,\d+/g) ?? []) assert.ok(x.split(',')[1].length <= 3, `${id} : ${x}`);
+    if (id === 'calculer-fractions' && !String(q.bonne).includes('/') && q.saisie && q.type !== 'probleme') assert.ok(m.estJuste(q, q.bonne), q.id);
+    if (id === 'durees-plus-heure' && q.saisie && q.d && q.d % 60 < 45) assert.ok(!m.estJuste(q, `${Math.floor(q.d / 60) - 1} h ${(q.d % 60) + 60}`), `${q.id} : minutes ≥ 60 acceptées`);
+    if (id === 'aire-triangle' && q.type === 'hauteur') assert.ok(q.c > q.h, q.id);
+  }
+});

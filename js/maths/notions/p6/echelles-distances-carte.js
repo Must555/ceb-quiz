@@ -58,7 +58,7 @@ function pb(rnd, niveau) {
   const qui = prenom(rnd);
   if (niveau === 0 || rnd() < 0.4) { const L = choisir(rnd, [3, 4, 5]), l = choisir(rnd, [2, 3]); return probleme({ id: `pb-p-${L}-${l}`, histoire: `${qui} dessine le plan de sa chambre à l'échelle 1/50. La chambre mesure ${L} m sur ${l} m.`, question: 'Quelle longueur doit avoir la chambre sur le plan, en cm ?', calcul: `(${L} × 100) : 50`, implicites: [100], bonne: String((L * 100) / 50), cherche: 'la longueur réelle en cm, puis divisée par 50.', etapes: [`${L} m = ${L * 100} cm`, `${L * 100} : 50 = ${(L * 100) / 50} cm`], phrase: `Sur le plan, la chambre mesure ${(L * 100) / 50} cm de long.` }); }
   const c = entre(rnd, 3, 16), v = choisir(rnd, [10, 15, 20]);
-  return probleme({ id: `pb-v-${c}-${v}`, histoire: `Sur une carte au 1/250 000, ${qui} mesure ${c} cm entre sa maison et la mer. ${il(qui) === 'elle' ? 'Elle' : 'Il'} y va à vélo, à ${v} km par heure.`, question: 'Quelle distance réelle doit-' + il(qui) + ' parcourir, en km ?', calcul: `${c} × 2,5`, implicites: [2.5], bonne: dc(c * 2.5), cherche: 'la distance réelle : 1 cm = 2,5 km au 1/250 000. (La vitesse ne sert pas ici.)', etapes: [`1 cm = 250 000 cm = 2,5 km`, `${c} × 2,5 = ${dc(c * 2.5)} km`], phrase: `${qui} doit parcourir ${dc(c * 2.5)} km.` });
+  return probleme({ id: `pb-v-${c}-${v}`, histoire: `Sur une carte au 1/250 000, ${qui} mesure ${c} cm entre sa maison et la mer. ${il(qui) === 'elle' ? 'Elle' : 'Il'} y va à vélo, à ${v} km par heure.`, question: 'Quelle est la distance réelle en ligne droite, en km ?', calcul: `${c} × 2,5`, implicites: [2.5], bonne: dc(c * 2.5), cherche: 'la distance réelle : 1 cm = 2,5 km au 1/250 000. (La vitesse ne sert pas ici.)', etapes: [`1 cm = 250 000 cm = 2,5 km`, `${c} × 2,5 = ${dc(c * 2.5)} km`], phrase: `${qui} doit parcourir ${dc(c * 2.5)} km.` });
 }
 
 export function estJuste(q, r) {
@@ -68,10 +68,10 @@ export function estJuste(q, r) {
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'uncm') return `<p>À l'échelle 1/${e(q.E)}, 1 cm représente ${e(q.E)} cm = <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'uncm') return `<p>À l'échelle 1/${e(q.E)}, 1 cm représente ${e(q.E)} cm${q.bonne === `${e(q.E)} cm` ? '' : `, soit <b>${q.bonne}</b>`}. Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'reel') return `<p>Distance réelle = ${q.c} × ${e(q.E)} = ${e(q.c * q.E)} cm = <b>${q.bonne} ${q.E < 1000 ? 'm' : 'km'}</b>. (1 cm = ${UN_CM[q.E]}.)</p>`;
   if (q.type === 'plan' || q.type === 'carte') return `<p>${q.r} ${q.E < 1000 ? 'm' : 'km'} = ${e(q.r * (q.E < 1000 ? 100 : 100000))} cm. Sur ${q.E < 1000 ? 'le plan' : 'la carte'} : ${e(q.r * (q.E < 1000 ? 100 : 100000))} : ${e(q.E)} = <b>${q.bonne} cm</b>.</p>`;
-  if (q.type === 'lineaire') return `<p>Sur l'échelle, ${q.n} cm = ${q.rk} km, donc 1 cm = ${dc(q.rk / q.n)} km. ${q.t} cm = ${q.t} × ${dc(q.rk / q.n)} = <b>${q.bonne} km</b>.</p>`;
+  if (q.type === 'lineaire') return `<p>Sur l'échelle, ${q.n} cm = ${q.rk} km${q.n > 1 ? `, donc 1 cm = ${dc(q.rk / q.n)} km` : ''}. ${q.t} cm = ${q.t} × ${dc(q.rk / q.n)} = <b>${q.bonne} km</b>.</p>`;
   if (q.type === 'piege') return `<p>${q.c} × 100 000 = ${e(q.c * 100000)} <b>cm</b>, et 100 000 cm = 1 km : la distance est de <b>${q.c} km</b>.</p>`;
   return `<p>Plus le dénominateur est grand, plus la réalité a été réduite : au 1/${e(q.b)}, 1 cm = ${UN_CM[q.b]} ; au 1/${e(q.a)}, 1 cm = ${UN_CM[q.a]}. Réponse : <b>${q.bonne}</b>.</p>`;
 }

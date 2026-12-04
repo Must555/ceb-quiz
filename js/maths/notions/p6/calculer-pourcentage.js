@@ -15,6 +15,8 @@ export const NIVEAUX = [
 const eur = (c) => fmt(c, 2).replace(/,00$/, ''); // centimes → « 12 » ou « 12,50 »
 // p % de n (n en euros) en centimes, avec les étapes « par 10 % et 5 % » ou « par 1 % ».
 function etapes(p, n) {
+  const fr = { 25: `${n} : 4`, 50: `${n} : 2`, 75: `(${n} : 4) × 3` }[p]; // 25 % = 1/4, 50 % = 1/2, 75 % = 3/4
+  if (fr) return [`${p} % = ${{ 25: '1/4', 50: '1/2', 75: '3/4' }[p]}`, `${fr} = ${eur(p * n)}`];
   const dix = n * 10, out = [`10 % de ${n} = ${n} : 10 = ${eur(dix)}`]; // centimes
   const k = Math.floor(p / 10), r = p % 10;
   if (k > 1) out.push(`${k * 10} % = ${k} × ${eur(dix)} = ${eur(k * dix)}`);
@@ -44,9 +46,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, p, n, id: `q-${p}-${n}`, enonce: `Calcule :${grand(`${p} % de ${n} €`)}`, saisie: true, bonne: eur(p * n) };
     }
     if (type === 'remise' || type === 'payer') { // la remise ou le prix à payer
-      const p = choisir(rnd, [10, 20, 25, 30, 40, 50, 70, 15]), n = 10 * entre(rnd, 2, 15), r = (p * n) / 100;
+      const [art, pmin, pmax] = choisir(rnd, [['un jeu', 2, 6], ['un ballon', 2, 4], ['une veste', 4, 12], ['un livre', 1, 3], ['un sac à dos', 2, 6]]); /* prix vraisemblable, en dizaines d'euros */
+      const p = choisir(rnd, [10, 20, 25, 30, 40, 50, 70, 15]), n = 10 * entre(rnd, pmin, pmax), r = (p * n) / 100;
       if (!Number.isInteger(r * 100) || (p * n) % 10) return null;
-      const art = choisir(rnd, ['un jeu', 'un ballon', 'une veste', 'un livre', 'un sac à dos']);
       if (type === 'remise') return { type, p, n, art, id: `r-${p}-${n}`, enonce: `${art[0].toUpperCase() + art.slice(1)} coute <b>${n} €</b>. Le magasin fait <b>${p} % de remise</b>. <b>De combien d'euros le prix baisse-t-il ?</b>`, saisie: true, bonne: eur(p * n) };
       return { type, p, n, art, id: `y-${p}-${n}`, enonce: `${art[0].toUpperCase() + art.slice(1)} coute <b>${n} €</b>. Le magasin fait <b>${p} % de remise</b>. <b>Combien faut-il payer ?</b>`, choix: melanger([eur(n * 100 - p * n), eur(p * n), eur(n * 100 - p * 100), eur(n * 100 + p * n)].filter((x, i, t) => t.indexOf(x) === i).slice(0, 3), rnd), bonne: eur(n * 100 - p * n) };
     }
@@ -71,9 +73,9 @@ export function estJuste(q, r) {
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'ecrire') return `<p>Un pourcentage est une fraction de dénominateur 100 : ${q.p} % = ${q.p}/100 (${q.p} centièmes). Réponse : <b>${q.bonne}</b>.</p>`;
-  if (q.type === 'decimal') return `<p>${q.p} % = ${q.p}/100 = ${q.p} centièmes = <b>${q.bonne}</b>.</p>`;
-  const l = etapes(q.p, q.n).map((x) => `<li>${x} €</li>`).join('');
+  if (q.type === 'ecrire') return `<p>Un pourcentage est une fraction de dénominateur 100 : ${q.p} % = ${q.p}/100 (${q.p} centième${q.p > 1 ? 's' : ''}). Réponse : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'decimal') return `<p>${q.p} % = ${q.p}/100 = ${q.p} centième${q.p > 1 ? 's' : ''} = <b>${q.bonne}</b>.</p>`;
+  const l = etapes(q.p, q.n).map((x) => `<li>${x}${/\d\/\d$/.test(x) ? '' : ' €'}</li>`).join(''); // « 25 % = 1/4 » sans €
   if (q.type === 'payer') return `<p>La remise : <ol class="etapes-calc">${l}</ol> Prix à payer = prix − remise = ${q.n} − ${eur(q.p * q.n)} = <b>${q.bonne} €</b>.</p>`;
   return `<ol class="etapes-calc">${l}</ol><p>Réponse : <b>${q.bonne} €</b>.</p>`;
 }

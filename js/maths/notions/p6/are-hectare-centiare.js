@@ -58,7 +58,7 @@ function pb(rnd) {
     const tot = t.reduce((a, b) => a + b, 0);
     return probleme({ id: `pb-s-${t.join('-')}`, histoire: `Un agriculteur a trois champs : ${ec[0]} ha, ${ec[1]} ha et ${ec[2]} ha.`, question: 'Quelle est l\'aire de tous ses champs, en ares ?', calcul: `(${ec[0]} + ${ec[1]} + ${ec[2]}) × 100`, implicites: [100], bonne: e(tot * 100), cherche: 'le total en hectares, puis en ares (1 ha = 100 a).', etapes: [`${ec.join(' + ')} = ${String(tot).replace('.', ',')} ha`, `${String(tot).replace('.', ',')} × 100 = ${e(tot * 100)} a`], phrase: `Ses champs mesurent ${e(tot * 100)} a.` });
   }
-  const a = entre(rnd, 3, 9), p = choisir(rnd, [20, 25, 30, 40, 50]);
+  const a = entre(rnd, 3, 9), p = choisir(rnd, [80, 100, 120, 150, 200]); // prix vraisemblable d'un terrain à bâtir en Belgique
   return probleme({ id: `pb-t-${a}-${p}`, histoire: `Les parents de ${qui} achètent un terrain de ${a} a. Il coute ${p} € le m².`, question: 'Combien coute le terrain, en euros ?', calcul: `(${a} × 100) × ${p}`, implicites: [100], bonne: e(a * 100 * p), cherche: 'l\'aire en m² (1 a = 100 m²), puis le prix.', etapes: [`${a} a = ${a * 100} m²`, `${a * 100} × ${p} = ${e(a * 100 * p)} €`], phrase: `Le terrain coute ${e(a * 100 * p)} €.` });
 }
 

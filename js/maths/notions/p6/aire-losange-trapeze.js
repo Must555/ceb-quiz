@@ -51,8 +51,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const aire = ((B + b) * h) / 2;
       if (niveau === 1 && ((B + b) * h) % 2) return null;
       if (type === 'piege') { // le côté penché n'est pas la hauteur
-        const c = h + entre(rnd, 1, 3), faux = ((B + b) * c) / 2;
-        if (x === 0 || new Set([aire, faux, B * h]).size < 3) return null;
+        const c = Math.round(Math.hypot(x, h)), faux = ((B + b) * c) / 2; /* la vraie longueur du côté penché, arrondie */
+        if (x === 0 || c <= h || new Set([aire, faux, B * h]).size < 3) return null;
         return { type, B, b, h, u, aire, c, id: `p-${B}-${b}-${h}-${x}`, enonce: `Quelle est l'aire de ce trapèze, en ${u}² ? (Attention aux mesures !)${dessin(trapeze(B, b, h, x, u, c))}`, choix: melanger([ecr(aire), ecr(faux), ecr(B * h)], rnd), bonne: ecr(aire) };
       }
       return { type, B, b, h, u, aire, id: `t-${B}-${b}-${h}-${x}-${u}`, enonce: `Quelle est l'aire de ce trapèze, en ${u}² ?${dessin(trapeze(B, b, h, x, u))}`, saisie: true, bonne: ecr(aire) };
@@ -62,15 +62,15 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const F = { losange: '(grande diagonale × petite diagonale) : 2', 'trapèze': '((grande base + petite base) × hauteur) : 2', triangle: '(base × hauteur) : 2', rectangle: 'longueur × largeur' };
       return situation({ id: `f-${f}`, question: `Quelle formule donne l'aire ${f === 'trapèze' ? 'du trapèze' : `du ${f}`} ?`, choix: melanger(melanger(Object.values(F).filter((x) => x !== F[f]), rnd).slice(0, 2).concat(F[f]), rnd), bonne: F[f], pourquoi: `Aire ${f === 'trapèze' ? 'du trapèze' : `du ${f}`} = ${F[f]}.${f === 'losange' ? ' Le losange remplit la moitié du rectangle qui l\'entoure.' : f === 'trapèze' ? ' Deux trapèzes pareils forment un parallélogramme de base grande base + petite base.' : ''}` });
     }
-    return pb(rnd);
+    return pb(rnd, niveau);
   });
 }
 
-function pb(rnd) {
+function pb(rnd, niveau) {
   const qui = prenom(rnd);
-  if (rnd() < 0.5) { const D = 2 * entre(rnd, 25, 45), d = 2 * entre(rnd, 15, 24); return probleme({ id: `pb-c-${D}-${d}`, histoire: `Le cerf-volant de ${qui} est un losange dont les diagonales mesurent ${D} cm et ${d} cm.`, question: 'Quelle aire de toile faut-il, en cm² ?', calcul: `(${D} × ${d}) : 2`, implicites: [2], bonne: ecr((D * d) / 2), cherche: 'l\'aire du losange : (grande diagonale × petite diagonale) : 2.', etapes: [`${D} × ${d} = ${D * d}`, `${D * d} : 2 = ${(D * d) / 2} cm²`], phrase: `Il faut ${(D * d) / 2} cm² de toile.` }); }
+  if (niveau === 0 || rnd() < 0.5) { const D = 2 * entre(rnd, 25, 45), d = 2 * entre(rnd, 15, 24); return probleme({ id: `pb-c-${D}-${d}`, histoire: `Le cerf-volant de ${qui} est un losange dont les diagonales mesurent ${D} cm et ${d} cm.`, question: 'Quelle aire de toile faut-il, en cm² ?', calcul: `(${D} × ${d}) : 2`, implicites: [2], bonne: ecr((D * d) / 2), cherche: 'l\'aire du losange : (grande diagonale × petite diagonale) : 2.', etapes: [`${D} × ${d} = ${ecr(D * d)}`, `${ecr(D * d)} : 2 = ${ecr((D * d) / 2)} cm²`], phrase: `Il faut ${ecr((D * d) / 2)} cm² de toile.` }); }
   const B = entre(rnd, 20, 40), b = entre(rnd, 8, B - 4), h = 2 * entre(rnd, 5, 12);
-  return probleme({ id: `pb-t-${B}-${b}-${h}`, histoire: `Le potager de ${qui} a la forme d'un trapèze : ses bases mesurent ${B} m et ${b} m, et sa hauteur ${h} m.`, question: 'Quelle est son aire, en m² ?', calcul: `((${B} + ${b}) × ${h}) : 2`, implicites: [2], bonne: ecr(((B + b) * h) / 2), cherche: 'l\'aire du trapèze : j\'additionne les bases, je multiplie par la hauteur, puis je divise par 2.', etapes: [`${B} + ${b} = ${B + b}`, `${B + b} × ${h} = ${(B + b) * h}`, `${(B + b) * h} : 2 = ${((B + b) * h) / 2} m²`], phrase: `Le potager mesure ${((B + b) * h) / 2} m².` });
+  return probleme({ id: `pb-t-${B}-${b}-${h}`, histoire: `Le potager de ${qui} a la forme d'un trapèze : ses bases mesurent ${B} m et ${b} m, et sa hauteur ${h} m.`, question: 'Quelle est son aire, en m² ?', calcul: `((${B} + ${b}) × ${h}) : 2`, implicites: [2], bonne: ecr(((B + b) * h) / 2), cherche: 'l\'aire du trapèze : j\'additionne les bases, je multiplie par la hauteur, puis je divise par 2.', etapes: [`${B} + ${b} = ${B + b}`, `${B + b} × ${h} = ${ecr((B + b) * h)}`, `${ecr((B + b) * h)} : 2 = ${ecr(((B + b) * h) / 2)} m²`], phrase: `Le potager mesure ${ecr(((B + b) * h) / 2)} m².` });
 }
 
 export function estJuste(q, r) {

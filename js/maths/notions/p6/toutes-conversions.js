@@ -44,6 +44,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'sens') { // plus petite unité → plus grand nombre
       const g = choisir(rnd, ['longueur', 'masse', 'capacite']), [u1, u2] = melanger([...UN[g]], rnd).slice(0, 2), n = entre(rnd, 2, 9);
+      if (Math.abs(exp6(u1) - exp6(u2)) > 3) return null; /* au plus 3 rangs d'écart : millièmes au plus */
       const plus = exp6(u2) < exp6(u1);
       return situation({ id: `s-${u1}-${u2}-${n}`, question: `On convertit ${n} ${u1} en ${u2}. Le nombre devient-il plus grand ou plus petit ?`, choix: ['plus grand', 'plus petit'], bonne: plus ? 'plus grand' : 'plus petit', pourquoi: `${plus ? `Le ${u2} est plus petit que le ${u1} : il en faut plus` : `Le ${u2} est plus grand que le ${u1} : il en faut moins`}. ${mesure6(n * 10 ** exp6(u1), u1)} = ${mesure6(n * 10 ** exp6(u1), u2)}.` });
     }

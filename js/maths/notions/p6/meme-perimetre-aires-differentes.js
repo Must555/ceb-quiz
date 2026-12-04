@@ -33,7 +33,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (dims.length < 3) return null;
       const rects = dims.map((x) => [demi - x, x]), best = rects.reduce((a, b) => (a[0] * a[1] >= b[0] * b[1] ? a : b));
       const txt = ([a, b]) => `${a} ${u} sur ${b} ${u}`;
-      if (type === 'carre') return situation({ id: `c-${demi}-${u}`, question: `Avec ${2 * demi} ${u} de clôture, on fait un enclos rectangulaire. Quelle forme donne la plus grande aire ?`, choix: [`un carré de ${demi / 2} ${u} de côté`, `un rectangle de ${demi - 1} ${u} sur 1 ${u}`, `un rectangle de ${demi - 2} ${u} sur 2 ${u}`], bonne: `un carré de ${demi / 2} ${u} de côté`, pourquoi: `Aires : ${demi / 2} × ${demi / 2} = ${(demi / 2) ** 2} ${u}² ; ${demi - 1} × 1 = ${demi - 1} ${u}² ; ${demi - 2} × 2 = ${2 * (demi - 2)} ${u}². Pour le même périmètre, le carré a la plus grande aire.` });
+      if (type === 'carre') return situation({ id: `c-${demi}`, question: `Avec ${2 * demi} m de clôture, on fait un enclos rectangulaire. Quelle forme donne la plus grande aire ?`, choix: melanger([`un carré de ${demi / 2} m de côté`, `un rectangle de ${demi - 1} m sur 1 m`, `un rectangle de ${demi - 2} m sur 2 m`], rnd), bonne: `un carré de ${demi / 2} m de côté`, pourquoi: `Aires : ${demi / 2} × ${demi / 2} = ${(demi / 2) ** 2} m² ; ${demi - 1} × 1 = ${demi - 1} m² ; ${demi - 2} × 2 = ${2 * (demi - 2)} m². Pour le même périmètre, le carré a la plus grande aire.` });
       return { type, demi, rects, u, id: `g-${demi}-${dims.join('')}-${u}`, enonce: `Ces rectangles ont tous un périmètre de <b>${2 * demi} ${u}</b>. <b>Lequel a la plus grande aire ?</b>`, choix: melanger(rects.map(txt), rnd), bonne: txt(best) };
     }
     if (type === 'quoi') { // aire ou périmètre ?

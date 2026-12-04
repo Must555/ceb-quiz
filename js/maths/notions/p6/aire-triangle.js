@@ -4,6 +4,7 @@
 import { entre, choisir, melanger, sansDoublon, lireNombre, choisirType } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { situation } from '../p4/geo.js';
+import { espacer as sp } from '../../lettres.js';
 
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'La formule, des nombres simples', emoji: '1f331' },
@@ -39,7 +40,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, b, h, u, aire, id: `m-${b}-${h}-${u}`, enonce: `Un rectangle mesure <b>${b} ${u}</b> sur <b>${h} ${u}</b>. On le coupe en deux par sa diagonale. <b>Quelle est l'aire d'un des deux triangles, en ${u}² ?</b>`, saisie: true, bonne: ecr(aire) };
     }
     if (type === 'hauteur') { // la vraie hauteur : pas le côté penché
-      const c = Math.round(Math.hypot(b - x, h)) + 1;
+      const c = Math.round(Math.hypot(b - x, h)); /* la vraie longueur du côté penché, arrondie */
       if (c <= h || new Set([aire, (b * c) / 2, b * h]).size < 3) return null;
       return { type, b, h, u, aire, c, id: `h-${b}-${h}-${x}-${c}`, enonce: `Quelle est l'aire de ce triangle, en ${u}² ? (Attention aux mesures !)${dessin(triangle(b, h, x, { u, cote: c }))}`, choix: melanger([...new Set([ecr(aire), ecr((b * c) / 2), ecr(b * h)])], rnd), bonne: ecr(aire) };
     }
@@ -57,9 +58,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 function pb(rnd) {
   const qui = prenom(rnd), s = choisir(rnd, ['voile', 'fanion', 'jardin']);
   if (s === 'voile') { const b = entre(rnd, 2, 4), h = entre(rnd, 3, 6); return probleme({ id: `pb-v-${b}-${h}`, histoire: `La voile du bateau de ${qui} est un triangle de ${b} m de base et ${h} m de hauteur.`, question: 'Quelle est son aire, en m² ?', calcul: `(${b} × ${h}) : 2`, implicites: [2], bonne: String((b * h) / 2).replace('.', ','), cherche: 'l\'aire du triangle : (base × hauteur) : 2.', etapes: [`${b} × ${h} = ${b * h}`, `${b * h} : 2 = ${String((b * h) / 2).replace('.', ',')} m²`], phrase: `La voile mesure ${String((b * h) / 2).replace('.', ',')} m².` }); }
-  if (s === 'fanion') { const b = 2 * entre(rnd, 8, 15), h = entre(rnd, 20, 30), n = entre(rnd, 4, 10); return probleme({ id: `pb-f-${b}-${h}-${n}`, histoire: `${qui} découpe ${n} fanions en tissu. Chaque fanion est un triangle de ${b} cm de base et ${h} cm de hauteur.`, question: 'Quelle aire de tissu faut-il, en cm² ?', calcul: `((${b} × ${h}) : 2) × ${n}`, implicites: [2], bonne: String((b * h / 2) * n), cherche: 'l\'aire d\'un fanion, puis de tous les fanions.', etapes: [`(${b} × ${h}) : 2 = ${(b * h) / 2} cm²`, `${(b * h) / 2} × ${n} = ${(b * h / 2) * n} cm²`], phrase: `Il faut ${(b * h / 2) * n} cm² de tissu.` }); }
+  if (s === 'fanion') { const b = 2 * entre(rnd, 8, 15), h = entre(rnd, 20, 30), n = entre(rnd, 4, 10); return probleme({ id: `pb-f-${b}-${h}-${n}`, histoire: `${qui} découpe ${n} fanions en tissu. Chaque fanion est un triangle de ${b} cm de base et ${h} cm de hauteur.`, question: 'Quelle aire de tissu faut-il, en cm² ?', calcul: `((${b} × ${h}) : 2) × ${n}`, implicites: [2], bonne: sp((b * h / 2) * n), cherche: 'l\'aire d\'un fanion, puis de tous les fanions.', etapes: [`(${b} × ${h}) : 2 = ${sp((b * h) / 2)} cm²`, `${sp((b * h) / 2)} × ${n} = ${sp((b * h / 2) * n)} cm²`], phrase: `Il faut ${sp((b * h / 2) * n)} cm² de tissu.` }); }
   const b = 2 * entre(rnd, 4, 15), h = entre(rnd, 5, 20), p = choisir(rnd, [2, 3, 4]);
-  return probleme({ id: `pb-j-${b}-${h}-${p}`, histoire: `Un coin du jardin de ${qui} est un triangle de ${b} m de base et ${h} m de hauteur. Le gazon coute ${p} € le m².`, question: 'Combien coute le gazon pour ce coin, en euros ?', calcul: `((${b} × ${h}) : 2) × ${p}`, implicites: [2], bonne: String((b * h / 2) * p), cherche: 'l\'aire du triangle, puis le prix.', etapes: [`(${b} × ${h}) : 2 = ${(b * h) / 2} m²`, `${(b * h) / 2} × ${p} = ${(b * h / 2) * p} €`], phrase: `Le gazon coute ${(b * h / 2) * p} €.` });
+  return probleme({ id: `pb-j-${b}-${h}-${p}`, histoire: `Un coin du jardin de ${qui} est un triangle de ${b} m de base et ${h} m de hauteur. Le gazon coute ${p} € le m².`, question: 'Combien coute le gazon pour ce coin, en euros ?', calcul: `((${b} × ${h}) : 2) × ${p}`, implicites: [2], bonne: sp((b * h / 2) * p), cherche: 'l\'aire du triangle, puis le prix.', etapes: [`(${b} × ${h}) : 2 = ${(b * h) / 2} m²`, `${(b * h) / 2} × ${p} = ${sp((b * h / 2) * p)} €`], phrase: `Le gazon coute ${sp((b * h / 2) * p)} €.` });
 }
 
 export function estJuste(q, r) {

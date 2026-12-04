@@ -4,6 +4,7 @@
 // « nombre de… pour… » ; compléter un tableau). Montants en centimes entiers.
 import { entre, choisir, melanger, sansDoublon, lireNombre, choisirType, fmt } from '../../outils.js';
 import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
+import { espacer } from '../../lettres.js';
 import { situation } from '../p4/geo.js';
 import { tableau2 } from '../../dessins-geo.js';
 import { grapheFleche } from '../../dessins-p5.js';
@@ -15,6 +16,8 @@ export const NIVEAUX = [
   { nom: 'Défi', detail: 'Proportionnel ou pas ? Le rapport, problèmes', emoji: '1f3c6' },
 ];
 const eur = (c) => fmt(c, 2).replace(/,00$/, '');
+const vg = (x) => espacer(Math.floor(x)) + (Number.isInteger(x) ? '' : ',' + String(x).split('.')[1]); // 62,5 ; 1 500
+const de = (mot) => (/^[aeiouéèh]/i.test(mot) ? `d'${mot}` : `de ${mot}`);
 const dessin = (h) => `<span class="dessin">${h}</span>`;
 // Situations : [ce qu'on compte, ce qui suit, quantité pour 1 (entier ou centimes), unité, est-ce de l'argent ?]
 const SIT = [['cahiers', 'Prix (€)', [150, 250, 120, 175], '€', true], ['personnes', 'Farine (g)', [50, 75, 125], 'g', false], ['heures', 'Distance (km)', [12, 15, 18], 'km', false], ['paquets', 'Biscuits', [8, 12, 15], '', false]];
@@ -23,7 +26,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['multiple', 'multiple', 'fleche', 'multiple', 'probleme'], ['parUn', 'somme', 'fleche', 'multiple', 'probleme'], ['propOuPas', 'rapport', 'parUn', 'somme', 'probleme', 'propOuPas']][niveau];
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types), [g, d, us, u, argent] = choisir(rnd, SIT), un = choisir(rnd, us);
-    const val = (n) => (argent ? eur(n * un) : String(n * un)), cellule = (n) => val(n);
+    const val = (n) => (argent ? eur(n * un) : espacer(n * un)), cellule = (n) => val(n);
     if (type === 'multiple') { // 2 → 7,50 ; 6 → … (× 3)
       const a = entre(rnd, 2, 4), k = entre(rnd, 2, 4), b = a * k;
       return { type, g, d, un, argent, a, b, k, id: `m-${g}-${un}-${a}-${b}`, enonce: `Complète le tableau (c'est proportionnel) :${dessin(tableau2([d], [String(a), String(b)], [[cellule(a), '…']], { coin: g[0].toUpperCase() + g.slice(1) }))}`, saisie: true, bonne: val(b) };
@@ -62,7 +65,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 function pb(rnd) {
   const qui = prenom(rnd), s = choisir(rnd, ['cahiers', 'recette', 'voiture']);
   if (s === 'cahiers') { const a = choisir(rnd, [4, 5]), p = choisir(rnd, [250, 150, 120, 200]), b = choisir(rnd, [3, 7, 9]); return probleme({ id: `pb-c-${a}-${p}-${b}`, histoire: `${a} cahiers coutent ${eur(a * p)} €. ${qui} veut en acheter ${b}.`, question: `Combien paiera-t-${il(qui)}, en euros ?`, calcul: `(${eur(a * p)} : ${a}) × ${b}`, bonne: eur(b * p), cherche: 'le prix d\'un cahier (je passe par 1), puis le prix de ' + b + ' cahiers.', etapes: [`${eur(a * p)} : ${a} = ${eur(p)} €`, `${eur(p)} × ${b} = ${eur(b * p)} €`], phrase: `${qui} paiera ${eur(b * p)} €.` }); }
-  if (s === 'recette') { const f = choisir(rnd, [200, 250, 300]), n = choisir(rnd, [6, 8, 10, 12]); return probleme({ id: `pb-r-${f}-${n}`, histoire: `Pour 4 personnes, une recette de crêpes demande ${f} g de farine. ${qui} invite ${n} personnes en tout.`, question: 'Combien de grammes de farine faut-il ?', calcul: `(${f} : 4) × ${n}`, implicites: [4], bonne: String((f / 4) * n), cherche: 'la farine pour 1 personne, puis pour ' + n + ' personnes.', etapes: [`${f} : 4 = ${f / 4} g pour 1 personne`, `${f / 4} × ${n} = ${(f / 4) * n} g`], phrase: `Il faut ${(f / 4) * n} g de farine.` }); }
+  if (s === 'recette') { const f = choisir(rnd, [200, 250, 300]), n = choisir(rnd, [6, 8, 10, 12]); return probleme({ id: `pb-r-${f}-${n}`, histoire: `Pour 4 personnes, une recette de crêpes demande ${f} g de farine. ${qui} fait des crêpes pour ${n} personnes.`, question: 'Combien de grammes de farine faut-il ?', calcul: `(${f} : 4) × ${n}`, implicites: [4], bonne: vg((f / 4) * n), cherche: 'la farine pour 1 personne, puis pour ' + n + ' personnes.', etapes: [`${f} : 4 = ${vg(f / 4)} g pour 1 personne`, `${vg(f / 4)} × ${n} = ${vg((f / 4) * n)} g`], phrase: `Il faut ${vg((f / 4) * n)} g de farine.` }); }
   const km = choisir(rnd, [60, 80, 90]), h = choisir(rnd, [2, 3, 4]);
   return probleme({ id: `pb-v-${km}-${h}`, histoire: `La voiture des parents de ${qui} roule à vitesse constante : ${km} km en 1 heure.`, question: `Quelle distance parcourt-elle en ${h} heures ?`, calcul: `${km} × ${h}`, bonne: String(km * h), cherche: `${h} fois plus de temps, ${h} fois plus de distance.`, etapes: [`${km} × ${h} = ${km * h} km`], phrase: `Elle parcourt ${km * h} km.` });
 }
@@ -76,8 +79,8 @@ export function estJuste(q, r) {
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'probleme') return explicationProbleme(q);
-  const v = (n) => (q.argent ? eur(n * q.un) : String(n * q.un));
-  if (q.type === 'multiple') return `<p>${q.b} = ${q.a} × ${q.k} : il y a ${q.k} fois plus de ${q.g}, donc ${q.k} fois plus. ${v(q.a)} × ${q.k} = <b>${q.bonne}</b>.</p>`;
+  const v = (n) => (q.argent ? eur(n * q.un) : espacer(n * q.un));
+  if (q.type === 'multiple') return `<p>${q.b} = ${q.a} × ${q.k} : il y a ${q.k} fois plus ${de(q.g)}, donc ${q.k} fois plus. ${v(q.a)} × ${q.k} = <b>${q.bonne}</b>.</p>`;
   if (q.type === 'parUn') return `<p>Je passe par 1 : ${v(q.a)} : ${q.a} = ${v(1)} pour 1. Pour ${q.b} : ${v(1)} × ${q.b} = <b>${q.bonne}</b>.</p>`;
   if (q.type === 'somme') return `<p>${q.a + q.b} = ${q.a} + ${q.b} : j'additionne les deux colonnes. ${v(q.a)} + ${v(q.b)} = <b>${q.bonne}</b>.</p>`;
   if (q.type === 'fleche') return `<p>${q.xs.map((x) => `${x} → ${x * q.k}`).join(' ; ')} : chaque nombre est multiplié par ${q.k}. La règle est <b>× ${q.k}</b>. (« + » ne marche pas pour toutes les flèches.)</p>`;

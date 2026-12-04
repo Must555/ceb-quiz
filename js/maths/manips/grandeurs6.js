@@ -47,17 +47,17 @@ export function litre6(el) {
       return f([P(0, h0, 0), P(10, h0, 0), P(10, h1, 0), P(0, h1, 0)]) + f([P(0, h1, 0), P(10, h1, 0), P(10, h1, z1), P(0, h1, z1)]) + f([P(10, h0, 0), P(10, h0, z1), P(10, h1, z1), P(10, h1, 0)]);
     };
     let s = '';
-    if (reste) s += bloc(couches, couches + 1, reste, 'm-orange');
     if (couches) s += bloc(0, couches, 10, 'm-bleu');
+    if (reste) s += bloc(couches, couches + 1, reste, 'm-orange'); // la couche entamée, posée sur les couches pleines
     s += `<path d="M${P(0, 0, 0)} L${P(10, 0, 0)} L${P(10, 0, 10)} L${P(10, 10, 10)} L${P(0, 10, 10)} L${P(0, 10, 0)} Z M${P(0, 10, 0)} L${P(10, 10, 0)} L${P(10, 0, 0)} M${P(10, 10, 0)} L${P(10, 10, 10)}" class="g4-fig vide" stroke-dasharray="5 4"/>`;
     s += `<text x="${x0 + a / 2}" y="${y0 + a + 20}" class="g4-lettre" text-anchor="middle">10 cm</text>`;
     const v = r * 10;
-    el.innerHTML = `<div class="m-centre">${svg(260, 270, s, 'Un cube de 10 cm de côté qui se remplit de petits cubes')}</div>
+    el.innerHTML = `<div class="m-centre">${svg(260, 290, s, 'Un cube de 10 cm de côté qui se remplit de petits cubes')}</div>
 <p class="m-nb" aria-live="polite">${e(v)} cm³${v === 1000 ? ' = <b>1 dm³ = 1 litre</b>' : `${[couches ? `${couches} couche${couches > 1 ? 's' : ''}` : '', reste ? `${reste} rangée${reste > 1 ? 's' : ''}` : ''].filter(Boolean).join(' et ').replace(/^(.)/, ' : $1')}`}</p>
 <div class="actions">${btn('data-a="rangee"', '+ 1 rangée (10 cm³)')}${btn('data-a="couche"', '+ 1 couche (100 cm³)')}${btn('data-a="vider"', 'Vider')}</div>
 <p class="bulle">Une rangée : 10 petits cubes de 1 cm³. Une couche : 10 rangées = 100 cm³. Le grand cube : 10 couches = <b>1 000 cm³ = 1 dm³</b>. Rempli d'eau, il contient 1 litre.</p>`;
   };
-  clics(el, (d) => { if (d.a === 'rangee') r = Math.min(100, r + 1); if (d.a === 'couche') r = Math.min(100, (Math.floor(r / 10) + 1) * 10); if (d.a === 'vider') r = 0; afficher(); });
+  clics(el, (d) => { if (d.a === 'rangee') r = Math.min(100, r + 1); if (d.a === 'couche') r = Math.min(100, r + 10); if (d.a === 'vider') r = 0; afficher(); });
   afficher();
 }
 
@@ -81,7 +81,7 @@ export function abaque6(el) {
     el.innerHTML = `<div class="actions" role="group" aria-label="Grandeur">${choixBtns('g', [['longueur', 'Longueur'], ['aire', 'Aire'], ['volume', 'Volume']], g)}</div>
 <div class="m-defile"><table class="abaque${col > 1 ? ' serre' : ''}"><tr>${tete}</tr><tr>${cases}</tr></table></div>
 <p class="m-nb" aria-live="polite">${nombreEn6(v, u)} ${u}</p>
-<div class="actions"><span class="ab-unites">${(g === 'aire' ? [...unites, 'ha', 'a', 'ca'] : unites).map((x) => btn(`data-u="${x}" aria-pressed="${x === u}"`, x)).join('')}</span>${btn('data-a="autre"', 'Une autre mesure')}</div>
+<div class="actions"><span class="ab-unites">${(g === 'aire' ? [...unites, 'ha', 'a', 'ca'] : unites).map((x) => btn(`data-u="${x}" aria-pressed="${x === u}"${(nombreEn6(v, x).split(',')[1] ?? '').length > 3 ? ' disabled' : ''}`, x)).join('')}</span>${btn('data-a="autre"', 'Une autre mesure')}</div>
 <p class="bulle">${{ longueur: '<b>1 colonne</b> par unité : d\'une unité à l\'autre, × 10.', aire: '<b>2 colonnes</b> par unité : d\'une unité à l\'autre, × 100. Sous hm², dam² et m², on lit aussi ha, a et ca.', volume: '<b>3 colonnes</b> par unité : d\'une unité à l\'autre, × 1 000.' }[g]} ${egal}</p>`;
   };
   clics(el, (d) => {
@@ -107,7 +107,7 @@ export function horaire6(el) {
 <p class="m-nb" aria-live="polite">${hm(depart)} + ${duree(total)} = <b>${hm(t)}</b></p>
 <div class="actions" role="group" aria-label="Activités">${ACT.map(([nom], j) => btn(`data-j="${j}" aria-pressed="${pris.has(j)}"`, `${j + 1}. ${nom}`)).join('')}</div>
 <div class="actions"><span>Départ : ${btn('data-t="-15"', '− 15 min')}${btn('data-t="15"', '+ 15 min')}</span></div>
-<p class="bulle">Chaque activité commence quand la précédente finit. Pour ajouter une durée, je passe par l'heure pile : ${hm(depart)} + ${60 - (depart % 60) || 60} min = ${hm(depart + (60 - (depart % 60) || 60))}.</p>`;
+<p class="bulle">Chaque activité commence quand la précédente finit. ${depart % 60 ? `Pour ajouter une durée, je passe par l'heure pile : ${hm(depart)} + ${60 - (depart % 60)} min = ${hm(depart + 60 - (depart % 60))}.` : 'Pour ajouter une durée, j\'ajoute d\'abord les heures, puis les minutes.'}</p>`;
   };
   clics(el, (d) => { if (d.j !== undefined) { const j = Number(d.j); if (pris.has(j)) pris.delete(j); else pris.add(j); } if (d.t) depart = borne(depart + Number(d.t), 7 * 60, 11 * 60); afficher(); });
   afficher();
@@ -222,7 +222,7 @@ export function pourcent6(el) {
 <p class="m-nb" aria-live="polite"><b>${k} %</b> = ${k}/100${g > 1 && k ? ` = ${k / g}/${100 / g}` : ''} = ${dec}</p>
 <div class="actions">${[10, 20, 25, 50, 75].map((x) => btn(`data-k="${x}"`, `${x} %`)).join('')}${btn('data-k="0"', 'Effacer')}</div>
 <p class="m-q">Prix : <b class="m-prix">${euros(prix)}</b> ${reglage('p', 'Prix')}</p>
-<p class="m-nb">${k} % de ${euros(prix)} = ${euros(prix)} × ${k} : 100 = <b>${euros((prix * k) / 100)}</b></p>
+<p class="m-nb">${k} % de ${euros(prix)} = (${euros(prix).replace(/\s€$/, '')} × ${k}) : 100 = <b>${euros((prix * k) / 100)}</b></p>
 <p class="bulle">Touche les cases pour les colorier. 10 % = 1/10 : je divise par 10. 25 % = 1/4 : je divise par 4. 50 % = 1/2 : la moitié.</p>`;
     el.querySelector('svg').addEventListener('click', (ev) => { const i = ev.target.dataset?.i; if (i === undefined) return; const n = Number(i); if (pris.has(n)) pris.delete(n); else pris.add(n); afficher(); });
   };
@@ -239,7 +239,7 @@ export function barresFractions6(el) {
     el.innerHTML = `<div class="actions" role="group" aria-label="Fractions">${choixBtns('s', [['moitie', '1/2, 2/4, 4/8'], ['tiers', '1/3, 2/6, 4/12'], ['quarts', '3/4, 6/8, 9/12'], ['compare', '2/3 et 2/5']], s)}</div>
 <div class="m-centre">${liste.map(([n, d]) => `<p class="m-ligne"><b>${n}/${d}</b> ${barreFraction(d, n, { larg: 240 })}</p>`).join('')}</div>
 <p class="m-nb" aria-live="polite">${cmp ? '2/3 > 2/5' : liste.map(([n, d]) => `${n}/${d}`).join(' = ')}</p>
-<p class="bulle">${cmp ? 'Autant de parts coloriées (2), mais les cinquièmes sont plus petits que les tiers : <b>2/3 est plus grand</b>. Même numérateur : la plus grande fraction a le plus petit dénominateur.' : `La partie coloriée a toujours la même longueur. Je multiplie le numérateur et le dénominateur par le même nombre : ${liste[0][0]}/${liste[0][1]} = ${liste[0][0]} × 2 / ${liste[0][1]} × 2 = ${liste[1][0]}/${liste[1][1]}.`}</p>`;
+<p class="bulle">${cmp ? 'Autant de parts coloriées (2), mais les cinquièmes sont plus petits que les tiers : <b>2/3 est plus grand</b>. Même numérateur : la plus grande fraction a le plus petit dénominateur.' : `La partie coloriée a toujours la même longueur. Je multiplie le numérateur et le dénominateur par le même nombre : ${liste[0][0]}/${liste[0][1]} = (${liste[0][0]} × 2)/(${liste[0][1]} × 2) = ${liste[1][0]}/${liste[1][1]}.`}</p>`;
   };
   clics(el, (d) => { if (d.s) { s = d.s; afficher(); } });
   afficher();
@@ -264,11 +264,11 @@ export function pizzaFractions6(el) {
 
 // ------------------------------------------------------------ 12. la carte et la latte
 export function carte6(el) {
-  const VILLES = [['Montval', 30, 40], ['Pont-Rouge', 230, 40], ['Bois-le-Haut', 30, 160], ['Lac-Clair', 150, 160]]; // 1 cm = 40 px
-  const TRAJETS = [[0, 1], [0, 2], [1, 3], [2, 3]];
+  const VILLES = [['Montval', 30, 40], ['Pont-Rouge', 230, 40], ['Bois-le-Haut', 30, 160], ['Lac-Clair', 190, 160]]; // 1 cm = 40 px : trajets de 5, 3, 5 et 4 cm
+  const TRAJETS = [[0, 1], [0, 2], [0, 3], [2, 3]];
   let t = 0, E = 100000;
   const afficher = () => {
-    const [p, q] = TRAJETS[t], A = VILLES[p], B = VILLES[q], cm = Math.hypot(B[1] - A[1], B[2] - A[2]) / 40, reel = cm * E; // en cm
+    const [p, q] = TRAJETS[t], A = VILLES[p], B = VILLES[q], cm = Math.round(Math.hypot(B[1] - A[1], B[2] - A[2]) / 4) / 10, reel = cm * E; // mesuré au mm près, en cm
     let s = `<rect x="4" y="4" width="292" height="196" rx="8" class="m-gris"/>`;
     s += `<line x1="${A[1]}" y1="${A[2]}" x2="${B[1]}" y2="${B[2]}" class="g4-rouge"/>`;
     s += VILLES.map(([n, x, y]) => `<circle cx="${x}" cy="${y}" r="6" class="g4-pt"/><text x="${x}" y="${y + (y < 100 ? -12 : 24)}" class="g4-lettre" text-anchor="${x > 200 ? 'end' : 'start'}">${n}</text>`).join('');
@@ -297,6 +297,6 @@ export function recette6(el) {
 <p class="m-nb">${ages[0][0]} → ${ages[0][1]}${ans ? ` ; ${ages[1][0]} → ${ages[1][1]}` : ''} : l'écart reste <b>4 ans</b>.</p>
 <p class="bulle">La recette est <b>proportionnelle</b> : 2 fois plus de personnes, 2 fois plus de farine. L'âge des frères <b>ne l'est pas</b> : ils prennent 1 an chacun (lien additif). ${ans >= 8 ? `Hugo a doublé son âge (16 ans), mais Louis n'a pas 24 ans !` : 'Quand Hugo aura 16 ans (le double), Louis aura-t-il le double de 12 ?'}</p>`;
   };
-  clics(el, (d) => { if (d.c) p = borne(p + Number(d.d), 1, 12); if (d.a === 'an') ans = Math.min(ans + 1, 12); if (d.a === 'zero') ans = 0; afficher(); });
+  clics(el, (d) => { if (d.c) p = borne(p + Number(d.d), 1, 12); if (d.a === 'an') ans = Math.min(ans + 1, 8); /* jusqu'au double de l'âge de Hugo */ if (d.a === 'zero') ans = 0; afficher(); });
   afficher();
 }
