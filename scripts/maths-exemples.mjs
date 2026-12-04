@@ -2,10 +2,11 @@
 // l'ordre des exemples (null = pas de dessin). Les dessins viennent des mêmes fonctions que les exercices.
 // Les chemins d'images (absolus sur le disque au moment de la génération) sont rendus relatifs par maths.mjs.
 import { grilleNC, latte, balanceKg, bouteilles, formeAxe, rectCarreaux } from '../js/maths/dessins-p2.js';
-import { horloge, ecran, rectangleQuadrille } from '../js/maths/dessins-p4.js';
+import { horloge, ecran, rectangleQuadrille, quadrillage, polygone, cubes, barreFraction, disqueFraction } from '../js/maths/dessins-p4.js';
+import { tableau as numeration } from '../js/maths/outils.js';
 import { rangees, blocs, droite } from '../js/maths/dessins-p3.js';
 import { tableau } from '../js/maths/notions/p2/commun.js';
-import { diagramme } from '../js/maths/dessins-geo4.js';
+import { diagramme, plan, polygone4, forme, dessinForme, patron, grilleMotifs, batonnets } from '../js/maths/dessins-geo4.js';
 import { objets, cadres, mains, barres, bande } from '../js/maths/dessins.js';
 import { scene, figure, assemblage, solide, empreintes, jeton, ensembles, tableau2 } from '../js/maths/dessins-geo.js';
 import { rubans, sabliers, argent, figure as figureM, partage, mesure, COULEURS } from '../js/maths/dessins-mesures.js';
@@ -15,6 +16,7 @@ const img = (code, t = 34) => `<img src="${BASE}${code}.webp" alt="" width="${t}
 const groupe = (titre, codes) => `<span class="ensemble"><b>${titre}</b><span>${codes.map((c) => img(c)).join('')}</span></span>`;
 // Mise en page : plusieurs dessins côte à côte ; un dessin avec son titre au-dessus.
 const cote = (...d) => `<span class="ex-cote">${d.join('')}</span>`;
+const petits = (...d) => `<span class="ex-cote ex-petits">${d.join('')}</span>`; // dessins réduits côte à côte (horloges)
 const avec = (titre, d) => `<span class="ex-lot"><b>${titre}</b>${d}</span>`;
 // Dessins l'un sous l'autre, avec un signe entre eux (pour les dessins larges : lisible sur téléphone).
 const pile = (signe, ...d) => `<span class="ex-lot">${d.join(`<span class="ex-fl" aria-hidden="true">${signe}</span>`)}</span>`;
@@ -54,6 +56,18 @@ function posee(haut, bas, signe, res, { sur = [], raye = [] } = {}) {
   const s = Array.from({ length: n }, (_, i) => sur[i - (n - sur.length)] ?? '');
   return `<table class="ex-pose" aria-hidden="true">${ligne(['', ...s], 'r')}${ligne(['', ...cols(haut).map((c, i) => (raye.includes(i - (n - String(haut).length)) ? `<span class="ex-raye">${c}</span>` : c))])}${ligne([signe, ...cols(bas)])}${ligne(['', ...cols(res)], 't')}</table>`;
 }
+// Drapeau sur son mât : sens 1 = flotte vers la droite, -1 = vers la gauche (vu dans un miroir).
+const drapeau = (sens = 1) => `<svg viewBox="0 0 60 70" width="48" height="56" aria-hidden="true"><g transform="${sens < 0 ? 'translate(60 0) scale(-1 1)' : ''}"><line x1="12" y1="4" x2="12" y2="66" stroke="var(--txt)" stroke-width="3"/><path d="M13 6 h34 l-8 10 l8 10 h-34 z" fill="#e0533f" stroke="var(--txt)" stroke-width="1.5"/></g></svg>`;
+// Disques posés les uns contre les autres : il reste des trous entre eux.
+function pavageDisques() {
+  let s = '';
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) s += `<circle cx="${22 + i * 40}" cy="${22 + j * 40}" r="20" fill="#7fb8f0" stroke="var(--txt)" stroke-width="1.5"/>`;
+  return `<svg viewBox="0 0 204 124" width="204" height="124" aria-hidden="true"><rect x="2" y="2" width="200" height="120" fill="#f6c445"/>${s}</svg>`;
+}
+// Cases d'un rectangle L × l dans un quadrillage (départ x0, y0).
+const rect = (L, l, x0 = 0, y0 = 0) => Array.from({ length: L * l }, (_, i) => [x0 + (i % L), y0 + Math.floor(i / L)]);
+// Droite graduée avec de la place à gauche et à droite pour les grands nombres écrits.
+const marge = (svg, m = 22) => svg.replace(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+)" width="(\d+(?:\.\d+)?)"/, (x, w, h, l) => `viewBox="-${m} 0 ${+w + 2 * m} ${h}" width="${+l + 2 * m}"`);
 // Balance avec deux images : penche 'g' (gauche plus lourd), 'd' ou '='.
 function balanceImg(g, d, penche) {
   const a = penche === 'g' ? -12 : penche === 'd' ? 12 : 0, rad = (a * Math.PI) / 180, L = 90, cx = 130, cy = 40;
@@ -183,4 +197,44 @@ export default {
   'p3/parentheses-egalites-fausses-egalites': [null, null],
   'p3/suites-nombres': [droite(920, 990, 10, { ecrits: [960, 970, 980, 990], cache: [930, 940, 950] }), null],
   'p3/tables-3-4-6': [cote(rangees(18, 9), fleche('+'), rangees(18, 9)), rangees(42, 6)],
+  // ------------------------------------------------------------------ P4
+  'p4/achats': [cote(avec('8 €', img('1f4d8', 44)), fleche('+'), avec('moitié prix : 4 €', img('1f4d8', 44))), cote(avec('achat : 6 €', img('1f4d6', 44)), fleche(), avec('vente : 9 €', img('1f4d6', 44)))],
+  'p4/additionner-fractions-multiplier-nombre': [disqueFraction(8, 5), pile('=', barreFraction(8, 6), barreFraction(4, 3))],
+  'p4/agrandir-reduire-dans-quadrillage': [pile('× 2', quadrillage(rect(4, 2, 1, 1), [], { W: 6, H: 4 }), quadrillage(rect(8, 4, 1, 1), [], { W: 10, H: 6 })), pile(': 2', quadrillage(rect(6, 6, 1, 1), [], { W: 8, H: 8 }), quadrillage(rect(3, 3, 1, 1), [], { W: 5, H: 5 }))],
+  'p4/aire-rectangle-carre': [rectangleQuadrille(7, 4), rectangleQuadrille(6, 6, { u: 'm' })],
+  'p4/aire': [quadrillage([...rect(3, 3, 1, 1)], [[4, 1, 0], [4, 2, 3]], { W: 6, H: 5 }), null],
+  'p4/angles-droits-aigus-obtus': [petits(avec('3 h', horloge(3, 0)), avec('2 h', horloge(2, 0)), avec('5 h', horloge(5, 0))), dessinForme('parallelogramme', { a: 5, b: 3, ang: 60 })],
+  'p4/annees-decennies-siecles': [null, null],
+  'p4/calcul-ecrit': [posee('345,6', '78,9', '+', '424,5', { sur: ['1', '1', '1', '', ''] }), posee(4005, 1278, '−', 2727, { sur: ['3', '9', '9', '15'], raye: [0, 1, 2, 3] }), posee(247, 4, '×', 988, { sur: ['1', '2', ''] })],
+  'p4/calcul-mental': [null, null, null],
+  'p4/capacites-masses': [null, null],
+  'p4/comparer-ranger': [pile('', numeration(['DM', 'UM', 'C', 'D', 'U'], [4, 7, 3, 8, 5]), numeration(['DM', 'UM', 'C', 'D', 'U'], [4, 7, 3, 5, 8])), marge(droite(62700, 62800, 20, { ecrits: [62700, 62800], points: { '62 718': 62718 } })), droite(750, 1500, 250, { ecrits: [750, 1000, 1250], cache: [1500] })],
+  'p4/decimaux': [numeration(['U', 'd', 'c'], ['3,', 2, 5]), numeration(['U', 'd', 'c'], ['6,', 0, 4]), numeration(['U', 'd', 'c'], ['0,', 3, 5])],
+  'p4/decomposer': [numeration(['DM', 'UM', 'C', 'D', 'U'], [7, 0, 4, 0, 5]), numeration(['DM', 'UM', 'C', 'D', 'U'], [3, 0, 8, 0, 6]), numeration(['UM', 'C', 'D', 'U'], [3, 4, 0, 5])],
+  'p4/developpements-cube-pave': [patron([[0, 1], [1, 1], [2, 1], [3, 1], [1, 0], [1, 2]]), patron([[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]])],
+  'p4/egalites': [null, null, null],
+  'p4/enigmes-logiques': [
+    tableau2(['Hugo', 'Alice', 'Emma'], ['judo', 'tennis', 'danse', 'natation'], [[V, X, X, X], [X, '', '', ''], [X, '', '', '']]),
+    tableau2(['Hugo', 'Alice', 'Emma'], ['judo', 'tennis', 'danse', 'natation'], [[V, X, X, X], [X, X, X, V], [X, '', '', X]]),
+  ],
+  'p4/fractions': [disqueFraction(6, 5), barreFraction(5, 3)],
+  'p4/frises-pavages': [cote(drapeau(1), drapeau(-1), drapeau(1), drapeau(-1), '<b class="ex-fl">?</b>'), pavageDisques()],
+  'p4/glisser-retourner-pivoter': [cote(drapeau(1), fleche(), drapeau(-1)), grilleMotifs([], { W: 8, H: 2, axe: 4, points: [[2, 1], [6, 1]] })],
+  'p4/hauteurs-medianes-diagonales-axes': [
+    polygone4(forme('rectangle', { a: 5, b: 3 }).pts, { droits: [0, 1, 2, 3], traits: [[[2.5, 0], [2.5, 3], 'g4-axe'], [[0, 1.5], [5, 1.5], 'g4-axe'], [[0, 0], [5, 3], 'g4-rouge']] }),
+    polygone4([[0, 0], [5, 0], [1.6, 3]], { traits: [[[1.6, 3], [1.6, 0], 'g4-rouge']], marques: [[[1.6, 0], [1.6, 3], [5, 0]]] }),
+  ],
+  'p4/heure-seconde': [petits(horloge(16, 10), fleche(), horloge(16, 50)), petits(horloge(10, 20), fleche(), horloge(10, 35))],
+  'p4/longueurs-mm-km': [numeration(['km', 'hm', 'dam', 'm', 'dm', 'cm'], ['', '', '', 3, 0, 0]), numeration(['km', 'hm', 'dam', 'm'], [2, 5, 0, 0])],
+  'p4/mesures-decimaux': [numeration(['m', 'dm', 'cm'], ['1,', 3, 5]), numeration(['l', 'dl', 'cl'], ['0,', 2, 0])],
+  'p4/nombres-100000': [numeration(['DM', 'UM', 'C', 'D', 'U'], [7, 0, 4, 0, 5]), numeration(['DM', 'UM', 'C', 'D', 'U'], [8, 0, 6, 1, 2]), numeration(['DM', 'UM', 'C', 'D', 'U'], [1, 2, 0, 0, 9])],
+  'p4/paralleles-perpendiculaires': [dessinForme('rectangle', { a: 5, b: 3 }, { lettres: ['D', 'C', 'B', 'A'] }), null],
+  'p4/parallelogramme-losange': [dessinForme('losange', { a: 5, b: 3.4 }), dessinForme('parallelogramme', { a: 6, b: 3, ang: 60 })],
+  'p4/perimetre-polygone': [polygone(['6 cm', '4 cm', '5 cm'], [6, 4, 5]), polygone(['7 cm', '8 cm', '?'], [7, 8, 5])],
+  'p4/poser-question-recolter-donnees': [null, batonnets(8)],
+  'p4/reperer-plan-code': [plan({ D2: 'ecole' }, { W: 5, H: 4 }), plan({ A1: 'maison' }, { W: 5, H: 4, chemin: ['A1', 'D1', 'D3'] })],
+  'p4/tableaux-proportionnalite': [tableau2(['Prix (€)'], ['1', '3', '5'], [['2', '6', '10']], { coin: 'Masse (kg)' }), tableau2(['Œufs'], ['4', '12'], [['1', '3']], { coin: 'Crêpes' })],
+  'p4/tables-7-8-9': [cote(rangees(24, 6), fleche('+'), rangees(24, 6)), rangees(63, 7), rangees(72, 9)],
+  'p4/trier-trois-criteres': [null, diagramme([['vélo', 6], ['à pied', 8], ['voiture', 4]], { echelle: 2 })],
+  'p4/volume': [cubes([[3, 3, 3, 3, 3], [3, 3, 3, 3, 3]]), cubes([[4]])],
 };

@@ -603,3 +603,5 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .ex-pose .r td { color:#e0533f; font-size:.85rem; line-height:1; } .ex-pose tr.t td { border-top:3px solid var(--txt); }
 .ex-raye { text-decoration:line-through; text-decoration-color:#e0533f; text-decoration-thickness:3px; }
 .ex-dessin .droite3 { width:min(100%, 360px); height:auto; }
+.ex-petits svg { width:96px; height:auto; }
+.ex-dessin .mini { display:inline-grid; gap:3px; font-size:18px; text-align:center; } .ex-dessin .mini span { padding:4px 10px; border-radius:6px; background:var(--panel); border:1px solid var(--ligne); font-weight:700; } .ex-dessin .mini span.t { font-weight:700; color:var(--mute); border:0; background:none; font-size:14px; }
