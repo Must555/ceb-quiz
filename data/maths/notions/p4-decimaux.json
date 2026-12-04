@@ -4,7 +4,7 @@
  "id": "decimaux",
  "titre": "Dixièmes, centièmes, millièmes",
  "emoji": "1f4cf",
- "miseAJour": "2026-12-01",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Dixièmes, centièmes, millièmes – Maths 4e primaire",
   "description": "Comprendre les nombres à virgule en 4e primaire : dixièmes, centièmes, millièmes, fractions sur 10, 100, 1 000 et droite graduée. Exercices corrigés."
@@ -24,27 +24,29 @@
  },
  "retiens": {
   "points": [
-   "On partage 1 unité en 10 parts égales : chaque part est <b>un dixième</b> (0,1 ou 1/10).",
-   "On partage 1 dixième en 10 : <b>un centième</b> (0,01 ou 1/100). On partage 1 centième en 10 : <b>un millième</b> (0,001 ou 1/1 000).",
-   "Dans 12,345 : 12 unités, puis après la virgule 3 dixièmes, 4 centièmes, 5 millièmes. La virgule sépare les unités des dixièmes.",
-   "Un <b>0</b> garde la place d'un rang vide : 4 unités et 7 centièmes s'écrit 4,07.",
-   "10 dixièmes = 1 unité ; 10 centièmes = 1 dixième ; 10 millièmes = 1 centième."
+   "Je coupe 1 unité en 10 parts égales : chaque part est <b>un dixième</b>. On l'écrit 0,1 ou 1/10.",
+   "Je coupe 1 dixième en 10 parts égales : chaque part est <b>un centième</b>, 0,01 ou 1/100. Je coupe 1 centième en 10 : chaque part est <b>un millième</b>, 0,001 ou 1/1 000.",
+   "Dans 12,345, il y a 12 unités. Après la virgule, il y a 3 dixièmes, 4 centièmes et 5 millièmes. La virgule sépare les unités des dixièmes.",
+   "Un <b>0</b> garde la place d'un rang vide. 4 unités et 7 centièmes s'écrit 4,07 : il n'y a aucun dixième.",
+   "10 dixièmes font 1 unité. 10 centièmes font 1 dixième. 10 millièmes font 1 centième."
   ]
  },
  "exemples": [
   {
    "titre": "Écrire 3 unités, 2 dixièmes et 5 centièmes",
    "etapes": [
-    "Unités : 3, puis la virgule.",
-    "Dixièmes : 2 ; centièmes : 5."
+    "J'écris d'abord les unités : 3, puis la virgule.",
+    "Ensuite, le chiffre des dixièmes : 2.",
+    "Enfin, le chiffre des centièmes : 5."
    ],
    "resultat": "3,25"
   },
   {
    "titre": "Écrire 6 unités et 4 centièmes",
    "etapes": [
-    "Il n'y a pas de dixièmes : j'écris 0 au rang des dixièmes.",
-    "Puis 4 au rang des centièmes."
+    "J'écris 6, puis la virgule.",
+    "Il n'y a pas de dixième : j'écris 0 au rang des dixièmes.",
+    "Puis j'écris 4 au rang des centièmes."
    ],
    "resultat": "6,04"
   },
@@ -52,27 +54,27 @@
    "titre": "Écrire 35/100 en nombre décimal",
    "etapes": [
     "35 centièmes, c'est 3 dixièmes et 5 centièmes.",
-    "Il n'y a pas d'unité : 0 unité."
+    "Il n'y a aucune unité entière : j'écris 0 avant la virgule."
    ],
    "resultat": "0,35"
   }
  ],
  "pieges": [
   {
-   "titre": "Oublier le 0 d'un rang vide",
-   "texte": "4 unités et 7 centièmes : <s>4,7</s> ✗ (ce serait 7 dixièmes) → <u>4,07</u> ✓."
+   "titre": "Le 0 d'un rang vide",
+   "texte": "4 unités et 7 centièmes, ce n'est pas <s>4,7</s> ✗. 4,7, ce serait 7 dixièmes. J'écris <u>4,07</u> ✓."
   },
   {
-   "titre": "Confondre dixièmes et centièmes",
-   "texte": "Le 1er chiffre après la virgule, ce sont les <b>dixièmes</b> ; le 2e, les centièmes ; le 3e, les millièmes."
+   "titre": "Dixièmes ou centièmes",
+   "texte": "le 1er chiffre après la virgule, ce sont les <b>dixièmes</b>. Le 2e, ce sont les centièmes. Le 3e, les millièmes."
   },
   {
-   "titre": "Lire 0,5 et 0,05 de la même façon",
-   "texte": "0,5 = 5 dixièmes ; 0,05 = 5 centièmes, c'est 10 fois plus petit : <u>0,5 &gt; 0,05</u> ✓."
+   "titre": "0,5 et 0,05",
+   "texte": "0,5, ce sont 5 dixièmes. 0,05, ce sont 5 centièmes : c'est 10 fois plus petit. Donc <u>0,5 &gt; 0,05</u> ✓."
   },
   {
-   "titre": "Compter le trait de départ",
-   "texte": "Je compte les <b>pas</b> à partir de 2 (le trait du 2 ne compte pas) : 6 pas → <u>2,6</u> ✓ (pas <s>2,7</s> ✗ en comptant aussi le trait du 2)."
+   "titre": "Le trait de départ ne compte pas",
+   "texte": "je compte les <b>pas</b> à partir de 2. Le trait du 2 ne compte pas. Après 6 pas, je suis à <u>2,6</u> ✓, et pas à <s>2,7</s> ✗."
   }
  ],
  "parents": "Nombres décimaux : partie non entière jusqu'aux millièmes ; placer des nombres limités au dixième sur une droite graduée ; encadrer à l'unité près ; fractions 1/10, 1/100, 1/1 000 (bloc 2.4, p. 71)."

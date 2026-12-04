@@ -4,7 +4,7 @@
  "id": "developpements-cube-pave",
  "titre": "Développements du cube et du pavé",
  "emoji": "1f4e6",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Développements du cube et du pavé – Maths 4e primaire",
   "description": "Faces, arêtes, sommets ; reconnaitre un développement correct du cube et du pavé, les faces opposées. Cours simple et exercices corrigés."
@@ -22,40 +22,41 @@
  },
  "retiens": {
   "points": [
-   "Le <b>cube</b> a 6 faces carrées identiques, 12 arêtes et 8 sommets.",
-   "Le <b>pavé</b> (parallélépipède rectangle) a 6 faces rectangulaires, 12 arêtes et 8 sommets. Ses faces opposées sont identiques deux à deux.",
-   "Un <b>développement</b>, c'est le solide déplié à plat : toutes ses faces, attachées par des arêtes.",
+   "Le <b>cube</b> a 6 faces carrées pareilles, 12 arêtes et 8 sommets.",
+   "Le <b>pavé</b> a 6 faces rectangulaires, 12 arêtes et 8 sommets. Ses faces opposées sont pareilles, deux à deux.",
+   "Un <b>développement</b>, c'est le solide déplié à plat : toutes ses faces, attachées par des arêtes.",
    "Un développement du cube a <b>6 carrés</b>. Il en existe <b>11</b> différents.",
    "Dans une rangée de 3 carrés, le 1er et le 3e seront face à face.",
-   "Ce n'est pas un développement si deux carrés se retrouvent l'un sur l'autre quand on plie. C'est le cas, par exemple, avec 5 carrés en ligne ou avec 4 carrés en carré."
+   "Ce n'est pas un développement si deux carrés tombent l'un sur l'autre quand on plie. C'est le cas, par exemple, avec 5 carrés en ligne, ou avec 4 carrés en carré."
   ]
  },
  "exemples": [
   {
-   "titre": "La croix",
+   "titre": "La croix : 4 carrés en ligne, plus 1 carré au-dessus et 1 en dessous du 2e",
    "etapes": [
-    "4 carrés en ligne, plus 1 carré au-dessus et 1 en dessous du 2e.",
-    "Je plie : les 4 carrés font le tour, les 2 autres ferment le dessus et le dessous."
+    "Je plie.",
+    "Les 4 carrés en ligne font le tour.",
+    "Les 2 autres ferment le dessus et le dessous."
    ],
    "resultat": "C'est un développement du cube"
   },
   {
-   "titre": "Un rectangle de 2 × 3 carrés",
+   "titre": "Un rectangle de 2 carrés sur 3",
    "etapes": [
     "Il y a bien 6 carrés.",
-    "Mais quand je plie, certaines faces se chevauchent et le cube ne se ferme pas."
+    "Mais quand je plie, des faces tombent l'une sur l'autre, et le cube ne se ferme pas."
    ],
    "resultat": "Ce n'est pas un développement du cube"
   }
  ],
  "pieges": [
   {
-   "titre": "Six carrés, ça suffit",
-   "texte": "6 carrés collés <s>font toujours un cube</s> ✗. Il faut aussi qu'<u>ils soient bien placés</u> ✓."
+   "titre": "Six carrés ne suffisent pas",
+   "texte": "dire que 6 carrés collés <s>font toujours un cube</s> ✗ est faux. Il faut aussi <u>qu'ils soient bien placés</u> ✓."
   },
   {
    "titre": "Le pavé",
-   "texte": "Dans le développement d'un pavé, <u>deux faces qui seront face à face ont la même taille</u> ✓."
+   "texte": "dans le développement d'un pavé, <u>deux faces qui seront face à face ont la même taille</u> ✓."
   }
  ],
  "parents": "Cube et parallélépipède rectangle : faces, arêtes, sommets, forme des faces. Dessiner le développement d'un cube ou d'un parallélépipède rectangle ; associer un développement correct parmi des propositions (bloc 1.2, p. 65-66)."

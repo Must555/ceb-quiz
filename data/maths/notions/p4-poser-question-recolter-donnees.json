@@ -4,7 +4,7 @@
  "id": "poser-question-recolter-donnees",
  "titre": "Poser une question et récolter des données",
  "emoji": "2753",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Poser une question, récolter des données – Maths 4e",
   "description": "Question oui ou non, question qui permet de classer, compter les bâtonnets et ranger les réponses. Cours simple et exercices corrigés."
@@ -22,39 +22,39 @@
  },
  "retiens": {
   "points": [
-   "Une question <b>oui ou non</b> n'a que deux réponses possibles : « As-tu un animal ? ».",
-   "Une question <b>qui permet de classer</b> propose quelques réponses possibles : « Comment viens-tu à l'école : à pied, à vélo, en voiture ou en bus ? ».",
-   "Pour récolter les réponses, je trace <b>un bâtonnet par réponse</b>. Je groupe les bâtonnets <b>par 5</b> pour compter vite.",
-   "Je range ensuite les résultats dans un <b>tableau</b> ou un <b>diagramme à bandes</b>.",
+   "Une question <b>par oui ou par non</b> n'a que deux réponses possibles. Par exemple : « As-tu un animal ? ».",
+   "Une question <b>qui permet de classer</b> propose quelques réponses. Par exemple : « Comment viens-tu à l'école : à pied, à vélo, en voiture ou en bus ? ».",
+   "Pour récolter les réponses, je trace <b>un bâtonnet par réponse</b>. Je groupe les bâtonnets <b>par 5</b>, pour compter plus vite.",
+   "Ensuite, je range les résultats dans un <b>tableau</b> ou un <b>diagramme à bandes</b>.",
    "Chaque personne répond une seule fois. Le total des bâtonnets est donc le nombre de personnes interrogées."
   ]
  },
  "exemples": [
   {
-   "titre": "Choisir la question",
+   "titre": "Quelle question permet de faire des groupes ?",
    "etapes": [
-    "« Aimes-tu le sport ? » se répond par oui ou non.",
-    "« Quel sport préfères-tu : football, natation, danse ou vélo ? » permet de classer."
+    "« Aimes-tu le sport ? » se répond par oui ou par non.",
+    "« Quel sport préfères-tu : football, natation, danse ou vélo ? » propose plusieurs réponses."
    ],
    "resultat": "La 2e question permet de faire des groupes"
   },
   {
-   "titre": "Compter les bâtonnets",
+   "titre": "Pour « vélo », il y a un paquet de 5 bâtonnets et 3 bâtonnets seuls",
    "etapes": [
-    "Pour « vélo », il y a un paquet de 5 bâtonnets et 3 bâtonnets seuls.",
-    "5 + 3 = 8."
+    "Un paquet vaut 5.",
+    "J'ajoute les 3 bâtonnets seuls : 5 + 3 = 8."
    ],
    "resultat": "8 élèves ont choisi le vélo"
   }
  ],
  "pieges": [
   {
-   "titre": "Une question ouverte",
-   "texte": "Pour une question oui ou non, je pose <u>« Aimes-tu le chocolat ? »</u> ✓, pas <s>« Pourquoi aimes-tu le chocolat ? »</s> ✗ : on ne peut pas y répondre par oui ou non."
+   "titre": "Une question par oui ou par non",
+   "texte": "je pose <u>« Aimes-tu le chocolat ? »</u> ✓, et pas <s>« Pourquoi aimes-tu le chocolat ? »</s> ✗. On ne peut pas répondre à cette question par oui ou par non."
   },
   {
-   "titre": "Compter deux fois",
-   "texte": "Si 25 élèves ont répondu, il y a <u>25 bâtonnets</u> ✓ en tout, pas <s>27</s> ✗ : chaque élève répond une seule fois."
+   "titre": "Ne pas compter deux fois",
+   "texte": "si 25 élèves ont répondu, il y a <u>25 bâtonnets</u> ✓ en tout, et pas <s>27</s> ✗. Chaque élève répond une seule fois."
   }
  ],
  "parents": "Formuler une question exigeant une réponse par oui ou par non ; collecter des informations à partir d'une question qui permet un classement ; représenter les résultats (bloc 4.1, p. 77)."

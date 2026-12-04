@@ -4,7 +4,7 @@
  "id": "reperer-plan-code",
  "titre": "Se repérer sur un plan codé : itinéraire ; de face, de dos, de profil",
  "emoji": "1f5fa",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Se repérer sur un plan codé, itinéraire – Maths 4e primaire",
   "description": "Trouver une case (C4) sur un quadrillage codé, suivre un itinéraire avec des repères, de face, de dos, de profil. Cours simple et exercices corrigés."
@@ -22,40 +22,39 @@
  },
  "retiens": {
   "points": [
-   "Sur un quadrillage codé, chaque case a un nom : <b>la lettre de sa colonne, puis le chiffre de sa ligne</b>. C4, c'est la colonne C et la ligne 4.",
-   "Pour décrire un itinéraire, je donne les déplacements l'un après l'autre (« 3 cases vers la droite, puis 2 cases vers le haut ») et des <b>repères</b> (« je passe devant l'école, je tourne après la boulangerie »).",
-   "Quand je me déplace, je ne compte pas la case où je suis : je compte les cases que je franchis.",
-   "<b>Droite et gauche dépendent de celui qui regarde.</b> La main droite d'une personne qui me fait face est de mon côté gauche.",
-   "<b>De face</b>, je vois l'avant (le visage) ; <b>de dos</b>, l'arrière ; <b>de profil</b>, le côté (un seul œil, le nez qui dépasse)."
+   "Sur un quadrillage codé, chaque case a un nom : <b>la lettre de sa colonne, puis le chiffre de sa ligne</b>. C4, c'est la colonne C et la ligne 4.",
+   "Pour décrire un itinéraire, je donne les déplacements l'un après l'autre : « 3 cases vers la droite, puis 2 cases vers le haut ». Je donne aussi des <b>repères</b> : « je passe devant l'école, je tourne après la boulangerie ».",
+   "Quand je me déplace, je ne compte pas la case où je suis. Je compte les cases que je franchis.",
+   "<b>La droite et la gauche dépendent de celui qui regarde.</b> Quand une personne est face à moi, sa main droite est de mon côté gauche.",
+   "<b>De face</b>, je vois l'avant : le visage. <b>De dos</b>, je vois l'arrière. <b>De profil</b>, je vois le côté : un seul œil, et le nez qui dépasse."
   ]
  },
  "exemples": [
   {
-   "titre": "Trouver la case de l'école",
+   "titre": "Dans quelle case est l'école ?",
    "etapes": [
-    "L'école est dans la colonne D.",
-    "Elle est dans la ligne 2."
+    "L'école est dans la colonne D, et dans la ligne 2.",
+    "J'écris la lettre, puis le chiffre."
    ],
    "resultat": "L'école est en D2"
   },
   {
-   "titre": "Suivre un itinéraire",
+   "titre": "Je pars de A1. J'avance de 3 cases vers la droite, puis de 2 cases vers le haut. Où j'arrive ?",
    "etapes": [
-    "Je pars de A1.",
-    "3 cases vers la droite : B1, C1, D1.",
-    "Puis 2 cases vers le haut : D2, D3."
+    "Vers la droite, je passe par B1, C1, D1.",
+    "Puis vers le haut : D2, D3."
    ],
    "resultat": "J'arrive en D3"
   }
  ],
  "pieges": [
   {
-   "titre": "Écrire le chiffre avant la lettre",
-   "texte": "On écrit <u>C4</u> ✓, pas <s>4C</s> ✗ : d'abord la colonne (la lettre), puis la ligne (le chiffre)."
+   "titre": "La lettre d'abord",
+   "texte": "on écrit <u>C4</u> ✓, et pas <s>4C</s> ✗. D'abord la colonne, avec la lettre. Puis la ligne, avec le chiffre."
   },
   {
-   "titre": "Compter la case de départ",
-   "texte": "De A1, avancer de 3 cases vers la droite mène en <u>D1</u> ✓, pas en <s>C1</s> ✗ : la case de départ ne compte pas."
+   "titre": "La case de départ ne compte pas",
+   "texte": "de A1, avancer de 3 cases vers la droite mène en <u>D1</u> ✓, et pas en <s>C1</s> ✗."
   }
  ],
  "parents": "Situer et placer des objets dans un quadrillage codé (les quadrillages non codés ne sont pas visés en P4). Tracer un itinéraire qui respecte au moins quatre repères. Positions relatives selon le point de vue : de face, de dos, de profil, droite et gauche (bloc 1.1, p. 64-65)."

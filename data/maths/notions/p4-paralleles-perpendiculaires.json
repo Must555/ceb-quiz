@@ -4,7 +4,7 @@
  "id": "paralleles-perpendiculaires",
  "titre": "Parallèles et perpendiculaires (//, ⊥) ; tracer à l'équerre",
  "emoji": "1f4cf",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Droites parallèles et perpendiculaires – Maths 4e",
   "description": "Reconnaitre des droites parallèles (//) et perpendiculaires (⊥), tracer à l'équerre. Cours simple et exercices corrigés."
@@ -22,41 +22,41 @@
  },
  "retiens": {
   "points": [
-   "Deux droites <b>parallèles</b> ne se croisent jamais : l'écart entre elles reste toujours le même. On écrit <b>d1 // d2</b>.",
+   "Deux droites <b>parallèles</b> ne se croisent jamais : l'écart entre elles reste toujours le même. On écrit <b>d1 // d2</b>.",
    "Deux droites <b>perpendiculaires</b> se croisent en formant un <b>angle droit</b>. On écrit <b>d1 ⊥ d2</b>.",
-   "Deux droites peuvent se croiser sans faire d'angle droit : elles ne sont alors ni parallèles ni perpendiculaires.",
-   "<b>Tracer une perpendiculaire</b> : je pose un bord de l'angle droit de l'équerre sur la droite, puis je trace le long de l'autre bord.",
-   "<b>Tracer une parallèle sur papier quadrillé</b> : je garde le même nombre de carreaux d'écart tout le long, ou je suis une ligne du quadrillage.",
-   "Dans un rectangle, les côtés opposés sont parallèles et deux côtés qui se touchent sont perpendiculaires."
+   "Deux droites peuvent se croiser sans faire d'angle droit. Elles ne sont alors ni parallèles, ni perpendiculaires.",
+   "<b>Tracer une perpendiculaire</b> : je pose un bord de l'angle droit de l'équerre sur la droite. Puis je trace le long de l'autre bord.",
+   "<b>Tracer une parallèle sur du papier quadrillé</b> : je garde le même nombre de carreaux d'écart tout le long. Ou je suis une ligne du quadrillage.",
+   "Dans un rectangle, les côtés opposés sont parallèles. Deux côtés qui se touchent sont perpendiculaires."
   ]
  },
  "exemples": [
   {
    "titre": "Le rectangle ABCD",
    "etapes": [
-    "AB et DC sont des côtés opposés.",
-    "AB et BC se touchent en B et forment un angle droit."
+    "AB et DC sont des côtés opposés : ils sont parallèles.",
+    "AB et BC se touchent en B et forment un angle droit : ils sont perpendiculaires."
    ],
    "resultat": "AB // DC et AB ⊥ BC"
   },
   {
    "titre": "Tracer la perpendiculaire à d qui passe par A",
    "etapes": [
-    "Je pose un bord de l'angle droit de l'équerre sur d.",
-    "Je fais glisser l'équerre jusqu'à ce que l'autre bord touche A.",
-    "Je trace le long de ce bord."
+    "D'abord, je pose un bord de l'angle droit de l'équerre sur d.",
+    "Ensuite, je fais glisser l'équerre jusqu'à ce que l'autre bord touche A.",
+    "Enfin, je trace le long de ce bord."
    ],
-   "resultat": "La droite tracée est ⊥ à d"
+   "resultat": "La droite tracée est perpendiculaire à d"
   }
  ],
  "pieges": [
   {
    "titre": "Les droites trop courtes",
-   "texte": "Deux droites qui ne se croisent pas sur le dessin <s>sont parallèles</s> ✗. Je les prolonge : si l'écart change, <u>elles finiront par se croiser</u> ✓."
+   "texte": "deux droites qui ne se croisent pas sur le dessin ne sont pas toujours parallèles. Dire qu'elles <s>sont parallèles</s> ✗ est trop rapide. Je les prolonge : si l'écart change, <u>elles finiront par se croiser</u> ✓."
   },
   {
-   "titre": "Perpendiculaire et « debout »",
-   "texte": "Une droite perpendiculaire <s>est toujours verticale</s> ✗ : elle <u>peut être penchée</u> ✓. Ce qui compte, c'est l'angle droit."
+   "titre": "Perpendiculaire ne veut pas dire « debout »",
+   "texte": "dire qu'une droite perpendiculaire <s>est toujours verticale</s> ✗ est faux. Elle <u>peut être penchée</u> ✓. Ce qui compte, c'est l'angle droit."
   }
  ],
  "parents": "Parallélisme et perpendicularité, symboles // et ⊥ (associer, interpréter, utiliser). Tracer des perpendiculaires à l'équerre et à la latte sur papier vierge, des parallèles à la latte sur papier tramé. Le site fait reconnaitre ; les tracés se font sur papier (bloc 1.2, p. 65-66)."

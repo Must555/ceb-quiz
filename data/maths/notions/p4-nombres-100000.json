@@ -4,7 +4,7 @@
  "id": "nombres-100000",
  "titre": "Les nombres jusqu'à 100 000",
  "emoji": "1f522",
- "miseAJour": "2026-12-01",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Les nombres jusqu'à 100 000 – Maths 4e primaire",
   "description": "Lire et écrire les nombres jusqu'à 100 000 en 4e primaire : classes, rangs et zéros. Cours simple, tableau à manipuler et exercices corrigés sans fin."
@@ -23,60 +23,58 @@
   }
  },
  "retiens": {
-  "schema": {
-   "type": "classes",
-   "nombre": 45302
-  },
   "points": [
-   "Un grand nombre se découpe en <b>classes de 3 chiffres</b>, en partant de la droite.",
-   "La <b>classe des unités simples</b> : centaines (C), dizaines (D), unités (U). La <b>classe des mille</b> : centaines de mille (CM), dizaines de mille (DM), unités de mille (UM).",
-   "<b>Pour lire</b> : je lis la classe des mille, je dis « mille », puis je lis la classe des unités simples.",
-   "<b>Pour écrire</b> : je laisse un espace entre les classes. Un <b>0</b> garde la place d'un rang vide.",
-   "10 unités font 1 dizaine, 10 dizaines font 1 centaine… et 10 dizaines de mille font <b>100 000</b> (cent-mille)."
+   "Je découpe un grand nombre en <b>paquets de 3 chiffres</b>, en partant de la droite. Chaque paquet est une classe.",
+   "La <b>classe des unités simples</b> a les centaines (C), les dizaines (D) et les unités (U). La <b>classe des mille</b> a les centaines de mille (CM), les dizaines de mille (DM) et les unités de mille (UM).",
+   "<b>Pour lire</b>, je lis d'abord la classe des mille, puis je dis « mille ». Ensuite, je lis la classe des unités simples.",
+   "<b>Pour écrire</b>, je laisse un petit espace entre les classes. Un <b>0</b> garde la place d'un rang vide.",
+   "10 unités font 1 dizaine. 10 dizaines font 1 centaine. Et ainsi de suite : 10 dizaines de mille font <b>100 000</b>, cent-mille."
   ]
  },
  "exemples": [
   {
    "titre": "Lire 70 405",
    "etapes": [
-    "Classe des mille : 70 → « septante-mille ».",
-    "Classe des unités simples : 405 → « quatre-cent-cinq »."
+    "Je fais les paquets : 70 | 405.",
+    "La classe des mille contient 70 : « septante-mille ».",
+    "La classe des unités simples contient 405 : « quatre-cent-cinq »."
    ],
    "resultat": "septante-mille-quatre-cent-cinq"
   },
   {
    "titre": "Écrire « quatre-vingt-mille-six-cent-douze »",
    "etapes": [
-    "Avant « mille » : quatre-vingt → 80 dans la classe des mille.",
-    "Après « mille » : six-cent-douze → 612."
+    "Avant le mot « mille », il y a quatre-vingt : j'écris 80 dans la classe des mille.",
+    "Après « mille », il y a six-cent-douze : j'écris 612."
    ],
    "resultat": "80 612"
   },
   {
    "titre": "Écrire « douze-mille-neuf »",
    "etapes": [
-    "Avant « mille » : douze → 12.",
-    "Après « mille » : neuf → la classe doit avoir 3 chiffres : 009."
+    "Avant « mille », il y a douze : j'écris 12.",
+    "Après « mille », il y a neuf.",
+    "Mais la classe des unités simples doit avoir 3 chiffres : j'écris 009."
    ],
    "resultat": "12 009"
   }
  ],
  "pieges": [
   {
-   "titre": "Oublier les zéros",
-   "texte": "« vingt-trois-mille-huit » : <s>238</s> ou <s>2 308</s> ✗ → <u>23 008</u> ✓. Après l'espace, il y a toujours 3 chiffres."
+   "titre": "Ne pas oublier les zéros",
+   "texte": "« vingt-trois-mille-huit » ne s'écrit pas <s>238</s> ✗, ni <s>2 308</s> ✗. Il s'écrit <u>23 008</u> ✓. Après l'espace, il y a toujours 3 chiffres."
   },
   {
-   "titre": "Mal placer l'espace",
-   "texte": "On groupe par 3 <b>en partant de la droite</b> : <s>453 02</s> ✗ → <u>45 302</u> ✓."
+   "titre": "Bien placer l'espace",
+   "texte": "je fais les paquets de 3 <b>en partant de la droite</b>. J'écris <u>45 302</u> ✓, et pas <s>453 02</s> ✗."
   },
   {
-   "titre": "Chiffre des… ou nombre de… ?",
-   "texte": "Dans 45 302, le <b>chiffre</b> des unités de mille est 5, mais le <b>nombre</b> de milliers est 45."
+   "titre": "Le chiffre ou le nombre",
+   "texte": "dans 45 302, le <b>chiffre</b> des unités de mille est 5. Mais le <b>nombre</b> de milliers est 45 : il y a 45 milliers en tout."
   },
   {
-   "titre": "« Mille » ne prend jamais de s",
-   "texte": "<s>deux-milles</s> ✗ → <u>deux-mille</u> ✓."
+   "titre": "Mille ne prend pas de « s »",
+   "texte": "j'écris <u>deux-mille</u> ✓, et pas <s>deux-milles</s> ✗."
   }
  ],
  "parents": "Lire et écrire les nombres jusqu'à 100 000 ; rangs et classes."

@@ -4,7 +4,7 @@
  "id": "achats",
  "titre": "Achats : 1 + 1 gratuit, 2e à moitié prix, bénéfice et perte",
  "emoji": "1f4b6",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Promotions : 1 + 1 gratuit, 2e à moitié prix – Maths 4e",
   "description": "Calculer avec des euros et des centimes, comprendre « 1 + 1 gratuit » et « le 2e à moitié prix », le bénéfice et la perte. Exercices corrigés."
@@ -23,38 +23,39 @@
  },
  "retiens": {
   "points": [
-   "<b>1 € = 100 centimes</b>. 1,50 € = 1 € et 50 centimes ; 0,75 € = 75 centimes.",
-   "<b>1 + 1 gratuit</b> : j'en prends 2 et j'en paie 1. Le prix de 2 articles est le prix d'un seul.",
-   "<b>Le 2e à moitié prix</b> : je paie le 1er en entier, et la moitié du prix pour le 2e.",
-   "<b>Bénéfice</b> : je vends plus cher que ce que j'ai payé (prix de vente − prix d'achat). <b>Perte</b> : je vends moins cher."
+   "<b>1 € = 100 centimes</b>. 1,50 €, c'est 1 € et 50 centimes. 0,75 €, c'est 75 centimes.",
+   "<b>1 + 1 gratuit</b> : je prends 2 articles, et j'en paie 1 seul. 2 articles coutent le prix d'un seul.",
+   "<b>Le 2e à moitié prix</b> : je paie le 1er article en entier, et la moitié du prix pour le 2e.",
+   "<b>Bénéfice</b> : je vends plus cher que ce que j'ai payé. Le bénéfice, c'est le prix de vente moins le prix d'achat. <b>Perte</b> : je vends moins cher que ce que j'ai payé."
   ]
  },
  "exemples": [
   {
-   "titre": "Le 2e à moitié prix",
+   "titre": "Un livre coute 8 €. Le 2e est à moitié prix. Combien coutent 2 livres ?",
    "etapes": [
-    "Un livre coute 8 €. La moitié de 8 €, c'est 4 €.",
-    "8 + 4 = 12."
+    "Je paie le 1er en entier : 8 €.",
+    "La moitié de 8 €, c'est 4 € pour le 2e.",
+    "8 + 4 = 12."
    ],
-   "resultat": "Les 2 livres coutent 12 €."
+   "resultat": "Les 2 livres coutent 12 €"
   },
   {
-   "titre": "Le bénéfice",
+   "titre": "Paul achète une BD à 6 € et la revend 9 €",
    "etapes": [
-    "Paul achète une BD à 6 € et la revend 9 €.",
-    "9 − 6 = 3."
+    "Il la revend plus cher : c'est un bénéfice.",
+    "9 − 6 = 3."
    ],
-   "resultat": "Il fait un bénéfice de 3 €."
+   "resultat": "Il fait un bénéfice de 3 €"
   }
  ],
  "pieges": [
   {
-   "titre": "1 + 1 gratuit pour 3 articles",
-   "texte": "3 articles à 2 € avec « 1 + 1 gratuit » : le 1er et le 2e font une offre (2 €), et le 3e coute 2 €, soit <u>4 € au total</u> ✓, pas <s>2 €</s> ✗."
+   "titre": "1 + 1 gratuit avec 3 articles",
+   "texte": "3 articles à 2 €, avec « 1 + 1 gratuit ». Le 1er et le 2e font une offre : je paie 2 €. Le 3e coute 2 €. En tout : <u>4 €</u> ✓, et pas <s>2 €</s> ✗."
   },
   {
    "titre": "Les centimes",
-   "texte": "1,50 € + 0,75 € = <u>2,25 €</u> ✓ : 50 + 75 = 125 centimes = 1,25 €, puis 1 € de plus."
+   "texte": "1,50 € + 0,75 € = <u>2,25 €</u> ✓. 50 c + 75 c = 125 c, c'est-à-dire 1,25 €. Avec l'euro du début : 2,25 €."
   }
  ],
  "parents": "Problèmes d'achats avec prix en euros et centimes, offres « 1 + 1 gratuit », « le 2e à moitié prix », bénéfice et perte (bloc 2.2, p. 69)."
