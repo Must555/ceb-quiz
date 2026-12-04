@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Grandeurs et mesures, notion 2. Rédigé le 04/12/2026 (lot P6 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "volumes",
+ "titre": "Les volumes : m³, dm³, cm³, mm³",
+ "emoji": "1f4e6",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Les volumes : m³, dm³, cm³, mm³ – Maths 6e",
+  "description": "Le mètre cube et ses sous-unités, convertir (× 1 000), 1 dm³ = 1 litre, estimer un volume. Cours simple et exercices corrigés, 6e primaire."
+ },
+ "objectifs": [
+  "connaitre le m³, le dm³, le cm³ et le mm³ ;",
+  "convertir un volume (d'une unité à l'autre, × 1 000) ;",
+  "relier le volume et la capacité : 1 dm³ = 1 litre ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Remplis un cube de 1 dm³ avec des petits cubes de 1 cm³ : 10 par rangée, 10 rangées, 10 couches.",
+  "manip": "litre6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>1 m³ = 1 000 dm³</b> ; <b>1 dm³ = 1 000 cm³</b> ; <b>1 cm³ = 1 000 mm³</b> : d'une unité à l'autre, × 1 000 ou : 1 000.",
+   "<b>1 dm³ = 1 l</b> ; donc 1 m³ = 1 000 l, et 1 cm³ = 1 ml.",
+   "Pour estimer, je compare à un objet connu : un sac à dos d'école fait environ 20 l, soit 20 dm³."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Convertir",
+   "etapes": [
+    "2,5 dm³ en cm³.",
+    "1 dm³ = 1 000 cm³ ; 2,5 × 1 000."
+   ],
+   "resultat": "2 500 cm³"
+  },
+  {
+   "titre": "En litres",
+   "etapes": [
+    "un aquarium de 0,06 m³.",
+    "0,06 × 1 000 = 60 dm³ ; 1 dm³ = 1 l."
+   ],
+   "resultat": "60 l"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "1 000, pas 10 ni 100",
+   "texte": "1 m³ = <u>1 000 dm³</u> ✓, pas <s>10 dm³</s> ✗ ni 100 dm³ : un cube de 1 m contient 10 × 10 × 10 cubes de 1 dm."
+  },
+  {
+   "titre": "Volume et capacité",
+   "texte": "1 dm³ et 1 l, c'est <u>la même quantité</u> ✓ : un cube de 1 dm³ rempli d'eau contient 1 litre."
+  }
+ ],
+ "parents": "Unités de volume m³, dm³, cm³, mm³ ; conversions ; estimer un volume (bloc 2.2, p. 98-99)."
+}

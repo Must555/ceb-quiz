@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Grandeurs et mesures, notion 12. Rédigé le 04/12/2026 (lot P6 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "echelles-distances-carte",
+ "titre": "Échelles et distances sur une carte",
+ "emoji": "1f5fa",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Échelles et distances sur une carte – Maths 6e",
+  "description": "Lire une échelle (1/50, 1/100, 1/100 000, 1/250 000), calculer une distance réelle, utiliser une échelle linéaire. Exercices corrigés."
+ },
+ "objectifs": [
+  "lire une échelle (1/50, 1/100, 1/100 000, 1/250 000) ;",
+  "calculer une distance réelle à partir d'une carte ou d'un plan, et l'inverse ;",
+  "utiliser une échelle linéaire ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Mesure la distance entre deux villes sur la carte avec la latte. Change l'échelle et regarde la distance réelle.",
+  "manip": "carte6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>1/50</b> : 1 cm = 50 cm ; <b>1/100</b> : 1 cm = 1 m ; <b>1/100 000</b> : 1 cm = 1 km ; <b>1/250 000</b> : 1 cm = 2,5 km.",
+   "<b>Distance réelle = distance sur la carte × le dénominateur de l'échelle</b> (puis je convertis en m ou en km).",
+   "<b>Distance sur la carte = distance réelle : le dénominateur</b> (la distance réelle écrite en cm)."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "La distance réelle",
+   "etapes": [
+    "sur une carte au 1/250 000, deux villes sont à 8 cm l'une de l'autre.",
+    "1 cm = 2,5 km ; 8 × 2,5."
+   ],
+   "resultat": "20 km"
+  },
+  {
+   "titre": "Sur le plan",
+   "etapes": [
+    "une chambre de 4 m de long, dessinée au 1/50.",
+    "4 m = 400 cm ; 400 : 50."
+   ],
+   "resultat": "8 cm"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Les unités",
+   "texte": "6 cm au 1/100 000, ce n'est pas <s>600 000 km</s> ✗ : 600 000 cm = <u>6 km</u> ✓."
+  },
+  {
+   "titre": "Plus grand dénominateur, plus petit dessin",
+   "texte": "au 1/250 000, la carte est <u>plus réduite</u> ✓ qu'au 1/100 000."
+  }
+ ],
+ "parents": "Échelles 1/50 et 1/100 (dessiner) ; 1/100 000 et 1/250 000 (plans et cartes) ; distance réelle à partir d'une échelle linéaire (bloc 2.5, p. 102)."
+}

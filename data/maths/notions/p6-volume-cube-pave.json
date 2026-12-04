@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Grandeurs et mesures, notion 7. Rédigé le 04/12/2026 (lot P6 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "volume-cube-pave",
+ "titre": "Le volume du cube et du pavé",
+ "emoji": "1f9ca",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Le volume du cube et du pavé – Maths 6e primaire",
+  "description": "Volume du pavé = longueur × largeur × hauteur, volume du cube, mêmes unités, volume en litres. Cours simple et exercices corrigés, 6e."
+ },
+ "objectifs": [
+  "calculer le volume d'un pavé : longueur × largeur × hauteur ;",
+  "calculer le volume d'un cube : côté × côté × côté ;",
+  "mettre les trois mesures dans la même unité, et donner le volume en litres ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Construis un pavé avec des cubes de 1 cm³ : change la longueur, la largeur et la hauteur, et regarde le volume.",
+  "manip": "pave6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Volume du pavé = longueur × largeur × hauteur</b> : c'est le nombre de cubes d'une couche multiplié par le nombre de couches.",
+   "<b>Volume du cube = côté × côté × côté</b>.",
+   "Les trois mesures dans la <b>même unité</b> : en cm, le volume est en cm³ ; en dm, il est en dm³, c'est-à-dire en litres."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le pavé",
+   "etapes": [
+    "5 cm, 4 cm et 3 cm.",
+    "5 × 4 = 20 (une couche) ; 20 × 3."
+   ],
+   "resultat": "60 cm³"
+  },
+  {
+   "titre": "Un aquarium",
+   "etapes": [
+    "6 dm, 3 dm et 4 dm.",
+    "6 × 3 × 4 = 72 dm³ ; 1 dm³ = 1 l."
+   ],
+   "resultat": "72 l"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Les trois dimensions",
+   "texte": "pour 5 cm, 4 cm et 3 cm, 5 × 4 = 20 n'est pas <s>le volume</s> ✗ : c'est <u>une couche</u> ✓ ; je multiplie encore par la hauteur."
+  },
+  {
+   "titre": "La même unité",
+   "texte": "pour 2 m, 50 cm et 30 cm, je convertis d'abord <u>tout en cm</u> ✓ (ou tout en m)."
+  }
+ ],
+ "parents": "Énoncer et appliquer les formules du volume du parallélépipède rectangle et du cube ; choisir l'unité (bloc 2.3, p. 100)."
+}

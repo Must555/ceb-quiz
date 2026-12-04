@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Grandeurs et mesures, notion 6. Rédigé le 04/12/2026 (lot P6 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "aire-losange-trapeze",
+ "titre": "L'aire du losange et du trapèze",
+ "emoji": "1f537",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "L'aire du losange et du trapèze – Maths 6e",
+  "description": "Aire du losange avec ses diagonales, aire du trapèze avec ses deux bases et sa hauteur, en lien avec le rectangle. Exercices corrigés."
+ },
+ "objectifs": [
+  "calculer l'aire d'un losange avec ses diagonales ;",
+  "calculer l'aire d'un trapèze avec ses deux bases et sa hauteur ;",
+  "relier ces formules à l'aire du rectangle ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Place le losange dans le rectangle qui l'entoure : il en remplit la moitié. Puis colle deux trapèzes pareils, l'un retourné : ils forment un parallélogramme.",
+  "manip": "losange-trapeze6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Aire du losange = (grande diagonale × petite diagonale) : 2</b> : c'est la moitié du rectangle qui l'entoure.",
+   "<b>Aire du trapèze = ((grande base + petite base) × hauteur) : 2</b> : j'additionne les deux bases, je multiplie par la hauteur, puis je divise par 2.",
+   "Deux trapèzes pareils, l'un retourné, forment un parallélogramme : sa base est grande base + petite base."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Le losange",
+   "etapes": [
+    "diagonales de 10 cm et de 6 cm.",
+    "10 × 6 = 60 ; 60 : 2."
+   ],
+   "resultat": "30 cm²"
+  },
+  {
+   "titre": "Le trapèze",
+   "etapes": [
+    "bases de 9 m et de 5 m, hauteur 4 m.",
+    "9 + 5 = 14 ; 14 × 4 = 56 ; 56 : 2."
+   ],
+   "resultat": "28 m²"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Les diagonales, pas les côtés",
+   "texte": "pour le losange, je multiplie les <u>diagonales</u> ✓, pas <s>deux côtés</s> ✗."
+  },
+  {
+   "titre": "Les deux bases",
+   "texte": "pour le trapèze, j'additionne <u>les deux bases</u> ✓ avant de multiplier par la hauteur."
+  }
+ ],
+ "parents": "Déterminer l'aire du losange et du trapèze en lien avec celle du rectangle ; formules (bloc 2.3, p. 100)."
+}

@@ -1,0 +1,60 @@
+{
+ "_doc": "Mission Maths, P6, Grandeurs et mesures, notion 3. Rédigé le 04/12/2026 (lot P6 Grandeurs et mesures). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "toutes-conversions",
+ "titre": "Toutes les conversions (synthèse)",
+ "emoji": "2696",
+ "miseAJour": "2026-12-04",
+ "seo": {
+  "titre": "Toutes les conversions avec l'abaque – Maths 6e",
+  "description": "Convertir longueurs, masses, capacités, aires et volumes : 1, 2 ou 3 chiffres par unité dans l'abaque, nombres décimaux. Exercices corrigés."
+ },
+ "objectifs": [
+  "convertir des longueurs, des masses, des capacités, des aires et des volumes ;",
+  "savoir combien de chiffres il faut par unité dans l'abaque (1, 2 ou 3) ;",
+  "écrire une mesure avec un nombre décimal ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis la grandeur (longueur, aire ou volume) et place une mesure dans l'abaque : regarde combien de colonnes il y a pour chaque unité.",
+  "manip": "abaque6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Longueurs, masses, capacités : <b>× 10</b> d'une unité à la suivante (1 chiffre par unité).",
+   "Aires : <b>× 100</b> (2 chiffres par unité). Volumes : <b>× 1 000</b> (3 chiffres par unité).",
+   "Je place le chiffre des unités dans la colonne de l'unité donnée, puis je lis dans l'unité demandée, en ajoutant des zéros s'il le faut.",
+   "Avec des nombres décimaux : 20 kg d'engrais pour 400 m², c'est 20 : 400 = 0,05 kg par m², soit 50 g par m²."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Une longueur",
+   "etapes": [
+    "3,25 km en m.",
+    "1 km = 1 000 m ; 3,25 × 1 000."
+   ],
+   "resultat": "3 250 m"
+  },
+  {
+   "titre": "Une aire",
+   "etapes": [
+    "4,5 m² en cm².",
+    "1 m² = 10 000 cm² ; 4,5 × 10 000."
+   ],
+   "resultat": "45 000 cm²"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le bon nombre de zéros",
+   "texte": "1 m² = <u>10 000 cm²</u> ✓, pas <s>100 cm²</s> ✗ (1 m = 100 cm, et 100 × 100 = 10 000)."
+  },
+  {
+   "titre": "Plus petite unité, plus grand nombre",
+   "texte": "quand je passe à une unité <u>plus petite</u> ✓, le nombre devient plus grand : 2 kg = 2 000 g."
+  }
+ ],
+ "parents": "Conversions de longueurs, masses, capacités, aires et volumes, avec ou sans abaque ; préfixes ; écritures décimales (bloc 2.2, p. 99)."
+}
