@@ -4,7 +4,7 @@
  "id": "compter-10-20-25-50",
  "titre": "Compter par 10, 20, 25, 50, 100, 200, 250",
  "emoji": "1f438",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Compter par 10, 20, 25, 50, 250 – Maths 3e",
   "description": "Compter par sauts de 10, 20, 25, 50, 100, 200 et 250 jusqu'à 1 000 : continuer une suite, compter de l'argent. Exercices corrigés."
@@ -22,24 +22,28 @@
  },
  "retiens": {
   "points": [
-   "Par <b>50</b> : 50, 100, 150, 200… : les nombres <b>finissent par 50 ou par 00</b>. Par <b>25</b> : on retombe sur une centaine tous les <b>4 sauts</b>.",
-   "Par <b>250</b> : 250, 500, 750, <b>1 000</b>. Il faut <b>4 sauts de 250</b> pour faire 1 000.",
+   "Quand je compte <b>par 50</b> (50, 100, 150, 200…), les nombres <b>finissent par 50 ou par 00</b>.",
+   "Quand je compte <b>par 25</b>, je retombe sur une centaine tous les <b>4 sauts</b> : 25, 50, 75, 100.",
+   "Quand je compte <b>par 250</b> : 250, 500, 750, <b>1 000</b>. Il faut <b>4 sauts de 250</b> pour faire 1 000.",
    "Pour trouver le saut d'une suite, je calcule l'écart entre deux nombres qui se suivent."
   ]
  },
  "exemples": [
   {
-   "titre": "Continuer",
+   "titre": "Continuer 375, 400, 425, …",
    "etapes": [
-    "375, 400, 425, … Le saut est de 25."
+    "De 375 à 400, on ajoute 25.",
+    "De 400 à 425 aussi.",
+    "Le saut est de 25.",
+    "J'ajoute encore 25 : 450, puis 475, puis 500."
    ],
    "resultat": "450, 475, 500"
   },
   {
-   "titre": "Combien de sauts",
+   "titre": "Combien de sauts de 200 pour aller de 0 à 1 000 ?",
    "etapes": [
-    "de 0 à 1 000 par 200.",
-    "200, 400, 600, 800, 1 000."
+    "Je compte : 200, 400, 600, 800, 1 000.",
+    "Je fais un saut pour chaque nombre."
    ],
    "resultat": "5 sauts"
   }
@@ -47,11 +51,11 @@
  "pieges": [
   {
    "titre": "Après 975",
-   "texte": "en comptant par 25, après 975 vient <u>1 000</u> ✓, pas <s>9 100</s> ✗."
+   "texte": "en comptant par 25, après 975 vient <u>1 000</u> ✓, et pas <s>9 100</s> ✗. 975 + 25 = 1 000."
   },
   {
    "titre": "Le bon saut",
-   "texte": "120, 140, 160 : le saut est de <u>20</u> ✓, pas de <s>10</s> ✗ : je regarde l'écart entre deux nombres qui se suivent."
+   "texte": "dans 120, 140, 160, le saut est de <u>20</u> ✓, et pas de <s>10</s> ✗. Je regarde l'écart entre deux nombres qui se suivent."
   }
  ],
  "parents": "Chaines numériques : compter par 10, 20, 25, 50, 100, 200, 250 jusqu'à 1 000 ; dénombrer par sauts (bloc 3.1, p. 58-59)."

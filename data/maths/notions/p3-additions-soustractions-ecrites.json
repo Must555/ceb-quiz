@@ -4,7 +4,7 @@
  "id": "additions-soustractions-ecrites",
  "titre": "Additions et soustractions écrites (avec emprunt)",
  "emoji": "1f4dd",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Additions et soustractions écrites – Maths 3e",
   "description": "Poser une addition avec retenue et une soustraction avec emprunt jusqu'à 1 000, puis vérifier. Cours pas à pas et exercices corrigés."
@@ -22,27 +22,33 @@
  },
  "retiens": {
   "points": [
-   "Je calcule <b>de droite à gauche</b> : unités, puis dizaines, puis centaines.",
-   "<b>Addition</b> : 368 + 257 : 8 + 7 = 15, j'écris 5 et je retiens 1 ; 1 + 6 + 5 = 12, j'écris 2 et je retiens 1 ; 1 + 3 + 2 = 6 → <b>625</b>.",
-   "<b>Soustraction</b> : 532 − 178. Unités : 2 − 8, trop petit : j'emprunte 1 dizaine (12 − 8 = 4) ; il reste 2 dizaines. Dizaines : 2 − 7, trop petit : j'emprunte 1 centaine (12 − 7 = 5) ; il reste 4 centaines. Centaines : 4 − 1 = 3 → <b>354</b>.",
-   "Je <b>vérifie</b> une soustraction par une addition : 354 + 178 = 532."
+   "Je calcule <b>de droite à gauche</b> : les unités, puis les dizaines, puis les centaines.",
+   "<b>Addition</b> : pour 368 + 257, les unités font 8 + 7 = 15. J'écris 5 et je retiens 1. Les dizaines font 1 + 6 + 5 = 12. J'écris 2 et je retiens 1. Les centaines font 1 + 3 + 2 = 6. Le résultat est <b>625</b>.",
+   "<b>Soustraction</b> : pour 532 − 178, aux unités, 2 − 8 est impossible. J'emprunte 1 dizaine : 12 − 8 = 4. Il reste 2 dizaines.",
+   "Aux dizaines, 2 − 7 est impossible. J'emprunte 1 centaine : 12 − 7 = 5. Il reste 4 centaines. Aux centaines, 4 − 1 = 3. Le résultat est <b>354</b>.",
+   "Je <b>vérifie</b> une soustraction avec une addition : 354 + 178 = 532."
   ]
  },
  "exemples": [
   {
-   "titre": "Addition",
+   "titre": "456 + 278",
    "etapes": [
-    "456 + 278.",
-    "6 + 8 = 14 (je retiens 1) ; 1 + 5 + 7 = 13 (je retiens 1) ; 1 + 4 + 2 = 7."
+    "Unités : 6 + 8 = 14.",
+    "J'écris 4 et je retiens 1.",
+    "Dizaines : 1 + 5 + 7 = 13.",
+    "J'écris 3 et je retiens 1.",
+    "Centaines : 1 + 4 + 2 = 7."
    ],
    "resultat": "734"
   },
   {
-   "titre": "Soustraction",
+   "titre": "700 − 245",
    "etapes": [
-    "700 − 245.",
-    "Pas d'unités ni de dizaines : j'emprunte dans les centaines (700 = 6 centaines, 9 dizaines, 10 unités).",
-    "10 − 5 = 5 ; 9 − 4 = 5 ; 6 − 2 = 4."
+    "Il n'y a ni unités ni dizaines : j'emprunte dans les centaines.",
+    "700, c'est 6 centaines, 9 dizaines et 10 unités.",
+    "Unités : 10 − 5 = 5.",
+    "Dizaines : 9 − 4 = 5.",
+    "Centaines : 6 − 2 = 4."
    ],
    "resultat": "455"
   }
@@ -50,11 +56,11 @@
  "pieges": [
   {
    "titre": "Aligner les unités",
-   "texte": "345 + 27 : le 7 se met <u>sous le 5</u> ✓, pas <s>sous le 4</s> ✗."
+   "texte": "pour 345 + 27, le 7 se met <u>sous le 5</u> ✓, et pas <s>sous le 4</s> ✗."
   },
   {
    "titre": "Ne pas retourner",
-   "texte": "dans 52 − 18, je ne fais pas <s>8 − 2</s> ✗ : j'<u>emprunte</u> ✓ et je fais 12 − 8."
+   "texte": "dans 52 − 18, je ne fais pas <s>8 − 2</s> ✗. J'<u>emprunte</u> ✓, et je fais 12 − 8."
   }
  ],
  "parents": "Égalité en résultat pour l'addition et la soustraction jusqu'à 1 000 ; soustractions avec emprunt ; vérifier par l'opération réciproque (bloc 3.2, p. 61)."

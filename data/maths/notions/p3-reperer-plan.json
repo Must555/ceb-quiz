@@ -22,24 +22,24 @@
  },
  "retiens": {
   "points": [
-   "Je lis d'abord la <b>lettre de la colonne</b>, puis le <b>numéro de la ligne</b> : <b>C2</b>. La ligne <b>1</b> est <b>en bas</b>.",
-   "Pour décrire un itinéraire, je donne les déplacements : « 3 cases vers la droite, puis 2 cases vers le haut ».",
-   "Une personne placée en face de moi voit les choses <b>à l'envers</b> : ce qui est à ma droite est à <b>sa gauche</b>."
+   "Je lis d'abord la <b>lettre de la colonne</b>, puis le <b>numéro de la ligne</b> : <b>C2</b>. La ligne <b>1</b> est <b>en bas</b>.",
+   "Pour décrire un itinéraire, je donne les déplacements : « 3 cases vers la droite, puis 2 cases vers le haut ».",
+   "Une personne placée en face de moi voit les choses <b>à l'envers</b>. Ce qui est à ma droite est à <b>sa gauche</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "Le code",
+   "titre": "La boulangerie est dans la colonne D, sur la ligne 3. Quel est son code ?",
    "etapes": [
-    "la boulangerie est dans la colonne D, sur la ligne 3."
+    "J'écris d'abord la lettre de la colonne, puis le numéro de la ligne."
    ],
    "resultat": "D3"
   },
   {
-   "titre": "L'itinéraire",
+   "titre": "Je pars de A1. Je fais 2 cases vers la droite, puis 1 case vers le haut. Où j'arrive ?",
    "etapes": [
-    "je pars de A1, je fais 2 cases vers la droite, puis 1 case vers le haut.",
-    "A1 → B1 → C1 → C2."
+    "Vers la droite : B1, puis C1.",
+    "Vers le haut : C2."
    ],
    "resultat": "J'arrive en C2"
   }
@@ -47,11 +47,11 @@
  "pieges": [
   {
    "titre": "L'ordre",
-   "texte": "on écrit <u>C2</u> ✓ (la lettre d'abord), pas <s>2C</s> ✗."
+   "texte": "on écrit <u>C2</u> ✓, avec la lettre d'abord. Pas <s>2C</s> ✗."
   },
   {
    "titre": "La ligne 1",
-   "texte": "elle est <u>en bas</u> ✓, comme sur les plans des années suivantes : je compte les lignes en montant."
+   "texte": "elle est <u>en bas</u> ✓, comme sur les plans des années suivantes. Je compte les lignes en montant."
   }
  ],
  "parents": "Point de vue d'un autre ; tracer un déplacement ; quadrillage codé ; itinéraire sur un plan quadrillé (bloc 1.1, p. 48-49)."

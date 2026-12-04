@@ -4,7 +4,7 @@
  "id": "division-signe",
  "titre": "La division et le signe « : »",
  "emoji": "1f370",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "La division et le signe « : » – Maths 3e primaire",
   "description": "Partager en parts égales ou faire des paquets pareils, écrire une division avec « : », le lien avec la multiplication. Exercices corrigés."
@@ -22,25 +22,25 @@
  },
  "retiens": {
   "points": [
-   "12 : 3 = 4 se lit « 12 divisé par 3 égale 4 ».",
-   "La division est l'<b>opération inverse</b> de la multiplication : 4 × 3 = 12, donc 12 : 3 = 4 et 12 : 4 = 3.",
-   "Pour diviser, je cherche dans la table : 35 : 5 → 5 × <b>7</b> = 35 → 35 : 5 = <b>7</b>."
+   "12 : 3 = 4 se lit « 12 divisé par 3 égale 4 ».",
+   "La division est l'<b>opération inverse</b> de la multiplication. 4 × 3 = 12. Donc 12 : 3 = 4, et 12 : 4 = 3.",
+   "Pour diviser, je cherche dans la table. Pour 35 : 5, je cherche 5 × … = 35. Or, 5 × <b>7</b> = 35. Donc 35 : 5 = <b>7</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "Partager",
+   "titre": "24 billes pour 4 enfants : combien chacun ?",
    "etapes": [
-    "24 billes pour 4 enfants.",
-    "4 × 6 = 24."
+    "Je cherche 4 × … = 24.",
+    "Or, 4 × 6 = 24."
    ],
    "resultat": "24 : 4 = 6 billes chacun"
   },
   {
-   "titre": "Des paquets",
+   "titre": "30 crayons en paquets de 5 : combien de paquets ?",
    "etapes": [
-    "30 crayons en paquets de 5.",
-    "5 × 6 = 30."
+    "Je cherche 5 × … = 30.",
+    "Or, 5 × 6 = 30."
    ],
    "resultat": "30 : 5 = 6 paquets"
   }
@@ -48,11 +48,11 @@
  "pieges": [
   {
    "titre": "L'ordre compte",
-   "texte": "20 : 4 = <u>5</u> ✓ ; on ne peut pas écrire <s>4 : 20 = 5</s> ✗ : le nombre qu'on partage vient en premier."
+   "texte": "20 : 4 = <u>5</u> ✓. On ne peut pas écrire <s>4 : 20 = 5</s> ✗. Le nombre qu'on partage vient en premier."
   },
   {
    "titre": "Diviser n'est pas soustraire",
-   "texte": "18 : 3 = <u>6</u> ✓, pas <s>15</s> ✗ (18 − 3)."
+   "texte": "18 : 3 = <u>6</u> ✓, et pas <s>15</s> ✗. 15, c'est 18 − 3."
   }
  ],
  "parents": "La division et son symbole ; égalité en résultat pour la multiplication et la division jusqu'à 100 ; sens de la division (partage, groupement) ; lien avec la multiplication (bloc 3.2, p. 60-61)."

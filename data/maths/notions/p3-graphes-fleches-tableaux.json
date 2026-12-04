@@ -22,25 +22,27 @@
  },
  "retiens": {
   "points": [
-   "Si <b>1</b> cahier coute <b>2 €</b>, <b>3</b> cahiers coutent <b>3 × 2 € = 6 €</b> : quand le nombre de cahiers est multiplié par 3, le prix aussi.",
-   "Pour trouver la règle, je regarde par combien il faut multiplier le nombre de gauche pour obtenir celui de droite.",
-   "Je cherche d'abord le prix de <b>1</b> : 4 billets coutent 20 €, donc 1 billet coute 20 : 4 = 5 €."
+   "Si <b>1</b> cahier coute <b>2 €</b>, alors <b>3</b> cahiers coutent <b>3 × 2 € = 6 €</b>. Quand le nombre de cahiers est multiplié par 3, le prix aussi.",
+   "Pour trouver la règle d'un graphe fléché, je cherche par combien il faut multiplier le nombre de gauche pour obtenir celui de droite.",
+   "Je cherche souvent d'abord le prix de <b>1</b>. Si 4 billets coutent 20 €, alors 1 billet coute 20 : 4 = 5 €."
   ]
  },
  "exemples": [
   {
-   "titre": "Graphe fléché",
+   "titre": "Un graphe fléché : 2 donne 6, 4 donne 12, 5 donne 15. Quelle est la règle ?",
    "etapes": [
-    "2 → 6, 4 → 12, 5 → 15.",
-    "2 × 3 = 6 ; 4 × 3 = 12."
+    "2 × 3 = 6.",
+    "4 × 3 = 12.",
+    "5 × 3 = 15.",
+    "On multiplie toujours par 3."
    ],
    "resultat": "La règle est × 3"
   },
   {
-   "titre": "Tableau",
+   "titre": "1 paquet coute 3 €. Combien pour 4 paquets ?",
    "etapes": [
-    "1 paquet coute 3 € ; combien pour 4 paquets ?",
-    "4 × 3 €."
+    "4 paquets, c'est 4 fois plus.",
+    "4 × 3 = 12."
    ],
    "resultat": "12 €"
   }
@@ -48,11 +50,11 @@
  "pieges": [
   {
    "titre": "Ajouter ou multiplier",
-   "texte": "si 2 billets coutent 10 €, 4 billets coutent <u>20 €</u> ✓ (2 fois plus de billets, 2 fois plus cher), pas <s>12 €</s> ✗ : on n'ajoute pas 2 € parce qu'on a 2 billets de plus."
+   "texte": "si 2 billets coutent 10 €, alors 4 billets coutent <u>20 €</u> ✓ : 2 fois plus de billets, 2 fois plus cher. Ce n'est pas <s>12 €</s> ✗ : on n'ajoute pas 2 € parce qu'on a 2 billets de plus."
   },
   {
    "titre": "Pas toujours proportionnel",
-   "texte": "à 8 ans, Léo mesure 1 m 30 cm ; à 16 ans, il ne mesurera pas <s>2 m 60 cm</s> ✗ : la taille n'est pas proportionnelle à l'âge."
+   "texte": "à 8 ans, Théo mesure 1 m 30 cm. À 16 ans, il ne mesurera pas <s>2 m 60 cm</s> ✗. La taille n'est pas proportionnelle à l'âge."
   }
  ],
  "parents": "Graphe fléché, tableau ; proportionnalité simple (blocs 2.2 et 2.5, p. 53-57)."

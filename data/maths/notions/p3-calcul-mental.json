@@ -4,7 +4,7 @@
  "id": "calcul-mental",
  "titre": "Calcul mental : décomposer, compenser",
  "emoji": "1f9e0",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Calcul mental : décomposer, compenser – Maths 3e",
   "description": "Calculer de tête en décomposant, en compensant (+ 9, − 19, + 99) et en découpant (6 × 12). Cours simple et exercices corrigés."
@@ -22,26 +22,30 @@
  },
  "retiens": {
   "points": [
-   "<b>Décomposer</b> : 46 + 38 = 46 + 30 + 8 = 76 + 8 = <b>84</b>.",
-   "<b>Compenser</b> : 63 − 19 : j'enlève 20 (63 − 20 = 43), puis je rajoute 1 → <b>44</b>. 57 + 29 : j'ajoute 30 (87), puis j'enlève 1 → <b>86</b>.",
-   "<b>Multiplier en découpant</b> : 6 × 12 = 6 × 10 + 6 × 2 = 60 + 12 = <b>72</b>.",
-   "<b>Trois nombres</b> : je cherche les amis de 10 (ou de 100) : 7 + 18 + 3 = (7 + 3) + 18 = <b>28</b>."
+   "<b>Décomposer</b> : pour 46 + 38, j'ajoute d'abord 30, puis 8. 46 + 30 = 76, et 76 + 8 = <b>84</b>.",
+   "<b>Compenser</b> : pour 63 − 19, j'enlève 20, car c'est plus facile : 63 − 20 = 43. J'ai enlevé 1 de trop : je le rajoute. 43 + 1 = <b>44</b>.",
+   "De même, pour 57 + 29, j'ajoute 30 : 87. J'ai ajouté 1 de trop : je l'enlève. 87 − 1 = <b>86</b>.",
+   "<b>Multiplier en découpant</b> : 6 × 12, c'est 6 × 10 et 6 × 2. 60 + 12 = <b>72</b>.",
+   "<b>Trois nombres</b> : je cherche les nombres qui font 10 ensemble. Pour 7 + 18 + 3, je fais d'abord 7 + 3 = 10. Puis 10 + 18 = <b>28</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "Compenser",
+   "titre": "245 + 99",
    "etapes": [
-    "245 + 99.",
-    "245 + 100 = 345 ; − 1."
+    "J'ajoute 100 : 245 + 100 = 345.",
+    "J'ai ajouté 1 de trop : je l'enlève.",
+    "345 − 1 = 344."
    ],
    "resultat": "344"
   },
   {
-   "titre": "Découper",
+   "titre": "4 × 15",
    "etapes": [
-    "4 × 15.",
-    "4 × 10 = 40 ; 4 × 5 = 20 ; 40 + 20."
+    "Je découpe 15 en 10 et 5.",
+    "4 × 10 = 40.",
+    "4 × 5 = 20.",
+    "40 + 20 = 60."
    ],
    "resultat": "60"
   }
@@ -49,11 +53,11 @@
  "pieges": [
   {
    "titre": "Corriger dans le bon sens",
-   "texte": "63 − 19 : j'ai enlevé 20, donc 1 de trop : je <u>rajoute 1</u> ✓, je n'<s>enlève</s> ✗ pas 1."
+   "texte": "pour 63 − 19, j'ai enlevé 20, donc 1 de trop. Je <u>rajoute 1</u> ✓. Si j'<s>enlève</s> ✗ encore 1, c'est faux."
   },
   {
-   "titre": "Découper les deux morceaux",
-   "texte": "6 × 12 = 60 + <u>12</u> ✓ (6 × 2), pas <s>60 + 2</s> ✗."
+   "titre": "Les deux morceaux",
+   "texte": "6 × 12 = 60 + <u>12</u> ✓, car 6 × 2 = 12. Ce n'est pas <s>60 + 2</s> ✗."
   }
  ],
  "parents": "Calcul mental : commutativité, associativité ; décomposition, distributivité, compensation ; additions de trois termes ; soustractions avec emprunt ou compensation (bloc 3.2, p. 61)."

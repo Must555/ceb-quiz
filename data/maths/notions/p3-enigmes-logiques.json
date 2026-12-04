@@ -22,23 +22,24 @@
  },
  "retiens": {
   "points": [
-   "Un indice « … <b>a</b> … » donne un <b>✓</b> ; je mets alors <b>✗ dans le reste de sa ligne et de sa colonne</b>.",
-   "Un indice « … <b>n'a pas</b> … » donne un <b>✗</b>.",
-   "Quand une ligne (ou une colonne) a <b>trois ✗</b>, la dernière case est <b>✓</b>."
+   "Un indice comme « … <b>a</b> … » me fait mettre une <b>coche ✓</b>. Je mets alors une <b>croix ✗ dans le reste de sa ligne et de sa colonne</b>.",
+   "Un indice comme « … <b>n'a pas</b> … » me fait mettre une <b>croix ✗</b>.",
+   "Quand une ligne, ou une colonne, a déjà <b>trois croix ✗</b>, la dernière case est une <b>coche ✓</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "Un ✓",
+   "titre": "L'indice dit : « Emma joue au tennis. »",
    "etapes": [
-    "« Emma joue au tennis. » Je mets ✓ dans la case Emma-tennis, et ✗ dans le reste de la ligne d'Emma et de la colonne tennis."
+    "Je mets une coche dans la case Emma-tennis.",
+    "Puis je mets des croix dans le reste de la ligne d'Emma et dans le reste de la colonne tennis."
    ],
-   "resultat": "personne d'autre ne joue au tennis"
+   "resultat": "Personne d'autre ne joue au tennis"
   },
   {
-   "titre": "La dernière case",
+   "titre": "La ligne de Paul a une croix pour foot, tennis et danse",
    "etapes": [
-    "la ligne de Paul a ✗ pour foot, tennis et danse."
+    "Paul doit avoir un sport, et il ne reste que la natation."
    ],
    "resultat": "Paul fait de la natation"
   }
@@ -46,11 +47,11 @@
  "pieges": [
   {
    "titre": "La colonne aussi",
-   "texte": "après un ✓, je n'oublie pas les ✗ de la <u>colonne</u> ✓, pas seulement ceux de la ligne."
+   "texte": "après une coche, je n'oublie pas les croix de la <u>colonne</u> ✓, et pas seulement celles de la ligne."
   },
   {
    "titre": "Lire tout l'indice",
-   "texte": "« Léo n'a pas le chien » donne un <u>✗</u> ✓, pas un <s>✓</s> ✗."
+   "texte": "« Théo n'a pas le chien » me fait mettre une <u>croix ✗</u> ✓, et pas une <s>coche</s> ✗."
   }
  ],
  "parents": "Résoudre des problèmes de logique (16 cases) (bloc 4.1, p. 62)."

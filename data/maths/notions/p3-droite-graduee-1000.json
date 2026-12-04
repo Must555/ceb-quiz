@@ -4,7 +4,7 @@
  "id": "droite-graduee-1000",
  "titre": "La droite graduée jusqu'à 1 000",
  "emoji": "1f4cf",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "La droite graduée jusqu'à 1 000 – Maths 3e primaire",
   "description": "Lire et placer des nombres sur une droite graduée jusqu'à 1 000, trouver de combien en combien elle est graduée. Cours et exercices."
@@ -22,37 +22,37 @@
  },
  "retiens": {
   "points": [
-   "Pour savoir de combien en combien elle est graduée : je prends deux nombres écrits, je fais la différence et je compte les intervalles (les petits espaces) entre eux.",
-   "Entre 300 et 400, il y a 10 intervalles : chaque petit trait vaut <b>10</b> de plus (310, 320, 330…).",
+   "Pour savoir ce que vaut un intervalle, je prends deux nombres écrits sur la droite. Je calcule l'écart entre eux. Puis je compte les intervalles entre eux.",
+   "Par exemple, entre 300 et 400, il y a 10 intervalles. L'écart est 100. Chaque intervalle vaut donc <b>10</b> : 310, 320, 330…",
    "Plus on va vers la droite, plus les nombres sont grands."
   ]
  },
  "exemples": [
   {
-   "titre": "Lire",
+   "titre": "La droite va de 10 en 10. La flèche est 3 traits après 500",
    "etapes": [
-    "la flèche est 3 traits après 500 ; la droite va de 10 en 10.",
-    "500 + 30."
+    "3 traits de 10, cela fait 30.",
+    "500 + 30 = 530."
    ],
    "resultat": "530"
   },
   {
-   "titre": "Graduation",
+   "titre": "0 et 200 sont écrits, avec 4 intervalles entre eux",
    "etapes": [
-    "0 et 200 sont écrits, avec 4 intervalles entre eux.",
-    "4 sauts pareils font 200 : 4 × 50 = 200."
+    "4 sauts pareils font 200.",
+    "Je cherche le saut : 4 × 50 = 200."
    ],
-   "resultat": "chaque intervalle vaut 50"
+   "resultat": "Chaque intervalle vaut 50"
   }
  ],
  "pieges": [
   {
    "titre": "Compter les intervalles",
-   "texte": "je compte les <u>espaces entre les traits</u> ✓, pas <s>les traits</s> ✗ (de 0 à 100 avec 10 espaces, il y a 11 traits)."
+   "texte": "je compte les <u>espaces entre les traits</u> ✓, et pas <s>les traits</s> ✗. De 0 à 100, avec 10 espaces, il y a 11 traits."
   },
   {
    "titre": "Un petit trait ne vaut pas toujours 1",
-   "texte": "il vaut <u>ce que dit la graduation</u> ✓ (10, 25, 50…), pas <s>toujours 1</s> ✗."
+   "texte": "il vaut <u>ce que dit la graduation</u> ✓ : 10, 25, 50… Pas <s>toujours 1</s> ✗."
   }
  ],
  "parents": "Situer, placer des nombres sur une droite graduée ou dans un tableau ; ordonner ; ordinalité (avant, après, entre) (bloc 3.1, p. 59)."

@@ -23,34 +23,34 @@
  "retiens": {
   "points": [
    "Un carré et un rectangle ont chacun <b>2 diagonales</b> et <b>2 médianes</b>.",
-   "Les <b>médianes</b> se coupent toujours à <b>angle droit</b>. Les <b>diagonales du carré</b> aussi ; celles du <b>rectangle</b>, non.",
-   "Pour vérifier un angle droit, je pose le coin de l'<b>équerre</b> : les deux côtés doivent coller aux deux traits."
+   "Les <b>médianes</b> se coupent toujours à <b>angle droit</b>. Les <b>diagonales du carré</b> aussi. Les diagonales du <b>rectangle</b>, non.",
+   "Pour vérifier un angle droit, je pose le coin de l'<b>équerre</b>. Les deux bords de l'équerre doivent coller aux deux traits."
   ]
  },
  "exemples": [
   {
-   "titre": "Diagonale ou médiane",
+   "titre": "Le trait va du coin en haut à gauche au coin en bas à droite",
    "etapes": [
-    "le trait va du coin en haut à gauche au coin en bas à droite."
+    "Il relie deux coins qui ne se touchent pas."
    ],
-   "resultat": "une diagonale"
+   "resultat": "C'est une diagonale"
   },
   {
-   "titre": "L'angle droit",
+   "titre": "Je pose l'équerre là où les diagonales du carré se croisent, et elle colle",
    "etapes": [
-    "je pose l'équerre là où les diagonales du carré se croisent : elle colle."
+    "Le coin de l'équerre colle aux deux diagonales."
    ],
-   "resultat": "elles se coupent à angle droit"
+   "resultat": "Elles se coupent à angle droit"
   }
  ],
  "pieges": [
   {
    "titre": "Les coins ou les milieux",
-   "texte": "un trait qui part du milieu d'un côté est une <u>médiane</u> ✓, pas une <s>diagonale</s> ✗."
+   "texte": "un trait qui part du milieu d'un côté est une <u>médiane</u> ✓, et pas une <s>diagonale</s> ✗."
   },
   {
    "titre": "Le rectangle",
-   "texte": "ses diagonales ne se coupent <u>pas à angle droit</u> ✓ ; seulement celles du carré."
+   "texte": "ses diagonales ne se coupent <u>pas à angle droit</u> ✓. Seules celles du carré le font."
   }
  ],
  "parents": "Diagonales et médianes du carré et du rectangle ; angle droit (équerre) ; triangle inscrit dans un rectangle (bloc 1.2, p. 49-50)."

@@ -22,37 +22,37 @@
  },
  "retiens": {
   "points": [
-   "Pour mesurer une aire, je <b>compte les carreaux</b> qui recouvrent la figure, sans trou et sans les poser l'un sur l'autre.",
+   "Pour mesurer une aire, je <b>compte les carreaux</b> qui recouvrent la figure. Il ne doit pas y avoir de trou, et les carreaux ne se posent pas l'un sur l'autre.",
    "Deux figures de formes différentes peuvent avoir <b>la même aire</b>.",
-   "Avec <b>le même périmètre</b>, on peut faire des rectangles d'<b>aires différentes</b> : avec 12 cm de fil, 5 sur 1 fait 5 carreaux, 4 sur 2 fait 8 carreaux, 3 sur 3 fait 9 carreaux."
+   "Avec <b>le même périmètre</b>, on peut faire des rectangles d'<b>aires différentes</b>. Avec 12 cm de fil : un rectangle de 5 sur 1 fait 5 carreaux, 4 sur 2 fait 8 carreaux, 3 sur 3 fait 9 carreaux."
   ]
  },
  "exemples": [
   {
-   "titre": "Compter",
+   "titre": "Un rectangle de 4 carreaux sur 3",
    "etapes": [
-    "un rectangle de 4 carreaux sur 3.",
-    "3 rangées de 4 carreaux."
+    "Il y a 3 rangées de 4 carreaux.",
+    "4 + 4 + 4 = 12."
    ],
    "resultat": "12 carreaux"
   },
   {
-   "titre": "Même périmètre",
+   "titre": "Un rectangle de 5 sur 1, et un de 4 sur 2",
    "etapes": [
-    "un rectangle de 5 sur 1 et un de 4 sur 2.",
-    "Périmètres : 12 et 12 ; aires : 5 et 8 carreaux."
+    "Périmètres : 5 + 1 + 5 + 1 = 12, et 4 + 2 + 4 + 2 = 12.",
+    "Aires : 5 carreaux et 8 carreaux."
    ],
-   "resultat": "Même périmètre, pas la même aire"
+   "resultat": "Même périmètre, mais pas la même aire"
   }
  ],
  "pieges": [
   {
    "titre": "Aire ou périmètre",
-   "texte": "pour l'aire, je compte <u>tous les carreaux de la figure</u> ✓, ceux du bord aussi ; je ne compte pas <s>les traits du contour</s> ✗ (ça, c'est le périmètre)."
+   "texte": "pour l'aire, je compte <u>tous les carreaux de la figure</u> ✓, ceux du bord aussi. Je ne compte pas <s>les traits du contour</s> ✗ : ça, c'est le périmètre."
   },
   {
-   "titre": "Des étalons pareils",
-   "texte": "je compare deux aires avec le <u>même carreau</u> ✓ : 6 grands carreaux peuvent faire plus que 8 petits."
+   "titre": "Des carreaux pareils",
+   "texte": "pour comparer deux aires, j'utilise le <u>même carreau</u> ✓. 6 grands carreaux peuvent faire plus que 8 petits."
   }
  ],
  "parents": "Mesurer une aire avec un étalon (cases, carrés de 1 cm) ; rectangles de même périmètre (blocs 2.1 et 2.3, p. 52-55)."

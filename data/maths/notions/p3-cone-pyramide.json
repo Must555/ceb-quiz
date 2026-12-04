@@ -22,36 +22,37 @@
  },
  "retiens": {
   "points": [
-   "<b>Pyramide à base carrée</b> : 5 faces (1 carré et 4 triangles), 8 arêtes, 5 sommets.",
-   "Un <b>développement du cube</b> a <b>6 carrés</b> ; quand je plie, chaque carré devient une face, sans qu'il y en ait deux au même endroit.",
-   "Rappel : face, arête (le bord où deux faces se touchent), sommet (le coin)."
+   "Rappel : une <b>face</b> est une surface plate. Une <b>arête</b> est le bord où deux faces se touchent. Un <b>sommet</b> est un coin.",
+   "Une <b>pyramide à base carrée</b> a 5 faces (1 carré et 4 triangles), 8 arêtes et 5 sommets.",
+   "Un <b>développement du cube</b> a <b>6 carrés</b>. Quand je plie, chaque carré devient une face, et deux carrés ne vont jamais au même endroit."
   ]
  },
  "exemples": [
   {
-   "titre": "Nommer",
+   "titre": "Un solide a une base carrée et 4 faces en triangles. Qui est-il ?",
    "etapes": [
-    "un solide a une base carrée et 4 faces en triangles."
+    "Une base, et des triangles qui se rejoignent en un sommet : c'est une pyramide."
    ],
-   "resultat": "une pyramide"
+   "resultat": "Une pyramide"
   },
   {
-   "titre": "Le développement",
+   "titre": "4 carrés en ligne, et 1 carré au-dessus et 1 en dessous du 2e",
    "etapes": [
-    "4 carrés en ligne, et 1 carré au-dessus et 1 en dessous du 2e.",
-    "Je plie : 4 faces font le tour, 2 ferment dessus et dessous."
+    "Je plie.",
+    "Les 4 carrés en ligne font le tour.",
+    "Les 2 autres ferment le dessus et le dessous."
    ],
-   "resultat": "c'est un développement du cube"
+   "resultat": "C'est un développement du cube"
   }
  ],
  "pieges": [
   {
    "titre": "6 carrés ne suffisent pas",
-   "texte": "6 carrés en rectangle (2 × 3) <u>ne font pas un cube</u> ✓ : en pliant, des faces se recouvrent."
+   "texte": "6 carrés en rectangle, 2 sur 3, <u>ne font pas un cube</u> ✓. En pliant, des faces se recouvrent."
   },
   {
    "titre": "Cône ou pyramide",
-   "texte": "le cône a une base <u>ronde</u> ✓ et roule ; la pyramide a une base avec des côtés et ne roule pas."
+   "texte": "le cône a une base <u>ronde</u> ✓, et il roule. La pyramide a une base avec des côtés, et elle ne roule pas."
   }
  ],
  "parents": "Cône, pyramide ; reconnaitre un développement du cube (bloc 1.2, p. 50-51)."

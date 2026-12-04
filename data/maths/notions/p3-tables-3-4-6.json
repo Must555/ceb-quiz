@@ -4,7 +4,7 @@
  "id": "tables-3-4-6",
  "titre": "Les tables de 3, 4 et 6",
  "emoji": "1f4ca",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Les tables de 3, 4 et 6 – Maths 3e primaire",
   "description": "Apprendre les tables de 3, 4 et 6 avec les doubles : la table de 4 double celle de 2, la table de 6 celle de 3. Exercices corrigés."
@@ -22,25 +22,24 @@
  },
  "retiens": {
   "points": [
-   "<b>Table de 4 = double de la table de 2</b> : 4 × 7 = 28, car 2 × 7 = 14 et le double de 14 est 28.",
-   "<b>Table de 6 = double de la table de 3</b> : 6 × 8 = 48, car 3 × 8 = 24 et le double de 24 est 48.",
-   "On peut changer l'ordre : 6 × 4 = 4 × 6 = 24."
+   "<b>La table de 4 est le double de la table de 2.</b> Par exemple, 2 × 7 = 14. Le double de 14 est 28. Donc 4 × 7 = 28.",
+   "<b>La table de 6 est le double de la table de 3.</b> Par exemple, 3 × 8 = 24. Le double de 24 est 48. Donc 6 × 8 = 48.",
+   "On peut changer l'ordre des facteurs : 6 × 4 = 4 × 6 = 24."
   ]
  },
  "exemples": [
   {
-   "titre": "Par le double",
+   "titre": "Trouver 4 × 9 avec le double",
    "etapes": [
-    "4 × 9.",
-    "2 × 9 = 18 ; le double de 18."
+    "D'abord, je calcule 2 × 9 = 18.",
+    "Ensuite, je prends le double de 18 : 18 + 18 = 36."
    ],
    "resultat": "36"
   },
   {
-   "titre": "Le facteur caché",
+   "titre": "6 × … = 42 : quel facteur manque ?",
    "etapes": [
-    "6 × … = 42.",
-    "Dans la table de 6 : 6 × 7 = 42."
+    "Je récite la table de 6 : 6 × 7 = 42."
    ],
    "resultat": "7"
   }
@@ -48,11 +47,11 @@
  "pieges": [
   {
    "titre": "Le bon double",
-   "texte": "6 × 7, c'est le double de <u>3 × 7</u> ✓ (21 → 42), pas de <s>2 × 7</s> ✗."
+   "texte": "6 × 7, c'est le double de <u>3 × 7</u> ✓ : 21, puis 42. Ce n'est pas le double de <s>2 × 7</s> ✗."
   },
   {
    "titre": "Ne pas additionner",
-   "texte": "4 × 6 = <u>24</u> ✓, pas <s>10</s> ✗ (4 + 6)."
+   "texte": "4 × 6 = <u>24</u> ✓, et pas <s>10</s> ✗. 10, c'est 4 + 6."
   }
  ],
  "parents": "Représenter T3, T4 et T6 ; exprimer les régularités T2-T4 et T3-T6 ; tables de multiplication T2 à T6 et T10 de mémoire (blocs 3.1, p. 59 et 3.2, p. 60)."

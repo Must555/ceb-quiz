@@ -4,7 +4,7 @@
  "id": "comparer-ranger-encadrer",
  "titre": "Comparer, ranger, encadrer",
  "emoji": "1f40a",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Comparer, ranger, encadrer – Maths 3e primaire",
   "description": "Comparer avec < et >, ranger, encadrer entre deux dizaines ou deux centaines, la centaine la plus proche. Cours et exercices corrigés."
@@ -22,24 +22,27 @@
  },
  "retiens": {
   "points": [
-   "Pour comparer, je regarde d'abord les <b>centaines</b> ; si elles sont pareilles, les <b>dizaines</b> ; puis les <b>unités</b>. 528 &gt; 485, car 5 centaines &gt; 4 centaines.",
-   "<b>Encadrer</b> 347 : entre deux dizaines, 340 &lt; 347 &lt; 350 ; entre deux centaines, 300 &lt; 347 &lt; 400.",
-   "La <b>centaine la plus proche</b> de 347 est <b>300</b> (347 est plus près de 300 que de 400)."
+   "Pour comparer deux nombres, je regarde d'abord les <b>centaines</b>. Si elles sont pareilles, je regarde les <b>dizaines</b>. Puis les <b>unités</b>.",
+   "Par exemple, 528 &gt; 485, car 5 centaines, c'est plus que 4 centaines.",
+   "<b>Encadrer</b> 347 entre deux dizaines : 340 &lt; 347 &lt; 350. Entre deux centaines : 300 &lt; 347 &lt; 400.",
+   "La <b>centaine la plus proche</b> de 347 est <b>300</b>, car 347 est plus près de 300 que de 400."
   ]
  },
  "exemples": [
   {
-   "titre": "Comparer",
+   "titre": "Comparer 706 et 760",
    "etapes": [
-    "706 et 760.",
-    "Même centaine (7) ; dizaines : 0 < 6."
+    "Les centaines sont pareilles : 7.",
+    "Je compare les dizaines : 0 dizaine et 6 dizaines.",
+    "0 est plus petit que 6."
    ],
    "resultat": "706 < 760"
   },
   {
-   "titre": "Encadrer",
+   "titre": "Encadrer 581 entre deux centaines",
    "etapes": [
-    "581 entre deux centaines."
+    "La centaine juste avant 581 est 500.",
+    "La centaine juste après est 600."
    ],
    "resultat": "500 < 581 < 600"
   }
@@ -47,11 +50,11 @@
  "pieges": [
   {
    "titre": "Le nombre de chiffres",
-   "texte": "98 &lt; 102 : un nombre de <u>3 chiffres</u> ✓ est plus grand qu'un nombre de 2 chiffres, même si <s>9 est plus grand que 1</s> ✗."
+   "texte": "98 &lt; 102. Un nombre de <u>3 chiffres</u> ✓ est plus grand qu'un nombre de 2 chiffres. Même si 9 est plus grand que 1, dire <s>98 &gt; 102</s> ✗ est faux."
   },
   {
    "titre": "Le sens du signe",
-   "texte": "la pointe va vers le <u>plus petit</u> ✓ : 300 &lt; 450 se lit « 300 est plus petit que 450 »."
+   "texte": "la pointe va vers le <u>plus petit</u> ✓. 300 &lt; 450 se lit « 300 est plus petit que 450 »."
   }
  ],
  "parents": "Symboles <, >, = ; ordonner ; encadrer et approximer ; avant, après, entre, juste avant, juste après (bloc 3.1, p. 59)."

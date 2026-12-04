@@ -4,7 +4,7 @@
  "id": "double-moitie-quadruple-quart",
  "titre": "Double, moitié, quadruple, quart",
  "emoji": "1f46f",
- "miseAJour": "2026-12-03",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Double, moitié, quadruple, quart – Maths 3e",
   "description": "Le double, la moitié, le quadruple (double du double) et le quart (moitié de la moitié). Cours simple et exercices corrigés."
@@ -22,25 +22,25 @@
  },
  "retiens": {
   "points": [
-   "Le <b>quadruple</b>, c'est le <b>double du double</b> : quadruple de 15 → double 30 → double <b>60</b>.",
-   "Le <b>quart</b>, c'est la <b>moitié de la moitié</b> : quart de 80 → moitié 40 → moitié <b>20</b>.",
-   "La moitié et le double sont des <b>opérations inverses</b> : la moitié de 70 est 35, et le double de 35 est 70."
+   "Le <b>quadruple</b>, c'est le <b>double du double</b>. Pour le quadruple de 15 : le double de 15 est 30, et le double de 30 est <b>60</b>.",
+   "Le <b>quart</b>, c'est la <b>moitié de la moitié</b>. Pour le quart de 80 : la moitié de 80 est 40, et la moitié de 40 est <b>20</b>.",
+   "La moitié et le double sont des <b>opérations inverses</b>. La moitié de 70 est 35, et le double de 35 est 70."
   ]
  },
  "exemples": [
   {
-   "titre": "Le quadruple",
+   "titre": "Le quadruple de 25",
    "etapes": [
-    "de 25.",
-    "Double : 50 ; encore le double : 100."
+    "D'abord, le double de 25 : 50.",
+    "Ensuite, encore le double : le double de 50 est 100."
    ],
    "resultat": "100"
   },
   {
-   "titre": "Le quart",
+   "titre": "Le quart de 200",
    "etapes": [
-    "de 200.",
-    "Moitié : 100 ; encore la moitié : 50."
+    "D'abord, la moitié de 200 : 100.",
+    "Ensuite, encore la moitié : la moitié de 100 est 50."
    ],
    "resultat": "50"
   }
@@ -48,11 +48,11 @@
  "pieges": [
   {
    "titre": "Quadruple ou quart",
-   "texte": "le quadruple de 20 est <u>80</u> ✓ (× 4) et le quart de 20 est <u>5</u> ✓ (: 4) ; le quart n'est <s>pas plus grand</s> ✗ que le nombre."
+   "texte": "le quadruple de 20 est <u>80</u> ✓, car c'est 4 fois 20. Le quart de 20 est <u>5</u> ✓, car on partage 20 en 4. Dire que le quart <s>est plus grand</s> ✗ que le nombre est faux."
   },
   {
    "titre": "« Vaut le double »",
-   "texte": "« 40 vaut le double de 20 » : c'est <u>40</u> ✓ le plus grand, pas <s>20</s> ✗."
+   "texte": "dans « 40 vaut le double de 20 », c'est <u>40</u> ✓ le plus grand, et pas <s>20</s> ✗."
   }
  ],
  "parents": "Utiliser « vaut le double, la moitié, le quadruple, le quart » ; × 4 et : 4 par doublements et moitiés successifs (blocs 3.1, p. 58 et 3.2, p. 61)."
