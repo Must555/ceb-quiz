@@ -144,7 +144,7 @@ function pageFiche(f, voisines, nbEx, enrichi = { exemples: [], officielles: [],
 <article class="fiche">
 <p class="sur">${icMat(f.matiere)} Fiche de révision · ${m.nom} · CEB 6e primaire</p>
 <h1>${emo(f.e)} ${esc(f.titre)}</h1>
-<h2>La règle</h2>
+${f.seo?.intro ? `<p class="chapo">${esc(f.seo.intro)}</p>\n` : ''}<h2>La règle</h2>
 <ul class="regle">
 ${f.regle.map((r) => `<li>${esc(r)}</li>`).join('\n')}
 </ul>
@@ -366,7 +366,8 @@ function pageExamen(ex, tous, fiches = {}) {
   const jours = [...new Set((ex.livrets ?? []).map((l) => l.date).filter(Boolean))].sort();
   // Titres d'avant le 06/11 rétablis le 21/11 : les pages d'examens ont reculé (position ~6 → 20-60) après le changement.
   const titre = ex.referentiel === 'tronc_commun' ? `CEB ${ex.annee} tronc commun : l'examen en ligne` : ex.annee === 2026 ? `CEB ${ex.annee} socles : l'examen en ligne` : `CEB ${ex.annee} : l'examen complet en ligne`;
-  const description = `Les ${jouables} questions du ${nom} livret par livret, avec les réponses du corrigé officiel de la FWB et une correction immédiate. Sans compte.`;
+  // 04/12 : « exercices » pour les CEB 2026 (requête « ceb 2026 exercices »), titres inchangés.
+  const description = `Les ${jouables} ${ex.annee === 2026 ? 'exercices' : 'questions'} du ${nom} livret par livret, avec les réponses du corrigé officiel de la FWB et une correction immédiate. Sans compte.`;
   const ligne = (l) => {
     const r = livrets.find((x) => x.n === l.n);
     return `<tr><td>${l.n}</td><td>${esc(l.titre)}</td><td>${NOM_MAT_COURT[l.matiere] ?? ''}</td><td class="nw">${l.date ? (() => { const d = new Date(l.date + 'T12:00:00'); return `${JOURS[d.getDay()].slice(0, 3)}. ${d.getDate()}/${String(d.getMonth() + 1).padStart(2, '0')}`; })() : '—'}</td><td class="pts">${l.points ?? '—'}</td><td>${r ? `${r.questions.length}` : '<span class="papier">papier</span>'}</td></tr>`;
@@ -381,7 +382,7 @@ ${blocLivrets(ex, fiches)}
 ${blocTelechargements(ex)}
 <section class="agir"><h2>Refaire le ${esc(nom)}</h2><div class="boutons"><a class="btn btn-cta" href="../app/?examen=${encodeURIComponent(ex.id)}">Passer cet examen en ligne</a><a class="btn" href="../imprimer.html">Imprimer un examen blanc</a></div>
 <p class="mute">${jouables} questions corrigées tout de suite, avec les documents du portfolio. Mode « Examen réel » : livret par livret, chronométré, correction à la fin. Le questionnaire officiel et son portfolio sont publiés par la Fédération Wallonie-Bruxelles sur <a href="https://www.enseignement.be" style="color:#fff">enseignement.be</a>.</p></section>
-<section class="voisines"><h2>Les autres CEB</h2><ul>${autres.map((x) => `<li><a href="${slugExamen(x)}.html">${esc(nomExamen(x))}</a></li>`).join('')}</ul></section>`;
+<section class="voisines"><h2>Les autres CEB</h2><ul>${autres.map((x) => `<li><a href="${slugExamen(x)}.html">${esc(nomExamen(x))}</a></li>`).join('')}</ul></section>${ex.annee === 2026 ? `\n<p class="plus-exos">Pour t'entrainer encore : <a href="../exercices/">exercices corrigés par matière</a></p>` : ''}`;
   return pageSimple({ titre, description, chemin: `examens/${slugExamen(ex)}.html`, ariane: [['Mission CEB', SITE], ['Examens', `${SITE}examens/`], [nom]],
     h: heros('Anciens examens', `Le ${esc(nom)}`, `${(ex.livrets ?? []).length} livrets, ${jouables} questions à refaire en ligne, corrigées tout de suite.`), corps });
 }
