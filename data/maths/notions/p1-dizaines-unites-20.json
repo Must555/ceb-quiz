@@ -4,7 +4,7 @@
  "id": "dizaines-unites-20",
  "titre": "Dizaines et unités jusqu'à 20",
  "emoji": "1f9f1",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Dizaines et unités jusqu'à 20 – Maths 1re primaire",
   "description": "Faire des paquets de 10 pour comprendre les dizaines et les unités : 17, c'est 1 dizaine et 7 unités. Manipulation de cubes et exercices corrigés."
@@ -25,9 +25,9 @@
  },
  "retiens": {
   "points": [
-   "<b>10 unités = 1 dizaine</b>. Une dizaine, c'est un paquet de 10.",
-   "Dans <b>17</b>, le <b>1</b> compte les dizaines et le <b>7</b> compte les unités : 17 = 1 D et 7 U.",
-   "20 = 2 D et 0 U : deux paquets de 10, et rien en plus."
+   "<b>10 unités font 1 dizaine.</b> Une dizaine, c'est un paquet de 10.",
+   "Dans <b>17</b>, le <b>1</b> compte les dizaines, et le <b>7</b> compte les unités. 17, c'est 1 D et 7 U.",
+   "20, c'est 2 D et 0 U : deux paquets de 10, et rien en plus."
   ]
  },
  "exemples": [
@@ -37,13 +37,13 @@
     "Je vois 1 barre de 10 et 4 cubes.",
     "1 dizaine et 4 unités, c'est 14."
    ],
-   "resultat": "Il y a 14 cubes."
+   "resultat": "Il y a 14 cubes"
   },
   {
    "titre": "Décomposer 19",
    "etapes": [
     "19, c'est 10 et 9.",
-    "1 paquet de 10 et 9 unités."
+    "C'est 1 paquet de 10 et 9 unités."
    ],
    "resultat": "19 = 1 D et 9 U"
   }
@@ -51,11 +51,11 @@
  "pieges": [
   {
    "titre": "Inverser dizaines et unités",
-   "texte": "1 D et 6 U = <u>16</u> ✓, pas <s>61</s> ✗ : les dizaines s'écrivent à gauche."
+   "texte": "1 D et 6 U, c'est <u>16</u> ✓, et pas <s>61</s> ✗. Les dizaines s'écrivent à gauche."
   },
   {
    "titre": "Compter la barre comme un seul cube",
-   "texte": "1 barre et 3 cubes = <u>13</u> ✓, pas <s>4</s> ✗ : la barre vaut 10."
+   "texte": "1 barre et 3 cubes, c'est <u>13</u> ✓, et pas <s>4</s> ✗. La barre vaut 10."
   }
  ],
  "parents": "Représenter les nombres jusqu'à 20 avec du matériel, en dizaines et unités ; décomposer en lien avec la numération décimale (17 = 1 D et 7 U) (bloc 3.1, p. 32)."

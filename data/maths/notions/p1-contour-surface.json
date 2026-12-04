@@ -4,7 +4,7 @@
  "id": "contour-surface",
  "titre": "Contour et surface",
  "emoji": "1f3a8",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Contour et surface d'une figure – Maths 1re primaire",
   "description": "Montrer le contour et la surface d'une figure : le tour, c'est le contour ; l'intérieur, c'est la surface. Exemples de tous les jours, exercices corrigés."
@@ -22,10 +22,10 @@
  },
  "retiens": {
   "points": [
-   "Le <b>contour</b>, c'est le <b>tour</b> de la figure : la ligne que je suis avec mon doigt, sans entrer dedans.",
-   "La <b>surface</b>, c'est <b>tout l'intérieur</b> de la figure : ce que je colorie.",
-   "Clôturer un jardin, poser un ruban autour d'un cadeau, faire le tour de la cour : c'est le <b>contour</b>.",
-   "Peindre un mur, couvrir un livre, mettre de l'herbe sur un terrain : c'est la <b>surface</b>."
+   "Le <b>contour</b>, c'est le <b>tour</b> de la figure : la ligne que je suis avec mon doigt, sans entrer dedans.",
+   "La <b>surface</b>, c'est <b>tout l'intérieur</b> de la figure : ce que je colorie.",
+   "Clôturer un jardin, poser un ruban autour d'un cadeau, faire le tour de la cour : c'est le <b>contour</b>.",
+   "Peindre un mur, couvrir un livre, mettre de l'herbe sur un terrain : c'est la <b>surface</b>."
   ]
  },
  "exemples": [
@@ -35,24 +35,24 @@
     "Les joueurs courent tout autour du terrain.",
     "Ils suivent la ligne du bord."
    ],
-   "resultat": "Ils font le tour : c'est le contour."
+   "resultat": "Ils font le tour : c'est le contour"
   },
   {
    "titre": "La nappe",
    "etapes": [
     "La nappe couvre tout le dessus de la table."
    ],
-   "resultat": "La nappe couvre la surface de la table."
+   "resultat": "La nappe couvre la surface de la table"
   }
  ],
  "pieges": [
   {
-   "titre": "Colorier le bord au lieu de l'intérieur",
-   "texte": "Si je repasse seulement sur le bord, je montre le <b>contour</b>. Pour la <b>surface</b>, je colorie <u>tout l'intérieur</u> ✓."
+   "titre": "Colorier l'intérieur",
+   "texte": "si je repasse seulement sur le bord, je montre le <b>contour</b>. Pour la <b>surface</b>, je colorie <u>tout l'intérieur</u> ✓."
   },
   {
-   "titre": "Croire que le contour est un point",
-   "texte": "Le contour fait <b>tout le tour</b> : je dois revenir à mon point de départ."
+   "titre": "Le contour fait tout le tour",
+   "texte": "je suis le bord jusqu'à revenir à mon point de départ."
   }
  ],
  "parents": "Montrer le contour d'une figure et montrer sa surface (bloc 2.3, p. 29)."

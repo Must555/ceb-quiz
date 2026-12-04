@@ -4,7 +4,7 @@
  "id": "euro",
  "titre": "L'euro : acheter jusqu'à 20 €",
  "emoji": "1f4b6",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "L'euro : payer et acheter jusqu'à 20 € – Maths 1re primaire",
   "description": "Reconnaitre les pièces et les billets en euros, compter son argent, payer et calculer la monnaie pour 1 ou 2 achats jusqu'à 20 €. Exercices corrigés."
@@ -23,47 +23,44 @@
  },
  "retiens": {
   "points": [
-   "Le signe de l'euro s'écrit <b>€</b>. On écrit le nombre, puis € : 5 €.",
-   "Les <b>pièces</b> : 1 € et 2 €. Les <b>billets</b> : 5 €, 10 € et 20 €.",
-   "Pour compter mon argent, je commence par le plus grand : 10 € + 5 € + 2 € = <b>17 €</b>.",
+   "Le signe de l'euro s'écrit <b>€</b>. On écrit le nombre, puis € : 5 €.",
+   "Les <b>pièces</b> : 1 € et 2 €. Les <b>billets</b> : 5 €, 10 € et 20 €.",
+   "Pour compter mon argent, je commence par le plus grand : 10 € + 5 € + 2 € = <b>17 €</b>.",
    "Pour deux achats, j'additionne les prix. Pour savoir ce qu'il me reste, j'enlève le prix de ce que j'ai.",
-   "Si 1 sucette coute 2 €, pour 3 sucettes je compte par 2 : 2, 4, 6. 3 sucettes coutent <b>6 €</b>."
+   "Si 1 sucette coute 2 €, pour 3 sucettes, je compte par 2 : 2, 4, 6. 3 sucettes coutent <b>6 €</b>."
   ]
  },
  "exemples": [
   {
-   "titre": "Combien d'argent ?",
+   "titre": "Un billet de 10 €, une pièce de 2 € et une pièce de 1 €",
    "etapes": [
-    "Un billet de 10 €, une pièce de 2 € et une pièce de 1 €.",
-    "10 + 2 + 1 = 13."
+    "Je commence par le plus grand : 10 + 2 + 1 = 13."
    ],
-   "resultat": "J'ai 13 €."
+   "resultat": "J'ai 13 €"
   },
   {
-   "titre": "Deux achats",
+   "titre": "Le ballon coute 8 €, et le livre 6 €",
    "etapes": [
-    "Le ballon coute 8 € et le livre 6 €.",
-    "8 + 6 = 14."
+    "Pour deux achats, j'additionne : 8 + 6 = 14."
    ],
-   "resultat": "Je paie 14 €."
+   "resultat": "Je paie 14 €"
   },
   {
-   "titre": "La monnaie",
+   "titre": "J'ai 10 €. J'achète une balle à 7 €",
    "etapes": [
-    "J'ai 10 €. J'achète une balle à 7 €.",
-    "10 − 7 = 3."
+    "J'enlève le prix de ce que j'ai : 10 − 7 = 3."
    ],
-   "resultat": "Il me reste 3 €."
+   "resultat": "Il me reste 3 €"
   }
  ],
  "pieges": [
   {
-   "titre": "Compter les pièces au lieu des euros",
-   "texte": "Deux pièces de 2 €, c'est <u>4 €</u> ✓, pas <s>2 €</s> ✗ : je compte ce que vaut chaque pièce."
+   "titre": "Compter ce que vaut chaque pièce",
+   "texte": "deux pièces de 2 €, c'est <u>4 €</u> ✓, et pas <s>2 €</s> ✗. Je compte ce que vaut chaque pièce."
   },
   {
-   "titre": "Oublier un des deux prix",
-   "texte": "Pour un livre à 6 € et un crayon à 3 €, je paie 6 + 3 = <u>9 €</u> ✓."
+   "titre": "Ne pas oublier un prix",
+   "texte": "pour un livre à 6 € et un crayon à 3 €, je paie 6 + 3 = <u>9 €</u> ✓."
   }
  ],
  "parents": "Utiliser et symboliser l'euro (€) ; résoudre des problèmes d'achats : 2 articles au maximum, prix entiers jusqu'à 20 € (bloc 2.2, p. 29) ; « tant de… pour… » en situation (proportionnalité, bloc 2.5, p. 30)."

@@ -4,7 +4,7 @@
  "id": "trier-classer",
  "titre": "Trier et classer ; ensembles et tableaux",
  "emoji": "1f5c2",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Trier et classer, ensembles et tableaux – Maths 1re",
   "description": "Trier (a ou n'a pas), classer selon la couleur ou la forme, trouver la règle d'un tri, lire des ensembles et un tableau à double entrée. Exercices corrigés."
@@ -23,37 +23,39 @@
  },
  "retiens": {
   "points": [
-   "<b>Trier</b>, c'est séparer ce qui <b>a</b> une chose et ce qui ne l'a <b>pas</b> : les rouges et les pas rouges.",
-   "<b>Classer</b>, c'est faire des paquets selon un critère : par couleur → les rouges, les bleus, les jaunes.",
-   "La <b>règle</b> (le critère) dit comment on a rangé : par couleur, par forme, par taille…",
-   "Dans un <b>tableau à double entrée</b>, je lis la ligne et la colonne : la case où elles se croisent donne la réponse."
+   "<b>Trier</b>, c'est séparer ce qui <b>a</b> une chose et ce qui ne l'a <b>pas</b>. Par exemple, les rouges et les pas rouges.",
+   "<b>Classer</b>, c'est faire des paquets selon une règle. Par exemple, par couleur : les rouges, les bleus, les jaunes.",
+   "La <b>règle</b>, on dit aussi le critère, dit comment on a rangé : par couleur, par forme, par taille…",
+   "Dans un <b>tableau à double entrée</b>, je lis la ligne et la colonne. La case où elles se croisent donne la réponse."
   ]
  },
  "exemples": [
   {
-   "titre": "Trier les fruits",
+   "titre": "Trier la pomme, la banane, la carotte et la poire",
    "etapes": [
-    "La pomme, la banane, la carotte, la poire.",
-    "Fruits : pomme, banane, poire. Pas fruit : carotte."
+    "La pomme, la banane et la poire sont des fruits.",
+    "La carotte n'est pas un fruit."
    ],
-   "resultat": "J'ai trié : fruits et pas fruits."
+   "resultat": "J'ai trié : les fruits et les pas fruits"
   },
   {
-   "titre": "Trouver la règle",
+   "titre": "D'un côté : un carré rouge, un disque rouge. De l'autre : un carré bleu, un disque bleu. Quelle est la règle ?",
    "etapes": [
-    "D'un côté : un carré rouge, un disque rouge. De l'autre : un carré bleu, un disque bleu."
+    "D'un côté, tout est rouge.",
+    "De l'autre, tout est bleu.",
+    "Les formes sont mélangées."
    ],
-   "resultat": "La règle, c'est la couleur."
+   "resultat": "La règle, c'est la couleur"
   }
  ],
  "pieges": [
   {
-   "titre": "Changer de règle en cours de route",
-   "texte": "Si je trie par couleur, je ne regarde <b>que</b> la couleur, pas la forme."
+   "titre": "Garder la même règle",
+   "texte": "si je trie par couleur, je regarde <b>seulement</b> la couleur, et pas la forme."
   },
   {
    "titre": "Lire un tableau",
-   "texte": "Je cherche la <b>ligne</b> et la <b>colonne</b>, puis je descends et j'avance jusqu'à la case où elles se croisent."
+   "texte": "je cherche la <b>ligne</b> et la <b>colonne</b>. Puis je suis la ligne et la colonne jusqu'à la case où elles se croisent."
   }
  ],
  "parents": "Trier selon un critère, classer selon 3 caractéristiques au plus ; trouver le critère d'un tri ; compléter et lire des ensembles disjoints et un tableau à double entrée ; questions à réponse oui/non (bloc 4.1, p. 34)."

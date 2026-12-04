@@ -4,7 +4,7 @@
  "id": "avancer-reculer-piste",
  "titre": "Avancer et reculer sur une piste",
  "emoji": "1f3c1",
- "miseAJour": "2026-12-02",
+ "miseAJour": "2026-12-04",
  "seo": {
   "titre": "Avancer et reculer sur une piste – Maths 1re primaire",
   "description": "Avancer et reculer un pion sur une piste numérotée, suivre deux consignes l'une après l'autre et dire où il arrive. Manipulation et exercices corrigés."
@@ -24,37 +24,36 @@
  },
  "retiens": {
   "points": [
-   "Pour <b>avancer</b> de 3, je compte 3 cases vers la fin de la piste : 1, 2, 3. Je ne compte pas la case de départ.",
+   "Pour <b>avancer</b> de 3, je compte 3 cases vers la fin de la piste : 1, 2, 3. Je ne compte pas la case de départ.",
    "Pour <b>reculer</b> de 2, je compte 2 cases vers le début.",
-   "Deux consignes : je fais la première, puis la deuxième, à partir de là où je suis arrivé."
+   "Avec deux consignes, je fais la première. Puis je fais la deuxième, à partir de là où je suis arrivé."
   ]
  },
  "exemples": [
   {
-   "titre": "Avancer de 3",
+   "titre": "Le pion est sur la case 5. Il avance de 3",
    "etapes": [
-    "Le pion est sur la case 5.",
-    "J'avance : 6, 7, 8."
+    "J'avance case par case : 6, 7, 8."
    ],
-   "resultat": "Il arrive sur la case 8."
+   "resultat": "Il arrive sur la case 8"
   },
   {
-   "titre": "Deux consignes",
+   "titre": "Le pion est sur la case 4. Il avance de 3, puis recule de 1",
    "etapes": [
-    "Le pion est sur la case 4. Avance de 3, puis recule de 1.",
-    "4 → 7, puis 7 → 6."
+    "D'abord, il avance de 3 : de la case 4, il va à la case 7.",
+    "Ensuite, il recule de 1 : de la case 7, il va à la case 6."
    ],
-   "resultat": "Il arrive sur la case 6."
+   "resultat": "Il arrive sur la case 6"
   }
  ],
  "pieges": [
   {
-   "titre": "Compter la case de départ",
-   "texte": "Sur la case 5, avancer de 3 : je dis « 6, 7, 8 » → <u>8</u> ✓. Si je dis « 5, 6, 7 », j'arrive sur <s>7</s> ✗."
+   "titre": "Ne pas compter la case de départ",
+   "texte": "sur la case 5, pour avancer de 3, je dis « 6, 7, 8 ». J'arrive sur la case <u>8</u> ✓. Si je dis « 5, 6, 7 », j'arrive sur la case <s>7</s> ✗."
   },
   {
-   "titre": "Oublier la deuxième consigne",
-   "texte": "Avance de 3, <b>puis</b> recule de 1 : je fais bien les deux."
+   "titre": "Faire les deux consignes",
+   "texte": "« avance de 3, <b>puis</b> recule de 1 » : je fais bien les deux, l'une après l'autre."
   }
  ],
  "parents": "Sur une bande orientée, situer, placer, déplacer un objet d'une quantité donnée ; suivre deux consignes consécutives (bloc 1.1, p. 26)."
