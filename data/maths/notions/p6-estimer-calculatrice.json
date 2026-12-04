@@ -22,11 +22,11 @@
  },
  "retiens": {
   "points": [
-   "Pour <b>estimer</b>, je remplace chaque nombre par un nombre rond, proche et facile. Pour 19,8 × 4,1 : 19,8 est proche de 20, et 4,1 est proche de 4. Or, 20 × 4 = 80. Donc 19,8 × 4,1 ≈ 80.",
+   "Pour <b>estimer</b>, je remplace chaque nombre par un nombre rond, proche et facile. Pour 19,8 × 4,1 : 19,8 est proche de 20, et 4,1 est proche de 4. Or, 20 × 4 = 80. Donc 19,8 × 4,1 ≈ 80.",
    "J'estime <b>avant</b> de taper sur la calculatrice. Si la calculatrice donne un nombre très loin de mon estimation, je me suis sans doute trompé de touche.",
    "La calculatrice écrit la virgule avec un <b>point</b> : 12.5 sur l'écran, c'est 12,5.",
    "La calculatrice peut afficher beaucoup de chiffres. Pour 10 ÷ 3, elle affiche 3.3333333. Je garde le nombre de chiffres que demande la question. Pour des euros, je garde 2 chiffres après la virgule : environ 3,33 €.",
-   "Pour vérifier une division, je fais la multiplication inverse. 45,6 : 8 = 5,7 est juste, car 5,7 × 8 = 45,6."
+   "Pour vérifier une division, je fais la multiplication inverse. 45,6 : 8 = 5,7 est juste, car 5,7 × 8 = 45,6."
   ]
  },
  "exemples": [
@@ -34,7 +34,7 @@
    "titre": "Estimer 398 × 0,52",
    "etapes": [
     "398 est proche de 400, et 0,52 est proche de 0,5.",
-    "400 × 0,5 = 200 : c'est la moitié de 400.",
+    "400 × 0,5 = 200 : c'est la moitié de 400.",
     "La calculatrice donne 206,96 : c'est bien proche."
    ],
    "resultat": "environ 200"
@@ -43,7 +43,7 @@
    "titre": "Hugo trouve 25,3 + 9,8 = 125,1. Est-ce possible ?",
    "etapes": [
     "J'estime : 25,3 est proche de 25, et 9,8 est proche de 10.",
-    "25 + 10 = 35.",
+    "25 + 10 = 35.",
     "Or, 125,1 est très loin de 35."
    ],
    "resultat": "Hugo s'est trompé : le bon résultat est 35,1"
@@ -56,7 +56,7 @@
   },
   {
    "titre": "L'ordre des touches",
-   "texte": "pour calculer 20 : 4, je tape <u>20 ÷ 4</u> ✓. Si je tape <s>4 ÷ 20</s> ✗, la calculatrice affiche 0.2 : ce n'est pas le même calcul."
+   "texte": "pour calculer 20 : 4, je tape <u>20 ÷ 4</u> ✓. Si je tape <s>4 ÷ 20</s> ✗, la calculatrice affiche 0.2 : ce n'est pas le même calcul."
   }
  ],
  "parents": "Estimer l'ordre de grandeur avant de calculer ; utiliser la calculatrice selon l'opération et les nombres, et pour vérifier ; vérifier par les opérations réciproques (bloc 3.2, p. 106)."

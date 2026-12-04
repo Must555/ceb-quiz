@@ -22,37 +22,39 @@
  },
  "retiens": {
   "points": [
-   "Un triangle, c'est la <b>moitié d'un rectangle</b> qui a la même base et la même hauteur.",
-   "<b>Aire du triangle = (base × hauteur) : 2</b>.",
-   "La base et la hauteur sont dans la <b>même unité</b> ; l'aire s'écrit en cm², en m²…"
+   "Un triangle, c'est la <b>moitié d'un rectangle</b> qui a la même base et la même hauteur. Coupe un rectangle par sa diagonale : tu obtiens deux triangles pareils.",
+   "Pour calculer l'aire d'un triangle, je fais comme pour le rectangle, puis je prends la moitié : <b>aire du triangle = (base × hauteur) : 2</b>.",
+   "La base et la hauteur doivent être dans la <b>même unité</b>. Si elles sont en cm, l'aire est en cm²."
   ]
  },
  "exemples": [
   {
-   "titre": "Avec la formule",
+   "titre": "Base 8 cm, hauteur 5 cm",
    "etapes": [
-    "base 8 cm, hauteur 5 cm.",
-    "8 × 5 = 40 ; 40 : 2."
+    "D'abord, base × hauteur : 8 × 5 = 40.",
+    "C'est l'aire du rectangle.",
+    "Puis je prends la moitié : 40 : 2 = 20."
    ],
    "resultat": "20 cm²"
   },
   {
-   "titre": "Un triangle rectangle",
+   "titre": "Un triangle rectangle dont les côtés de l'angle droit mesurent 6 m et 4 m",
    "etapes": [
-    "les côtés de l'angle droit mesurent 6 m et 4 m.",
-    "Ce sont la base et la hauteur : 6 × 4 = 24 ; 24 : 2."
+    "Dans un triangle rectangle, les deux côtés de l'angle droit sont la base et la hauteur.",
+    "6 × 4 = 24.",
+    "Puis 24 : 2 = 12."
    ],
    "resultat": "12 m²"
   }
  ],
  "pieges": [
   {
-   "titre": "Ne pas oublier « : 2 »",
-   "texte": "base 8 cm, hauteur 5 cm : l'aire n'est pas <s>40 cm²</s> ✗ (c'est celle du rectangle), c'est <u>20 cm²</u> ✓."
+   "titre": "Ne pas oublier de diviser par 2",
+   "texte": "avec une base de 8 cm et une hauteur de 5 cm, l'aire n'est pas <s>40 cm²</s> ✗. 40 cm², c'est l'aire du rectangle. Le triangle en est la moitié : <u>20 cm²</u> ✓."
   },
   {
    "titre": "La vraie hauteur",
-   "texte": "je prends la hauteur <u>à angle droit</u> ✓ avec la base, pas <s>le côté penché</s> ✗."
+   "texte": "je prends la hauteur <u>à angle droit</u> ✓ avec la base. Le <s>côté penché</s> ✗ est plus long : ce n'est pas la hauteur."
   }
  ],
  "parents": "Énoncer et appliquer la formule de l'aire du triangle, en lien avec celle du rectangle (bloc 2.3, p. 100)."

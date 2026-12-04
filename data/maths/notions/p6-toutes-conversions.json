@@ -22,26 +22,27 @@
  },
  "retiens": {
   "points": [
-   "Longueurs, masses, capacités : <b>× 10</b> d'une unité à la suivante (1 chiffre par unité).",
-   "Aires : <b>× 100</b> (2 chiffres par unité). Volumes : <b>× 1 000</b> (3 chiffres par unité).",
-   "Je place le chiffre des unités dans la colonne de l'unité donnée, puis je lis dans l'unité demandée, en ajoutant des zéros s'il le faut.",
-   "Avec des nombres décimaux : 20 kg d'engrais pour 400 m², c'est 20 : 400 = 0,05 kg par m², soit 50 g par m²."
+   "Pour les <b>longueurs</b>, les <b>masses</b> et les <b>capacités</b>, je multiplie par 10 d'une unité à la suivante. Dans l'abaque, il y a 1 colonne par unité.",
+   "Pour les <b>aires</b>, je multiplie par 100. Il y a 2 colonnes par unité.",
+   "Pour les <b>volumes</b>, je multiplie par 1 000. Il y a 3 colonnes par unité.",
+   "Pour convertir avec l'abaque, j'écris le chiffre des unités dans la dernière colonne de l'unité donnée. Puis je lis le nombre dans l'unité demandée. J'ajoute des zéros dans les colonnes vides, s'il le faut.",
+   "Quand je passe à une unité plus petite, le nombre devient plus grand : 2 kg = 2 000 g."
   ]
  },
  "exemples": [
   {
-   "titre": "Une longueur",
+   "titre": "3,25 km, combien de mètres ?",
    "etapes": [
-    "3,25 km en m.",
-    "1 km = 1 000 m ; 3,25 × 1 000."
+    "1 km, c'est 1 000 m.",
+    "Je multiplie par 1 000 : 3,25 × 1 000 = 3 250."
    ],
    "resultat": "3 250 m"
   },
   {
-   "titre": "Une aire",
+   "titre": "4,5 m², combien de cm² ?",
    "etapes": [
-    "4,5 m² en cm².",
-    "1 m² = 10 000 cm² ; 4,5 × 10 000."
+    "1 m, c'est 100 cm, donc 1 m² = 100 × 100 = 10 000 cm².",
+    "Je multiplie par 10 000 : 4,5 × 10 000 = 45 000."
    ],
    "resultat": "45 000 cm²"
   }
@@ -49,11 +50,11 @@
  "pieges": [
   {
    "titre": "Le bon nombre de zéros",
-   "texte": "1 m² = <u>10 000 cm²</u> ✓, pas <s>100 cm²</s> ✗ (1 m = 100 cm, et 100 × 100 = 10 000)."
+   "texte": "1 m² = <u>10 000 cm²</u> ✓, et pas <s>100 cm²</s> ✗. Un carré de 1 m de côté mesure 100 cm sur 100 cm, et 100 × 100 = 10 000."
   },
   {
    "titre": "Plus petite unité, plus grand nombre",
-   "texte": "quand je passe à une unité <u>plus petite</u> ✓, le nombre devient plus grand : 2 kg = 2 000 g."
+   "texte": "quand je passe à une unité <u>plus petite</u> ✓, il en faut plus. Le nombre devient donc plus grand : 2 kg = 2 000 g."
   }
  ],
  "parents": "Conversions de longueurs, masses, capacités, aires et volumes, avec ou sans abaque ; préfixes ; écritures décimales (bloc 2.2, p. 99)."

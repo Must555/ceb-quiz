@@ -22,19 +22,19 @@
  },
  "retiens": {
   "points": [
-   "Le signe = ne veut pas seulement dire « le résultat est ». Il veut dire « vaut autant que ». Ainsi, 8 + 7 = 10 + 5 est vrai : les deux côtés valent 15.",
+   "Le signe = ne veut pas seulement dire « le résultat est ». Il veut dire « vaut autant que ». Ainsi, 8 + 7 = 10 + 5 est vrai : les deux côtés valent 15.",
    "Pour savoir si une égalité est vraie, je calcule le côté gauche, puis le côté droit. Si les deux valeurs sont les mêmes, l'égalité est vraie.",
-   "Dans une <b>addition</b> ou une <b>multiplication</b>, je peux changer l'ordre des nombres : le résultat reste le même. Cela aide à calculer : 0,25 × 37 × 4 = 0,25 × 4 × 37 = 1 × 37 = 37.",
-   "Dans une <b>soustraction</b> ou une <b>division</b>, je ne peux pas changer l'ordre : 10 − 4 = 6, mais 4 − 10 ne fait pas 6.",
-   "Je calcule toujours d'abord ce qui est <b>entre parenthèses</b>. Pour (6 + 4) × 3 : d'abord 6 + 4 = 10, puis 10 × 3 = 30. Pour 6 + (4 × 3) : d'abord 4 × 3 = 12, puis 6 + 12 = 18."
+   "Dans une <b>addition</b> ou une <b>multiplication</b>, je peux changer l'ordre des nombres : le résultat reste le même. Cela aide à calculer : 0,25 × 37 × 4 = 0,25 × 4 × 37 = 1 × 37 = 37.",
+   "Dans une <b>soustraction</b> ou une <b>division</b>, je ne peux pas changer l'ordre : 10 − 4 = 6, mais 4 − 10 ne fait pas 6.",
+   "Je calcule toujours d'abord ce qui est <b>entre parenthèses</b>. Pour (6 + 4) × 3 : d'abord 6 + 4 = 10, puis 10 × 3 = 30. Pour 6 + (4 × 3) : d'abord 4 × 3 = 12, puis 6 + 12 = 18."
   ]
  },
  "exemples": [
   {
    "titre": "3,5 + 1,5 = 6 − 1 : vrai ou faux ?",
    "etapes": [
-    "Je calcule à gauche : 3,5 + 1,5 = 5.",
-    "Je calcule à droite : 6 − 1 = 5.",
+    "Je calcule à gauche : 3,5 + 1,5 = 5.",
+    "Je calcule à droite : 6 − 1 = 5.",
     "Les deux côtés valent 5."
    ],
    "resultat": "vrai"
@@ -42,8 +42,8 @@
   {
    "titre": "Corriger 40 : 8 = 4 + 2",
    "etapes": [
-    "À gauche, 40 : 8 = 5.",
-    "À droite, 4 + 2 = 6.",
+    "À gauche, 40 : 8 = 5.",
+    "À droite, 4 + 2 = 6.",
     "5 n'est pas égal à 6 : l'égalité est fausse.",
     "Je change un nombre à droite pour trouver 5."
    ],
@@ -53,11 +53,11 @@
  "pieges": [
   {
    "titre": "Le signe = ne veut pas dire « ensuite »",
-   "texte": "écrire <s>12 + 8 = 20 + 5 = 25</s> ✗ est faux, car 12 + 8 ne vaut pas 25. J'écris deux calculs : <u>12 + 8 = 20, puis 20 + 5 = 25</u> ✓."
+   "texte": "écrire <s>12 + 8 = 20 + 5 = 25</s> ✗ est faux, car 12 + 8 ne vaut pas 25. J'écris deux calculs : <u>12 + 8 = 20, puis 20 + 5 = 25</u> ✓."
   },
   {
    "titre": "Les parenthèses changent le résultat",
-   "texte": "(10 − 4) − 2 = 6 − 2 = 4. Mais 10 − (4 − 2) = 10 − 2 = <u>8</u> ✓."
+   "texte": "(10 − 4) − 2 = 6 − 2 = 4. Mais 10 − (4 − 2) = 10 − 2 = <u>8</u> ✓."
   }
  ],
  "parents": "Utiliser =, ≠ et les parenthèses ; l'égalité en termes de résultat et d'équivalence ; corriger une fausse égalité ; commutativité et associativité de l'addition et de la multiplication (bloc 3.2, p. 105)."

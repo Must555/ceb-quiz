@@ -22,37 +22,38 @@
  },
  "retiens": {
   "points": [
-   "Je complète un tableau <b>en passant par 1</b> (le prix d'un article) ou <b>avec un multiple</b> (2 fois plus de personnes, 2 fois plus de farine).",
-   "Je peux aussi <b>additionner deux colonnes</b> : pour 8 personnes, j'additionne les quantités pour 3 et pour 5 personnes.",
-   "Quand on <b>ajoute</b> toujours le même nombre (l'âge d'un frère et d'une sœur : toujours 4 ans d'écart), le lien est <b>additif</b> : ce n'est <b>pas</b> proportionnel."
+   "Dans un tableau de proportionnalité, je peux <b>passer par 1</b>. Si 4 cahiers coutent 10 €, je calcule d'abord le prix d'un cahier : 10 : 4 = 2,50 €.",
+   "Je peux aussi <b>multiplier</b>. Pour 2 fois plus de personnes, il faut 2 fois plus de farine.",
+   "Je peux aussi <b>additionner deux colonnes</b>. La farine pour 8 personnes, c'est la farine pour 3 personnes plus la farine pour 5 personnes.",
+   "Quand on <b>ajoute</b> toujours le même nombre, ce n'est <b>pas</b> proportionnel. Par exemple, l'âge d'un frère et d'une sœur : ils ont toujours 4 ans d'écart, mais quand l'un double son âge, l'autre ne double pas le sien."
   ]
  },
  "exemples": [
   {
-   "titre": "Par 1",
+   "titre": "4 cahiers coutent 10 €. Combien coutent 7 cahiers ?",
    "etapes": [
-    "4 cahiers coutent 10 €.",
-    "1 cahier : 10 : 4 = 2,50 € ; 7 cahiers : 7 × 2,50."
+    "Je passe par 1.",
+    "Un cahier : 10 : 4 = 2,50 €.",
+    "Sept cahiers : 7 × 2,50 = 17,50 €."
    ],
    "resultat": "17,50 €"
   },
   {
-   "titre": "Proportionnel ou pas ?",
+   "titre": "Théo a 8 ans, sa sœur 12 ans. Dans 10 ans, ils auront 18 et 22 ans. Est-ce proportionnel ?",
    "etapes": [
-    "Théo a 8 ans, sa sœur 12 ans.",
-    "Dans 10 ans : 18 et 22 ans."
+    "Leur écart reste 4 ans : on a ajouté 10 ans à chacun, on n'a pas multiplié."
    ],
-   "resultat": "pas proportionnel : l'écart reste 4 ans (lien additif)"
+   "resultat": "pas proportionnel"
   }
  ],
  "pieges": [
   {
    "titre": "Ajouter n'est pas multiplier",
-   "texte": "si 2 kg coutent 6 €, 4 kg ne coutent pas <s>8 €</s> ✗ (on a ajouté 2), mais <u>12 €</u> ✓ (2 fois plus de kg, 2 fois plus cher)."
+   "texte": "si 2 kg coutent 6 €, 4 kg ne coutent pas <s>8 €</s> ✗. Il y a 2 fois plus de kg, donc c'est 2 fois plus cher : <u>12 €</u> ✓."
   },
   {
    "titre": "Tout n'est pas proportionnel",
-   "texte": "la taille d'un enfant n'est <u>pas</u> ✓ proportionnelle à son âge."
+   "texte": "la taille d'un enfant n'est <u>pas</u> ✓ proportionnelle à son âge. À 10 ans, on ne mesure pas deux fois plus qu'à 5 ans."
   }
  ],
  "parents": "Identifier la proportionnalité directe (graphes fléchés, tableaux, énoncés) ; lien multiplicatif ou additif ; rapport ; « nombre de… pour… » (bloc 2.5, p. 102)."

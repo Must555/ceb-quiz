@@ -23,8 +23,8 @@
  "retiens": {
   "points": [
    "Dans la table de <b>2</b>, tous les résultats sont pairs : ils finissent par 0, 2, 4, 6 ou 8. Dans la table de <b>5</b>, ils finissent par 0 ou par 5. Dans la table de <b>10</b>, ils finissent par 0.",
-   "Dans la table de <b>9</b>, si j'additionne les chiffres d'un résultat, je trouve 9. Par exemple, pour 63 : 6 + 3 = 9. Dans la table de <b>3</b>, la somme des chiffres fait 3, 6 ou 9. Par exemple, pour 27 : 2 + 7 = 9.",
-   "Les résultats de la table de <b>6</b> sont le double de ceux de la table de 3 : 3 × 4 = 12, et 6 × 4 = 24. C'est pareil pour la table de <b>8</b> et la table de 4.",
+   "Dans la table de <b>9</b>, si j'additionne les chiffres d'un résultat, je trouve 9. Par exemple, pour 63 : 6 + 3 = 9. Dans la table de <b>3</b>, la somme des chiffres fait 3, 6 ou 9. Par exemple, pour 27 : 2 + 7 = 9.",
+   "Les résultats de la table de <b>6</b> sont le double de ceux de la table de 3 : 3 × 4 = 12, et 6 × 4 = 24. C'est pareil pour la table de <b>8</b> et la table de 4.",
    "Dans la table de <b>8</b>, le dernier chiffre revient toujours dans le même ordre : 8, 6, 4, 2, 0. Regarde : 8, 16, 24, 32, 40, puis 48, 56…",
    "Pour trouver la règle d'une suite, je regarde comment on passe d'un nombre au suivant. Je vérifie sur <b>plusieurs</b> nombres, pas seulement sur les deux premiers. Dans 1,25 ; 1,5 ; 1,75 ; 2, on ajoute chaque fois 0,25."
   ]
@@ -33,9 +33,9 @@
   {
    "titre": "72 est-il dans la table de 9 ?",
    "etapes": [
-    "J'additionne ses chiffres : 7 + 2 = 9.",
+    "J'additionne ses chiffres : 7 + 2 = 9.",
     "Je trouve bien 9.",
-    "Je vérifie : 8 × 9 = 72."
+    "Je vérifie : 8 × 9 = 72."
    ],
    "resultat": "oui"
   },
@@ -45,7 +45,7 @@
     "De 3 à 6, on multiplie par 2.",
     "De 6 à 12 aussi, et de 12 à 24 aussi.",
     "La règle est « × 2 ».",
-    "Après 24 vient 24 × 2."
+    "Après 24 vient 24 × 2."
    ],
    "resultat": "48"
   }
@@ -53,7 +53,7 @@
  "pieges": [
   {
    "titre": "Pair, ce n'est pas forcément la table de 4",
-   "texte": "18 est pair, mais il n'est <u>pas dans la table de 4</u> ✓. En effet, 4 × 4 = 16 et 4 × 5 = 20."
+   "texte": "18 est pair, mais il n'est <u>pas dans la table de 4</u> ✓. En effet, 4 × 4 = 16 et 4 × 5 = 20."
   },
   {
    "titre": "Regarder plusieurs nombres",

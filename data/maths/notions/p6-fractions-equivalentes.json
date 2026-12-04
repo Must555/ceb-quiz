@@ -22,26 +22,27 @@
  },
  "retiens": {
   "points": [
-   "Je multiplie (ou je divise) <b>le numérateur et le dénominateur par le même nombre</b> : 2/5 = 4/10 = 40/100.",
-   "<b>Même dénominateur</b> : la plus grande fraction a le plus grand numérateur (5/8 &gt; 3/8).",
-   "<b>Même numérateur</b> : la plus grande fraction a le <b>plus petit dénominateur</b> (2/3 &gt; 2/5), car ses parts sont plus grandes.",
-   "Une fraction est <b>plus grande que 1</b> quand son numérateur est plus grand que son dénominateur (7/4 &gt; 1), <b>égale à 1</b> quand ils sont égaux (5/5 = 1)."
+   "Pour trouver une fraction équivalente, je multiplie le numérateur <b>et</b> le dénominateur par le même nombre : 2/5 = 4/10 (j'ai multiplié en haut et en bas par 2).",
+   "Pour simplifier, je divise le numérateur <b>et</b> le dénominateur par le même nombre : 6/8 = 3/4 (j'ai divisé en haut et en bas par 2).",
+   "Si deux fractions ont le <b>même dénominateur</b>, leurs parts ont la même taille. La plus grande a le plus grand numérateur : 5/8 > 3/8.",
+   "Si deux fractions ont le <b>même numérateur</b>, il y a autant de parts. La plus grande a le <b>plus petit dénominateur</b>, car ses parts sont plus grandes : 2/3 > 2/5.",
+   "Une fraction est plus grande que 1 quand son numérateur est plus grand que son dénominateur : 7/4 > 1. Elle est égale à 1 quand les deux sont égaux : 5/5 = 1."
   ]
  },
  "exemples": [
   {
-   "titre": "Simplifier",
+   "titre": "Simplifier 12/16",
    "etapes": [
-    "12/16.",
-    "12 : 4 = 3 et 16 : 4 = 4."
+    "Je cherche un nombre qui divise 12 et 16 : 4.",
+    "12 : 4 = 3, et 16 : 4 = 4."
    ],
    "resultat": "3/4"
   },
   {
-   "titre": "Même numérateur",
+   "titre": "3/4 ou 3/10 : laquelle est la plus grande ?",
    "etapes": [
-    "3/4 ou 3/10 ?",
-    "Un quart est plus grand qu'un dixième."
+    "Les deux ont 3 parts.",
+    "Un quart est plus grand qu'un dixième, donc 3 quarts, c'est plus que 3 dixièmes."
    ],
    "resultat": "3/4 > 3/10"
   }
@@ -49,11 +50,11 @@
  "pieges": [
   {
    "titre": "Ajouter n'est pas multiplier",
-   "texte": "1/2 n'est pas égal à <s>2/3</s> ✗ (on a ajouté 1 en haut et en bas) ; 1/2 = <u>2/4</u> ✓ (on a multiplié par 2)."
+   "texte": "1/2 n'est pas égal à <s>2/3</s> ✗ : on a ajouté 1 en haut et en bas, et ça ne marche pas. 1/2 = <u>2/4</u> ✓ : on a multiplié en haut et en bas par 2."
   },
   {
-   "titre": "Le grand dénominateur",
-   "texte": "1/8 est <u>plus petit</u> ✓ que 1/3 : plus on coupe, plus les parts sont petites."
+   "titre": "Un grand dénominateur fait de petites parts",
+   "texte": "1/8 est <u>plus petit</u> ✓ que 1/3. Plus on coupe en beaucoup de parts, plus chaque part est petite."
   }
  ],
  "parents": "Transformer une grandeur fractionnée en une grandeur équivalente ; simplifier ; ordonner des fractions de même numérateur par le rôle des dénominateurs (bloc 2.4, p. 101-102)."
