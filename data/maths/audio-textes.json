@@ -1484,16 +1484,16 @@
   "t": "Compter les carreaux. La figure recouvre 9 carreaux entiers et 2 demi-carreaux. 2 demi-carreaux font 1 carreau. 9 plus 1 égale 10. Aire : 10 cm². Quelle unité choisir ? Le sol de la classe est grand : je choisis le m². Une carte à jouer est petite : je choisis le cm². Classe : environ 60 m² ; carte : environ 50 cm²."
  },
  "p4/aire/t4": {
-  "h": "5046bbeb",
-  "t": "Aire ou périmètre. le périmètre est la longueur du tour, en cm. L' aire est la surface, en cm². Ce sont deux mesures différentes. La plus longue n'a pas toujours la plus grande aire. une bande très longue et fine peut avoir moins d'aire qu'un carré plus court. Je compte les carreaux."
+  "h": "d01821c2",
+  "t": "Aire ou périmètre. le périmètre est la longueur du tour (en cm, en m…). L' aire est la mesure de la surface (en cm², en m²…). Ce sont deux mesures différentes. La plus longue n'a pas toujours la plus grande aire. une bande très longue et fine peut avoir moins d'aire qu'un carré plus court. Je compte les carreaux."
  },
  "p4/angles-droits-aigus-obtus/t1": {
   "h": "964fe30a",
   "t": "Ouvre ou ferme l'angle avec les boutons. L'équerre te montre s'il est aigu, droit ou obtus."
  },
  "p4/angles-droits-aigus-obtus/t2": {
-  "h": "bcf18bb0",
-  "t": "Les mots de la leçon. angle : l'ouverture entre deux traits qui partent du même point, comme une paire de ciseaux ouverte. sommet : le point d'où partent les deux traits de l'angle. équerre : l'outil en forme de triangle qui a un coin droit. Un angle est formé par deux côtés qui partent du même point : le sommet . L' angle droit , c'est le coin de l'équerre, ou le coin d'une feuille. Pour le reconnaitre, je pose le coin de l'équerre sur le sommet. Un angle aigu est plus fermé que l'angle droit. Un angle obtus est plus ouvert que l'angle droit. La longueur des côtés dessinés ne change rien. Seul compte l' écartement des côtés."
+  "h": "f840f3c7",
+  "t": "Les mots de la leçon. angle : l'ouverture entre deux traits qui partent du même point, comme une paire de ciseaux ouverte. sommet : le point d'où partent les deux traits de l'angle. équerre : l'outil en forme de triangle qui a un coin droit. triangle rectangle : un triangle qui a un angle droit. triangle isocèle : un triangle qui a deux côtés de même longueur. triangle équilatéral : un triangle qui a trois côtés de même longueur. Un angle est formé par deux côtés qui partent du même point : le sommet . L' angle droit , c'est le coin de l'équerre, ou le coin d'une feuille. Pour le reconnaitre, je pose le coin de l'équerre sur le sommet, et un bord de l'équerre le long d'un côté de l'angle. Puis je regarde l'autre côté. Un angle aigu est plus fermé que l'angle droit. Un angle obtus est plus ouvert que l'angle droit. La longueur des côtés dessinés ne change rien. Seul compte l' écartement des côtés."
  },
  "p4/angles-droits-aigus-obtus/t3": {
   "h": "2f447a6b",
@@ -1524,8 +1524,8 @@
   "t": "Choisis une opération, puis regarde-la se calculer colonne par colonne, de droite à gauche. Clique sur « Colonne suivante » et observe les retenues et les emprunts ."
  },
  "p4/calcul-ecrit/t2": {
-  "h": "a49a0448",
-  "t": "Les mots de la leçon. retenue : quand une colonne fait 10 ou plus, la dizaine en trop part dans la colonne de gauche. Je l'écris en petit au-dessus. emprunter : quand le chiffre du haut est trop petit, je prends 1 dans la colonne de gauche. Il vaut 10 dans ma colonne. estimer : trouver le résultat à peu près, avec des nombres ronds. arrondir : remplacer un nombre par un nombre rond tout proche. Par exemple, 1571 devient 1600, à la centaine près. J'écris les nombres l'un sous l'autre : unités sous unités , dizaines sous dizaines… Avec des dixièmes, j'aligne les virgules . Par exemple, 60 s'écrit alors 60,0. Je calcule de droite à gauche . Si une colonne fait 10 ou plus, j'écris les unités, et je retiens la dizaine dans la colonne suivante. Dans une soustraction, si le chiffre du haut est trop petit, j' emprunte 1 à la colonne de gauche. 1 dizaine vaut 10 unités. Pour multiplier par un chiffre, je multiplie chaque chiffre, de droite à gauche. Puis j'ajoute la retenue. Avant de calculer, j' estime en arrondissant les nombres. Après , je vérifie . Par exemple, une soustraction se vérifie avec une addition."
+  "h": "bb1d63c4",
+  "t": "Les mots de la leçon. retenue : quand une colonne fait 10 ou plus, la dizaine en trop part dans la colonne de gauche. Je l'écris en petit au-dessus. emprunter : quand le chiffre du haut est trop petit, je prends 1 dans la colonne de gauche. Il vaut 10 dans ma colonne. estimer : trouver le résultat à peu près, avec des nombres ronds. arrondir : remplacer un nombre par un nombre rond tout proche. Par exemple, 1571 devient 1600, à la centaine près. J'écris les nombres l'un sous l'autre : unités sous unités , dizaines sous dizaines… Avec des dixièmes, j'aligne les virgules . Par exemple, 60 s'écrit alors 60,0. Je calcule de droite à gauche . Si une colonne fait 10 ou plus, j'écris les unités, et je retiens la dizaine dans la colonne suivante. Dans une soustraction, si le chiffre du haut est trop petit, j' emprunte 1 à la colonne de gauche. 1 dizaine vaut 10 unités. Pour multiplier par un chiffre, je multiplie chaque chiffre, de droite à gauche. À chaque produit, j'ajoute la retenue de la colonne d'avant. Avant de calculer, j' estime en arrondissant les nombres. Après , je vérifie . Par exemple, une soustraction se vérifie avec une addition."
  },
  "p4/calcul-ecrit/t3": {
   "h": "3fa25014",
@@ -1572,8 +1572,8 @@
   "t": "Choisis le bon signe entre les deux nombres. Le comparateur te montre ensuite, rang par rang, où les deux nombres deviennent différents."
  },
  "p4/comparer-ranger/t2": {
-  "h": "0bcccc1b",
-  "t": "Les mots de la leçon. rang : la place d'un chiffre dans le nombre : les unités, les dizaines, les centaines… Chaque rang a sa colonne dans le tableau. suite : une liste de nombres qui avancent toujours du même saut. encadrer : trouver deux nombres qui entourent le nombre, un plus petit et un plus grand, comme un cadre autour d'une photo. Par exemple, 45000 &lt; 45302 &lt; 46000. Le signe < veut dire « est plus petit que ». Le signe > veut dire « est plus grand que ». La pointe du signe montre toujours le plus petit nombre : 3 est plus petit que 8 et 8 est plus grand que 3. Pour comparer deux nombres, je regarde d'abord combien ils ont de chiffres. Le nombre qui a le plus de chiffres est le plus grand. S'ils ont autant de chiffres, je compare rang par rang, en partant de la gauche . Je m'arrête au premier chiffre qui est différent. Ranger dans l'ordre croissant , c'est ranger du plus petit au plus grand. Dans l'ordre décroissant , c'est du plus grand au plus petit. Encadrer au millier près , c'est trouver le millier juste avant et le millier juste après : 45000 est plus petit que 45302 est plus petit que 46000. Dans une suite , on ajoute toujours le même nombre (ou on enlève toujours le même nombre). Par exemple, 1250 ; 1375 ; 1500 ; 1625 avance de 125 en 125."
+  "h": "8740223b",
+  "t": "Les mots de la leçon. rang : la place d'un chiffre dans le nombre : les unités, les dizaines, les centaines… Chaque rang a sa colonne dans le tableau. suite : une liste de nombres qui avancent toujours du même saut. encadrer : trouver deux nombres qui entourent le nombre, un plus petit et un plus grand, comme un cadre autour d'une photo. Par exemple, 45000 est plus petit que 45302 est plus petit que 46000. Le signe < veut dire « est plus petit que ». Le signe > veut dire « est plus grand que ». La pointe du signe montre toujours le plus petit nombre : 3 est plus petit que 8 et 8 est plus grand que 3. Pour comparer deux nombres, je regarde d'abord combien ils ont de chiffres. Le nombre qui a le plus de chiffres est le plus grand. S'ils ont autant de chiffres, je compare rang par rang, en partant de la gauche . Je m'arrête au premier chiffre qui est différent. Ranger dans l'ordre croissant , c'est ranger du plus petit au plus grand. Dans l'ordre décroissant , c'est du plus grand au plus petit. Encadrer au millier près , c'est trouver le millier juste avant et le millier juste après : 45000 est plus petit que 45302 est plus petit que 46000. Dans une suite , on ajoute toujours le même nombre (ou on enlève toujours le même nombre). Par exemple, 1250 ; 1375 ; 1500 ; 1625 avance de 125 en 125."
  },
  "p4/comparer-ranger/t3": {
   "h": "adcc880c",
@@ -1588,8 +1588,8 @@
   "t": "Fais glisser le curseur sur la droite graduée. Entre deux nombres entiers, il y a 10 petits pas : chaque pas vaut un dixième (0,1)."
  },
  "p4/decimaux/t2": {
-  "h": "fe78be05",
-  "t": "Les mots de la leçon. nombre entier : un nombre sans virgule, comme 3, 25 ou 100. nombre décimal : un nombre avec une virgule. À gauche de la virgule, il y a les unités entières. À droite, il y a des morceaux d'unité : les dixièmes, les centièmes…. droite graduée : une ligne avec des petits traits bien espacés, comme une latte. 1/10 : se lit « un dixième ». C'est une part, quand on coupe l'unité en 10 parts égales. Je coupe 1 unité en 10 parts égales : chaque part est un dixième . On l'écrit 0,1 ou 1/10. Je coupe 1 dixième en 10 parts égales : chaque part est un centième , 0,01 ou 1/100. Je coupe 1 centième en 10 : chaque part est un millième , 0,001 ou 1/1000. Dans 12,345, il y a 12 unités. Après la virgule, il y a 3 dixièmes, 4 centièmes et 5 millièmes. La virgule sépare les unités des dixièmes. Un 0 garde la place d'un rang vide. 4 unités et 7 centièmes s'écrit 4,07 : il n'y a aucun dixième. 10 dixièmes font 1 unité. 10 centièmes font 1 dixième. 10 millièmes font 1 centième."
+  "h": "444af601",
+  "t": "Les mots de la leçon. nombre entier : un nombre sans virgule, comme 3, 25 ou 100. nombre décimal : un nombre qu'on peut écrire avec une virgule. À gauche de la virgule, il y a les unités entières. À droite, il y a des morceaux d'unité : les dixièmes, les centièmes…. droite graduée : une ligne avec des petits traits bien espacés, comme une latte. 1/10 : se lit « un dixième ». C'est une part, quand on coupe l'unité en 10 parts égales. Je coupe 1 unité en 10 parts égales : chaque part est un dixième . On l'écrit 0,1 ou 1/10. Je coupe 1 dixième en 10 parts égales : chaque part est un centième , 0,01 ou 1/100. Je coupe 1 centième en 10 : chaque part est un millième , 0,001 ou 1/1000. Dans 12,345, il y a 12 unités. Après la virgule, il y a 3 dixièmes, 4 centièmes et 5 millièmes. La virgule sépare les unités des dixièmes. Un 0 garde la place d'un rang vide. 4 unités et 7 centièmes s'écrit 4,07 : il n'y a aucun dixième. 10 dixièmes font 1 unité. 10 centièmes font 1 dixième. 10 millièmes font 1 centième."
  },
  "p4/decimaux/t3": {
   "h": "757e11ba",
@@ -1636,12 +1636,12 @@
   "t": "La balance est en équilibre quand les deux côtés valent autant. Règle le nombre du plateau de droite avec plus et moins ."
  },
  "p4/egalites/t2": {
-  "h": "8e6c3288",
-  "t": "Le signe égale veut dire « vaut autant que ». Il ne veut pas seulement dire « ça donne ». Ainsi, 45 plus 37 égale 40 plus 42 est vrai, car les deux côtés valent 82. Une égalité est vraie si les deux côtés ont la même valeur. Sinon, elle est fausse . On écrit alors n'est pas égal à , qui veut dire « n'est pas égal à ». Pour trouver un nombre qui manque, je calcule d'abord le côté complet. Puis je cherche ce qu'il faut de l'autre côté. Pour 30 plus 20 égale 45 plus combien : à gauche, 50. À droite, 45 plus 5 égale 50. Il manque 5. Pour corriger une fausse égalité, je change un seul nombre, pour que les deux côtés valent autant. On calcule toujours d'abord ce qui est entre parenthèses . (6 plus 4) fois 5 : d'abord 6 plus 4 égale 10, puis 10 fois 5 égale 50. Mais 6 plus (4 fois 5) : d'abord 4 fois 5 égale 20, puis 6 plus 20 égale 26."
+  "h": "920d912a",
+  "t": "Le signe égale veut dire « vaut autant que ». Il ne veut pas seulement dire « ça donne ». Ainsi, 45 plus 37 égale 40 plus 42 est vrai, car les deux côtés valent 82. Une égalité est vraie si les deux côtés ont la même valeur. Sinon, elle est fausse . On écrit alors n'est pas égal à , qui veut dire « n'est pas égal à ». Pour trouver un nombre qui manque, je calcule d'abord le côté complet. Puis je cherche ce qu'il faut de l'autre côté. Prenons 30 plus 20 égale 45 plus combien . À gauche, 30 plus 20 égale 50. À droite, 45 plus 5 égale 50. Il manque 5. Pour corriger une fausse égalité, je change un seul nombre, pour que les deux côtés valent autant. On calcule toujours d'abord ce qui est entre parenthèses . (6 plus 4) fois 5 : d'abord 6 plus 4 égale 10, puis 10 fois 5 égale 50. Mais 6 plus (4 fois 5) : d'abord 4 fois 5 égale 20, puis 6 plus 20 égale 26."
  },
  "p4/egalites/t3": {
-  "h": "4c9dd400",
-  "t": "45 plus 37 égale 40 plus combien : quel nombre manque ? D'abord, je calcule le côté gauche : 45 plus 37 égale 82. Ensuite, je cherche ce qu'il faut ajouter à 40 pour faire 82 : 82 moins 40 égale 42. 42. 6 fois 8 égale 50 moins 2 : vraie ou fausse ? Je calcule à gauche : 6 fois 8 égale 48. Je calcule à droite : 50 moins 2 égale 48. Les deux côtés valent 48. Vraie : 48 égale 48. Calculer 120 moins (35 plus 25). D'abord, la parenthèse : 35 plus 25 égale 60. Ensuite, 120 moins 60 égale 60. 60."
+  "h": "1251459e",
+  "t": "Quel nombre manque dans 45 plus 37 égale 40 plus combien ? D'abord, je calcule le côté gauche : 45 plus 37 égale 82. Ensuite, je cherche ce qu'il faut ajouter à 40 pour faire 82 : 82 moins 40 égale 42. 42. L'égalité 6 fois 8 égale 50 moins 2 est-elle vraie ? Je calcule à gauche : 6 fois 8 égale 48. Je calcule à droite : 50 moins 2 égale 48. Les deux côtés valent 48. Vraie : 48 égale 48. Calculer 120 moins (35 plus 25). D'abord, la parenthèse : 35 plus 25 égale 60. Ensuite, 120 moins 60 égale 60. 60."
  },
  "p4/egalites/t4": {
   "h": "78dce40c",
@@ -1684,8 +1684,8 @@
   "t": "Choisis un motif et un mouvement (glisser ou retourner) : la frise se construit dans le quadrillage."
  },
  "p4/frises-pavages/t2": {
-  "h": "0f25a437",
-  "t": "Les mots de la leçon. motif : le petit dessin qu'on répète. paver : recouvrir une surface sans trou et sans chevauchement, comme un carrelage. chevauchement : deux pièces qui passent l'une sur l'autre. pentagone, hexagone, octogone : des figures à 5, 6 et 8 côtés. Une frise , c'est un motif qui se répète sur une bande, toujours de la même façon. Pour passer d'un motif au suivant, on le fait glisser , ou on le retourne par rapport à un axe. Un pavage recouvre toute une surface avec un ou plusieurs motifs, sans trou et sans chevauchement , comme un carrelage. Les carrés, les rectangles, les triangles et les hexagones (comme les cases d'une ruche) permettent de paver. Les disques ne le permettent pas : il reste des trous entre eux. Les pentagones et les octogones à côtés égaux non plus."
+  "h": "7deba22d",
+  "t": "Les mots de la leçon. motif : le petit dessin qu'on répète. paver : recouvrir une surface sans trou et sans chevauchement, comme un carrelage. chevauchement : deux pièces qui passent l'une sur l'autre. pentagone, hexagone, octogone : des figures à 5, 6 et 8 côtés. Une frise , c'est un motif qui se répète sur une bande, toujours de la même façon. Pour passer d'un motif au suivant, on le fait glisser , ou on le retourne par rapport à un axe. Un pavage recouvre toute une surface avec un ou plusieurs motifs, sans trou et sans chevauchement , comme un carrelage. Les carrés, les rectangles, les triangles et les hexagones réguliers (comme les cases d'une ruche) permettent de paver. Les disques ne le permettent pas : il reste des trous entre eux. Les pentagones et les octogones réguliers (côtés égaux et angles égaux) non plus."
  },
  "p4/frises-pavages/t3": {
   "h": "cc087957",
@@ -1716,24 +1716,24 @@
   "t": "Choisis une figure, puis montre ses diagonales, ses médianes ou ses axes de symétrie."
  },
  "p4/hauteurs-medianes-diagonales-axes/t2": {
-  "h": "83aee26d",
-  "t": "Les mots de la leçon. quadrilatère : une figure à 4 côtés droits. « Quadri » veut dire 4. sommet : un coin de la figure, là où deux côtés se rejoignent. milieu : le point à mi-chemin entre les deux bouts d'un côté. côté opposé : le côté en face d'un sommet, celui qui ne le touche pas. se superposer : tomber exactement l'un sur l'autre, sans que rien ne dépasse. axe de symétrie : une ligne de pliage qui partage la figure en deux moitiés qui se superposent, comme les ailes d'un papillon. Une diagonale relie deux sommets qui ne se suivent pas. Un quadrilatère a 2 diagonales. Dans un quadrilatère, une médiane relie les milieux de deux côtés opposés. Un quadrilatère a 2 médianes. Une hauteur part d'un sommet et tombe sur le côté opposé, qu'on appelle la base, en formant un angle droit. Un axe de symétrie partage la figure en deux moitiés. Quand on plie le long de l'axe, les deux moitiés se superposent exactement. Les axes de symétrie : le carré en a 4 (ses 2 médianes et ses 2 diagonales). Le rectangle en a 2 (ses médianes). Le losange en a 2 (ses diagonales). Le parallélogramme n'en a aucun. Dans le carré, le rectangle, le losange et le parallélogramme, les diagonales se coupent en leur milieu. Elles ont la même longueur dans le carré et le rectangle. Elles sont perpendiculaires dans le carré et le losange."
+  "h": "819e81de",
+  "t": "Les mots de la leçon. quadrilatère : une figure à 4 côtés droits. « Quadri » veut dire 4. sommet : un coin de la figure, là où deux côtés se rejoignent. milieu : le point à mi-chemin entre les deux bouts d'un côté. côté opposé : le côté en face d'un sommet, celui qui ne le touche pas. Dans un quadrilatère, deux côtés opposés sont deux côtés qui ne se touchent pas. se superposer : tomber exactement l'un sur l'autre, sans que rien ne dépasse. axe de symétrie : une ligne de pliage qui partage la figure en deux moitiés qui se superposent, comme les ailes d'un papillon. Une diagonale relie deux sommets qui ne se suivent pas. Un quadrilatère a 2 diagonales. Dans un quadrilatère, une médiane relie les milieux de deux côtés opposés. Un quadrilatère a 2 médianes. Une hauteur part d'un sommet et tombe sur le côté opposé (ou sur ce côté allongé), qu'on appelle la base, en formant un angle droit. Un axe de symétrie partage la figure en deux moitiés. Quand on plie le long de l'axe, les deux moitiés se superposent exactement. Les axes de symétrie : le carré en a 4 (ses 2 médianes et ses 2 diagonales). Le rectangle qui n'est pas un carré en a 2 (ses médianes). Le losange qui n'est pas un carré en a 2 (ses diagonales). Le parallélogramme qui n'est ni un rectangle ni un losange n'en a aucun. Dans le carré, le rectangle, le losange et le parallélogramme, les diagonales se coupent en leur milieu. Elles ont la même longueur dans le carré et le rectangle. Elles sont perpendiculaires dans le carré et le losange."
  },
  "p4/hauteurs-medianes-diagonales-axes/t3": {
   "h": "44c2e496",
   "t": "Les axes du rectangle. Je plie le rectangle le long d'une médiane : les deux moitiés se superposent. Je le plie le long d'une diagonale : elles ne se superposent pas. Le rectangle a 2 axes de symétrie : ses médianes. La hauteur d'un triangle. Je pars d'un sommet. Avec l'équerre, je trace un trait qui tombe à angle droit sur le côté opposé, la base. Ce trait est une hauteur du triangle."
  },
  "p4/hauteurs-medianes-diagonales-axes/t4": {
-  "h": "ebdc966a",
-  "t": "La diagonale du rectangle. la diagonale du rectangle est un axe de symétrie : c'est faux. Plie la feuille : les deux moitiés ne se superposent pas. Seules les médianes sont des axes . Médiane ou diagonale. la médiane relie deux milieux de côtés . La diagonale relie deux sommets ."
+  "h": "28fc87b2",
+  "t": "La diagonale du rectangle. la diagonale du rectangle est un axe de symétrie : c'est faux. Plie la feuille : les deux moitiés ne se superposent pas. Pour un rectangle qui n'est pas un carré, seules les médianes sont des axes . Médiane ou diagonale. la médiane relie deux milieux de côtés . La diagonale relie deux sommets ."
  },
  "p4/heure-seconde/t1": {
   "h": "09dcb8aa",
   "t": "Fais tourner les aiguilles avec les boutons. L'heure s'écrit aussi comme sur un écran."
  },
  "p4/heure-seconde/t2": {
-  "h": "d4caff00",
-  "t": "1 h égale 60 min , et 1 min égale 60 s . Un quart d'heure égale 15 min. Une demi-heure égale 30 min. Trois quarts d'heure égale 45 min. Sur l'horloge, la petite aiguille montre les heures. La grande aiguille montre les minutes : chaque chiffre vaut 5 minutes. La trotteuse montre les secondes. Sur un écran, 14:35 se lit « 14 heures 35 ». 14:35:20, c'est 14 h 35 min 20 s. Pour une durée dans la même heure, j'enlève les minutes du début aux minutes de la fin. De 10 h 15 à 10 h 50 : 50 moins 15 égale 35 min ."
+  "h": "ddbfb220",
+  "t": "1 h égale 60 min , et 1 min égale 60 s . Un quart d'heure égale 15 min. Une demi-heure égale 30 min. Trois quarts d'heure égale 45 min. Sur l'horloge, la petite aiguille montre les heures. La grande aiguille montre les minutes : d'un nombre au suivant, elle avance de 5 minutes. La trotteuse montre les secondes. Sur un écran, 14:35 se lit « 14 heures 35 ». 14:35:20, c'est 14 h 35 min 20 s. Pour une durée dans la même heure, j'enlève les minutes du début aux minutes de la fin. De 10 h 15 à 10 h 50 : 50 moins 15 égale 35 min ."
  },
  "p4/heure-seconde/t3": {
   "h": "653c6581",
@@ -1748,8 +1748,8 @@
   "t": "Règle une longueur avec plus et moins : dans l'abaque, il y a un chiffre par colonne. Change l'unité : le nombre change, mais la longueur reste la même."
  },
  "p4/longueurs-mm-km/t2": {
-  "h": "79497b1f",
-  "t": "Les mots de la leçon. abaque : un tableau avec une colonne par unité (km, hm, dam, m, dm, cm, mm) et un seul chiffre par colonne. convertir : écrire la même longueur avec une autre unité, comme 1 € égale 100 centimes. hecto, déca : hecto veut dire 100 : 1 hm égale 100 m. Déca veut dire 10 : 1 dam égale 10 m. Les unités de longueur, de la plus grande à la plus petite, sont : km, hm, dam, m, dm, cm, mm . Chaque unité vaut 10 fois la suivante. 1 m égale 10 dm égale 100 cm égale 1000 mm. Et 1 km égale 1000 m. Kilo veut dire 1000. Déci veut dire un dixième. Centi veut dire un centième. Milli veut dire un millième. Pour convertir avec l'abaque, j'écris le chiffre des unités dans la colonne de l'unité donnée. Puis je lis le nombre jusqu'à la colonne de l'unité demandée. J'ajoute des 0 si besoin. Pour avoir une idée : un ongle mesure environ 1 cm. Une porte, environ 2 m. 1 km, c'est environ 15 minutes à pied."
+  "h": "99845d9f",
+  "t": "Les mots de la leçon. abaque : un tableau avec une colonne par unité (km, hm, dam, m, dm, cm, mm) et un seul chiffre par colonne. convertir : écrire la même longueur avec une autre unité, comme 1 € égale 100 centimes. hecto, déca : hecto veut dire 100 : 1 hm égale 100 m. Déca veut dire 10 : 1 dam égale 10 m. Les unités de longueur, de la plus grande à la plus petite, sont : km, hm, dam, m, dm, cm, mm . Chaque unité vaut 10 fois la suivante. 1 m égale 10 dm égale 100 cm égale 1000 mm. Et 1 km égale 1000 m. Kilo veut dire 1000. Déci veut dire un dixième. Centi veut dire un centième. Milli veut dire un millième. Pour convertir avec l'abaque, j'écris le chiffre des unités dans la colonne de l'unité donnée. Puis je lis le nombre jusqu'à la colonne de l'unité demandée. J'ajoute des 0 si besoin. S'il reste des chiffres à droite, je mets la virgule juste après la colonne demandée : 2500 m égale 2,5 km. Pour avoir une idée : un ongle mesure environ 1 cm. Une porte, environ 2 m. 1 km, c'est environ 15 minutes à pied."
  },
  "p4/longueurs-mm-km/t3": {
   "h": "056d36d3",
@@ -1796,8 +1796,8 @@
   "t": "Fais tourner la droite rouge. Le message te dit quand elle est parallèle (//) ou perpendiculaire (⊥) à la droite bleue."
  },
  "p4/paralleles-perpendiculaires/t2": {
-  "h": "a7757d62",
-  "t": "Les mots de la leçon. droite : un trait tout droit qu'on imagine sans fin, des deux côtés. On n'en dessine qu'un morceau. d1, d2 : les noms des droites : la droite 1, la droite 2. parallèles : deux droites qui gardent toujours le même écart et ne se croisent jamais, comme les rails d'un train. perpendiculaires : deux droites qui se croisent en formant un angle droit, comme le coin d'une feuille. Deux droites parallèles ne se croisent jamais : l'écart entre elles reste toujours le même. On écrit d1 // d2 . Deux droites perpendiculaires se croisent en formant un angle droit . On écrit d1 ⊥ d2 . Deux droites peuvent se croiser sans faire d'angle droit. Elles ne sont alors ni parallèles, ni perpendiculaires. Tracer une perpendiculaire : je pose un bord de l'angle droit de l'équerre sur la droite. Puis je trace le long de l'autre bord. Tracer une parallèle sur du papier quadrillé : je garde le même nombre de carreaux d'écart tout le long. Ou je suis une ligne du quadrillage. Dans un rectangle, les côtés opposés sont parallèles. Deux côtés qui se touchent sont perpendiculaires."
+  "h": "3bd5e689",
+  "t": "Les mots de la leçon. droite : un trait tout droit qu'on imagine sans fin, des deux côtés. On n'en dessine qu'un morceau. d1, d2 : les noms des droites : la droite 1, la droite 2. parallèles : deux droites qui gardent toujours le même écart et ne se croisent jamais, comme les rails d'un train. perpendiculaires : deux droites qui se croisent en formant un angle droit, comme le coin d'une feuille. Deux droites parallèles ne se croisent jamais : l'écart entre elles reste toujours le même. On écrit d1 // d2 . Deux droites perpendiculaires se croisent en formant un angle droit . On écrit d1 ⊥ d2 . Deux droites peuvent se croiser sans faire d'angle droit. Elles ne sont alors ni parallèles, ni perpendiculaires. Tracer une perpendiculaire : je pose un bord de l'angle droit de l'équerre sur la droite. Puis je trace le long de l'autre bord. Tracer une parallèle sur du papier quadrillé : je garde le même nombre de carreaux d'écart tout le long. Ou je suis une ligne du quadrillage. Si la droite est penchée, je regarde comment elle avance (par exemple : 3 carreaux à droite pour 1 carreau vers le haut), et je compte la même chose à partir de mon point. Dans un rectangle, les côtés opposés sont parallèles. Deux côtés qui se touchent sont perpendiculaires."
  },
  "p4/paralleles-perpendiculaires/t3": {
   "h": "094c7132",
@@ -1864,8 +1864,8 @@
   "t": "Sur un quadrillage codé, chaque case a un nom : la lettre de sa colonne, puis le chiffre de sa ligne . C4, c'est la colonne C et la ligne 4. Pour décrire un itinéraire, je donne les déplacements l'un après l'autre : « 3 cases vers la droite, puis 2 cases vers le haut ». Je donne aussi des repères : « je passe devant l'école, je tourne après la boulangerie ». Quand je me déplace, je ne compte pas la case où je suis. Je compte les cases que je franchis. La droite et la gauche dépendent de celui qui regarde. Quand une personne est face à moi, sa main droite est de mon côté gauche. De face , je vois l'avant : le visage. De dos , je vois l'arrière. De profil , je vois le côté : un seul œil, et le nez qui dépasse."
  },
  "p4/reperer-plan-code/t3": {
-  "h": "138b7677",
-  "t": "Dans quelle case est l'école ? L'école est dans la colonne D, et dans la ligne 2. J'écris la lettre, puis le chiffre. L'école est en D2. Je pars de A1. J'avance de 3 cases vers la droite, puis de 2 cases vers le haut. Où j'arrive ? Vers la droite, je passe par B1, C1, D1. Puis vers le haut : D2, D3. J'arrive en D3."
+  "h": "e951a7fb",
+  "t": "Dans quelle case est l'école ? L'école est dans la colonne D, et dans la ligne 2. J'écris la lettre, puis le chiffre. L'école est en D2. Je pars de A1. J'avance de 3 cases vers la droite, puis de 2 cases vers le haut. Où est-ce que j'arrive ? Vers la droite, je passe par B1, C1, D1. Puis vers le haut : D2, D3. J'arrive en D3."
  },
  "p4/reperer-plan-code/t4": {
   "h": "5b430439",
@@ -1876,8 +1876,8 @@
   "t": "Choisis le prix d'un kilo. Le tableau se complète : regarde par quel nombre on multiplie pour passer de la 1re ligne à la 2e."
  },
  "p4/tableaux-proportionnalite/t2": {
-  "h": "e859fc28",
-  "t": "Les mots de la leçon. proportionnel : quand l'un devient 2 fois plus grand, l'autre aussi ; quand l'un devient 3 fois plus grand, l'autre aussi. Si j'achète 2 fois plus, je paie 2 fois plus. Une situation est proportionnelle quand, si l'une des deux quantités devient 2 fois (ou 3 fois) plus grande, l'autre aussi. Si 1 kg coute 3 €, alors 2 kg coutent 6 €. Dans le tableau, on passe de la 1 re ligne à la 2 e en multipliant toujours par le même nombre . Ici, c'est fois 3. On peut aussi additionner deux colonnes. Le prix de 5 kg, c'est le prix de 2 kg plus le prix de 3 kg. Ce n'est pas proportionnel si le lien change. Par exemple, l'âge et la taille d'un enfant."
+  "h": "acaad776",
+  "t": "Les mots de la leçon. proportionnel : quand l'un devient 2 fois plus grand, l'autre aussi ; quand l'un devient 3 fois plus grand, l'autre aussi. Si j'achète 2 fois plus, je paie 2 fois plus. Une situation est proportionnelle quand, si l'une des deux quantités devient 2 fois (ou 3 fois) plus grande, l'autre aussi. Si 1 kg coute 3 €, alors 2 kg coutent 6 €. Dans le tableau, on passe de la 1 re ligne à la 2 e en multipliant toujours par le même nombre . Si 1 kg coute 3 €, on multiplie toujours par 3. On peut aussi additionner deux colonnes. Le prix de 5 kg, c'est le prix de 2 kg plus le prix de 3 kg. Ce n'est pas proportionnel si le lien change. Par exemple, l'âge et la taille d'un enfant."
  },
  "p4/tableaux-proportionnalite/t3": {
   "h": "33cbaa80",
@@ -1912,12 +1912,12 @@
   "t": "Les mots de la leçon. critère : la question qu'on se pose pour ranger. Par exemple : la couleur ? la taille ? propriété : ce qu'un objet a ou n'a pas, comme être rouge ou être grand. ensemble : un groupe d'objets entouré d'une ligne fermée, comme un lasso. embranchement : l'endroit où le chemin se sépare en deux, comme une branche. échelle : ce que vaut un trait, ou un carreau, du diagramme. Trier , c'est séparer ce qui a une propriété et ce qui ne l'a pas . Par exemple, rouge ou pas rouge. Classer , c'est faire des groupes selon les réponses possibles à une question, le critère. Par exemple, pour la couleur : les rouges, les bleus, les jaunes. Deux ensembles qui se croisent : au milieu, je mets les objets qui ont les deux propriétés. Dans chaque ensemble, ceux qui n'en ont qu'une. Dehors, ceux qui n'en ont aucune. Un arbre à 3 critères : à chaque embranchement, je réponds oui ou non. Au bout, il y a 8 cases : une pour chaque résultat possible. 2 fois 2 fois 2 égale 8. Un tableau à double entrée : je lis la case qui est au croisement de la ligne et de la colonne. Un diagramme à bandes : la longueur de chaque bande donne le nombre. Je lis d'abord l'échelle : combien vaut un trait."
  },
  "p4/trier-trois-criteres/t3": {
-  "h": "39f8a18d",
-  "t": "L'ensemble A : « porte des lunettes ». L'ensemble B : « a les cheveux bruns ». Léa porte des lunettes et a les cheveux bruns. Où va-t-elle ? Léa a les deux propriétés. Elle va donc dans la partie où les deux ensembles se croisent. Léa est au milieu, dans les deux ensembles. Chaque trait vaut 2 élèves. La bande « vélo » s'arrête au 3e trait. 3 traits de 2 élèves : 3 fois 2 égale 6. 6 élèves viennent à vélo."
+  "h": "950ace0c",
+  "t": "L'ensemble A : « porte des lunettes ». L'ensemble B : « a les cheveux bruns ». Léa porte des lunettes et a les cheveux bruns. Où va-t-elle ? Léa a les deux propriétés. Elle va donc dans la partie où les deux ensembles se croisent. Léa est au milieu, dans les deux ensembles. On compte de 2 en 2. La bande « vélo » s'arrête 3 traits après le 0. Je compte de 2 en 2 : 2, 4, 6. Ou bien : 3 traits de 2 élèves, 3 fois 2 égale 6. 6 élèves viennent à vélo."
  },
  "p4/trier-trois-criteres/t4": {
-  "h": "5b3f6b47",
-  "t": "Ne pas oublier le milieu. un objet qui a les deux propriétés va au milieu , et pas dans un seul des deux ensembles . L'échelle. si un trait vaut 2, la bande qui s'arrête au 3e trait vaut 6 , et pas 3 ."
+  "h": "79ed9ffb",
+  "t": "Ne pas oublier le milieu. un objet qui a les deux propriétés va au milieu , et pas dans un seul des deux ensembles . L'échelle. si l'on compte de 2 en 2, la bande qui s'arrête 3 traits après le 0 vaut 6 , et pas 3 ."
  },
  "p4/volume/t1": {
   "h": "b99f23f6",
