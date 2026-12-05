@@ -29,7 +29,7 @@ const VIE = [
   ['une voiture sur une route toute droite', 'glisser', 'La voiture avance tout droit sans tourner : elle glisse.'],
   ['la grande aiguille d\'une horloge', 'pivoter', 'L\'aiguille tourne autour du centre de l\'horloge : elle pivote.'],
   ['une porte qu\'on ouvre', 'pivoter', 'La porte tourne autour de ses charnières : elle pivote.'],
-  ['une roue de vélo', 'pivoter', 'La roue tourne autour de son axe : elle pivote.'],
+  ['la roue d\'un vélo posé à l\'envers, qu\'on fait tourner à la main', 'pivoter', 'La roue tourne autour de son axe, sans avancer : elle pivote.'],
 ];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {

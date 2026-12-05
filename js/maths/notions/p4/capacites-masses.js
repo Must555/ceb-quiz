@@ -68,7 +68,7 @@ export function explication(q) {
   if (q.type === 'unite') return `<p>${q.bonne.startsWith('une capacité') ? 'On s\'occupe de ce qu\'un récipient peut contenir' : 'On s\'occupe de ce que l\'objet pèse'} : on mesure <b>${q.bonne}</b>.</p>`;
   if (q.type === 'comparer') return `<p>Je mets tout dans la même unité : ${mesure(q.b, q.u2)} = ${mesure(q.b, q.u1)}. Je compare ${mesure(q.a, q.u1)} et ${mesure(q.b, q.u1)} : <b>${q.bonne.replace('<', '&lt;').replace('>', '&gt;')}</b>.</p>`;
   const d = Math.abs(ex(q.u1) - ex(q.u2)), f = espacer(10 ** d);
-  return `<p>1 ${ex(q.u1) > ex(q.u2) ? q.u1 : q.u2} = ${f} ${ex(q.u1) > ex(q.u2) ? q.u2 : q.u1}. ${ex(q.u1) > ex(q.u2) ? `Je multiplie par ${f}` : `Je divise par ${f}`} : ${mesure(q.v, q.u1)} = <b>${mesure(q.v, q.u2)}</b>.</p>`;
+  return `<p>1 ${ex(q.u1) > ex(q.u2) ? q.u1 : q.u2} = ${f} ${ex(q.u1) > ex(q.u2) ? q.u2 : q.u1}. ${ex(q.u1) > ex(q.u2) ? `Je multiplie par ${f}` : `Je divise par ${f}`}. ${mesure(q.v, q.u1)} = <b>${mesure(q.v, q.u2)}</b>.</p>`;
 }
 
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.choix ? '' : `${mesure(q.v, q.u1)} = ${mesure(q.v, q.u2)}.`);

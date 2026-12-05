@@ -39,7 +39,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, ne, id: `a-${ne}-${quoi}`, enonce: `${quoi} en ${ne}. Nous sommes en ${ACTUEL}. Quel âge a-t-${/maison|école/.test(quoi) ? 'elle' : 'il'} ?`, saisie: true, bonne: String(ACTUEL - ne) };
     }
     if (type === 'date-duree') {
-      const [phrase, rep] = choisir(rnd, [['Je suis né en 2016.', 'une date'], ['La garantie de mon vélo est de 2 ans.', 'une durée'], ['Les soldes durent 4 semaines.', 'une durée'], ['À consommer avant le 15 mars.', 'une date'], ['Le colis arrive dans 3 jours.', 'une durée'], ['La fête de l\'école a lieu le 20 juin.', 'une date'], ['J\'ai 10 ans.', 'une durée'], ['La tour a été construite en 1889.', 'une date']]);
+      const [phrase, rep] = choisir(rnd, [['Je suis né(e) en 2016.', 'une date'], ['La garantie de mon vélo est de 2 ans.', 'une durée'], ['Les soldes durent 4 semaines.', 'une durée'], ['À consommer avant le 15 mars.', 'une date'], ['Le colis arrive dans 3 jours.', 'une durée'], ['La fête de l\'école a lieu le 20 juin.', 'une date'], ['J\'ai 10 ans.', 'une durée'], ['La tour a été construite en 1889.', 'une date']]);
       return { type, phrase, id: `dd-${phrase}`, enonce: `« ${phrase} » Est-ce une date (un moment) ou une durée (un temps qui passe) ?`, choix: ['une date', 'une durée'], bonne: rep };
     }
     if (type === 'siecle') {
@@ -69,10 +69,12 @@ export function estJuste(q, r) {
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'conv') return `<p>1 décennie = 10 ans ; 1 siècle = 100 ans. ${q.n} ${q.u} = <b>${q.bonne} ans</b>.</p>`;
-  if (q.type === 'conv-inv') return `<p>1 ${q.u === 'siècles' ? 'siècle = 100' : 'décennie = 10'} ans : ${espacer(q.k * q.f)} : ${q.f} = <b>${q.k}</b>.</p>`;
-  if (q.type === 'age') return `<p>De ${q.ne} à ${ACTUEL} : ${ACTUEL} − ${q.ne} = <b>${ACTUEL - q.ne} ans</b>.</p>`;
+  if (q.type === 'conv-inv') return `<p>1 ${q.u === 'siècles' ? 'siècle = 100' : 'décennie = 10'} ans, donc ${espacer(q.k * q.f)} : ${q.f} = <b>${q.k}</b>.</p>`;
+  if (q.type === 'age') return `<p>De ${q.ne} à ${ACTUEL}, il s'est passé ${ACTUEL} − ${q.ne} = <b>${ACTUEL - q.ne} ans</b>.</p>`;
   if (q.type === 'date-duree') return `<p>${q.bonne === 'une date' ? 'La phrase dit <b>quand</b> : c\'est une date.' : 'La phrase dit <b>combien de temps</b> : c\'est une durée.'}</p>`;
   if (q.type === 'siecle') return `<p>Le ${siecle(q.an)}<sup>e</sup> siècle va de ${(siecle(q.an) - 1) * 100 + 1} à ${siecle(q.an) * 100}. ${q.an % 100 === 0 ? `L'année ${q.an} est la <b>dernière</b> du ${siecle(q.an)}<sup>e</sup> siècle.` : `${q.an} est donc au <b>${siecle(q.an)}<sup>e</sup></b> siècle.`}</p>`;
-  return `<p><b>${q.bonne}</b>. Rappel : 1 an = 12 mois = 365 jours (366 dans une année bissextile).</p>`;
+  const J = { '2 ans': '1 an = 365 jours, donc 2 ans = 2 × 365 = 730 jours.', '1 semaine': '1 semaine = 7 jours, du lundi au dimanche.', '1 année bissextile': 'Une année bissextile a un jour de plus, le 29 février : 365 + 1 = 366 jours.', '1 an = …': '1 an = 12 mois, de janvier à décembre.', '1 an (pas': '1 an = 365 jours (366 dans une année bissextile).' };
+  const k = Object.keys(J).find((x) => (q.txt ?? '').startsWith(x));
+  return `<p>${k ? J[k] : ''} Réponse : <b>${q.bonne}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

@@ -81,7 +81,7 @@ export function explication(q) {
   if (q.type === 'estimer') return `<p>Pour ${q.quoi}, la mesure qui a du sens est <b>${q.bonne}</b>. Repères : un ongle ≈ 1 cm ; une porte ≈ 2 m ; 1 km ≈ 15 minutes à pied.</p>`;
   if (q.type === 'comparer') return `<p>Je mets tout dans la même unité : ${mesure(q.a, q.u1)} et ${mesure(q.b, q.u1)}. ${q.a === q.b ? 'Les deux sont égales' : `${mesure(q.a, q.u1)} ${q.a < q.b ? 'est plus petit que' : 'est plus grand que'} ${mesure(q.b, q.u2)}`} : <b>${q.bonne.replace('<', '&lt;').replace('>', '&gt;')}</b>.</p>`;
   const d = Math.abs(UNITES.longueur[q.u1] - UNITES.longueur[q.u2]);
-  return `<p>De ${q.u1} à ${q.u2}, j'avance de ${d} colonne${d > 1 ? 's' : ''} : ${UNITES.longueur[q.u1] > UNITES.longueur[q.u2] ? `je multiplie par ${espacer(10 ** d)}` : `je divise par ${espacer(10 ** d)}`}.</p><p>Dans l'abaque :</p>${abaque(q.v, q.u1, q.u2)}<p>${q.type === 'complexe' ? complexe(q.v, q.u1, q.u2) : mesure(q.v, q.u1)} = <b>${mesure(q.v, q.u2)}</b>.</p>`;
+  return `<p>De ${q.u1} à ${q.u2}, je me déplace de ${d} colonne${d > 1 ? 's' : ''} vers ${UNITES.longueur[q.u1] > UNITES.longueur[q.u2] ? `la droite, donc je multiplie par ${espacer(10 ** d)}` : `la gauche, donc je divise par ${espacer(10 ** d)}`}.</p><p>Dans l'abaque :</p>${abaque(q.v, q.u1, q.u2)}<p>${q.type === 'complexe' ? complexe(q.v, q.u1, q.u2) : mesure(q.v, q.u1)} = <b>${mesure(q.v, q.u2)}</b>.</p>`;
 }
 
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.choix ? '' : `${q.type === 'complexe' ? complexe(q.v, q.u1, q.u2) : mesure(q.v, q.u1)} = ${mesure(q.v, q.u2)}.`);

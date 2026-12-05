@@ -5,7 +5,7 @@
 // Les décimaux sont manipulés en entiers de millièmes pour éviter les erreurs d'arrondi.
 import { espacer } from '../../lettres.js';
 import { entre, choisir, melanger, sansDoublon, lireNombre, fmt, grand, tableau, choisirType } from '../../outils.js';
-import { prenom, deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
+import { prenom, deuxPrenoms, probleme, explicationProbleme, il } from '../../contextes.js';
 
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Les dixièmes', emoji: '1f331' },
@@ -59,7 +59,7 @@ const MESURES = [
   [(q, m) => `${q} a couru ${m} de kilomètre.`, 'km'],
   [(q, m) => `${q} a acheté un ruban de ${m} de mètre.`, 'm'],
   [(q, m) => `${q} a versé ${m} de litre d'eau dans l'arrosoir.`, 'l'],
-  [(q, m) => `Le cartable de ${q} pèse ${m} de kilogramme.`, 'kg'],
+  [(q, m) => `Le sac de pommes de terre de ${q} pèse ${m} de kilogramme.`, 'kg'],
 ];
 function probleme4(niveau, rnd) {
   const qui = prenom(rnd);
@@ -81,7 +81,7 @@ function probleme4(niveau, rnd) {
   const num = entre(rnd, 1, den === 10 ? 9 : 99);
   if (num % 10 === 0 && den === 100) return null;
   const quoi = den === 10 ? ['Un gâteau est partagé en 10 parts égales.', 'parts'] : ['Une grande tablette de chocolat a 100 carrés égaux.', 'carrés'];
-  return probleme({ id: `pb-f-${num}-${den}`, histoire: `${quoi[0]} ${qui} en mange ${num}.`, question: `Quelle partie ${den === 10 ? 'du gâteau' : 'de la tablette'} a été mangée ? Écris-la avec une virgule.`, calcul: `${num} : ${den}`, k: 3, bonne: ecrire((num * 1000) / den),
+  return probleme({ id: `pb-f-${num}-${den}`, histoire: `${quoi[0]} ${qui} et ${il(qui) === 'elle' ? 'ses amies' : 'ses amis'} en mangent ${num}.`, question: `Quelle partie ${den === 10 ? 'du gâteau' : 'de la tablette'} a été mangée ? Écris-la avec une virgule.`, calcul: `${num} : ${den}`, k: 3, bonne: ecrire((num * 1000) / den),
     cherche: `la partie mangée (${num} ${num > 1 ? quoi[1] : quoi[1].replace(/s$/, '')} sur ${den}), écrite avec une virgule.`, etapes: [`${num} sur ${den}, c'est ${num}/${den} : ${num} ${den === 10 ? 'dixième' : 'centième'}${num > 1 ? 's' : ''}.`, den === 100 && num < 10 ? `${num} centième${num > 1 ? 's' : ''} : le ${num} va au rang des centièmes ; il n'y a aucun dixième, j'écris 0 au rang des dixièmes → ${ecrire(num * 10)}.` : `${num}/${den} = ${ecrire((num * 1000) / den)}`], phrase: `${ecrire((num * 1000) / den)} (${num}/${den}).` });
 }
 
@@ -122,7 +122,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'droite') {
       const a = entre(rnd, 0, 9);
       const k = entre(rnd, 1, 9);
-      return { type, id: `dr-${a}-${k}`, m: a * 1000 + k * 100, a, trait: k, enonce: `Quel nombre la flèche montre-t-elle ?${droiteSvg(a, k)}`, saisie: true, bonne: ecrire(a * 1000 + k * 100), k: 3, papier: `Sur une droite graduée de ${a} à ${a + 1}, partagée en 10 parts égales, la flèche est sur le ${k}e trait après ${a}. Quel nombre montre-t-elle ?` };
+      return { type, id: `dr-${a}-${k}`, m: a * 1000 + k * 100, a, trait: k, enonce: `Quel nombre la flèche montre-t-elle ?${droiteSvg(a, k)}`, saisie: true, bonne: ecrire(a * 1000 + k * 100), k: 3, papier: `Sur une droite graduée de ${a} à ${a + 1}, partagée en 10 parts égales, la flèche est sur le ${k === 1 ? '1er' : `${k}e`} trait après ${a}. Quel nombre montre-t-elle ?` };
     }
     if (type === 'encadrer') {
       const m = tirer(niveau, rnd);
@@ -157,12 +157,12 @@ export function explication(q) {
   const base = `${legende(m)}${tableauDec(m)}`;
   if (q.type === 'rang') return `${base}<p>Le chiffre des ${NOMS[q.i]}s est <b>${chiffreDec(m, q.i)}</b> : c'est le ${['1er', '2e', '3e'][q.i]} chiffre après la virgule.</p>`;
   if (q.type === 'fraction' || q.type === 'fraction-qcm') return `<p>${frac(q.num, q.den)}, c'est ${pl(q.num, NOMS[String(q.den).length - 2])}.</p>${base}<p>${frac(q.num, q.den)} = <b>${ecrire(m)}</b>.</p>`;
-  if (q.type === 'droite') return `<p>Entre ${q.a} et ${q.a + 1}, il y a 10 parts égales : chaque trait ajoute 1 dixième (0,1).</p><p>La flèche est ${q.trait} traits après ${q.a} : ${q.a} + ${ecrire(q.trait * 100)} = <b>${ecrire(m)}</b>.</p>`;
+  if (q.type === 'droite') return `<p>Entre ${q.a} et ${q.a + 1}, il y a 10 parts égales : chaque trait ajoute 1 dixième (0,1).</p><p>La flèche est ${q.trait} trait${q.trait > 1 ? 's' : ''} après ${q.a}, donc ${q.a} + ${ecrire(q.trait * 100)} = <b>${ecrire(m)}</b>.</p>`;
   if (q.type === 'encadrer') return `<p>${ecrire(m)} est entre deux nombres entiers qui se suivent : <b>${Math.floor(m / 1000)}</b> &lt; ${ecrire(m)} &lt; <b>${Math.floor(m / 1000) + 1}</b>.</p>`;
   return `${base}<p><b>${ecrire(m)}</b> = ${[...(m >= 1000 ? [Math.floor(m / 1000)] : []), ...[0, 1, 2].map((i) => chiffreDec(m, i) * 10 ** (2 - i)).filter((x) => x > 0).map((x) => ecrire(x))].join(' + ')}${/,0/.test(ecrire(m)) ? ' ; le 0 garde la place d\'un rang vide.' : '.'}</p>`;
 }
 
-export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'rang' ? '' : `${ecrire(q.m)}${q.num ? ` = ${q.num}/${q.den}` : ''}.`);
+export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'rang' ? '' : q.type === 'encadrer' ? `${Math.floor(q.m / 1000)} < ${ecrire(q.m)} < ${Math.floor(q.m / 1000) + 1}.` : `${ecrire(q.m)}${q.num ? ` = ${q.num}/${espacer(q.den)}` : ''}.`);
 
 // Fiche papier : la droite graduée reste en dessin (SVG) ; les fractions s'impriment aussi.
 export const texte = (q) => q.enonce;

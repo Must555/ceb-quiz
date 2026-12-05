@@ -49,8 +49,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'arrivee' || type === 'depart' || type === 'duree') {
       // Durées vraisemblables pour chaque activité (toujours dans la même heure).
-      const [quoi, dmin, dmax] = choisir(rnd, [['Le trajet en bus', 10, 30], ['La leçon de piscine', 30, 50], ['La récréation', 15, 20], ['Le cours de gym', 40, 50], ['La répétition de musique', 30, 45], ['Le dessin animé', 10, 25]]);
-      const h = entre(rnd, 8, 18), d = entre(rnd, dmin, dmax), a = entre(rnd, 0, 59 - d), b = a + d;
+      const [quoi, dmin, dmax, heures] = choisir(rnd, [['Le trajet en bus', 10, 30, [7, 8, 15, 16]], ['La leçon de piscine', 30, 50, [9, 10, 11, 13, 14]], ['La récréation', 15, 20, [10, 14]], ['Le cours de gym', 40, 50, [9, 10, 11, 13, 14]], ['La répétition de musique', 30, 45, [16, 17, 18]], ['Le dessin animé', 10, 25, [16, 17, 18]]]);
+      const h = choisir(rnd, heures), d = entre(rnd, dmin, dmax), a = entre(rnd, 0, 59 - d), b = a + d;
       if (type === 'arrivee') return { type, h, a, d, id: `ar-${h}-${a}-${d}`, enonce: `${quoi} commence à <b>${hm(h, a)}</b> et dure <b>${d} minutes</b>. À quelle heure finit-${quoi.startsWith('La') ? 'elle' : 'il'} ?`, saisie: true, bonne: hm(h, b) };
       if (type === 'depart') return { type, h, a, d, id: `de-${h}-${a}-${d}`, enonce: `${quoi} dure <b>${d} minutes</b> et finit à <b>${hm(h, b)}</b>. À quelle heure a-t-${quoi.startsWith('La') ? 'elle' : 'il'} commencé ?`, saisie: true, bonne: hm(h, a) };
       const vue = niveau === 2 && rnd() < 0.5;
@@ -83,15 +83,15 @@ export function estJuste(q, r) {
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'lire') {
-    const grandeA = q.m === 0 ? 'La grande aiguille est sur le 12 : c\'est l\'heure pile.' : q.m % 5 === 0 ? `La grande aiguille est sur le ${q.m / 5} : ${q.m / 5} × 5 = ${q.m} minutes.` : `La grande aiguille est ${q.m % 5} petit${q.m % 5 > 1 ? 's' : ''} trait${q.m % 5 > 1 ? 's' : ''} après le ${Math.floor(q.m / 5) || 12} : ${Math.floor(q.m / 5) * 5} + ${q.m % 5} = ${pl(q.m, 'minute')}.`;
+    const grandeA = q.m === 0 ? 'La grande aiguille est sur le 12 : c\'est l\'heure pile.' : q.m % 5 === 0 ? `La grande aiguille est sur le ${q.m / 5}, donc ${q.m / 5} × 5 = ${q.m} minutes.` : `La grande aiguille est ${q.m % 5} petit${q.m % 5 > 1 ? 's' : ''} trait${q.m % 5 > 1 ? 's' : ''} après le ${Math.floor(q.m / 5) || 12}, donc ${Math.floor(q.m / 5) * 5} + ${q.m % 5} = ${pl(q.m, 'minute')}.`;
     return `<p>La petite aiguille montre ${q.h} heure${q.h > 1 ? 's' : ''}${q.m ? ` (elle a dépassé le ${q.h})` : ''}. ${grandeA} Il est <b>${q.bonne}</b>.</p>`;
   }
-  if (q.type === 'conv') return `<p>${q.sorte === 'h-min' ? '1 h = 60 min' : q.sorte === 'min-s' ? '1 min = 60 s' : q.sorte === 'demi' ? 'Une demi-heure, c\'est la moitié de 60 min' : 'Un quart d\'heure = 15 min, trois quarts = 3 × 15'} : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'conv') return `<p>${q.sorte === 'h-min' ? '1 h = 60 min. Je compte 60 minutes par heure' : q.sorte === 'min-s' ? '1 min = 60 s. Je compte 60 secondes par minute' : q.sorte === 'demi' ? 'Une demi-heure, c\'est la moitié de 60 min, donc 30 min' : 'Un quart d\'heure = 15 min, donc trois quarts d\'heure = 3 × 15 = 45 min'}. Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'quart') return `<p>${q.m === 15 ? '« Et quart » = 15 minutes après l\'heure.' : q.m === 30 ? '« Et demie » = 30 minutes après l\'heure.' : `« Moins le quart » = 15 minutes avant ${q.h + 1} h, donc ${q.h} h 45.`} Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'arrivee') return `<p>${q.a} min + ${q.d} min = ${q.a + q.d} min : c'est toujours la même heure. Fin : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'depart') return `<p>J'enlève la durée aux minutes : ${q.a + q.d} − ${q.d} = ${q.a}. Début : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'duree') return `<p>Même heure : je soustrais les minutes, ${q.a + q.d} − ${q.a} = <b>${q.d} min</b>.</p>`;
-  if (q.type === 'secondes') return q.sorte === 'vers-s' ? `<p>1 min = 60 s : ${q.m} × 60 = ${q.m * 60} s, plus ${q.s} s = <b>${q.bonne} s</b>.</p>` : `<p>${q.m * 60 + q.s} s = ${q.m} × 60 s + ${q.s} s : <b>${pl(q.m, 'minute')}</b> et ${q.s} secondes.</p>`;
+  if (q.type === 'secondes') return q.sorte === 'vers-s' ? `<p>1 min = 60 s, donc ${q.m} × 60 = ${q.m * 60} s, plus ${q.s} s = <b>${q.bonne} s</b>.</p>` : `<p>${q.m * 60 + q.s} s = ${q.m} × 60 s + ${q.s} s, donc <b>${pl(q.m, 'minute')}</b> et ${q.s} secondes.</p>`;
   if (q.type === 'lire-s') return `<p>${q.sur === 'horloge' ? `La petite aiguille montre ${q.h} h, la grande ${q.m} min, la trotteuse ${q.s} s` : `L'écran montre les heures, puis les minutes, puis les secondes : ${q.h}, ${q.m}, ${q.s}`}. Il est <b>${q.bonne}</b>.</p>`;
   return `<p>Pour ${q.quoi}, la durée qui a du sens est <b>${q.bonne}</b>.</p>`;
 }

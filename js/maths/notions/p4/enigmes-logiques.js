@@ -53,7 +53,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 export function explication(q) {
   const th = THEMES[q.th], cases = q.enfants.map((_, e) => th.titres.map((__, c) => (q.sol[e] === c ? '✓' : '✗')));
   // La ligne (ou la colonne) qui donne la réponse : trois ✗, il reste une seule case.
-  const decisif = q.sorte === 'quoi' ? `Dans la ligne de ${q.enfants[q.k]}, il y a ✗ pour ${th.titres.filter((_, c) => c !== q.sol[q.k]).join(', ')} : il ne reste que <b>${q.bonne}</b>.` : `Dans la colonne « ${th.titres[q.k]} », il y a ✗ pour ${q.enfants.filter((_, e) => q.sol[e] !== q.k).join(', ')} : il ne reste que <b>${q.bonne}</b>.`;
+  const decisif = q.sorte === 'quoi' ? `Dans la ligne ${/^[AEIOUÉÈ]/.test(q.enfants[q.k]) ? 'd\'' : 'de '}${q.enfants[q.k]}, il y a ✗ pour ${th.titres.filter((_, c) => c !== q.sol[q.k]).join(', ')} : il ne reste ${/^[AEIOUÉÈ]/.test(q.bonne) ? 'qu\'' : 'que '}<b>${q.bonne}</b>.` : `Dans la colonne « ${th.titres[q.k]} », il y a ✗ pour ${q.enfants.filter((_, e) => q.sol[e] !== q.k).join(', ')} : il ne reste ${/^[AEIOUÉÈ]/.test(q.bonne) ? 'qu\'' : 'que '}<b>${q.bonne}</b>.`;
   return `<p>Je note chaque indice : ✓ pour « oui », ✗ pour « non ». Après un ✓, je mets des ✗ dans le reste de sa ligne et de sa colonne. Quand il ne reste qu'une case libre dans une ligne ou une colonne, c'est un ✓.</p>${dessin(tableau2(q.enfants, th.titres, cases))}<p>${decisif}</p>`;
 }
 export const bravo = (q) => `C'est bien ${q.sorte === 'qui' ? q.bonne : THEMES[q.th].choses[q.sol[q.k]]}.`;
