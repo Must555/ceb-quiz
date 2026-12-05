@@ -619,3 +619,10 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .ecran-calc { font-family:ui-monospace, Menlo, monospace; background:#cfe3c6; color:#17301a; border-radius:6px; padding:1px 8px; letter-spacing:1px; }
 .g4-pointille { stroke:#e0533f; stroke-width:2; stroke-dasharray:6 5; fill:none; }
 .abaque.serre th, .abaque.serre td { min-width:23px; padding:0; height:36px; font-size:19px; } .abaque.serre th { font-size:13px; padding:2px 0; }
+/* P6 Géométrie et Données */
+.p6-axe { stroke-width:2; }
+.p6-seg { stroke:var(--txt); stroke-width:2.5; stroke-linecap:round; } .p6-droite { stroke:var(--txt); stroke-width:2; }
+.p6-neuf { stroke:#e0533f; }
+.p6-br { font-size:13px; } .p6-f { font-size:14px; }
+.p6-baton { stroke:#2f6fe0; stroke-width:6; stroke-linecap:round; }
+.p6-q { text-anchor:start; font-size:13px; }
