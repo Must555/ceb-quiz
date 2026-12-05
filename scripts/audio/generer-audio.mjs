@@ -38,7 +38,7 @@ async function synthese(texte, voix, debut = 0, pauses = false) {
 }
 // Un silence MP3 de la même qualité : on synthétise une pause SSML une seule fois.
 const silences = {};
-const SILENCE_EN_PLUS = await readFile('scripts/audio/silence-600.mp3');
+const SILENCE_EN_PLUS = await readFile('scripts/audio/silence-en-plus.mp3');
 async function silence(ms) {
   if (!silences[ms]) {
     const ssml = `<speak version="1.0" xml:lang="fr-BE"><voice name="${VOIX[1]}"><break time="${ms}ms"/></voice></speak>`;
@@ -86,7 +86,7 @@ if (commande.mode === 'maths') {
     if (!refaire && idx.fichiers[cle]?.h === h && avant.voix === voix && avant.vitesse === vitesse && avant.debut === debut) continue;
     const nom = `${cle.replace(/\//g, '-')}.mp3`;
     const t0 = Date.now();
-    // + 0,6 s de silence MP3 fait sur place (aucun caractère Azure) : avec les 0,4 s du SSML, environ 1 s avant la voix.
+    // + 1 s de silence MP3 fait sur place (aucun caractère Azure) : avec les 0,4 s du SSML, environ 1,5 s avant la voix.
     await writeFile(`assets/audio/maths/${nom}`, Buffer.concat([SILENCE_EN_PLUS, await synthese(t, voix, debut, true)]));
     idx.fichiers[cle] = { h, f: nom, p: PAUSES };
     n++; car += t.length;
