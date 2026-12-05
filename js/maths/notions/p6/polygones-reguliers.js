@@ -20,7 +20,7 @@ const OBJETS = [
   [8, 'Un kiosque a la forme d\'un octogone régulier.', [3, 4, 5], 'm'],
   [6, 'Un bac à sable a la forme d\'un hexagone régulier.', [2, 3], 'm'],
   [5, 'Un parterre de fleurs a la forme d\'un pentagone régulier.', [4, 6, 8], 'm'],
-  [10, 'Un dessin a la forme d\'un décagone régulier.', [2, 3, 4], 'cm'],
+  [10, 'Un dessous de plat a la forme d\'un décagone régulier.', [5, 6, 8], 'cm'],
   [9, 'Un sous-verre a la forme d\'un ennéagone régulier.', [3, 4], 'cm'],
   [7, 'Une pièce de jeu a la forme d\'un heptagone régulier.', [2, 3, 5], 'cm'],
 ];
@@ -59,7 +59,7 @@ const propres = {
   },
   axes: (niveau, rnd) => {
     const n = choisir(rnd, niveau === 0 ? [5, 6] : [3, 4, 5, 6, 7, 8, 9, 10]), nom = n === 3 ? 'triangle équilatéral' : n === 4 ? 'carré' : `${NOMS_POLY[n]} régulier`;
-    return { type: 'axes', n, id: `a-${n}`, enonce: `Combien d'axes de symétrie a ce ${nom} ?${dessin(polyReg(n))}`, saisie: true, bonne: n };
+    return { type: 'axes', n, id: `a-${n}`, enonce: `Combien d'axes de symétrie a ${/^[aeiouéh]/.test(nom) ? 'cet' : 'ce'} ${nom} ?${dessin(polyReg(n))}`, saisie: true, bonne: n };
   },
   quisuisje: (niveau, rnd) => { const [d, bonne, faux, pourquoi] = choisir(rnd, QUI); return situation({ id: `q-${d}`, question: `${d} Qui suis-je ?`, choix: melanger([bonne, ...faux], rnd), bonne, pourquoi }); },
   vf: (niveau, rnd) => { const [d, v, pourquoi] = choisir(rnd, VF); return situation({ id: `v-${d}`, question: `Vrai ou faux ? ${d}`, choix: ['vrai', 'faux'], bonne: v ? 'vrai' : 'faux', pourquoi: `${v ? 'Vrai' : 'Faux'}. ${pourquoi}` }); },
@@ -78,7 +78,7 @@ export const { creerQuestion, estJuste, explication, bravo, texte } = lecon({
   explication: (q) => {
     if (q.type === 'nom') return `<p>Je compte les côtés : il y en a ${q.n}. Un polygone de ${q.n} côtés s'appelle <b>${q.bonne}</b>.</p>`;
     if (q.type === 'cotes') return `<p>Le nom dit le nombre de côtés : ${NOMS_POLY[q.n]}, c'est <b>${q.n}</b> côtés.</p>`;
-    if (q.type === 'regulier') return `<p>Un polygone régulier a tous ses côtés de même longueur et tous ses angles égaux. Les deux autres sont étirés : leurs côtés ne sont pas tous égaux. Le polygone régulier est le <b>${q.bonne}</b>.</p>`;
+    if (q.type === 'regulier') return `<p>Un polygone régulier a tous ses côtés de même longueur et tous ses angles égaux. Les deux autres sont étirés : leurs côtés ne sont pas tous égaux. C'est le polygone <b>${q.bonne}</b>.</p>`;
     if (q.type === 'axes') return `<p>Un polygone régulier a autant d'axes de symétrie que de côtés. Il a ${q.n} côtés, donc <b>${q.n}</b> axes.</p>${dessin(polyReg(q.n, { axes: true }))}`;
     if (q.type === 'perimetre') return `<p>Il a ${q.n} côtés de ${q.c} ${q.u}. Je multiplie : ${q.n} × ${q.c} = <b>${q.bonne} ${q.u}</b>.</p>`;
     return `<p>Ses ${q.n} côtés sont égaux. Je partage le périmètre en ${q.n} : ${q.n * q.c} : ${q.n} = <b>${q.c} ${q.u}</b>.</p>`;

@@ -62,9 +62,9 @@ export function vue(cases, { c = 20 } = {}) {
 // Cubes [[x, y, z]] (x vers la droite, y vers le haut, z vers le fond) → vues (sans doublon).
 const uniq = (l) => [...new Map(l.map((p) => [p.join(','), p])).values()];
 export const vueFace = (cubes) => uniq(cubes.map(([x, y]) => [x, y]));
-// Vue de dessus : le devant (z = 0) en bas du dessin. Vue de droite : on regarde depuis la droite, le devant est à droite.
+// Vue de dessus : le devant (z = 0) en bas du dessin. Vue de droite : on regarde depuis la droite, le devant est à gauche.
 export const vueDessus = (cubes) => uniq(cubes.map(([x, , z]) => [x, z]));
-export const vueDroite = (cubes) => { const zmax = Math.max(...cubes.map((p) => p[2])); return uniq(cubes.map(([, y, z]) => [zmax - z, y])); };
+export const vueDroite = (cubes) => uniq(cubes.map(([, y, z]) => [z, y]));
 export const cleVue = (v) => { const x0 = Math.min(...v.map((p) => p[0])), y0 = Math.min(...v.map((p) => p[1])); return v.map(([x, y]) => `${x - x0},${y - y0}`).sort().join(';'); };
 
 // ------------------------------------------------------------ constructions pas à pas (1 cm = 20 px)

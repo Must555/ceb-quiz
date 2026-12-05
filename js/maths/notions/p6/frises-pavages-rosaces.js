@@ -32,7 +32,7 @@ const propres = {
   },
   pavevf: (niveau, rnd) => {
     const n = choisir(rnd, [3, 4, 5, 6, 8]);
-    return situation({ id: `pv-${n}`, question: `Peut-on paver une surface, sans trou ni chevauchement, avec seulement des ${NOM[n]} ?`, choix: ['oui', 'non'], bonne: PAVE[n] ? 'oui' : 'non', pourquoi: PAVE[n] ? `Oui : les ${NOM[n]} pavent tout seuls, comme le triangle équilatéral, le carré et l'hexagone régulier.` : `Non : avec des ${NOM[n]}, il reste des trous. Seuls le triangle équilatéral, le carré et l'hexagone régulier pavent tout seuls.` });
+    return situation({ id: `pv-${n}`, question: `Peut-on paver une surface, sans trou ni chevauchement, avec seulement des ${NOM[n]} ?`, choix: ['oui', 'non'], bonne: PAVE[n] ? 'oui' : 'non', pourquoi: PAVE[n] ? 'Oui. Seuls trois polygones réguliers pavent tout seuls : le triangle équilatéral, le carré et l\'hexagone régulier.' : `Non : avec des ${NOM[n]}, il reste des trous. Seuls le triangle équilatéral, le carré et l'hexagone régulier pavent tout seuls.` });
   },
   octo: (niveau, rnd) => situation({ id: `o-${entre(rnd, 0, 2)}`, question: 'Des octogones réguliers laissent des trous quand on pave. Avec quelle figure peut-on remplir ces trous ?', choix: melanger(['des carrés', 'des disques', 'des pentagones'], rnd), bonne: 'des carrés', pourquoi: 'Entre quatre octogones réguliers, il reste un trou carré : on le remplit avec un carré.' }),
 };

@@ -48,7 +48,7 @@ const ERR = [
   (r) => ['un triangle équilatéral de 6 cm de côté', ['Je trace [AB] de 6 cm.', `J'ouvre le compas de ${r} cm.`, 'Je trace un arc depuis A et un arc depuis B.', 'Je relie le point C à A et à B.'], 2, `Pour un triangle équilatéral, l'ouverture est la longueur AB : 6 cm, et pas ${r} cm.`],
   () => ['un losange', ['Je trace [AC] et je marque son milieu O.', 'Je trace un segment [BD] qui coupe [AC] en O, sans angle droit.', 'Je relie A, B, C et D.'], 2, 'Les diagonales d\'un losange sont perpendiculaires : il faut l\'équerre en O.'],
 ];
-const ROM = ['A', 'B', 'C', 'D'];
+const ROM = ['★', '●', '▲', '■']; // pas de lettres : les étapes parlent déjà des points A, B, C, D
 const propres = {
   instrument: (niveau, rnd) => {
     const [a, b] = choisir(rnd, INSTR);
@@ -63,7 +63,7 @@ const propres = {
     const r = entre(rnd, 2, 6);
     return { type: 'ouverture', k, r, id: `o4-${r}`, enonce: `Je trace un hexagone régulier dans un cercle de ${r} cm de rayon. Quel est le périmètre de l'hexagone, en cm ?`, saisie: true, bonne: 6 * r };
   },
-  figure: (niveau, rnd) => { const [d, bonne, faux, pourquoi] = choisir(rnd, FIG); return situation({ id: `f-${d}`, question: `${d} Quelle figure ai-je tracée ?`, choix: melanger([bonne, ...faux], rnd), bonne, pourquoi }); },
+  figure: (niveau, rnd) => { const [d, bonne, faux, pourquoi] = choisir(rnd, FIG); return situation({ id: `f-${d}`, question: `${d} Quel est le nom le plus précis de la figure que j'ai tracée ?`, choix: melanger([bonne, ...faux], rnd), bonne, pourquoi }); },
   ordre: (niveau, rnd) => {
     const nom = choisir(rnd, Object.keys(PROG)), et = PROG[nom], n = et.length, perm = melanger([...Array(n).keys()], rnd);
     if (perm.every((x, i) => x === i)) perm.reverse();
@@ -73,7 +73,7 @@ const propres = {
     while (faux.size < 2) { const p = melanger([...Array(n).keys()], rnd).map(lettre).join(' – '); if (p !== bonne) faux.add(p); }
     return situation({
       id: `r-${nom}-${perm.join('')}`,
-      question: `Pour tracer ${nom}, dans quel ordre faut-il faire ces étapes ?<ul class="p6-etapes">${perm.map((e, i) => `<li><b>${ROM[i]}.</b> ${et[e]}</li>`).join('')}</ul>`,
+      question: `Pour tracer ${nom}, dans quel ordre faut-il faire ces étapes ?<ul class="p6-etapes">${perm.map((e, i) => `<li><b>${ROM[i]}</b> ${et[e]}</li>`).join('')}</ul>`,
       choix: melanger([bonne, ...faux], rnd), bonne,
       pourquoi: `Le bon ordre : ${et.map((x, i) => `${i + 1}. ${x}`).join(' ')}`,
     });

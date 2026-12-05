@@ -22,11 +22,11 @@ const que = (p) => (/^[AEIOUÉH]/.test(p) ? `qu'${p}` : `que ${p}`);
 const THEMES = [
   { choses: ['le foot', 'la natation', 'la danse', 'le judo', 'le tennis'], verbe: 'fait', verbes: 'font',
     a: (p, c) => `${p} fait ${du(c)}.`, na: (p, c) => `${p} ne fait pas ${/^[aeiouéh]/.test(sansArt(c)) ? 'd\'' : 'de '}${sansArt(c)}.`,
-    nini: (p, c, d) => `${p} ne fait ni ${du(c)} ni ${du(d)}.`, ninis: (p, q, c) => `Ni ${p} ni ${q} ne font ${du(c)}.`,
+    nini: (p, c, d) => `${p} ne fait ni ${sansArt(c)} ni ${sansArt(d)}.`, ninis: (p, q, c) => `Ni ${p} ni ${q} ne font ${/^[aeiouéh]/.test(sansArt(c)) ? 'd\'' : 'de '}${sansArt(c)}.`,
     age: (p, c) => `L'enfant qui fait ${du(c)} est plus âgé ${que(p)}.`, qui: (c) => `Qui fait ${du(c)} ?`, quoi: (p) => `Quel sport fait ${p} ?` },
   { choses: ['le piano', 'la guitare', 'le violon', 'la flute', 'la batterie'], verbe: 'joue', verbes: 'jouent',
     a: (p, c) => `${p} joue ${du(c)}.`, na: (p, c) => `${p} ne joue pas ${/^[aeiouéh]/.test(sansArt(c)) ? 'd\'' : 'de '}${sansArt(c)}.`,
-    nini: (p, c, d) => `${p} ne joue ni ${du(c)} ni ${du(d)}.`, ninis: (p, q, c) => `Ni ${p} ni ${q} ne jouent ${du(c)}.`,
+    nini: (p, c, d) => `${p} ne joue ni ${du(c)} ni ${du(d)}.`, ninis: (p, q, c) => `Ni ${p} ni ${q} ne jouent ${/^[aeiouéh]/.test(sansArt(c)) ? 'd\'' : 'de '}${sansArt(c)}.`,
     age: (p, c) => `L'enfant qui joue ${du(c)} est plus âgé ${que(p)}.`, qui: (c) => `Qui joue ${du(c)} ?`, quoi: (p) => `De quel instrument joue ${p} ?` },
   { choses: ['le chat', 'le chien', 'le lapin', 'le hamster', 'le perroquet'],
     a: (p, c) => `${p} a ${c.replace(/^le /, 'un ')}.`, na: (p, c) => `${p} n'a pas de ${sansArt(c)}.`,
@@ -65,6 +65,10 @@ function enigme(niveau, rnd, n) {
   }
   // On retire les indices devenus inutiles : il ne reste que ceux dont on a besoin.
   for (let i = ind.length - 1; i >= 0; i--) { const sans = ind.filter((_, j) => j !== i); if (compatibles(n, sans).length === 1) ind = sans; }
+  // « L'enfant qui fait c est plus âgé que p » : jamais de cercle (A plus âgé que B, et B plus âgé que A).
+  const ages = ind.filter((i) => i.sorte === 'age').map((i) => [sol.indexOf(i.cases[0][1]), i.cases[0][0]]);
+  const cercle = (a, vus = new Set()) => ages.some(([x, y]) => x === a && (vus.has(y) || cercle(y, new Set([...vus, y]))));
+  if (ages.some(([x]) => cercle(x, new Set([x])))) return null;
   if (compatibles(n, ind).length !== 1 || ind.length > maxInd || !ind.some((i) => i.sorte === 'nini' || i.sorte === 'ninis')) return null;
   return { sol, ind: melanger(ind, rnd) };
 }
@@ -79,7 +83,7 @@ const propres = {
   age: (niveau, rnd) => {
     const t = entre(rnd, 0, THEMES.length - 1), th = THEMES[t], [p, q] = melanger([...PRENOMS], rnd), c = entre(rnd, 0, 4), autre = rnd() < 0.5;
     return situation({ id: `a-${t}-${p}-${q}-${c}-${autre}`, question: `Indice : « ${th.age(p, th.choses[c])} » Que mets-tu dans la case ${autre ? q : p} – ${sansArt(th.choses[c])} ?`, choix: ['✓', '✗', 'je ne peux pas savoir'], bonne: autre ? 'je ne peux pas savoir' : '✗',
-      pourquoi: autre ? `L'indice parle ${deP(p)}, pas ${deP(q)}. Pour ${q}, on ne peut pas encore savoir.` : `${p} ne peut pas être plus âgé que lui-même ou qu'elle-même. Ce n'est donc pas ${p} : je mets une croix.` });
+      pourquoi: autre ? `L'indice parle ${deP(p)}, pas ${deP(q)}. Pour ${q}, on ne peut pas encore savoir.` : `Personne ne peut être plus âgé que soi-même : ce n'est donc pas ${p}. Je mets une croix.` });
   },
   enigme4: (niveau, rnd) => propres.enigme(niveau, rnd, 4),
   enigme: (niveau, rnd, n = 5) => {

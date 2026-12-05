@@ -16,7 +16,7 @@
   "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
  ],
  "decouvrir": {
-  "consigne": "Place chaque animal dans l'arbre : d'abord « Combien de pattes ? », puis « Vole-t-il ? ». Ensuite, place les mêmes animaux dans les trois ensembles.",
+  "consigne": "Touche chaque animal pour suivre son chemin dans l'arbre : d'abord « Combien de pattes ? », puis « Vole-t-il ? ». Ensuite, affiche les mêmes animaux dans les trois ensembles.",
   "manip": "arbre6",
   "options": {}
  },
@@ -40,12 +40,12 @@
    "resultat": "6 menus différents"
   },
   {
-   "titre": "D'un côté : le chat, le chien, la vache. De l'autre : la poule, le canard. Quel est le critère ?",
+   "titre": "D'un côté : le chat, le chien, la vache. De l'autre : la poule, le serpent. Quel est le critère ?",
    "etapes": [
     "Le chat, le chien et la vache ont 4 pattes.",
-    "La poule et le canard ont 2 pattes."
+    "La poule a 2 pattes, et le serpent n'en a pas : ils n'ont pas 4 pattes."
    ],
-   "resultat": "Le critère : le nombre de pattes"
+   "resultat": "Le critère : « A-t-il 4 pattes ? »"
   }
  ],
  "pieges": [

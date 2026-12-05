@@ -78,6 +78,6 @@ export const { creerQuestion, estJuste, explication, bravo, texte } = lecon({
     if (q.type === 'deplie') return `<p>Je plie dans ma tête : la face « ? » est opposée à la face ${q.opp}. Deux faces opposées font 7 : 7 − ${q.opp} = <b>${q.bonne}</b>.</p>`;
     if (q.type === 'compter') return `<p>Je compte les cubes un par un, sans oublier ceux du fond et ceux du dessus : il y en a <b>${q.bonne}</b>.</p>`;
     if (q.type === 'pile') return `<p>J'additionne les cubes de chaque case, même ceux qu'on ne voit pas d'en haut : ${q.hauts.join(' + ')} = <b>${q.bonne}</b>.</p>`;
-    return `<p>Vu ${NOMS_VUE[q.quelle]}, on voit ${q.quelle === 'dessus' ? 'le dessus des cubes, comme un oiseau, le devant en bas du dessin' : q.quelle === 'face' ? 'le devant des cubes, comme sur une photo prise en face' : 'le côté droit des cubes, le devant à droite du dessin'}. C'est le dessin <b>${q.bonne}</b>.</p>`;
+    return `<p>Vu ${NOMS_VUE[q.quelle]}, on voit ${q.quelle === 'dessus' ? 'le dessus des cubes, comme un oiseau, le devant en bas du dessin' : q.quelle === 'face' ? 'le devant des cubes, comme sur une photo prise en face' : 'le côté droit des cubes, le devant à gauche du dessin'}. C'est le dessin <b>${q.bonne}</b>.</p>`;
   },
 });

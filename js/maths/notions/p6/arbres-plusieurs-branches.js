@@ -45,10 +45,10 @@ const TRI = [
   ['On range les animaux selon leur nombre de pattes : 0, 2, 4, 6 ou 8.', 'classer'], ['On range les élèves selon leur saison de naissance : hiver, printemps, été, automne.', 'classer'],
 ];
 const CHOIX = [
-  ['entrées', 'plats', 'Au restaurant, on choisit une entrée, puis un plat.', 'menus'],
-  ['t-shirts', 'shorts', 'Pour le sport, Lucas choisit un t-shirt, puis un short.', 'tenues'],
-  ['parfums de glace', 'sortes de cornet', 'Chez le glacier, Emma choisit un parfum, puis une sorte de cornet.', 'glaces'],
-  ['couleurs de vélo', 'couleurs de casque', 'Théo choisit la couleur de son vélo, puis celle de son casque.', 'possibilités'],
+  ['entrées', 'plats', 'Au restaurant, on choisit une entrée, puis un plat.', 'menus', 'Chacune', 'chacun'],
+  ['t-shirts', 'shorts', 'Pour le sport, Lucas choisit un t-shirt, puis un short.', 'tenues', 'Chacun', 'chacun'],
+  ['parfums de glace', 'sortes de cornet', 'Chez le glacier, Emma choisit un parfum, puis une sorte de cornet.', 'glaces', 'Chacun', 'chacune'],
+  ['couleurs de vélo', 'couleurs de casque', 'Théo choisit la couleur de son vélo, puis celle de son casque.', 'choix', 'Chacune', 'chacune'],
 ];
 const propres = {
   trier: (niveau, rnd) => { const [d, r] = choisir(rnd, TRI); return situation({ id: `t-${d}`, question: `${d} Est-ce trier ou classer ?`, choix: ['trier', 'classer'], bonne: r, pourquoi: r === 'trier' ? 'Il y a deux groupes : ceux qui ont la propriété, et ceux qui ne l\'ont pas. C\'est trier.' : 'Il y a plusieurs groupes, un pour chaque réponse. C\'est classer.' }); },
@@ -73,8 +73,8 @@ const propres = {
     return situation({ id: `k-${nom}-${groupe.map((a) => a[0]).join()}`, question: `D'un côté : ${oui.map((a) => a[0]).join(', ')}. De l'autre : ${non.map((a) => a[0]).join(', ')}. Quel est le critère ?`, choix: melanger([nom, ...deux], rnd), bonne: nom, pourquoi: `Les animaux du premier groupe répondent « oui » à la question ${nom}. Ceux de l'autre répondent « non ».` });
   },
   possibilites: (niveau, rnd) => {
-    const [x, y, phrase, quoi] = choisir(rnd, CHOIX), a = entre(rnd, 2, niveau === 2 ? 5 : 4), b = entre(rnd, 2, 3);
-    return { type: 'possibilites', a, b, x, y, quoi, id: `p-${x}-${a}-${b}`, enonce: `${phrase} Il y a ${a} ${x} et ${b} ${y}. Combien de ${quoi} différent${quoi === 'glaces' || quoi === 'tenues' || quoi === 'possibilités' ? 'e' : ''}s peut-on faire ?`, saisie: true, bonne: a * b };
+    const [x, y, phrase, quoi, ch1, ch2] = choisir(rnd, CHOIX), a = entre(rnd, 2, niveau === 2 ? 5 : 4), b = entre(rnd, 2, 3);
+    return { type: 'possibilites', a, b, x, y, quoi, ch1, ch2, id: `p-${x}-${a}-${b}`, enonce: `${phrase} Il y a ${a} ${x} et ${b} ${y}. ${quoi === 'choix' ? 'Combien de choix différents Théo peut-il faire ?' : `Combien de ${quoi} différent${quoi === 'glaces' || quoi === 'tenues' ? 'e' : ''}s peut-on faire ?`}`, saisie: true, bonne: a * b };
   },
 };
 export const { creerQuestion, estJuste, explication, bravo, texte } = lecon({
@@ -82,8 +82,8 @@ export const { creerQuestion, estJuste, explication, bravo, texte } = lecon({
   repris: { zone: [P5, 0, 'zone'], seul: [P5, 0, 'seul'], et: [P5, 1, 'et'], mais: [P5, 2, 'mais'], arbre: [P4, [1, 1, 2], 'arbre'] },
   plan: [['trier', 'chemin', 'zone', 'seul', 'chemin'], ['critere', 'chemin', 'et', 'groupes', 'arbre', 'possibilites'], ['possibilites', 'mais', 'critere', 'groupes', 'arbre', 'possibilites']],
   explication: (q) => {
-    if (q.type === 'chemin') return `<p>D'abord, ${q.a} a ${pattes(q.n)} : je suis la branche « ${pattes(q.n)} ». ${q.double ? `Ensuite, est-ce qu'il vole ? ${q.vole ? 'Oui' : 'Non'} : je suis la branche « ${q.vole ? 'oui' : 'non'} ». ` : 'Cette branche ne se sépare pas. '}J'arrive au bout <b>${q.bonne}</b>.</p>`;
+    if (q.type === 'chemin') return `<p>D'abord, ${q.a} a ${pattes(q.n)} : je suis la branche « ${pattes(q.n)} ». ${q.double ? `Ensuite, est-ce que cet animal vole ? ${q.vole ? 'Oui' : 'Non'} : je suis la branche « ${q.vole ? 'oui' : 'non'} ». ` : 'Cette branche ne se sépare pas. '}J'arrive au bout <b>${q.bonne}</b>.</p>`;
     if (q.type === 'groupes') return `<p>Chaque bout de branche est un groupe. Je compte les bouts, tout à droite : il y en a <b>${q.bonne}</b>.</p>`;
-    return `<p>Je fais un arbre. Chacun des ${q.a} ${q.x} ouvre ${q.b} branches, une pour chacun des ${q.y}. ${q.a} fois ${q.b} branches : ${q.a} × ${q.b} = <b>${q.bonne}</b>.</p><p>Additionner ${q.a} + ${q.b} serait faux : chaque choix va avec chaque autre.</p>`;
+    return `<p>Je fais un arbre. ${q.ch1} des ${q.a} ${q.x} ouvre ${q.b} branches, une pour ${q.ch2} des ${q.y}. ${q.a} fois ${q.b} branches : ${q.a} × ${q.b} = <b>${q.bonne}</b>.</p><p>Additionner ${q.a} + ${q.b} serait faux : chaque choix va avec chaque autre.</p>`;
   },
 });

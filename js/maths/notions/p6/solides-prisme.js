@@ -33,7 +33,7 @@ const QUI = [
   ['J\'ai 2 bases hexagonales et 6 faces rectangulaires.', 'un prisme droit à base hexagonale', ['une pyramide à base hexagonale', 'un cylindre'], '2 bases pareilles reliées par des rectangles : c\'est un prisme droit. Sa base est un hexagone.'],
   ['J\'ai une base pentagonale et 5 faces triangulaires.', 'une pyramide à base pentagonale', ['un prisme droit à base pentagonale', 'un cône'], 'Une seule base et des triangles qui se rejoignent : c\'est une pyramide. Sa base est un pentagone.'],
   ['J\'ai 2 bases en forme de disque et une surface arrondie.', 'un cylindre', ['un cône', 'un prisme droit à base hexagonale'], 'Deux disques et une surface arrondie : c\'est le cylindre.'],
-  ['J\'ai 6 faces carrées, toutes pareilles.', 'un cube', ['un pavé', 'une pyramide à base carrée'], '6 faces carrées : c\'est le cube.'],
+  ['J\'ai 6 faces carrées, toutes pareilles.', 'un cube', ['un prisme droit à base triangulaire', 'une pyramide à base carrée'], '6 faces carrées : c\'est le cube.'],
   ['J\'ai 7 faces : 2 pentagones et 5 rectangles.', 'un prisme droit à base pentagonale', ['une pyramide à base hexagonale', 'un prisme droit à base hexagonale'], '2 pentagones pareils reliés par 5 rectangles : un prisme droit à base pentagonale.'],
   ['J\'ai une seule base, en forme de disque, et une pointe.', 'un cône', ['un cylindre', 'une pyramide à base carrée'], 'Une base ronde et une pointe : c\'est le cône. Ce n\'est pas un polyèdre.'],
   ['J\'ai 5 faces : un carré et 4 triangles.', 'une pyramide à base carrée', ['un prisme droit à base triangulaire', 'un cube'], 'Une base carrée et 4 triangles qui se rejoignent : une pyramide à base carrée.'],
@@ -53,11 +53,11 @@ const propres = {
   compter: (niveau, rnd) => {
     const sorte = choisir(rnd, ['prisme', 'pyramide']), n = choisir(rnd, niveau === 0 ? [3, 4, 5, 6] : niveau === 1 ? [3, 4, 5, 6, 8] : [5, 6, 7, 8]);
     const quoi = choisir(rnd, niveau === 0 ? ['faces'] : niveau === 1 ? ['faces', 'sommets', 'arêtes'] : ['arêtes', 'sommets', 'faces']), voir = niveau < 2;
-    return { type: 'compter', sorte, n, quoi, id: `k-${sorte}-${n}-${quoi}-${voir}`, enonce: `Combien de <b>${quoi}</b> a ${nomS(sorte, n)} ?${voir ? dessin(solideN(n, sorte)) : ''}`, saisie: true, bonne: COMPTE[sorte][quoi](n) };
+    return { type: 'compter', sorte, n, quoi, id: `k-${sorte}-${n}-${quoi}-${voir}`, enonce: `Combien ${quoi === 'arêtes' ? 'd\'' : 'de '}<b>${quoi}</b> a ${nomS(sorte, n)} ?${voir ? dessin(solideN(n, sorte)) : ''}`, saisie: true, bonne: COMPTE[sorte][quoi](n) };
   },
   objet: (niveau, rnd) => {
-    const [o, bonne] = choisir(rnd, OBJETS), faux = melanger(TOUS.filter((x) => x !== bonne), rnd).slice(0, 2);
-    return situation({ id: `o-${o}-${faux.join()}`, question: `Quel solide a la forme ${o.startsWith('un') ? `d'${o}` : `de ${o}`} ?`, choix: melanger([bonne, ...faux], rnd), bonne, pourquoi: `${o[0].toUpperCase()}${o.slice(1)} a la forme d'${bonne}.` });
+    const [o, bonne] = choisir(rnd, OBJETS), faux = melanger(TOUS.filter((x) => x !== bonne && !(bonne === 'un cube' && x === 'un pavé')), rnd).slice(0, 2);
+    return situation({ id: `o-${o}-${faux.join()}`, question: `Quel solide a la forme ${o.startsWith('un') ? `d'${o}` : `de ${o}`} ?`, choix: melanger([bonne, ...faux], rnd), bonne, pourquoi: `${o[0].toUpperCase()}${o.slice(1)} a la forme d'${bonne}.`.replace(/, [^,]+ a la forme/, ' a la forme') });
   },
   quisuisje: (niveau, rnd) => { const [d, bonne, faux, pourquoi] = choisir(rnd, QUI); return situation({ id: `q-${d}`, question: `${d} Qui suis-je ?`, choix: melanger([bonne, ...faux], rnd), bonne, pourquoi }); },
   vf: (niveau, rnd) => { const [d, v, pourquoi] = choisir(rnd, VF); return situation({ id: `v-${d}`, question: `Vrai ou faux ? ${d}`, choix: ['vrai', 'faux'], bonne: v ? 'vrai' : 'faux', pourquoi: `${v ? 'Vrai' : 'Faux'}. ${pourquoi}` }); },

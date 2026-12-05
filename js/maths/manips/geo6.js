@@ -22,7 +22,7 @@ export function itineraire6(el) {
     [2, 'Il avance tout droit, et passe devant l\'école (C1).'],
     [3, 'Devant la mairie (E2), il tourne à sa gauche : sur le plan, il monte.'],
     [5, 'Il passe devant la bibliothèque (C4).'],
-    [6, 'Au marché (D6), il tourne à sa droite : sur le plan, il repart vers la droite.'],
+    [6, 'Devant le marché (D6), il tourne à sa droite : sur le plan, il repart vers la droite.'],
     [8, 'Il arrive au parc, en F5. 4 repères : l\'école, la mairie, la bibliothèque, le marché.'],
   ];
   let k = 0, touche = null;
@@ -107,7 +107,7 @@ export function cube6(el) {
 <div class="actions" role="group" aria-label="Assemblage">${choixBtns('a', ASS.map((_, i) => [i, `Assemblage ${i + 1}`]), a)}</div>
 <div class="actions" role="group" aria-label="Vue">${choixBtns('v', [['face', 'De face'], ['dessus', 'De dessus'], ['droite', 'De droite']], v)}</div>
 <div class="m-centre p6-cote">${cubes(l, { c: 40 })}<span>→</span>${vue(vues[v], { c: 26 })}</div>
-<p class="bulle">${l.length} cubes. Vu ${v === 'face' ? 'de face' : v === 'dessus' ? 'de dessus (le devant en bas)' : 'de droite (le devant à droite)'}, on voit ${vues[v].length} carrés.</p>`;
+<p class="bulle">${l.length} cubes. Vu ${v === 'face' ? 'de face' : v === 'dessus' ? 'de dessus (le devant en bas)' : 'de droite (le devant à gauche)'}, on voit ${vues[v].length} carrés.</p>`;
   };
   clics(el, (d) => { if (d.p) { p = d.p; plie = false; } if (d.plier) plie = true; if (d.a !== undefined) a = Number(d.a); if (d.v) v = d.v; afficher(); });
   afficher();
@@ -184,7 +184,7 @@ export function arbre6(el) {
   });
   const afficher = () => {
     const b = a === null ? null : BETES[a], i = b ? ns.indexOf(b[1]) : -1, j = b && branches[i].sous ? (b[2] ? 0 : 1) : undefined;
-    const msg = b ? `${b[0][0].toUpperCase()}${b[0].slice(1)} a ${b[1]} patte${b[1] > 1 ? 's' : ''} : branche « ${branches[i].t} ».${branches[i].sous ? ` Vole-t-il ? ${b[2] ? 'Oui' : 'Non'} : branche « ${b[2] ? 'oui' : 'non'} ».` : ' Cette branche ne se sépare pas.'}` : 'Touche un animal pour suivre son chemin dans l\'arbre.';
+    const msg = b ? `${b[0][0].toUpperCase()}${b[0].slice(1)} a ${b[1]} patte${b[1] > 1 ? 's' : ''} : branche « ${branches[i].t} ».${branches[i].sous ? ` Cet animal vole-t-il ? ${b[2] ? 'Oui' : 'Non'} : branche « ${b[2] ? 'oui' : 'non'} ».` : ' Cette branche ne se sépare pas.'}` : 'Touche un animal pour suivre son chemin dans l\'arbre.';
     el.innerHTML = `<div class="actions" role="group" aria-label="Animaux">${choixBtns('a', BETES.map((x, k) => [k, x[0].replace(/^(le |la |l')/, '')]), a)}</div>
 <div class="m-centre">${dessinArbre(['Combien de pattes ?', 'Vole-t-il ?'], branches, { chemin: b ? [i, j] : null })}</div>
 <p class="bulle" aria-live="polite">${msg}</p>
@@ -217,15 +217,15 @@ export function sondage6(el) {
 export const ENIGME6 = {
   enfants: ['Léa', 'Hugo', 'Zoé', 'Paul', 'Clara'], sports: ['foot', 'natation', 'danse', 'judo', 'tennis'], sol: [2, 3, 4, 0, 1],
   indices: [
-    ['Léa ne fait ni du foot ni du judo.', [[0, 0, false], [0, 3, false]]],
-    ['Ni Hugo ni Clara ne font de la danse.', [[1, 2, false], [4, 2, false]]],
+    ['Léa ne fait ni foot ni judo.', [[0, 0, false], [0, 3, false]]],
+    ['Ni Hugo ni Clara ne font de danse.', [[1, 2, false], [4, 2, false]]],
     ['L\'enfant qui fait du tennis est plus âgé que Paul.', [[3, 4, false]]],
-    ['Zoé ne fait ni de la natation ni du judo.', [[2, 1, false], [2, 3, false]]],
-    ['Paul ne fait ni de la natation ni du judo.', [[3, 1, false], [3, 3, false]]],
-    ['Hugo ne fait ni de la natation ni du tennis.', [[1, 1, false], [1, 4, false]]],
-    ['L\'enfant qui fait du foot est plus âgé que Zoé.', [[2, 0, false]]],
-    ['Léa ne fait ni de la natation ni du tennis.', [[0, 1, false], [0, 4, false]]],
-    ['Clara ne fait pas de foot.', [[4, 0, false]]],
+    ['Zoé ne fait ni natation ni judo.', [[2, 1, false], [2, 3, false]]],
+    ['Paul ne fait ni natation ni judo.', [[3, 1, false], [3, 3, false]]],
+    ['Hugo ne fait ni natation ni tennis.', [[1, 1, false], [1, 4, false]]],
+    ['L\'enfant qui fait du foot est plus âgé que Clara.', [[4, 0, false]]],
+    ['Léa ne fait ni natation ni tennis.', [[0, 1, false], [0, 4, false]]],
+    ['Zoé ne fait pas de foot.', [[4, 0, false]]],
   ],
 };
 export function enigme6(el) {
