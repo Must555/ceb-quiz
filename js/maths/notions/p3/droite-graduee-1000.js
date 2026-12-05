@@ -58,7 +58,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
-  const regle = `De ${esp(q.de)} à ${esp(q.de + q.p * q.n)}, il y a ${q.n} intervalles. En comptant par ${q.p} : ${Array.from({ length: q.n }, (_, i) => esp(q.de + q.p * (i + 1))).join(', ')} : j'arrive bien à ${esp(q.de + q.p * q.n)} en ${q.n} intervalles. Chaque intervalle vaut <b>${q.p}</b>.`;
+  const regle = `De ${esp(q.de)} à ${esp(q.de + q.p * q.n)}, l'écart est ${esp(q.p * q.n)}, et il y a ${q.n} intervalles pareils. Je cherche combien vaut un intervalle : ${q.n} × … = ${esp(q.p * q.n)}. Comme ${q.n} × ${q.p} = ${esp(q.p * q.n)}, chaque intervalle vaut <b>${q.p}</b>. Je vérifie en comptant par ${q.p} : ${Array.from({ length: q.n }, (_, i) => esp(q.de + q.p * (i + 1))).join(', ')}.`;
   if (q.type === 'lire') { const k = (q.v - q.de) / q.p; return `<p>${regle} La flèche est ${k} intervalle${k > 1 ? 's' : ''} après ${esp(q.de)} : ${esp(q.de)} + ${k} × ${q.p} = <b>${esp(q.v)}</b>.</p>`; }
   if (q.type === 'placer') { const k = (q.v - q.de) / q.p; return `<p>${regle} ${esp(q.v)} est ${k} intervalle${k > 1 ? 's' : ''} après ${esp(q.de)} : c'est le point <b>${q.bonne}</b>.</p>`; }
   if (q.type === 'pas') return `<p>${regle}</p>`;

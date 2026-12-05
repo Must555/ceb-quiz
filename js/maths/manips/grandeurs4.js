@@ -122,7 +122,7 @@ export function frise(el) {
     const sie = Math.ceil(an / 100), dec = Math.floor(an / 10) * 10, x = (a) => ((a - 1900) / 140) * 300 + 10;
     el.innerHTML = `<svg class="poly-s" viewBox="0 0 320 70" width="320"><line x1="10" y1="35" x2="310" y2="35" class="h-h" stroke-width="3"/>${[1900, 1950, 2000].map((a) => `<line x1="${x(a)}" y1="28" x2="${x(a)}" y2="42" class="q-l"/><text x="${x(a)}" y="60" class="cote" text-anchor="middle">${a}</text>`).join('')}<line x1="${x(NOW)}" y1="28" x2="${x(NOW)}" y2="42" class="q-l"/><text x="${x(NOW)}" y="18" class="cote" text-anchor="middle">${NOW}</text><rect x="${x(dec)}" y="26" width="${(10 / 140) * 300}" height="18" fill="#f6c445" opacity=".7"/><circle cx="${x(an)}" cy="35" r="7" fill="#e0533f"/></svg>
 <p class="m-nb" aria-live="polite">${an}</p>
-<p class="bulle">Décennie : les années ${dec} (${dec} à ${dec + 9}). Siècle : le ${sie}<sup>e</sup> (${(sie - 1) * 100 + 1} à ${sie * 100}). Il y a ${NOW - an} an${NOW - an > 1 ? 's' : ''}, soit ${Math.floor((NOW - an) / 10)} décennie${Math.floor((NOW - an) / 10) > 1 ? 's' : ''} et ${(NOW - an) % 10} an${(NOW - an) % 10 > 1 ? 's' : ''}.</p>
+<p class="bulle">Décennie : les années ${dec} (${dec} à ${dec + 9}). Siècle : le ${sie}<sup>e</sup> (${(sie - 1) * 100 + 1} à ${sie * 100}). ${NOW === an ? 'C\'est cette année.' : `Il y a ${NOW - an} an${NOW - an > 1 ? 's' : ''}${NOW - an >= 10 ? `, soit ${Math.floor((NOW - an) / 10)} décennie${Math.floor((NOW - an) / 10) > 1 ? 's' : ''}${(NOW - an) % 10 ? ` et ${(NOW - an) % 10} an${(NOW - an) % 10 > 1 ? 's' : ''}` : ''}` : ''}.`}</p>
 <div class="actions"><span>Année : ${reglage('a', 'Année')}</span><button type="button" class="btn-l" data-a="-10">−10 ans</button><button type="button" class="btn-l" data-a="10">+10 ans</button></div>`;
   };
   clics(el, (d) => { if (d.c) an = borne(an + Number(d.d), 1901, NOW); if (d.a) an = borne(an + Number(d.a), 1901, NOW); afficher(); });
@@ -148,14 +148,14 @@ export function fractions(el, { mode = 'lire' } = {}) {
   const afficher = (msg = '') => {
     const g = pgcd(k, n);
     el.innerHTML = `<div class="m-centre">${barreFraction(n, k)}</div>
-<p class="m-nb" aria-live="polite">${k}/${n}${k > 0 && k % n === 0 && n > 1 ? ` = ${k / n}` : n > 1 && g > 1 ? ` = ${k / g}/${n / g}` : ''}</p>
+<p class="m-nb" aria-live="polite">${k}/${n}${k > 0 && k % n === 0 && n > 1 ? ` = ${k / n}` : k > 0 && n > 1 && g > 1 ? ` = ${k / g}/${n / g}` : ''}</p>
 <div class="actions"><span>Parts : ${reglage('n', 'Nombre de parts')}</span><span>${mode === 'somme' ? 'Ajouter des parts' : 'Colorier'} : ${reglage('k', 'Parts coloriées')}</span>${mode === 'somme' ? '<button type="button" class="btn-l" data-a="simp">Simplifier</button>' : ''}</div>
 <p class="bulle">${msg || `Dénominateur ${n} : l'unité est coupée en ${n} part${n > 1 ? 's' : ''} égale${n > 1 ? 's' : ''}. Numérateur ${k} : ${k} part${k > 1 ? 's' : ''} coloriée${k > 1 ? 's' : ''}.`}</p>`;
   };
   clics(el, (d) => {
     if (d.c === 'n') { n = borne(n + Number(d.d), 1, 12); k = Math.min(k, n); }
     if (d.c === 'k') k = borne(k + Number(d.d), 0, mode === 'somme' ? 2 * n : n);
-    if (d.a === 'simp') { const g = pgcd(k, n); if (g > 1) { const av = `${k}/${n}`; k /= g; n /= g; return afficher(n === 1 ? `${av} = ${k}, c'est ${k === 1 ? 'l\'unité entière' : `${k} unités entières`}.` : `${av} = ${k}/${n} : même grandeur, avec des parts plus grandes.`); } return afficher('On ne peut plus simplifier.'); }
+    if (d.a === 'simp') { const g = pgcd(k, n); if (k > 0 && g > 1) { const av = `${k}/${n}`; k /= g; n /= g; return afficher(n === 1 ? `${av} = ${k}, c'est ${k === 1 ? 'l\'unité entière' : `${k} unités entières`}.` : `${av} = ${k}/${n} : même grandeur, avec des parts plus grandes.`); } return afficher('On ne peut plus simplifier.'); }
     afficher();
   });
   afficher();

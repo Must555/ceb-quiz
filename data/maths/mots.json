@@ -196,7 +196,7 @@
    ],
    [
     "demi-tour",
-    "la moitié d'un tour. La figure se retrouve la tête en bas."
+    "la moitié d'un tour. La figure se retrouve la tête en bas, et ce qui était à droite passe à gauche, sans effet de miroir."
    ]
   ]
  },
@@ -208,7 +208,7 @@
    ],
    [
     "classe",
-    "un groupe de 3 rangs. Il y a la classe des unités et la classe des mille."
+    "un groupe de 3 rangs. Il y a la classe des unités, puis la classe des mille. Avec 1 000 000 commence une troisième classe : la classe des millions."
    ]
   ]
  },
@@ -216,7 +216,7 @@
   "mots": [
    [
     "retenue",
-    "quand une colonne fait 10 ou plus, la dizaine en trop part dans la colonne de gauche. Je l'écris en petit au-dessus."
+    "quand une colonne fait 10 ou plus, le paquet de 10 en trop part dans la colonne de gauche. Je l'écris en petit au-dessus."
    ],
    [
     "emprunt",
@@ -421,7 +421,7 @@
    ],
    [
     "encadrer",
-    "trouver deux nombres qui entourent le nombre, un plus petit et un plus grand, comme un cadre autour d'une photo. Par exemple, 45 000 &lt; 45 302 &lt; 46 000."
+    "trouver deux nombres qui entourent le nombre, un plus petit et un plus grand, comme un cadre autour d'une photo. Par exemple, 45 000 < 45 302 < 46 000."
    ]
   ]
  },
@@ -433,7 +433,7 @@
    ],
    [
     "nombre décimal",
-    "un nombre avec une virgule. À gauche de la virgule, il y a les unités entières. À droite, il y a des morceaux d'unité : les dixièmes, les centièmes…"
+    "un nombre qu'on peut écrire avec une virgule. À gauche de la virgule, il y a les unités entières. À droite, il y a des morceaux d'unité : les dixièmes, les centièmes…"
    ],
    [
     "droite graduée",
@@ -469,7 +469,7 @@
   "mots": [
    [
     "retenue",
-    "quand une colonne fait 10 ou plus, la dizaine en trop part dans la colonne de gauche. Je l'écris en petit au-dessus."
+    "quand une colonne fait 10 ou plus, le paquet de 10 en trop part dans la colonne de gauche. Je l'écris en petit au-dessus."
    ],
    [
     "emprunter",
@@ -614,6 +614,18 @@
    [
     "équerre",
     "l'outil en forme de triangle qui a un coin droit."
+   ],
+   [
+    "triangle rectangle",
+    "un triangle qui a un angle droit."
+   ],
+   [
+    "triangle isocèle",
+    "un triangle qui a deux côtés de même longueur."
+   ],
+   [
+    "triangle équilatéral",
+    "un triangle qui a trois côtés de même longueur."
    ]
   ]
  },
@@ -653,7 +665,7 @@
    ],
    [
     "côté opposé",
-    "le côté en face d'un sommet, celui qui ne le touche pas."
+    "le côté en face d'un sommet, celui qui ne le touche pas. Dans un quadrilatère, deux côtés opposés sont deux côtés qui ne se touchent pas."
    ],
    [
     "se superposer",
@@ -1394,7 +1406,7 @@
    ],
    [
     "retenue",
-    "quand une colonne fait 10 ou plus, la dizaine en trop part dans la colonne de gauche. Je l'écris en petit au-dessus."
+    "quand une colonne fait 10 ou plus, le paquet de 10 en trop part dans la colonne de gauche. Je l'écris en petit au-dessus."
    ],
    [
     "emprunter",
@@ -1799,6 +1811,10 @@
    [
     "≈",
     "ce signe se lit « environ »."
+   ],
+   [
+    "plausible",
+    "un résultat qui peut être juste, parce qu'il est proche de mon estimation."
    ],
    [
     "opération inverse",

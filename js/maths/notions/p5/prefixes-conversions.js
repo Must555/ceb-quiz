@@ -61,9 +61,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const base = 10 ** UNITES5[g][NOM[g]], vs = melanger([entre(rnd, 11, 29) * base / 10, entre(rnd, 101, 299) * base / 100, entre(rnd, 1001, 2999) * base / 1000], rnd).map(Math.round);
       if (new Set(vs).size < 3) return null;
       const ecr = vs.map((v) => mesure5(v, choisir(rnd, us.filter((u) => decimalesEn(v, u) <= 3 && Math.floor(v / 10 ** UNITES5[g][u]) < 10000))));
-      const ordre = vs.map((v, i) => [v, ecr[i]]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).join(' &lt; ');
-      const faux1 = [...ecr].sort((a, b) => parseFloat(a.replace(/\s/g, '').replace(',', '.')) - parseFloat(b.replace(/\s/g, '').replace(',', '.'))).join(' &lt; ');
-      const faux2 = vs.map((v, i) => [v, ecr[i]]).sort((a, b) => b[0] - a[0]).map((x) => x[1]).join(' &lt; ');
+      const ordre = vs.map((v, i) => [v, ecr[i]]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).join(' < ');
+      const faux1 = [...ecr].sort((a, b) => parseFloat(a.replace(/\s/g, '').replace(',', '.')) - parseFloat(b.replace(/\s/g, '').replace(',', '.'))).join(' < ');
+      const faux2 = vs.map((v, i) => [v, ecr[i]]).sort((a, b) => b[0] - a[0]).map((x) => x[1]).join(' < ');
       if (new Set([ordre, faux1, faux2]).size < 3) return null;
       return { type, vs, ecr, g, id: `r-${vs.join('-')}`, enonce: 'Quel rangement est juste, du plus petit au plus grand ?', choix: melanger([ordre, faux1, faux2], rnd), bonne: ordre };
     }
@@ -85,7 +85,7 @@ export function estJuste(q, r) {
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'prefixe') return `<p>Les préfixes : kilo = 1 000, hecto = 100, déca = 10, déci = un dixième, centi = un centième, milli = un millième. « ${q.p} » veut dire <b>${q.bonne}</b> : 1 ${q.u} = ${q.p === 'kilo' ? `1 000 ${NOM[q.g]}` : q.p === 'hecto' ? `100 ${NOM[q.g]}` : q.p === 'déca' ? `10 ${NOM[q.g]}` : q.p === 'déci' ? `0,1 ${NOM[q.g]}` : q.p === 'centi' ? `0,01 ${NOM[q.g]}` : `0,001 ${NOM[q.g]}`}.</p>`;
-  const us = Object.keys(UNITES5[q.g]), ab = `<table class="abaque"><tr>${us.map((u) => `<th>${u}</th>`).join('')}</tr><tr>${us.map((u) => { const k = UNITES5[q.g][u], c = Math.floor(q.v / 10 ** k) % 10; const kd = UNITES5[q.g][q.de ?? q.petite], kv = UNITES5[q.g][q.vers]; return `<td>${(q.v >= 10 ** k || k <= Math.max(kd, kv)) && k >= Math.min(kd, kv) ? c : ''}</td>`; }).join('')}</tr></table>`;
+  const us = Object.keys(UNITES5[q.g]), ab = `<table class="abaque"><tr>${us.map((u) => `<th>${u}</th>`).join('')}</tr><tr>${us.map((u, i) => { const k = UNITES5[q.g][u], c = i === 0 ? Math.floor(q.v / 10 ** k) : Math.floor(q.v / 10 ** k) % 10; const kd = UNITES5[q.g][q.de ?? q.petite], kv = UNITES5[q.g][q.vers]; return `<td>${(q.v >= 10 ** k || k <= Math.max(kd, kv)) && k >= Math.min(kd, kv) ? c : ''}</td>`; }).join('')}</tr></table>`;
   if (q.type === 'comparer') return `<p>J'écris les deux mesures dans la même unité : ${mesure5(q.v, q.vers)} et ${mesure5(q.w, q.vers)}. Donc ${mesure5(q.v, q.de)} <b>${signeHtml(q.bonne)}</b> ${mesure5(q.w, q.vers)}.</p>`;
   if (q.type === 'ranger') return `<p>J'écris toutes les mesures dans la même unité : ${q.vs.map((v) => mesure5(v, NOM[q.g])).join(' ; ')}. Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'deux') return `<p>${q.a} ${q.grande} ${espacer(q.b)} ${q.petite} : les ${q.petite} vont après la virgule, ${q.petite === 'cm' || q.petite === 'cl' ? 'sur 2 chiffres' : 'sur 3 chiffres'}. Réponse : <b>${q.bonne} ${q.grande}</b>.</p><div class="m-defile">${ab}</div>`;

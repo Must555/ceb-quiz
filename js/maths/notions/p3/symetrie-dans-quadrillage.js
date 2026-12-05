@@ -17,7 +17,7 @@ const cle = (c) => c.map((p) => p.join('')).join('.');
 const miroir = (c) => c.map(([a, b]) => [2 * AXE - a - 1, b]);
 function motif(rnd) { let m = MOTIFS[choisir(rnd, Object.keys(MOTIFS))]; for (let i = entre(rnd, 0, 3); i > 0; i--) m = tourner(m); return rnd() < 0.5 ? retourner(m) : m; }
 const taille = (c) => [Math.max(...c.map((p) => p[0])) + 1, Math.max(...c.map((p) => p[1])) + 1];
-const OBJETS = [['les ailes d\'un papillon', 'Oui', 'Plié au milieu du corps, les deux ailes se recouvrent.'], ['la lettre A', 'Oui', 'Pliée au milieu, la lettre A se recouvre.'], ['la lettre F', 'Non', 'Aucun pli ne fait se recouvrir les deux moitiés de la lettre F.'], ['un cœur', 'Oui', 'Plié au milieu, le cœur se recouvre.'], ['le chiffre 7', 'Non', 'Aucun pli ne fait se recouvrir les deux moitiés du 7.'], ['un visage vu de face', 'Oui', 'Plié au milieu du nez, les deux moitiés du visage se recouvrent presque parfaitement.']];
+const OBJETS = [['les ailes d\'un papillon', 'Oui', 'Quand on plie le papillon au milieu du corps, les deux ailes se recouvrent.'], ['la lettre A', 'Oui', 'Pliée au milieu, la lettre A se recouvre.'], ['la lettre F', 'Non', 'Aucun pli ne fait se recouvrir les deux moitiés de la lettre F.'], ['un cœur', 'Oui', 'Plié au milieu, le cœur se recouvre.'], ['le chiffre 7', 'Non', 'Aucun pli ne fait se recouvrir les deux moitiés du 7.']];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['case', 'objet', 'case', 'complete'], ['complete', 'case', 'complete', 'objet'], ['sym', 'complete', 'sym', 'case']][niveau];

@@ -39,7 +39,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, ne, id: `a-${ne}-${quoi}`, enonce: `${quoi} en ${ne}. Nous sommes en ${ACTUEL}. Quel âge a-t-${/maison|école/.test(quoi) ? 'elle' : 'il'} ?`, saisie: true, bonne: String(ACTUEL - ne) };
     }
     if (type === 'date-duree') {
-      const [phrase, rep] = choisir(rnd, [['Je suis né(e) en 2016.', 'une date'], ['La garantie de mon vélo est de 2 ans.', 'une durée'], ['Les soldes durent 4 semaines.', 'une durée'], ['À consommer avant le 15 mars.', 'une date'], ['Le colis arrive dans 3 jours.', 'une durée'], ['La fête de l\'école a lieu le 20 juin.', 'une date'], ['J\'ai 10 ans.', 'une durée'], ['La tour a été construite en 1889.', 'une date']]);
+      const [phrase, rep] = choisir(rnd, [['Je suis né(e) en 2016.', 'une date'], ['La garantie de mon vélo est de 2 ans.', 'une durée'], ['Les soldes durent 4 semaines.', 'une durée'], ['À consommer avant le 15 mars.', 'une date'], ['Le colis met 3 jours pour arriver.', 'une durée'], ['La fête de l\'école a lieu le 20 juin.', 'une date'], ['J\'ai 10 ans.', 'une durée'], ['La tour a été construite en 1889.', 'une date']]);
       return { type, phrase, id: `dd-${phrase}`, enonce: `« ${phrase} » Est-ce une date (un moment) ou une durée (un temps qui passe) ?`, choix: ['une date', 'une durée'], bonne: rep };
     }
     if (type === 'siecle') {

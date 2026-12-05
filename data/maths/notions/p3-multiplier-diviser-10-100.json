@@ -23,8 +23,8 @@
  "retiens": {
   "points": [
    "<b>Multiplier par 10</b> : chaque chiffre glisse d'un rang vers la gauche, et un <b>0</b> prend la place des unités. 34 × 10 = <b>340</b>.",
-   "<b>Multiplier par 100</b> : chaque chiffre glisse de deux rangs. 7 × 100 = <b>700</b>.",
-   "<b>Diviser par 10</b> : chaque chiffre glisse d'un rang vers la droite. 560 : 10 = <b>56</b>.",
+   "<b>Multiplier par 100</b> : chaque chiffre glisse de deux rangs vers la gauche, et deux <b>0</b> prennent la place des dizaines et des unités. 7 × 100 = <b>700</b>.",
+   "<b>Diviser par 10</b> un nombre qui finit par 0 : chaque chiffre glisse d'un rang vers la droite, et le 0 des unités disparait. 560 : 10 = <b>56</b>.",
    "<b>Multiplier par 20</b> : je multiplie par 2, puis par 10. Pour 15 × 20, je calcule 15 × 2 = 30, puis 30 × 10 = <b>300</b>.",
    "<b>Multiplier par 4</b> : je prends le double, puis encore le double. <b>Multiplier par 8</b> : je prends le double trois fois. Pour 12 × 8, je double trois fois : 24, puis 48, puis <b>96</b>.",
    "<b>Diviser par 4</b> : je prends la moitié, puis encore la moitié. Pour 84 : 4, la moitié de 84 est 42, et la moitié de 42 est <b>21</b>."

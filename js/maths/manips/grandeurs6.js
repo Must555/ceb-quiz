@@ -132,7 +132,7 @@ export function triangleAire6(el) {
 <div class="m-centre">${fig}</div>
 <p class="m-nb" aria-live="polite">${mode === 'coupe' ? `Rectangle : ${b} × ${h} = ${b * h} cm² ; chaque triangle : ${b * h} : 2 = <b>${fmt(A * 10, 1).replace(/,0$/, '')} cm²</b>` : `Base ${b} cm, hauteur ${h} cm : aire = (${b} × ${h}) : 2 = <b>${fmt(A * 10, 1).replace(/,0$/, '')} cm²</b>`}</p>
 <div class="actions">${mode === 'glisse' ? `<span>Sommet : ${btn('data-x="-1"', '← gauche')}${btn('data-x="1"', 'droite →')}</span>` : ''}<span>Base : ${reglage('b', 'Base')}</span><span>Hauteur : ${reglage('h', 'Hauteur')}</span></div>
-<p class="bulle">${mode === 'coupe' ? 'La diagonale coupe le rectangle en deux triangles pareils : chacun est la <b>moitié</b> du rectangle.' : 'Le sommet glisse sur une ligne parallèle à la base : la base et la hauteur ne changent pas, donc <b>l\'aire non plus</b>. La hauteur tombe d\'aplomb sur la base (ou sur son prolongement), jamais le long d\'un côté penché.'}</p>`;
+<p class="bulle">${mode === 'coupe' ? 'La diagonale coupe le rectangle en deux triangles pareils : chacun est la <b>moitié</b> du rectangle.' : 'Le sommet glisse sur une ligne parallèle à la base : la base et la hauteur ne changent pas, donc <b>l\'aire non plus</b>. La hauteur descend tout droit, à angle droit, sur la base (ou sur la base allongée en pointillés), jamais le long d\'un côté penché.'}</p>`;
   };
   clics(el, (d) => {
     if (d.m) mode = d.m;
@@ -222,7 +222,7 @@ export function pourcent6(el) {
 <p class="m-nb" aria-live="polite"><b>${k} %</b> = ${k}/100${g > 1 && k ? ` = ${k / g}/${100 / g}` : ''} = ${dec}</p>
 <div class="actions">${[10, 20, 25, 50, 75].map((x) => btn(`data-k="${x}"`, `${x} %`)).join('')}${btn('data-k="0"', 'Effacer')}</div>
 <p class="m-q">Prix : <b class="m-prix">${euros(prix)}</b> ${reglage('p', 'Prix')}</p>
-<p class="m-nb">${k} % de ${euros(prix)} = (${euros(prix).replace(/\s€$/, '')} × ${k}) : 100 = <b>${euros((prix * k) / 100)}</b></p>
+<p class="m-nb">${k} % de ${euros(prix)} = ${k} × (${euros(prix).replace(/\s€$/, '')} : 100) = <b>${euros((prix * k) / 100)}</b></p>
 <p class="bulle">Touche les cases pour les colorier. 10 % = 1/10 : je divise par 10. 25 % = 1/4 : je divise par 4. 50 % = 1/2 : la moitié.</p>`;
     el.querySelector('svg').addEventListener('click', (ev) => { const i = ev.target.dataset?.i; if (i === undefined) return; const n = Number(i); if (pris.has(n)) pris.delete(n); else pris.add(n); afficher(); });
   };
@@ -293,9 +293,9 @@ export function recette6(el) {
     el.innerHTML = `<p class="m-q">Crêpes pour <b>${p} personne${p > 1 ? 's' : ''}</b> ${reglage('p', 'Nombre de personnes')}</p>
 <table class="tab2"><tr><th>Personnes</th><td>4</td><td><b>${p}</b></td></tr><tr><th>Farine</th><td>200 g</td><td><b>${50 * p} g</b></td></tr><tr><th>Œufs</th><td>4</td><td><b>${p}</b></td></tr><tr><th>Lait</th><td>40 cl</td><td><b>${10 * p} cl</b></td></tr></table>
 <p class="m-nb" aria-live="polite">Pour 1 personne : 50 g, 1 œuf, 10 cl. Pour ${p} : je multiplie par ${p}.</p>
-<p class="m-q">Hugo a ${ages[1][0]} ans, son frère Louis a ${ages[1][1]} ans. ${btn('data-a="an"', '+ 1 an')}${btn('data-a="zero"', 'Revenir')}</p>
+<p class="m-q">Hugo a ${ages[1][0]} ans, sa sœur Lucie a ${ages[1][1]} ans. ${btn('data-a="an"', '+ 1 an')}${btn('data-a="zero"', 'Revenir')}</p>
 <p class="m-nb">${ages[0][0]} → ${ages[0][1]}${ans ? ` ; ${ages[1][0]} → ${ages[1][1]}` : ''} : l'écart reste <b>4 ans</b>.</p>
-<p class="bulle">La recette est <b>proportionnelle</b> : 2 fois plus de personnes, 2 fois plus de farine. L'âge des frères <b>ne l'est pas</b> : ils prennent 1 an chacun (lien additif). ${ans >= 8 ? `Hugo a doublé son âge (16 ans), mais Louis n'a pas 24 ans !` : 'Quand Hugo aura 16 ans (le double), Louis aura-t-il le double de 12 ?'}</p>`;
+<p class="bulle">La recette est <b>proportionnelle</b> : 2 fois plus de personnes, 2 fois plus de farine. L'âge du frère et de la sœur <b>ne l'est pas</b> : ils prennent 1 an chacun (lien additif). ${ans >= 8 ? `Hugo a doublé son âge (16 ans), mais Louis n'a pas 24 ans !` : 'Quand Hugo aura 16 ans (le double), Louis aura-t-il le double de 12 ?'}</p>`;
   };
   clics(el, (d) => { if (d.c) p = borne(p + Number(d.d), 1, 12); if (d.a === 'an') ans = Math.min(ans + 1, 8); /* jusqu'au double de l'âge de Hugo */ if (d.a === 'zero') ans = 0; afficher(); });
   afficher();

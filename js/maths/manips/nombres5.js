@@ -192,3 +192,42 @@ export function problemeBarres(el) {
   clics(el, (d) => { if (d.a === 'suite') etape = Math.min(3, etape + 1); if (d.a === 'z') etape = 0; afficher(); });
   afficher();
 }
+
+// ------------------------------------------------------------ 7 bis. division par paquets (soustractions successives)
+// Le trésor des pirates : on donne à chacun des paquets faciles (100, 10, 5, 2, 1), on enlève ce qu'on a donné,
+// jusqu'à ce qu'il ne reste plus assez pour tout le monde. En dessous, la même division en potence.
+export function divisionPaquets(el) {
+  let n = 857, d = 6, reste = n, lignes = [];
+  const PAQUETS = [100, 10, 5, 2, 1];
+  const afficher = () => {
+    const recu = lignes.reduce((s, l) => s + l.p, 0), fini = reste < d;
+    const bulle = lignes.length === 0
+      ? `${d} pirates partagent ${espacer(n)} pièces d'or. Ma boite à outils : ${d} × 100 = ${espacer(d * 100)}, ${d} × 10 = ${d * 10}, ${d} × 5 = ${d * 5}, ${d} × 2 = ${d * 2}. Choisis un paquet.`
+      : fini ? `Il reste ${reste} pièce${reste > 1 ? 's' : ''} : pas assez pour ${d} pirates. Chacun reçoit ${lignes.map((l) => l.p).join(' + ')} = <b>${espacer(recu)}</b> pièces. ${espacer(n)} : ${d} = ${espacer(recu)}, reste ${reste}.`
+      : `Chaque pirate a déjà ${espacer(recu)} pièces. Il reste ${espacer(reste)} pièces dans le coffre : donne encore un paquet.`;
+    el.innerHTML = `<p class="m-nb">Dans le coffre : <b>${espacer(reste)}</b> pièces · Pour chaque pirate : <b>${espacer(recu)}</b></p>
+<ol class="etapes-calc">${lignes.map((l) => `<li>Je donne ${l.p} à chacun : ${d} × ${l.p} = ${espacer(d * l.p)}. Il reste ${espacer(l.avant)} − ${espacer(d * l.p)} = ${espacer(l.avant - d * l.p)}.</li>`).join('')}</ol>
+<p class="bulle" aria-live="polite">${bulle}</p>
+<div class="actions">${PAQUETS.map((p) => btn(`data-p="${p}" ${d * p > reste ? 'disabled' : ''}`, `Donner ${p}`, `Donner ${p} pièce${p > 1 ? 's' : ''} à chaque pirate`)).join('')}${btn('data-a="n"', 'Un autre trésor')}</div>
+<div class="m-potence"><p class="m-q">La même division, en potence :</p><div class="m-sous"></div></div>`;
+    divisionPoseeDe(el.querySelector('.m-sous'), n, d);
+  };
+  clics(el, (x) => {
+    if (x.p) { const p = Number(x.p); if (d * p <= reste) { lignes.push({ p, avant: reste }); reste -= d * p; } }
+    if (x.a === 'n') { d = hasard(3, 9); n = hasard(100, 999); reste = n; lignes = []; }
+    if (x.p || x.a === 'n') afficher();
+  });
+  afficher();
+}
+// La potence pas à pas, pour un dividende et un diviseur donnés (sans bouton « une autre division »).
+function divisionPoseeDe(el, n, d) {
+  let etape = 0;
+  const afficher = () => {
+    const E = etapesDivision(n, d), vues = E.slice(0, etape).map((e, k) => `<li>${k ? `J'abaisse le ${String(e.cur).slice(-1)} → ${e.cur}. ` : ''}${e.cur} : ${d} → <b>${e.q}</b> ; ${e.q} × ${d} = ${e.q * d} ; ${e.cur} − ${e.q * d} = ${e.r}</li>`).join('');
+    const fini = etape === E.length;
+    el.innerHTML = `<p class="m-nb">${espacer(n)} : ${d}</p><ol class="etapes-calc">${vues}</ol><p class="bulle">${etape === 0 ? 'Combien de fois ? Je multiplie, je soustrais, j\'abaisse.' : fini ? `Quotient <b>${espacer(Math.floor(n / d))}</b>, reste <b>${n % d}</b> : le même résultat qu'avec les paquets.` : 'Étape suivante ?'}</p>
+<div class="actions">${btn(`data-a="pot" ${fini ? 'disabled' : ''}`, 'Étape suivante')}</div>`;
+  };
+  el.addEventListener('click', (ev) => { const b = ev.target.closest('button[data-a="pot"]'); if (b && !b.disabled) { ev.stopPropagation(); etape++; afficher(); } });
+  afficher();
+}

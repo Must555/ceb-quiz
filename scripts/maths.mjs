@@ -121,7 +121,7 @@ function schemaClasses(n) {
 }
 
 // ------------------------------------------------------------------ page d'une notion
-function pageNotion(plan, annee, n, c, niveauxModule = null, menuTypes = []) {
+function pageNotion(plan, annee, n, c, niveauxModule = null, menuTypes = [], variantes = null) {
   const racine = '../../';
   const toutes = notionsDe(annee);
   const duDomaine = toutes.filter((x) => x.domaine.id === n.domaine.id);
@@ -144,7 +144,7 @@ function pageNotion(plan, annee, n, c, niveauxModule = null, menuTypes = []) {
 <div class="notion-tete"><p class="etape">${esc(annee.nom)} · ${esc(n.domaine.nom)} · Notion ${rang + 1} sur ${duDomaine.length}</p>
 <div class="etoiles" aria-label="Étoiles gagnées"><span id="nb-et">0 / 3</span>${emoji(racine, '2b50', 'et-h').repeat(3)}</div></div>
 <h1>${emoji(racine, c.emoji, 'emo')} ${T(esc(c.titre))}</h1>
-<p><b>Tu vas apprendre à :</b></p>
+<p><b>Je vais apprendre à :</b></p>
 <ul class="objectifs">${c.objectifs.map((o) => `<li>${T(o)}</li>`).join('')}</ul>
 </article>
 
@@ -176,7 +176,7 @@ ${c.retiens.mots ? `<div class="mots"><p class="mots-t">Les mots de la leçon</p
 <section class="bloc" aria-labelledby="t5" id="entrainement">
 <h2 id="t5"><span class="num">5</span>Je m'entraine</h2>
 <p>Choisis ton niveau, du plus facile au plus difficile : 10 questions, une étoile si tu en réussis au moins 8. Les questions changent à chaque fois.</p>
-<div class="niveaux" role="group" aria-label="Niveau">${(niveaux ?? DEFAUT_NIVEAUX).map((x, i) => `<button type="button" class="niveau" data-n="${i}" aria-pressed="${i === 0}">${emoji(racine, x.emoji, '')}<b>${esc(x.nom)}</b><span class="diff d${i}"><span aria-hidden="true">${'●'.repeat(i + 1)}${'○'.repeat(2 - i)}</span> ${DIFFICULTE[i]}</span><small>${T(esc(x.detail))}</small><span class="ets">${emoji(racine, '2b50', 'et')}</span></button>`).join('')}</div>
+${variantes ? `<div class="variantes" role="group" aria-label="Sorte d'exercices">${variantes.map((v, i) => `<button type="button" class="variante" data-v="${esc(v.id)}" data-details="${esc(JSON.stringify(v.niveaux.map((x) => x.detail)))}" aria-pressed="${i === 0}">${T(esc(v.nom))}</button>`).join('')}</div>` : ''}<div class="niveaux" role="group" aria-label="Niveau">${(niveaux ?? DEFAUT_NIVEAUX).map((x, i) => `<button type="button" class="niveau" data-n="${i}" aria-pressed="${i === 0}">${emoji(racine, x.emoji, '')}<b>${esc(x.nom)}</b><span class="diff d${i}"><span aria-hidden="true">${'●'.repeat(i + 1)}${'○'.repeat(2 - i)}</span> ${DIFFICULTE[i]}</span><small>${T(esc(x.detail))}</small><span class="ets">${emoji(racine, '2b50', 'et')}</span></button>`).join('')}</div>
 ${menuTypes.length ? `<div class="types-exo"><p>Ou entraine-toi sur <b>un seul type d'exercice</b> (10 questions, sans étoile) :</p>
 <div class="types" role="group" aria-label="Type d'exercice">${menuTypes.map((t) => `<button type="button" class="type-exo" aria-pressed="false" data-genres="${esc(t.genres.join(' '))}" data-niveaux="${t.niveaux.join(' ')}">${T(esc(t.nom))}</button>`).join('')}</div></div>` : ''}
 <div class="exo" id="exo" aria-live="polite"><noscript>Active JavaScript pour faire les exercices.</noscript></div>
@@ -322,7 +322,7 @@ export async function genererMaths(lireJson) {
       const c = avecMots(await lireJson(`data/maths/notions/${annee.id}-${n.id}.json`), mots[`${annee.id}/${n.id}`]);
       const mod = await import(new URL(`../js/maths/notions/${annee.id}/${n.id}.js`, import.meta.url));
       const { menu } = typesExercices(mod, nomsTypes[`${annee.id}/${n.id}`]);
-      out[`maths/${annee.id}/${n.id}.html`] = pageNotion(plan, annee, n, c, mod.NIVEAUX, menu);
+      out[`maths/${annee.id}/${n.id}.html`] = pageNotion(plan, annee, n, c, mod.NIVEAUX, menu, mod.VARIANTES ?? null);
       urls.push(lienNotion(annee, n));
       if (c.miseAJour) dates[lienNotion(annee, n)] = c.miseAJour;
     }

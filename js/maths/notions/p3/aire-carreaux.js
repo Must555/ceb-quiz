@@ -61,6 +61,6 @@ export function explication(q) {
   if (q.type === 'compter') return `<p>Je compte les carreaux bleus un par un, sans en oublier : <b>${q.n}</b> carreaux. C'est l'aire de la figure.</p>`;
   if (q.type === 'rectangle') return `<p>${q.l} rangées de ${q.L} carrés : ${q.L} × ${q.l} = <b>${q.L * q.l}</b> carrés de 1 cm.</p>`;
   if (q.type === 'comparer') return `<p>A recouvre ${q.a} carreaux, B en recouvre ${q.b}. ${q.a === q.b ? 'Formes différentes, mais <b>même aire</b>.' : `La plus grande aire : <b>${q.bonne}</b>.`}</p>`;
-  return `<p>Les aires : ${q.dims.map(([L, l]) => `${L} × ${l} = ${L * l}`).join(' ; ')} carreaux. Même périmètre, mais pas la même aire : le plus grand est <b>${q.bonne}</b> (le plus « carré »).</p>`;
+  return `<p>Les aires : ${q.dims.map(([L, l]) => `${L} × ${l} = ${L * l}`).join(' ; ')} carreaux. Même périmètre, mais pas la même aire. La plus grande aire est celle du <b>${q.bonne}</b> (la forme la plus proche du carré).</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

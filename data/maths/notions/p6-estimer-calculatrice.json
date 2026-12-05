@@ -25,7 +25,7 @@
    "Pour <b>estimer</b>, je remplace chaque nombre par un nombre rond, proche et facile. Pour 19,8 × 4,1, j'arrondis : 19,8 est proche de 20, et 4,1 est proche de 4. Or, 20 × 4 = 80. Donc 19,8 × 4,1 ≈ 80.",
    "J'estime <b>avant</b> de taper sur la calculatrice. Si la calculatrice donne un nombre très loin de mon estimation, je me suis sans doute trompé de touche.",
    "La calculatrice écrit la virgule avec un <b>point</b> : 12.5 sur l'écran, c'est 12,5.",
-   "La calculatrice peut afficher beaucoup de chiffres. Pour 10 ÷ 3, elle affiche 3.3333333. Je garde le nombre de chiffres que demande la question. Pour des euros, je garde 2 chiffres après la virgule : environ 3,33 €.",
+   "La calculatrice peut afficher beaucoup de chiffres. Pour 10 ÷ 3, elle affiche 3.3333333. J'arrondis au nombre de chiffres que demande la question. Pour arrondir au centième, je regarde le 3e chiffre après la virgule : de 0 à 4, je garde le centième ; de 5 à 9, j'ajoute 1 au centième. 10 ÷ 3 ≈ 3,33 et 20 ÷ 3 = 6.6666667 ≈ 6,67.",
    "Pour vérifier une division, je fais la multiplication inverse. 45,6 : 8 = 5,7 est juste, car 5,7 × 8 = 45,6."
   ]
  },

@@ -32,7 +32,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'monnaie') {
       const p = prixDe(rnd, art, 5), billet = p < 500 ? 500 : p < 1000 ? 1000 : 2000;
-      return probleme({ id: `m-${p}`, histoire: `${qui} achète ${un} à ${e(p)} et paie avec un billet de ${e(billet)}.`, question: 'Combien lui rend-on ?', calcul: `${billet / 100} − ${p / 100}`.replace(/\./g, ','), bonne: euros(billet - p).replace(/[\s\u00a0]€/, ''), cherche: `ce qu'il faut ajouter à ${e(p)} pour arriver à ${e(billet)}.`, etapes: [`${e(p)} + ${e(billet - p)} = ${e(billet)}`, `${e(billet)} − ${e(p)} = ${e(billet - p)}`], phrase: `On lui rend ${e(billet - p)}.`, cents: billet - p });
+      return probleme({ id: `m-${p}`, histoire: `${qui} achète ${un} à ${e(p)} et paie avec un billet de ${e(billet)}.`, question: 'Combien lui rend-on ?', calcul: `${billet / 100} − ${p / 100}`.replace(/\./g, ','), bonne: euros(billet - p).replace(/[\s\u00a0]€/, ''), cherche: `ce qu'il faut ajouter à ${e(p)} pour arriver à ${e(billet)}.`, etapes: (() => { const r = Math.ceil(p / 100) * 100; return r > p && r < billet ? [`D'abord jusqu'à l'euro rond : ${e(p)} + ${e(r - p)} = ${e(r)}`, `Puis jusqu'au billet : ${e(r)} + ${e(billet - r)} = ${e(billet)}`, `On rend ${e(r - p)} + ${e(billet - r)} = ${e(billet - p)}`] : [`${e(p)} + ${e(billet - p)} = ${e(billet)}`, `Je vérifie : ${e(billet)} − ${e(p)} = ${e(billet - p)}`]; })(), phrase: `On lui rend ${e(billet - p)}.`, cents: billet - p });
     }
     if (type === 'un-plus-un') {
       const p = prixDe(rnd, art, 10), n = entre(rnd, 2, 5), payes = Math.ceil(n / 2);

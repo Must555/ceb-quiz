@@ -48,7 +48,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (compatibles(indices).length !== 1 || indices.length > maxInd) return null;
     indices = melanger(indices, rnd);
     const lignes = indices.map(([e, c, oui]) => (oui ? th.a : th.na)(enfants[e], th.choses[c])), grille = tableau2(enfants, th.titres, enfants.map(() => th.titres.map(() => vide)));
-    const intro = `Lis les indices. Chaque enfant a une seule réponse, et elles sont toutes différentes. Remplis le tableau (✓ ou ✗) pour t'aider.<ul class="indices">${lignes.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+    const intro = `Lis les indices. Chaque enfant a une seule chose du tableau, et deux enfants n'ont jamais la même. Remplis le tableau (✓ ou ✗) pour t'aider.<ul class="indices">${lignes.map((l) => `<li>${l}</li>`).join('')}</ul>`;
     if (type === 'case') { // une case précise, qui n'est pas donnée par un indice
       const libres = tous.filter(([e, c]) => !indices.some((x) => x[0] === e && x[1] === c)), [e, c, oui] = choisir(rnd, libres);
       return { type, th: t, enfants, sol, e, c, id: `c-${t}-${sol.join('')}-${indices.map((x) => x.join('')).sort().join('.')}-${e}${c}`, enonce: `${intro}<b>Que mets-tu dans la case ${enfants[e]} – ${th.titres[c]} ?</b>${dessin(grille)}`, consigneVoix: `${lignes.join(' ')} Que mets-tu dans la case ${enfants[e]}, ${th.titres[c]} ?`, choix: ['✓', '✗'], bonne: oui ? '✓' : '✗' };
@@ -65,7 +65,7 @@ export function explication(q) {
   const th = THEMES[q.th], cases = q.enfants.map((_, e) => th.titres.map((__, c) => (q.sol[e] === c ? '✓' : '✗')));
   const debut = '<p>Je note chaque indice : ✓ pour « oui », ✗ pour « non ». Après un ✓, je mets des ✗ dans le reste de sa ligne et de sa colonne. Quand il ne reste qu\'une case libre dans une ligne ou une colonne, c\'est un ✓.</p>';
   if (q.type === 'case') return `${debut}${dessin(tableau2(q.enfants, th.titres, cases))}<p>${q.enfants[q.e]} : ${th.titres[q.sol[q.e]]}. La case ${q.enfants[q.e]} – ${th.titres[q.c]} reçoit donc <b>${q.bonne}</b>.</p>`;
-  const decisif = q.sorte === 'quoi' ? `Dans la ligne ${/^[AEIOUÉÈ]/.test(q.enfants[q.k]) ? 'd\'' : 'de '}${q.enfants[q.k]}, il y a ✗ partout sauf pour <b>${q.bonne}</b>.` : `Dans la colonne « ${th.titres[q.k]} », il y a ✗ partout sauf pour <b>${q.bonne}</b>.`;
+  const decisif = q.sorte === 'quoi' ? `Dans la ligne ${/^[AEIOUÉÈH]/.test(q.enfants[q.k]) ? 'd\'' : 'de '}${q.enfants[q.k]}, il y a ✗ partout sauf pour <b>${q.bonne}</b>.` : `Dans la colonne « ${th.titres[q.k]} », il y a ✗ partout sauf pour <b>${q.bonne}</b>.`;
   return `${debut}${dessin(tableau2(q.enfants, th.titres, cases))}<p>${decisif}</p>`;
 }
 export const bravo = (q) => (q.type === 'situation' ? q.pourquoi : `C'est bien ${q.bonne}.`);

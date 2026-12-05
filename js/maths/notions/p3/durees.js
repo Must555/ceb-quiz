@@ -12,7 +12,7 @@ export const NIVEAUX = [
   { nom: 'Défi', detail: 'Passer l\'heure pile, comparer', emoji: '1f3c6' },
 ];
 // Activités et unités sans ambiguïté ; l'unité voisine (souvent possible aussi) n'est jamais proposée.
-const ACTIVITES = [['se brosser les dents', 'min'], ['une nuit de sommeil', 'h'], ['les grandes vacances', 'jour'], ['cligner des yeux', 's'], ['une journée d\'école', 'h'], ['éternuer', 's'], ['l\'âge d\'un enfant', 'an'], ['une récréation', 'min'], ['un film au cinéma', 'h'], ['taper dans ses mains', 's'], ['la vie d\'un chat', 'an'], ['un séjour à la mer d\'une semaine', 'jour']];
+const ACTIVITES = [['se brosser les dents', 'min'], ['une nuit de sommeil', 'h'], ['les grandes vacances', 'jour'], ['cligner des yeux', 's'], ['une journée d\'école', 'h'], ['éternuer', 's'], ['l\'école primaire, de la 1re à la 6e', 'an'], ['une récréation', 'min'], ['un film au cinéma', 'h'], ['taper dans ses mains', 's'], ['la vie d\'un chat', 'an'], ['un séjour à la mer d\'une semaine', 'jour']];
 const ORDRE = ['s', 'min', 'h', 'jour', 'an'];
 const NOMS = { s: 'secondes', min: 'minutes', h: 'heures', jour: 'jours', an: 'années' };
 const CONV = [['1 minute', 's', 60], ['1 heure', 'min', 60], ['1 jour', 'h', 24], ['1 semaine', 'jours', 7], ['1 an', 'jours (année non bissextile)', 365], ['2 minutes', 's', 120], ['2 heures', 'min', 120], ['une demi-heure', 'min', 30], ['2 jours', 'h', 48]];
@@ -45,7 +45,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'comparer') {
       const [a, b] = melanger([...FAIRE], rnd), t1 = 60 * entre(rnd, 9, 11) + 5 * entre(rnd, 0, 6), d1 = 5 * entre(rnd, 4, 11), t2 = t1 + 60 + 5 * entre(rnd, 0, 6), d2 = d1 + choisir(rnd, [-1, 1]) * 5 * entre(rnd, 1, 3);
-      if (d2 <= 0 || d2 > 60) return null;
+      if (d2 < 20 || d2 > 60) return null; // pas de séance de piscine ou de cinéma de 5 minutes
       return { type, a, b, t1, d1, t2, d2, id: `co-${t1}-${d1}-${d2}`, enonce: `${a} : de <b>${hm(t1)}</b> à <b>${hm(t1 + d1)}</b>. ${b} : de <b>${hm(t2)}</b> à <b>${hm(t2 + d2)}</b>. <b>Quelle activité dure le plus longtemps ?</b>`, choix: [a.toLowerCase(), b.toLowerCase()], bonne: (d1 > d2 ? a : b).toLowerCase() };
     }
     const qui = prenom(rnd);
@@ -74,6 +74,7 @@ export function explication(q) {
   if (q.type === 'conv') return `<p>1 min = 60 s ; 1 h = 60 min ; 1 jour = 24 h ; 1 semaine = 7 jours ; 1 an = 365 jours (366 les années bissextiles). Donc ${q.quoi} = <b>${q.v} ${q.u.split(' ')[0]}</b>.</p>`;
   if (q.type === 'duree' || q.type === 'fin') {
     const hp = Math.ceil((q.t + 1) / 60) * 60;
+    if (q.t % 60 + q.d > 60 && q.type === 'fin') return `<p>J'avance jusqu'à l'heure pile : de ${hm(q.t)} à ${hm(hp)}, il y a ${hp - q.t} min. Il reste ${q.d} − ${hp - q.t} = ${q.t + q.d - hp} min. ${hm(hp)} + ${q.t + q.d - hp} min = <b>${hm(q.t + q.d)}</b>.</p>`;
     if (q.t % 60 + q.d > 60) return `<p>J'avance par bonds : ${hm(q.t)} → ${hm(hp)} : ${hp - q.t} min ; ${hm(hp)} → ${hm(q.t + q.d)} : ${q.t + q.d - hp} min. ${hp - q.t} + ${q.t + q.d - hp} = ${q.d} min. ${q.type === 'duree' ? `Durée : <b>${q.d} minutes</b>` : `Fin : <b>${hm(q.t + q.d)}</b>`}.</p>`;
     return `<p>${hm(q.t)} + ${q.d} min = ${hm(q.t + q.d)}${q.t % 60 + q.d === 60 ? ' (l\'heure pile)' : ''}. ${q.type === 'duree' ? `Durée : <b>${q.d} minutes</b>` : `Fin : <b>${hm(q.t + q.d)}</b>`}.</p>`;
   }

@@ -46,7 +46,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 function pb(rnd) {
   const qui = prenom(rnd);
-  if (rnd() < 0.5) { const c = 4 * entre(rnd, 5, 15); return probleme({ id: `pb-c-${c}`, histoire: `${qui} a ${c} m de grillage pour faire un enclos carré pour ses lapins.`, question: 'Quelle sera l\'aire de l\'enclos, en m² ?', calcul: `(${c} : 4) × (${c} : 4)`, implicites: [4], bonne: String((c / 4) ** 2), cherche: 'le côté du carré (périmètre : 4), puis l\'aire (côté × côté).', etapes: [`${c} : 4 = ${c / 4} m`, `${c / 4} × ${c / 4} = ${(c / 4) ** 2} m²`], phrase: `L'enclos aura une aire de ${(c / 4) ** 2} m².` }); }
+  if (rnd() < 0.5) { const c = 4 * entre(rnd, 3, 8); return probleme({ id: `pb-c-${c}`, histoire: `${qui} a ${c} m de grillage pour faire un enclos carré pour ses lapins.`, question: 'Quelle sera l\'aire de l\'enclos, en m² ?', calcul: `(${c} : 4) × (${c} : 4)`, implicites: [4], bonne: String((c / 4) ** 2), cherche: 'le côté du carré (périmètre : 4), puis l\'aire (côté × côté).', etapes: [`${c} : 4 = ${c / 4} m`, `${c / 4} × ${c / 4} = ${(c / 4) ** 2} m²`], phrase: `L'enclos aura une aire de ${(c / 4) ** 2} m².` }); }
   const L = entre(rnd, 8, 25), l = entre(rnd, 4, L - 1), p = choisir(rnd, [3, 4, 5]);
   return probleme({ id: `pb-r-${L}-${l}-${p}`, histoire: `Le jardin rectangulaire de ${qui} mesure ${L} m sur ${l} m. La clôture coute ${p} € le mètre.`, question: 'Combien coute la clôture tout autour, en euros ?', calcul: `((${L} + ${l}) × 2) × ${p}`, implicites: [2], bonne: String(P(L, l) * p), cherche: 'le périmètre du jardin, puis le prix de la clôture.', etapes: [`(${L} + ${l}) × 2 = ${P(L, l)} m`, `${P(L, l)} × ${p} = ${P(L, l) * p} €`], phrase: `La clôture coute ${P(L, l) * p} €.` });
 }

@@ -74,7 +74,7 @@ export function explication(q) {
   if (q.type === 'manquant') return `<p>Aire = (base × hauteur) : 2, donc base × hauteur = ${q.aire} × 2 = ${q.aire * 2}. Hauteur = ${q.aire * 2} : ${q.b} = <b>${q.h} ${q.u}</b>.</p>`;
   const r = `(${q.b} × ${q.h}) : 2 = ${q.b * q.h} : 2 = <b>${q.bonne} ${q.u}²</b>`;
   if (q.type === 'hauteur') return `<p>La hauteur est la mesure <b>à angle droit</b> avec la base (en pointillés) : ${q.h} ${q.u}. Le côté penché (${q.c} ${q.u}) ne sert pas. ${r}.</p>`;
-  if (q.type === 'moitie') return `<p>Le rectangle a une aire de ${q.b} × ${q.h} = ${q.b * q.h} ${q.u}² ; la diagonale le coupe en deux triangles pareils : ${r}.</p>`;
+  if (q.type === 'moitie') return `<p>Le ${q.b === q.h ? 'carré' : 'rectangle'} a une aire de ${q.b} × ${q.h} = ${q.b * q.h} ${q.u}² ; la diagonale le coupe en deux triangles pareils : ${r}.</p>`;
   if (q.type === 'rectangle') return `<p>Dans un triangle rectangle, les deux côtés de l'angle droit sont la base et la hauteur. ${r}.</p>`;
   return `<p>Aire du triangle = (base × hauteur) : 2 = ${r}.</p>`;
 }

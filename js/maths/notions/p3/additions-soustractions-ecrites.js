@@ -24,6 +24,16 @@ function sous(niveau, rnd) {
 const retenueDizaines = (a, b) => ((a % 10) + (b % 10) >= 10 ? 1 : 0);
 // Étapes d'une soustraction posée (3 chiffres), comme dans la leçon : quand il faut emprunter à une colonne vide (0),
 // je casse d'abord la centaine : 700 = 6 centaines, 9 dizaines et 10 unités.
+// Étapes d'une addition posée (3 chiffres), colonne par colonne, avec les retenues.
+export function etapesAdd(a, b) {
+  const et = []; let r = 0;
+  for (let i = 0; i < 3; i++) {
+    const x = ch(a, i), y = ch(b, i), s = x + y + r, nom = ['Unités', 'Dizaines', 'Centaines'][i];
+    et.push(`${nom} : ${x} + ${y}${r ? ' + 1 (la retenue)' : ''} = ${s}${s >= 10 && i < 2 ? `, j'écris ${s % 10} et je retiens 1` : ''}`);
+    r = s >= 10 ? 1 : 0;
+  }
+  return et;
+}
 export function etapes3(a, b) {
   const h = [a % 10, Math.floor(a / 10) % 10, Math.floor(a / 100)], bas = [b % 10, Math.floor(b / 10) % 10, Math.floor(b / 100)], et = [];
   if (h[0] < bas[0] && h[1] === 0) { et.push(`Pas assez d'unités et pas de dizaine : je casse 1 centaine. ${a} = ${h[2] - 1} centaine${h[2] - 1 > 1 ? 's' : ''}, 9 dizaines et ${h[0] + 10} unités`); h[2] -= 1; h[1] = 9; h[0] += 10; }
@@ -41,7 +51,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const type = choisirType(rnd, types);
     if (type === 'add') { const p = add(rnd); if (!p) return null; const [a, b] = p; return { type, a, b, id: `a-${a}-${b}`, enonce: `Pose et calcule :${pose('+', a, b)}`, saisie: true, bonne: String(a + b) }; }
     if (type === 'sous') { const p = sous(niveau, rnd); if (!p) return null; const [a, b] = p; return { type, a, b, id: `s-${a}-${b}`, enonce: `Pose et calcule :${pose('−', a, b)}`, saisie: true, bonne: String(a - b) }; }
-    if (type === 'retenue') { const p = add(rnd); if (!p || !retenueDizaines(...p) || (p[0] % 10) + (p[1] % 10) === 11) return null; const [a, b] = p; return { type, a, b, id: `r-${a}-${b}`, enonce: `Dans ${a} + ${b}, je calcule les unités : ${ch(a, 0)} + ${ch(b, 0)} = ${ch(a, 0) + ch(b, 0)}. Quel chiffre j'écris dans la colonne des unités, et quelle retenue part dans la colonne des dizaines ?`, choix: melanger([`j'écris ${(ch(a, 0) + ch(b, 0)) % 10}, je retiens 1`, `j'écris ${ch(a, 0) + ch(b, 0)}, je ne retiens rien`, `j'écris 1, je retiens ${(ch(a, 0) + ch(b, 0)) % 10}`], rnd), bonne: `j'écris ${(ch(a, 0) + ch(b, 0)) % 10}, je retiens 1` }; }
+    if (type === 'retenue') { const p = add(rnd); if (!p || !retenueDizaines(...p) || (p[0] % 10) + (p[1] % 10) === 11) return null; const [a, b] = p; return { type, a, b, id: `r-${a}-${b}`, enonce: `Dans ${a} + ${b}, je calcule les unités : ${ch(a, 0)} + ${ch(b, 0)} = ${ch(a, 0) + ch(b, 0)}. Quel chiffre est-ce que j'écris dans la colonne des unités, et quelle retenue part dans la colonne des dizaines ?`, choix: melanger([`j'écris ${(ch(a, 0) + ch(b, 0)) % 10}, je retiens 1`, `j'écris ${ch(a, 0) + ch(b, 0)}, je ne retiens rien`, `j'écris 1, je retiens ${(ch(a, 0) + ch(b, 0)) % 10}`], rnd), bonne: `j'écris ${(ch(a, 0) + ch(b, 0)) % 10}, je retiens 1` }; }
     if (type === 'cache') {
       const plus = rnd() < 0.5, p = plus ? add(rnd) : sous(1, rnd);
       if (!p) return null;
@@ -58,7 +68,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (niveau === 0 || rnd() < 0.5) {
       const p = add(rnd); if (!p) return null; const [a, b] = p;
       return probleme({ id: `pb-a-${a}-${b}`, histoire: `Samedi, un musée a accueilli ${a} visiteurs. Dimanche, il en a accueilli ${b}.`, question: 'Combien de visiteurs en tout pendant ces deux jours ?', calcul: `${a} + ${b}`, bonne: String(a + b),
-        cherche: `${a} + ${b} (je pose l'addition).`, etapes: [`Unités : ${ch(a, 0)} + ${ch(b, 0)} = ${ch(a, 0) + ch(b, 0)}`, `${a} + ${b} = ${esp(a + b)}`], phrase: `Le musée a accueilli ${esp(a + b)} visiteurs.` });
+        cherche: `${a} + ${b} (je pose l'addition).`, etapes: [...etapesAdd(a, b), `${a} + ${b} = ${esp(a + b)}`], phrase: `Le musée a accueilli ${esp(a + b)} visiteurs.` });
     }
     const p = sous(1, rnd); if (!p) return null; const [a, b] = p;
     return probleme({ id: `pb-s-${a}-${b}`, histoire: `${qui} veut acheter un vélo à ${a} €. ${il(qui) === 'elle' ? 'Elle' : 'Il'} a déjà ${b} €.`, question: 'Combien d\'euros lui manque-t-il ?', calcul: `${a} − ${b}`, bonne: String(a - b),

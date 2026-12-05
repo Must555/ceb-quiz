@@ -25,7 +25,7 @@ function scenario0(rnd, s, qui) {
   if (s === 'courses') { // 3 cahiers à 2,40 € et un stylo à 1,30 € ; billet de 20 €
     const n = entre(rnd, 2, 5), pc = 10 * entre(rnd, 12, 35), ps = 10 * entre(rnd, 6, 25), b = choisir(rnd, [2000, 5000]), t1 = n * pc, t = t1 + ps;
     if (t >= b) return null;
-    return { s, qui, histoire: `${qui} achète ${n} cahiers à ${m(pc)} € et un stylo à ${m(ps)} €. ${maj(il(qui))} paie avec un billet de ${b / 100} €. Sa sœur a 12 ans.`, inutile: '12', question: 'Combien lui rend-on, en euros ?',
+    return { s, qui, histoire: `${qui} achète ${n} cahiers à ${m(pc)} € et un stylo à ${m(ps)} €. ${maj(il(qui))} paie avec un billet de ${b / 100} €. Sa sœur a 12 ans.`, inutile: '12', question: `Combien rend-on à ${qui}, en euros ?`,
       etapes: [['Combien coutent les cahiers ?', `${n} × ${m(pc)}`, t1], ['Combien coute tout l\'achat ?', `${m(t1)} + ${m(ps)}`, t], ['Combien lui rend-on ?', `${b / 100} − ${m(t)}`, b - t]],
       calcul: `${b / 100} − ((${n} × ${m(pc)}) + ${m(ps)})`, faux: [`((${b / 100} − ${n}) × ${m(pc)}) + ${m(ps)}`, `${b / 100} − (${n} × ${m(pc)})`], r: b - t, unite: '€', phrase: `On rend ${eur(b - t)} € à ${qui}.` };
   }

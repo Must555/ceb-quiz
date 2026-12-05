@@ -72,7 +72,7 @@ function pb(rnd) {
 
 export function estJuste(q, r) {
   if (q.choix) return r === q.bonne;
-  if (q.type === 'rapport') { const f = lireFraction(r); return !!f && f[0] === q.n && f[1] === q.d; }
+  if (q.type === 'rapport') { const f = lireFraction(r); return !!f && f[1] > 0 && f[0] * q.d === q.n * f[1]; } // les fractions égales sont justes aussi
   return lireNombre(String(r ?? '').replace(/\s*(€|euros?|g|km|biscuits?)\.?$/i, ''), 2) === lireNombre(q.bonne, 2);
 }
 

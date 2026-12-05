@@ -75,6 +75,12 @@
 .type-exo { cursor:pointer; border:2px solid var(--ligne); background:var(--panel); color:var(--txt); border-radius:999px; padding:7px 14px; font:700 15px/1.25 var(--titre); text-align:left; }
 .type-exo:hover { border-color:var(--bleu-v); }
 .type-exo[aria-pressed="true"] { background:var(--bleu-v); border-color:var(--bleu-v); color:var(--panel); }
+/* Variantes d'une leçon (par ex. divisions avec les tables / grands nombres) : deux gros boutons au-dessus des niveaux. */
+.variantes { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 14px; }
+.variante { flex:1 1 220px; cursor:pointer; border:2px solid var(--ligne); background:var(--panel); color:var(--txt); border-radius:14px; padding:10px 14px; font:700 16px/1.25 var(--titre); }
+.variante:hover { border-color:var(--bleu-v); }
+.variante[aria-pressed="true"] { background:var(--bleu-v); border-color:var(--bleu-v); color:var(--panel); }
+.m-potence { margin-top:18px; border-top:2px dashed var(--ligne); padding-top:10px; }
 .exo { border:2px solid var(--ligne); border-radius:18px; padding:16px; background:var(--panel2); }
 .exo-haut { display:flex; justify-content:space-between; gap:10px; font-size:15px; font-weight:700; color:var(--mute); }
 .barre { height:10px; border-radius:99px; background:var(--ligne); overflow:hidden; margin:8px 0 14px; }

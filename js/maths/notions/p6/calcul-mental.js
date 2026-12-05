@@ -8,7 +8,7 @@ import { prenom, il, probleme, explicationProbleme } from '../../contextes.js';
 import { dec } from '../p5/decimaux-millieme.js';
 
 export const NIVEAUX = [
-  { nom: 'Découverte', detail: '× 0,1, × 0,5 ; : 0,1, : 0,5', emoji: '1f331' },
+  { nom: 'Découverte', detail: '× 0,1 et × 0,5 ; : 0,1 et : 0,5', emoji: '1f331' },
   { nom: 'Entrainement', detail: '× 0,25, : 0,25, × 250 ; calculs à connaitre', emoji: '1f680' },
   { nom: 'Défi', detail: 'Toutes les astuces, pièges, problèmes', emoji: '1f3c6' },
 ];

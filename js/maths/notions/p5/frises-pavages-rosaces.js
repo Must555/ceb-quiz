@@ -26,8 +26,8 @@ function frise(liste, { c = 17, vide = false } = {}) {
 // Règle de la frise : glisser (tous pareils), retourner ou demi-tour (un motif sur deux).
 const regle = (m, k, i) => (i % 2 === 0 || k === 'glisser' ? m : k === 'retourner' ? retourner(m) : tourner(tourner(m)));
 const MV = { glisser: 'par glissement', retourner: 'par retournement', demitour: 'par demi-tour' };
-const TUILES = { carré: 4, 'triangle (côtés égaux)': 3, 'hexagone (côtés égaux)': 6, rectangle: 'r', disque: 0, 'pentagone (côtés égaux)': 5, 'octogone (côtés égaux)': 8 };
-const PAVENT = new Set(['carré', 'triangle (côtés égaux)', 'hexagone (côtés égaux)', 'rectangle']);
+const TUILES = { carré: 4, 'triangle (côtés égaux)': 3, 'hexagone régulier': 6, rectangle: 'r', disque: 0, 'pentagone régulier': 5, 'octogone régulier': 8 };
+const PAVENT = new Set(['carré', 'triangle (côtés égaux)', 'hexagone régulier', 'rectangle']);
 function tuile(n) {
   let f;
   if (n === 0) f = '<circle cx="40" cy="40" r="30" class="g4-fig"/>';
@@ -39,7 +39,7 @@ const VIE = [
   ['Des carreaux carrés posés côte à côte sur le sol de la cuisine, sans trou.', 'un pavage', 'Ils recouvrent la surface sans trou et sans chevauchement : c\'est un pavage.'],
   ['Une bordure de papier peint où le même dessin se répète le long d\'une bande.', 'une frise', 'Le motif se répète sur une bande : c\'est une frise.'],
   ['Un vitrail rond où le même pétale tourne autour du centre.', 'une rosace', 'Le motif tourne autour d\'un point : c\'est une rosace.'],
-  ['Les rayons d\'une roue de vélo, tous pareils autour du moyeu.', 'une rosace', 'Le même motif tourne autour du centre de la roue : c\'est une rosace.'],
+  ['Les rayons d\'une roue de vélo, tous pareils autour du centre de la roue.', 'une rosace', 'Le même motif tourne autour du centre de la roue : c\'est une rosace.'],
   ['Un carrelage d\'hexagones tous pareils qui couvre le sol de la salle de bains, sans trou.', 'un pavage', 'Les hexagones couvrent toute la surface, sans trou ni chevauchement : c\'est un pavage.'],
 ];
 

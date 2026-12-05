@@ -20,7 +20,7 @@ const rangee = (rnd, n, hmax) => [Array.from({ length: n }, () => entre(rnd, 1, 
 const OBJETS = [['un dé à jouer', 4], ['une gomme', 10], ['une boite d\'allumettes', 20], ['un pot de yaourt', 125], ['une brique de lait', 1000], ['une boite à chaussures', 6000], ['un ballon de football', 5000], ['une bille', 2]];
 const VIE = [
   ['Une bille, une orange ou un ballon de basket : lequel occupe le plus de place ?', ['une bille', 'une orange', 'un ballon de basket'], 'un ballon de basket', 'Le volume, c\'est la place qu\'un objet occupe : le ballon est le plus gros.'],
-  ['On verse l\'eau du verre A dans le verre B, qui déborde. Quel verre contient le plus ?', ['le verre A', 'le verre B', 'ils contiennent autant'], 'le verre A', 'L\'eau de A ne tient pas dans B : A contient plus que B.'],
+  ['Le verre A est plein. On verse son eau dans le verre B, vide : B déborde. Quel verre peut contenir le plus d\'eau ?', ['le verre A', 'le verre B', 'ils peuvent contenir autant'], 'le verre A', 'L\'eau de A ne tient pas dans B : A peut contenir plus que B.'],
   ['La boite rouge rentre dans la boite bleue. Laquelle a le plus grand volume ?', ['la boite rouge', 'la boite bleue', 'on ne peut pas savoir'], 'la boite bleue', 'Si une boite rentre dans l\'autre, elle prend moins de place : la boite bleue est la plus volumineuse.'],
   ['Une tour très haute de 8 cubes et un bloc de 3 couches de 2 × 2 cubes. Lequel a le plus grand volume ?', ['la tour', 'le bloc', 'ils ont le même volume'], 'le bloc', 'Je compte les cubes : la tour en a 8 ; le bloc a 3 couches de 4 cubes, 12 cubes. Le plus haut n\'est pas forcément le plus volumineux.'],
   ['On écrase une boule de pâte à modeler en galette. Son volume…', ['augmente', 'diminue', 'ne change pas'], 'ne change pas', 'On n\'a rien ajouté ni retiré : la forme change, le volume reste le même.'],
@@ -80,7 +80,7 @@ export function explication(q) {
   if (q.type === 'compter') return `<p>Je compte les cubes colonne par colonne : ${q.h[0].join(' + ')} = <b>${q.bonne} cm³</b>.</p>`;
   if (q.type === 'escalier') return `<p>Une rangée : ${q.h[0].join(' + ')} = ${q.bonne / 2} cubes. Deux rangées pareilles : ${q.bonne / 2} × 2 = <b>${q.bonne} cm³</b>.</p>`;
   if (q.type === 'unite') return `<p>Une longueur se mesure en cm, une surface en cm² (des carrés), la place qu'occupe un objet en cm³ (des cubes). Ici : <b>${q.u}</b>.</p>`;
-  if (q.type === 'comparer') return `<p>Je compte les cubes : A en a ${q.va}, B en a ${q.vb}. Réponse : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'comparer') return `<p>Je compte les cubes : A en a ${q.va}, B en a ${q.vb}. Réponse : <b>${q.bonne.replace(/\.$/, '')}</b>.</p>`;
   if (q.type === 'meme') return `<p>Le volume ne dépend pas de la forme : je compte les cubes couche par couche. Une couche de ${q.d2[0]} × ${q.d2[1]} = ${q.d2[0] * q.d2[1]} cubes ; ${q.d2[2]} couche${q.d2[2] > 1 ? 's' : ''} : ${q.d2[0] * q.d2[1]} × ${q.d2[2]} = ${q.v} cubes, comme le premier bloc. Réponse : <b>${q.bonne}</b>.</p>`;
   return `<p>Je pense à la taille réelle de l'objet (1 cm³ est un cube de 1 cm de côté, plus petit qu'un dé à jouer). Réponse : <b>${q.bonne}</b>.</p>`;
 }

@@ -15,7 +15,7 @@ export const NIVEAUX = [
 ];
 // Contextes et règles vraisemblables : [gauche, droite, règles possibles].
 const CHOSES = [['paquets', 'biscuits', [4, 5, 6, 8, 10]], ['boites', 'œufs', [6, 10]], ['sachets', 'billes', [5, 10]], ['bouteilles', 'litres', [2]], ['tickets', 'euros', [2, 3, 4, 5]], ['bancs', 'enfants', [2, 3, 4]], ['voitures', 'roues', [4]], ['mains', 'doigts', [5]], ['araignées', 'pattes', [8]]];
-const SIT = [['Le prix des pommes et le nombre de kilos achetés (même prix au kilo).', 'Oui', 'Pour 2 fois plus de kilos, on paie 2 fois plus.'], ['L\'âge d\'un enfant et sa taille.', 'Non', 'À 16 ans, on ne mesure pas 2 fois plus qu\'à 8 ans.'], ['Le nombre de tickets de bus et le prix à payer (même prix pour chaque ticket).', 'Oui', 'Chaque ticket coute pareil : 3 tickets coutent 3 fois plus qu\'un ticket.'], ['La pointure des chaussures et l\'âge.', 'Non', 'La pointure n\'augmente pas toujours du même nombre.'], ['Le nombre de voitures et le nombre de roues.', 'Oui', 'Chaque voiture a 4 roues : 2 fois plus de voitures, 2 fois plus de roues.'], ['Le nombre d\'heures de sommeil et l\'âge.', 'Non', 'On ne dort pas plus longtemps en grandissant.']];
+const SIT = [['Le prix des pommes et le nombre de kilos achetés (même prix au kilo).', 'Oui', 'Pour 2 fois plus de kilos, on paie 2 fois plus.'], ['L\'âge d\'un enfant et sa taille.', 'Non', 'À 16 ans, on ne mesure pas 2 fois plus qu\'à 8 ans.'], ['Le nombre de tickets de bus et le prix à payer (même prix pour chaque ticket).', 'Oui', 'Chaque ticket coute pareil : 3 tickets coutent 3 fois plus qu\'un ticket.'], ['La pointure des chaussures et l\'âge.', 'Non', 'À 8 ans, on ne chausse pas 2 fois plus grand qu\'à 4 ans.'], ['Le nombre de voitures et le nombre de roues.', 'Oui', 'Chaque voiture a 4 roues : 2 fois plus de voitures, 2 fois plus de roues.'], ['Le nombre d\'heures de sommeil et l\'âge.', 'Non', 'On ne dort pas plus longtemps en grandissant.']];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['graphe', 'graphe', 'tableau', 'probleme'], ['regle', 'tableau', 'graphe', 'probleme'], ['un', 'propor', 'tableau', 'probleme']][niveau];
@@ -65,8 +65,8 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'graphe') return `<p>La règle est × ${q.k} : ${q.xs[q.trou]} × ${q.k} = <b>${q.xs[q.trou] * q.k}</b>.</p>`;
-  if (q.type === 'regle') return `<p>2 × ${q.k} = ${2 * q.k}, 3 × ${q.k} = ${3 * q.k}, 5 × ${q.k} = ${5 * q.k} : la règle est <b>× ${q.k}</b>. Avec « + », l'écart ne serait pas de plus en plus grand.</p>`;
-  if (q.type === 'tableau') return `<p>Pour 1, il faut ${q.p} (${q.ligne.toLowerCase()}). Pour ${q.xs[q.trou]} : ${q.xs[q.trou]} × ${q.p} = <b>${q.xs[q.trou] * q.p}</b>.</p>`;
+  if (q.type === 'regle') return `<p>2 donne ${2 * q.k}. Je cherche : 2 fois combien font ${2 * q.k} ? ${2 * q.k} : 2 = ${q.k}. Je vérifie avec les autres flèches : 3 × ${q.k} = ${3 * q.k} et 5 × ${q.k} = ${5 * q.k}. La règle est <b>× ${q.k}</b>.</p>`;
+  if (q.type === 'tableau') { const un = { Cahiers: 'cahier', Crêpes: 'crêpe', Gâteaux: 'gâteau', Pizzas: 'pizza' }[q.coin], n = q.xs[q.trou], prix = q.ligne.startsWith('Prix'), quoi = q.ligne.toLowerCase(); return prix ? `<p>Pour 1 ${un}, le prix est ${q.p} €. Pour ${n} ${q.coin.toLowerCase()}, c'est ${n} fois plus : ${n} × ${q.p} = <b>${n * q.p}</b> €.</p>` : `<p>Pour 1 ${un}, il faut ${q.p} ${quoi}. Pour ${n} ${q.coin.toLowerCase()}, il faut ${n} fois plus : ${n} × ${q.p} = <b>${n * q.p}</b> ${quoi}.</p>`; }
   return `<p>Je cherche le prix de 1 : ${q.n * q.p} : ${q.n} = <b>${q.p} €</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

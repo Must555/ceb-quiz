@@ -76,9 +76,9 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'unite') return q.g === 'masse' ? `<p>${q.bonne === 'kg' ? 'Pour ce qui est lourd, on parle en <b>kilogrammes (kg)</b>.' : 'Pour ce qui est léger, on parle en <b>grammes (g)</b>.'}</p>` : `<p>${q.bonne === 'l' ? 'Pour un grand récipient, on parle en <b>litres (l)</b>.' : 'Pour une petite quantité, on parle en <b>centilitres (cl)</b>.'}</p>`;
   if (q.type === 'bas' || q.type === 'haut') { const rel = q.g === 'l' ? '1 l = 100 cl' : '1 kg = 1 000 g'; return `<p>${rel}. Donc ${mes(q.v, q.de)} = <b>${mes(q.v, q.vers)}</b>.</p>`; }
-  if (q.type === 'deux') return `<p>${q.g === 'l' ? '1 l = 100 cl' : '1 kg = 1 000 g'} : ${deux(q.v, q.g, q.p)} = ${mes(Math.floor(q.v / V[q.g]) * V[q.g], q.p)} + ${mes(q.v % V[q.g], q.p)} = <b>${mes(q.v, q.p)}</b>.</p>`;
+  if (q.type === 'deux') return `<p>${q.g === 'l' ? '1 l = 100 cl' : '1 kg = 1 000 g'}, donc ${deux(q.v, q.g, q.p)} = ${mes(Math.floor(q.v / V[q.g]) * V[q.g], q.p)} + ${mes(q.v % V[q.g], q.p)} = <b>${mes(q.v, q.p)}</b>.</p>`;
   if (q.type === 'verres') return `<p>${q.l} l = ${q.l * 100} cl. ${q.l * 100} : ${q.c} = <b>${(q.l * 100) / q.c}</b> ${q.quoi}.</p>`;
-  if (q.type === 'poids') return `<p>J'additionne les poids : ${q.poids.join(' + ')} = <b>${q.t} g</b>.</p>`;
+  if (q.type === 'poids') return `<p>J'additionne les poids : ${q.poids.join(' + ')} = <b>${espacer(q.t)} g</b>.</p>`;
   if (q.type === 'estimer') return `<p>${q.quoi[0].toUpperCase() + q.quoi.slice(1)} : environ <b>${q.bonne}</b>. Les autres mesures sont bien trop petites ou bien trop grandes.</p>`;
   return `<p>J'écris les deux dans la même unité : ${mes(q.a, q.p)} et ${mes(q.b, q.p)}. Donc ${mes(q.a, q.p)} <b>${{ '<': '&lt;', '>': '&gt;', '=': '=' }[q.bonne]}</b> ${mes(q.b, q.g)}.</p>`;
 }

@@ -43,7 +43,7 @@ function probleme3(niveau, rnd) {
   if (r > 1000) return null;
   const H = {
     double: [`${qui} a ${n} images. Sa sœur en a le double.`, 'Combien d\'images a sa sœur ?', `${n} × 2`, `Sa sœur a ${esp(r)} images.`],
-    quadruple: [`Une bille coute ${n} cents. Une toupie coute le quadruple.`, 'Combien de cents coute la toupie ?', `${n} × 4`, `La toupie coute ${esp(r)} cents.`],
+    quadruple: [`Une bille coute ${n} c. Une toupie coute le quadruple.`, 'Combien de centimes coute la toupie ?', `${n} × 4`, `La toupie coute ${esp(r)} centimes.`],
     moitie: [`${qui} a ${n} billes. ${elle ? 'Elle' : 'Il'} en donne la moitié à son frère.`, 'Combien de billes donne-t-' + il(qui) + ' ?', `${n} : 2`, `${qui} donne ${esp(r)} billes.`],
     quart: [`Un rouleau de ${esp(n)} cm de ruban est coupé en 4 morceaux égaux.`, 'Combien mesure un morceau ?', `${n} : 4`, `Un morceau mesure ${esp(r)} cm.`],
   }[sorte];

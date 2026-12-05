@@ -75,7 +75,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'graphe') return `<p>Chaque flèche dit « × ${q.k} ». ${q.gauche ? `Je fais l'inverse : ${q.x * q.k} : ${q.k} = <b>${q.x}</b>.` : `${q.x} × ${q.k} = <b>${q.x * q.k}</b>.`}</p>`;
-  if (q.type === 'operateur') return `<p>${q.xs[0]} → ${q.xs[0] * q.k} : ${q.xs[0] * q.k} : ${q.xs[0]} = ${q.k}. Je vérifie avec une autre ligne : ${q.xs[1]} × ${q.k} = ${q.xs[1] * q.k}. Réponse : <b>× ${q.k}</b>.</p>`;
+  if (q.type === 'operateur') return `<p>${q.xs[0]} → ${q.xs[0] * q.k}, et ${q.xs[0] * q.k} : ${q.xs[0]} = ${q.k}. Je vérifie avec une autre ligne : ${q.xs[1]} × ${q.k} = ${q.xs[1] * q.k}. Réponse : <b>× ${q.k}</b>.</p>`;
   if (q.type === 'pour1') return `<p>${q.n * q.k} ${q.dr} pour ${q.n} ${q.g} : pour 1, je divise par ${q.n}. ${q.n * q.k} : ${q.n} = <b>${q.k}</b>.</p>`;
   if (q.type === 'tableau') return `<p>Pour 1 : ${q.k}. On passe de la 1<sup>re</sup> ligne à la 2<sup>e</sup> en multipliant par ${q.k}. ${q.xs[q.trou]} × ${q.k} = <b>${q.bonne}</b>.</p>`;
   if (q.type === 'lien') return `<p>${q.xs.map((x, i) => `${x} → ${q.ys[i]}`).join(' ; ')}. ${q.fois ? `On multiplie toujours par ${q.k} : c'est de la proportionnalité.` : `On ajoute toujours ${q.k} : ce n'est pas de la proportionnalité (2 → ${2 + q.k}, ce n'est pas 2 fois ${1 + q.k}).`} Réponse : <b>${q.bonne}</b>.</p>`;

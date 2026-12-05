@@ -20,7 +20,7 @@ const taille = (c) => [Math.max(...c.map((p) => p[0])) + 1, Math.max(...c.map((p
 function motif(rnd) { let m = MOTIFS[choisir(rnd, Object.keys(MOTIFS))]; for (let i = entre(rnd, 0, 3); i > 0; i--) m = tourner(m); return rnd() < 0.5 ? retourner(m) : m; }
 const seule = (a, c = 18) => { const [w, h] = taille(a); return grilleMotifs([[deplacer(a, 1, 1), 'm-bleu']], { W: w + 2, H: h + 2, c }); };
 const VIE = [
-  ['une photo qu\'on remet la tête en bas, sans la retourner', 'demi-tour', 'La photo tourne jusqu\'à avoir la tête en bas : c\'est un demi-tour.'],
+  ['une photo qu\'on met la tête en bas, sans la retourner', 'demi-tour', 'La photo tourne jusqu\'à avoir la tête en bas : c\'est un demi-tour.'],
   ['la grande aiguille d\'une horloge, de midi à midi et demi', 'demi-tour', 'L\'aiguille passe de 12 à 6 en tournant : elle fait un demi-tour.'],
   ['ton reflet dans un miroir', 'retournement', 'Dans le miroir, ta main droite devient une main gauche : c\'est un retournement.'],
   ['l\'empreinte d\'un tampon encreur', 'retournement', 'Le dessin du tampon est imprimé comme dans un miroir : c\'est un retournement.'],

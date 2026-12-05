@@ -47,7 +47,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return situation({ id: `pb-z-${a}-${b}-${c}-${d}`, histoire: `${qui} mange ${a}/${b} d'une pizza. Sa sœur mange ${c}/${d} d'une pizza pareille.`, question: 'Ont-ils mangé autant de pizza ?'.replace('ils', il(qui) === 'elle' ? 'elles' : 'ils'), choix: ['Oui', 'Non'], bonne: oui ? 'Oui' : 'Non', pourquoi: oui ? `${a}/${b} = ${c}/${d} : c'est la même part de pizza.` : `${a}/${b} et ${c}/${d} ne sont pas égales : ce n'est pas la même part.` });
     }
     const n = choisir(rnd, [4, 8]), k = entre(rnd, 1, n - 1), m = choisir(rnd, [8, 16, 24, 40].filter((x) => x % n === 0));
-    return probleme({ id: `pb-r-${n}-${k}-${m}`, histoire: `${qui} coupe un ruban de ${m} cm en ${n} morceaux égaux. ${il(qui) === 'elle' ? 'Elle' : 'Il'} en garde ${k}.`, question: 'Combien de centimètres de ruban garde-t-' + il(qui) + ' ?', calcul: `${m} : ${n} × ${k}`, bonne: String((m / n) * k), cherche: `${k}/${n} du ruban.`, etapes: [`Un morceau : ${m} : ${n} = ${m / n} cm`, `${k} morceaux : ${m / n} × ${k} = ${(m / n) * k} cm`], phrase: `${qui} garde ${(m / n) * k} cm de ruban.` });
+    return probleme({ id: `pb-r-${n}-${k}-${m}`, histoire: `${qui} coupe un ruban de ${m} cm en ${n} morceaux égaux. ${il(qui) === 'elle' ? 'Elle' : 'Il'} en garde ${k}.`, question: 'Combien de centimètres de ruban garde-t-' + il(qui) + ' ?', calcul: `${m} : ${n} × ${k}`, bonne: String((m / n) * k), cherche: `${k}/${n} du ruban.`, etapes: [`Un morceau mesure ${m} : ${n} = ${m / n} cm.`, `${k} morceau${k > 1 ? 'x mesurent' : ' mesure'} ${m / n} × ${k} = ${(m / n) * k} cm.`], phrase: `${qui} garde ${(m / n) * k} cm de ruban.` });
   });
 }
 
@@ -63,10 +63,10 @@ export function explication(q) {
   if (q.type === 'egal' || q.type === 'barres') {
     const k = q.d / q.b;
     if (!Number.isInteger(k) && !Number.isInteger(1 / k)) { const g = (x, y) => (y ? g(y, x % y) : x), m = g(q.a, q.b); return `<p>Je passe par la fraction la plus simple : ${q.a}/${q.b} = ${q.a / m}/${q.b / m} (je regroupe les parts par ${m}). Et ${q.a / m}/${q.b / m} = <b>${q.c}</b>/${q.d} (je coupe chaque part en ${q.d / (q.b / m)}). Donc ${q.a}/${q.b} = ${q.c}/${q.d}.</p>`; }
-    return k >= 1 ? `<p>${q.b} × ${k} = ${q.d} : je coupe chaque part en ${k}. Il y a ${k} fois plus de parts : ${q.a} × ${k} = <b>${q.c}</b>. ${q.a}/${q.b} = ${q.c}/${q.d}.</p>` : `<p>Je regroupe les parts par ${q.b / q.d} : ${q.a} : ${q.b / q.d} = <b>${q.c}</b>. ${q.a}/${q.b} = ${q.c}/${q.d}.</p>`;
+    return k >= 1 ? `<p>${q.b} × ${k} = ${q.d} : je coupe chaque part en ${k}. Il y a ${k} fois plus de parts : ${q.a} × ${k} = <b>${q.c}</b>. ${q.a}/${q.b} = ${q.c}/${q.d}.</p>` : `<p>Je regroupe les parts par ${q.b / q.d} (le contraire de couper chaque part en ${q.b / q.d}). J'ai ${q.b / q.d} fois moins de parts, et ${q.a} : ${q.b / q.d} = <b>${q.c}</b>. ${q.a}/${q.b} = ${q.c}/${q.d}.</p>`;
   }
   if (q.type === 'vrai') return q.oui ? `<p>Oui : les deux fractions recouvrent la même part (${q.a}/${q.b} = ${q.c}/${q.d}).</p>` : `<p>Non : ${q.a} part${q.a > 1 ? 's' : ''} sur ${q.b} et ${q.c} part${q.c > 1 ? 's' : ''} sur ${q.d}, ce n'est pas la même part.${q.a === q.c ? ' Même numérateur ne veut pas dire même fraction.' : Number.isInteger(q.d / q.b) ? ` (${q.a}/${q.b} = ${q.a * (q.d / q.b)}/${q.d}, pas ${q.c}/${q.d}.)` : ''}</p>`;
   if (q.type === 'plusgrand' || q.type === 'ranger') return `<p>Même dénominateur (${q.n}) : les parts ont la même taille ; je compare les numérateurs. ${q.type === 'ranger' ? `<b>${q.bonne}</b>` : `La plus grande : <b>${q.bonne}</b>`}.</p>`;
-  return `<p>${q.p} %, c'est ${q.p === 50 ? 'la moitié' : q.p === 25 ? 'le quart' : 'le tout'} : ${q.v} : ${q.k} = <b>${q.v / q.k} €</b>.</p>`;
+  return `<p>${q.p} %, c'est ${q.p === 50 ? 'la moitié' : q.p === 25 ? 'le quart' : 'le tout'}. La réduction, c'est ce qu'on ne paie pas. Je calcule ${q.v} : ${q.k} = <b>${q.v / q.k} €</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

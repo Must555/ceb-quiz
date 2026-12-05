@@ -91,7 +91,7 @@ const propres = {
     if (!g) return null;
     const t = entre(rnd, 0, THEMES.length - 1), th = THEMES[t], enf = melanger([...PRENOMS], rnd).slice(0, n), titres = th.choses.slice(0, n).map(sansArt), choses = th.choses.slice(0, n);
     const lignes = g.ind.map((i) => texteIndice({ ...th, choses }, enf, i));
-    const intro = `Lis les indices. Chaque enfant a une seule réponse, et elles sont toutes différentes. Remplis le tableau (✓ ou ✗) pour t'aider.<ul class="indices">${lignes.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+    const intro = `Lis les indices. Chaque enfant a une seule chose du tableau, et deux enfants n'ont jamais la même. Remplis le tableau (✓ ou ✗) pour t'aider.<ul class="indices">${lignes.map((l) => `<li>${l}</li>`).join('')}</ul>`;
     const grille = tableau2(enf, titres, enf.map(() => titres.map(() => vide)));
     const sorte = choisir(rnd, ['qui', 'quoi']), k = entre(rnd, 0, n - 1), question = sorte === 'qui' ? th.qui(choses[k]) : th.quoi(enf[k]);
     // La réponse ne doit pas être donnée telle quelle par un indice « oui ».

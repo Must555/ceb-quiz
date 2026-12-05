@@ -10,7 +10,7 @@ export { estJuste };
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Lire, écrire, plaques et barres', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'La valeur d\'un chiffre, le zéro', emoji: '1f680' },
-  { nom: 'Défi', detail: 'Combien de dizaines en tout ?, problèmes', emoji: '1f3c6' },
+  { nom: 'Défi', detail: 'Combien de dizaines en tout ? Problèmes', emoji: '1f3c6' },
 ];
 const RANG = ['unités', 'dizaines', 'centaines'];
 const ch = (n, r) => Math.floor(n / 10 ** r) % 10;
@@ -70,7 +70,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'valeur') return `<p>Je place les chiffres dans le tableau :</p>${tab(q.n)}<p>Le ${ch(q.n, q.r)} est au rang des ${RANG[q.r]} : il vaut <b>${q.bonne}</b>.</p>`;
   if (q.type === 'chiffre') return `${tab(q.n)}<p>Le chiffre des ${RANG[q.r]} est <b>${q.bonne}</b>.</p>`;
-  if (q.type === 'combien') return `<p>Pour compter les ${RANG[q.r]} <b>en tout</b>, je prends tous les chiffres à partir du rang des ${RANG[q.r]}, vers la gauche : ${q.r === 1 ? `${ch(q.n, 2)} centaine${ch(q.n, 2) > 1 ? 's' : ''} = ${ch(q.n, 2) * 10} dizaines, plus ${ch(q.n, 1)} : ` : ''}<b>${q.bonne}</b> ${RANG[q.r]}.</p>${tab(q.n)}`;
+  if (q.type === 'combien') return `<p>Pour compter les ${RANG[q.r]} <b>en tout</b>, je prends tous les chiffres à partir du rang des ${RANG[q.r]}, vers la gauche. ${q.r === 1 ? `${ch(q.n, 2)} centaine${ch(q.n, 2) > 1 ? 's' : ''} = ${ch(q.n, 2) * 10} dizaines, plus ${ch(q.n, 1)} dizaine${ch(q.n, 1) > 1 ? 's' : ''}, cela fait ` : 'Il y a '}<b>${q.bonne}</b> ${Number(q.bonne) > 1 ? RANG[q.r] : RANG[q.r].slice(0, -1)} en tout.</p>${tab(q.n)}`;
   return `${tab(q.n)}<p>${esp(q.n)} = ${CDU(q.n)} : ${[ch(q.n, 2) * 100, ch(q.n, 1) * 10, ch(q.n, 0)].filter(Boolean).join(' + ')}. Il se dit « ${nom(q.n)} ».${ch(q.n, 1) === 0 ? ' Le <b>0</b> garde la place des dizaines.' : ''}</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.n ? `${esp(q.n)} se dit « ${nom(q.n)} ».` : '');

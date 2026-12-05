@@ -2,7 +2,7 @@
  "_doc": "Mission Maths, P5, Nombres et calculs, notion 8. Rédigé le 02/12/2026 (lot P5 Nombres et calculs). Balises permises : <b>, <s>, <u>.",
  "annee": "p5",
  "id": "division-ecrite",
- "titre": "Division écrite (diviseur d'un chiffre)",
+ "titre": "Division écrite : trois méthodes",
  "emoji": "2797",
  "miseAJour": "2026-12-05",
  "seo": {
@@ -10,46 +10,67 @@
   "description": "Poser une division par un nombre d'un chiffre : quotient, reste, vérification. Cours simple et exercices corrigés."
  },
  "objectifs": [
-  "poser et calculer une division dont le diviseur a un chiffre ;",
+  "partager un grand nombre de trois façons, de la plus facile à la plus rapide ;",
   "trouver le quotient et le reste ;",
   "vérifier une division ;",
   "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
  ],
  "decouvrir": {
-  "consigne": "Suis la division posée étape par étape : combien de fois le diviseur ? Je multiplie, je soustrais, j'abaisse le chiffre suivant.",
-  "manip": "division-posee",
+  "consigne": "Partage le trésor des pirates avec des paquets : donne 100, 10, 5, 2 ou 1 pièce à chacun, et regarde ce qui reste dans le coffre. Puis suis la même division posée en potence, étape par étape.",
+  "manip": "division-paquets",
   "options": {}
  },
  "retiens": {
   "points": [
    "Le signe « : » se lit <b>divisé par</b>. 857 : 6 se lit « 857 divisé par 6 ». Sur la calculatrice, on tape ÷ pour la même opération.",
-   "Je commence par la gauche du dividende. Je prends assez de chiffres pour que le diviseur y aille au moins une fois.",
-   "À chaque étape, je fais 4 choses. Je cherche <b>combien de fois</b> le diviseur y va. Je <b>multiplie</b>. Je <b>soustrais</b>. Puis j'<b>abaisse</b> le chiffre suivant.",
-   "Le <b>reste</b> est toujours <b>plus petit que le diviseur</b>.",
-   "Pour vérifier, je calcule quotient × diviseur + reste. Je dois retrouver le dividende.",
+   "<b>Méthode 1 : je casse le nombre en morceaux faciles</b> (la plus facile). Je coupe le dividende en morceaux que je sais partager avec mes tables. Je partage chaque morceau. Puis j'additionne les résultats. Par exemple, 848 : 4. Je coupe 848 en 800 + 40 + 8. 800 : 4 = 200, 40 : 4 = 10 et 8 : 4 = 2. J'additionne : 200 + 10 + 2 = 212.",
+   "Si un morceau ne se partage pas bien, je choisis d'autres morceaux, ou je prends la méthode 2.",
+   "<b>Méthode 2 : les paquets</b> (elle marche toujours). Je ne dois pas trouver la réponse d'un coup. Je donne à chacun un paquet facile, puis j'enlève ce que j'ai donné. Je recommence jusqu'à ce qu'il ne reste plus assez pour tout le monde.",
+   "Ma boite à outils pour les paquets : avant de commencer, je calcule le diviseur × 100, × 10, × 5 et × 2. Pour 857 : 6, cela donne 600, 60, 30 et 12.",
+   "À la fin, j'additionne tous les paquets donnés : c'est le <b>quotient</b>. Ce qui reste, c'est le <b>reste</b>. Si je donne de plus petits paquets, ce n'est pas grave : j'arrive au même résultat, avec une ligne de plus.",
+   "<b>Méthode 3 : la potence</b> (la plus rapide, quand je suis à l'aise). C'est la méthode des paquets, bien rangée : d'abord les centaines, puis les dizaines, puis les unités.",
+   "Je commence par la gauche du dividende. Je prends assez de chiffres pour que le diviseur y aille au moins une fois. À chaque étape, je fais 4 choses : je cherche <b>combien de fois</b> le diviseur y va, je <b>multiplie</b>, je <b>soustrais</b>, puis j'<b>abaisse</b> le chiffre suivant.",
+   "Pour toutes les méthodes, le <b>reste</b> est toujours <b>plus petit que le diviseur</b>.",
+   "Pour vérifier, je calcule quotient × diviseur + reste. Je dois retrouver le dividende.",
    "Cela sert aussi pour un <b>dividende caché</b>. Pour … : 6 = 142, je calcule 142 × 6 = 852.",
-   "Pour un <b>diviseur caché</b>, comme 852 : … = 142, j'essaie des nombres. 142 × 6 = 852 : le diviseur est 6."
+   "Pour un <b>diviseur caché</b>, comme 852 : … = 142, j'essaie des nombres. 142 × 6 = 852 : le diviseur est 6."
   ]
  },
  "exemples": [
   {
-   "titre": "Poser 857 : 6",
+   "titre": "Méthode 1 : 848 : 4",
    "etapes": [
-    "Dans 8, combien de fois 6 ?",
-    "1 fois, il reste 2.",
-    "J'abaisse le 5 : j'ai 25.",
-    "Dans 25, combien de fois 6 ?",
-    "4 fois, il reste 1.",
-    "J'abaisse le 7 : j'ai 17.",
-    "Dans 17, combien de fois 6 ?",
-    "2 fois, il reste 5."
+    "Je coupe 848 en morceaux faciles : 800 + 40 + 8.",
+    "800 : 4 = 200, car 4 × 200 = 800.",
+    "40 : 4 = 10, car 4 × 10 = 40.",
+    "8 : 4 = 2, car 4 × 2 = 8.",
+    "J'additionne : 200 + 10 + 2 = 212."
    ],
-   "resultat": "quotient 142, reste 5"
+   "resultat": "quotient 212, reste 0"
+  },
+  {
+   "titre": "Méthode 2 : 6 pirates partagent 857 pièces d'or (857 : 6)",
+   "etapes": [
+    "D'abord, je donne 100 pièces à chacun : 6 × 100 = 600. Dans le coffre, il reste 857 − 600 = 257.",
+    "Ensuite, je donne 40 pièces à chacun. Je sais que 6 × 4 = 24, donc 6 × 40 = 240. Il reste 257 − 240 = 17.",
+    "Puis je donne 2 pièces à chacun : 6 × 2 = 12. Il reste 17 − 12 = 5.",
+    "Enfin, 5 pièces, ce n'est pas assez pour 6 pirates. J'additionne les paquets : 100 + 40 + 2 = 142."
+   ],
+   "resultat": "chaque pirate reçoit 142 pièces, et il en reste 5"
+  },
+  {
+   "titre": "Méthode 3 : la même division en potence (857 : 6)",
+   "etapes": [
+    "Dans 8, combien de fois 6 ? 1 fois, il reste 2. (C'est le paquet de 100.)",
+    "J'abaisse le 5 : j'ai 25. Dans 25, combien de fois 6 ? 4 fois, il reste 1. (C'est le paquet de 40.)",
+    "J'abaisse le 7 : j'ai 17. Dans 17, combien de fois 6 ? 2 fois, il reste 5. (C'est le paquet de 2.)"
+   ],
+   "resultat": "quotient 142, reste 5 : le même résultat qu'avec les paquets"
   },
   {
    "titre": "Vérifier 857 : 6",
    "etapes": [
-    "Je calcule quotient × diviseur + reste : 142 × 6 = 852, et 852 + 5 = 857.",
+    "Je calcule quotient × diviseur + reste : 142 × 6 = 852, et 852 + 5 = 857.",
     "Je retrouve le dividende."
    ],
    "resultat": "C'est juste"
@@ -58,7 +79,7 @@
  "pieges": [
   {
    "titre": "Le zéro au quotient",
-   "texte": "pour 624 : 3, dans 6, il y a 2 fois 3. J'abaisse le 2 : dans 2, il n'y a pas 3. J'écris <u>0</u> ✓ au quotient. J'abaisse le 4 : dans 24, il y a 8 fois 3. Le quotient est 208 ✓, et pas <s>28</s> ✗."
+   "texte": "pour 624 : 3, dans 6, il y a 2 fois 3. J'abaisse le 2 : dans 2, il n'y a pas 3. J'écris <u>0</u> ✓ au quotient. J'abaisse le 4 : dans 24, il y a 8 fois 3. Le quotient est 208 ✓, et pas <s>28</s> ✗. Avec les paquets, je donne 200, puis 8 : 200 + 8 = 208. Le zéro ne peut pas se perdre."
   },
   {
    "titre": "Un reste trop grand",

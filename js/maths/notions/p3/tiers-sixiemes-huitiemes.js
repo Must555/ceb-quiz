@@ -73,7 +73,7 @@ export function explication(q) {
   if (q.type === 'mots') return `<p>Le <b>dénominateur</b> (en bas, ${q.n}) dit en combien de parts on coupe ; le <b>numérateur</b> (en haut, ${q.k}) dit combien on en prend. Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'unite') return `<p>L'unité coupée en ${q.n} parts égales : il faut les ${q.n} parts. ${q.n}/${q.n} = 1. Réponse : <b>${q.n}</b>.</p>`;
   if (q.type === 'reste') return `<p>La barre entière, c'est ${q.n}/${q.n}. J'en ai ${q.k}/${q.n} : il manque ${q.n} − ${q.k} = ${q.n - q.k} parts, donc <b>${q.n - q.k}/${q.n}</b>.</p>`;
-  if (q.type === 'mesure') { const tot = MESURES.find((x) => x[0] === q.k && x[1] === q.n && x[2] === q.m)[5]; return `<p>${q.m} = ${espacer(tot)} ${q.u}. Je partage en ${q.n} : ${espacer(tot)} : ${q.n} = ${tot / q.n}${q.k > 1 ? ` ; j'en prends ${q.k} : ${tot / q.n} × ${q.k} = ${q.r}` : ''}. Réponse : <b>${q.r} ${q.u}</b>.</p>`; }
+  if (q.type === 'mesure') { const tot = MESURES.find((x) => x[0] === q.k && x[1] === q.n && x[2] === q.m)[5]; return `<p>${q.m} = ${espacer(tot)} ${q.u}. Je partage en ${q.n}, et ${espacer(tot)} : ${q.n} = ${tot / q.n}${q.k > 1 ? `. J'en prends ${q.k}, et ${tot / q.n} × ${q.k} = ${q.r}` : ''}. Réponse : <b>${q.r} ${q.u}</b>.</p>`; }
   return `<p>Plus on coupe la tarte en parts, plus les parts sont petites. 1/${q.a} et 1/${q.b} : la plus grande part est <b>${q.bonne}</b> (la tarte est coupée en moins de parts).</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

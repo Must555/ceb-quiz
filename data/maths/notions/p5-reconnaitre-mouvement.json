@@ -23,9 +23,9 @@
  "retiens": {
   "points": [
    "<b>Glisser</b> : le motif se déplace sans tourner et sans se retourner.",
-   "<b>Pivoter</b> : le motif tourne autour d'un point. Après un <b>demi-tour</b>, il a la tête en bas.",
+   "<b>Pivoter</b> : le motif tourne autour d'un point. Après un <b>demi-tour</b>, il a la tête en bas, et sa droite passe à gauche, sans effet de miroir.",
    "<b>Retourner</b> : on voit le motif comme dans un miroir.",
-   "<b>Symétrie</b> : chaque case de l'image est <b>à la même distance de l'axe</b> que la case de départ, mais de l'autre côté.",
+   "<b>Symétrie</b> : chaque case de l'image est <b>à la même distance de l'axe</b> que la case de départ, sur la même ligne perpendiculaire à l'axe, mais de l'autre côté.",
    "<b>Agrandir deux fois</b> : chaque longueur est <b>multipliée par 2</b>. <b>Réduire de moitié</b> : chaque longueur est <b>divisée par 2</b>. Dans les deux cas, la forme reste la même."
   ]
  },

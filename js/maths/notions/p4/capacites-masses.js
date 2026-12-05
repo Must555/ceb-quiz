@@ -46,7 +46,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     const qui = prenom(rnd);
     if (rnd() < 0.5) {
-      const k = entre(rnd, 2, 6), c = choisir(rnd, [20, 25, 33, 50]);
+      const k = entre(rnd, 2, 6), c = choisir(rnd, [15, 20, 25]); // un verre : environ 20 cl
       if (k * c > 150) return null; // une grande bouteille contient 1,5 l
       return probleme({ id: `pb-v-${k}-${c}`, histoire: `${qui} remplit ${k} verres de ${c} cl avec une grande bouteille d'eau de 1,5 l.`, question: 'Combien de centilitres d\'eau a-t-' + il(qui) + ' versés ?', calcul: `${k} × ${c}`, bonne: String(k * c), cherche: `${k} fois ${c} cl.`, etapes: [`${k} × ${c} = ${k * c}`, k * c >= 100 ? `${k * c} cl = ${nombreEn(k * c * 10, 'l')} l` : `${k * c} cl, c'est moins d'un litre.`], phrase: `${qui} a versé ${k * c} cl d'eau.`, u: 'cl' });
     }

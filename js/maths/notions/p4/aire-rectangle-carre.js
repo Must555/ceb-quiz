@@ -41,7 +41,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, phrase, id: `ap-${phrase}`, enonce: `${phrase} <b>Faut-il calculer l'aire ou le périmètre ?</b>`, choix: ['l\'aire', 'le périmètre'], bonne: rep };
     }
     const qui = prenom(rnd), L = entre(rnd, 3, 5), l = entre(rnd, 3, L); // une vraie chambre : 3 à 5 m de côté
-    return probleme({ id: `pb-${L}-${l}`, histoire: `La chambre de ${qui} est ${L === l ? `un carré de ${L} m de côté` : `un rectangle de ${L} m sur ${l} m`}. On veut couvrir tout le sol de moquette.`, question: 'Combien de m² de moquette faut-il ?', calcul: `${L} × ${l}`, bonne: String(L * l), cherche: 'l\'aire du sol : longueur × largeur.', etapes: [`${L} × ${l} = ${L * l}`], phrase: `Il faut ${L * l} m² de moquette.` });
+    return probleme({ id: `pb-${L}-${l}`, histoire: `La chambre de ${qui} est ${L === l ? `un carré de ${L} m de côté` : `un rectangle de ${L} m sur ${l} m`}. On veut couvrir tout le sol de moquette.`, question: 'Combien de m² de moquette faut-il ?', calcul: `${L} × ${l}`, bonne: String(L * l), cherche: L === l ? 'l\'aire du sol : côté × côté.' : 'l\'aire du sol : longueur × largeur.', etapes: [`${L} × ${l} = ${L * l}`], phrase: `Il faut ${L * l} m² de moquette.` });
   });
 }
 

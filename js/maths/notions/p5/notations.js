@@ -83,6 +83,6 @@ export function explication(q) {
   if (q.type === 'droites') return `<p>${{ paralleles: 'Les droites a et b ne se croisent jamais : elles sont parallèles, <b>a // b</b>.', perpendiculaires: 'Les droites a et b se croisent en formant un angle droit : <b>a ⊥ b</b>.', secantes: 'Les droites a et b se croisent, mais pas à angle droit : elles ne sont ni parallèles ni perpendiculaires.' }[q.sorte]}</p>`;
   if (q.type === 'lire' || q.type === 'ecrire') return `<p>// se lit « est parallèle à », ⊥ se lit « est perpendiculaire à » ; [AB] est le segment d'extrémités A et B. Réponse : <b>${q.bonne}</b>.</p>`;
   const vrai = { '//': 'parallèles', '⊥': 'perpendiculaires', '': 'ni parallèles ni perpendiculaires' }[q.rel];
-  return `<p>Dans ${q.nom}, ${q.c1} et ${q.c2} sont ${vrai}. L'écriture « ${q.ecr} » est donc <b>${q.bonne === 'Vrai' ? 'vraie' : 'fausse'}</b>.</p>`;
+  return `<p>Dans ${q.nom}, ${q.c1} et ${q.c2} ${q.rel ? `sont ${vrai}` : `ne sont ${vrai}`}. L'écriture « ${q.ecr} » est donc <b>${q.bonne === 'Vrai' ? 'vraie' : 'fausse'}</b>.</p>`;
 }
 export const bravo = () => '';
