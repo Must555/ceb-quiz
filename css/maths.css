@@ -641,5 +641,6 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .p6-carre { fill:#f6c445; }
 .p6-trou { fill:#f6a5a0; stroke:#e0533f; stroke-width:1.5; stroke-dasharray:4 3; }
 .p6-etapes { margin:.4rem 0 .4rem 1.2rem; text-align:left; }
+ul.p6-etapes { list-style:none; margin-left:.2rem; }
 .p6-etapes li { margin:.2rem 0; }
 .p6-nb { font-size:1.15rem !important; line-height:1.35; }
