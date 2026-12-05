@@ -9,7 +9,7 @@ import { situation } from '../p4/geo.js';
 
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Estimer une addition, une multiplication', emoji: '1f331' },
-  { nom: 'Entrainement', detail: 'Plausible ou pas ? L\'opération réciproque', emoji: '1f680' },
+  { nom: 'Entrainement', detail: 'Possible ou pas ? L\'opération inverse', emoji: '1f680' },
   { nom: 'Défi', detail: 'Erreurs de calculatrice, décider', emoji: '1f3c6' },
 ];
 const e = espacer;

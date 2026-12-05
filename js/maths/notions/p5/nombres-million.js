@@ -31,7 +31,7 @@ function voisins(n, rnd) {
 const LIEUX = [
   // [début, milieu, fin, question, unité, a de… à…, b de… à… (en milliers)] : des nombres vraisemblables.
   ['Pendant l\'été, le parc d\'attractions a reçu', 'visiteurs en juillet et', 'en août', 'Combien de visiteurs en tout ?', 'visiteurs en tout', 120, 300, 100, 300],
-  ['Une ville comptait', 'habitants en 2020 ; depuis,', 'nouveaux habitants sont arrivés', 'Combien d\'habitants compte-t-elle maintenant ?', 'habitants', 120, 480, 1, 25],
+  ['Une ville comptait', 'habitants en 2020 ; depuis,', 'nouveaux habitants sont arrivés, et personne n\'est parti', 'Combien d\'habitants compte-t-elle maintenant ?', 'habitants', 120, 480, 1, 25],
   ['Le grand musée a reçu', 'visiteurs l\'an dernier, et', 'visiteurs cette année', 'Combien de visiteurs en deux ans ?', 'visiteurs en deux ans', 200, 480, 200, 480],
 ];
 
@@ -69,7 +69,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const m = niveau === 0 ? n : choisir(rnd, [n, Math.floor(n / 1000) * 1000 + 999 * (plus ? 1 : 0) || 1000, Math.floor(n / 10000) * 10000]);
       const r = plus ? m + pas : m - pas;
       if (r <= 0 || r > 1000000 || m < 1000) return null;
-      const quoi = pas === 1 ? (plus ? 'vient juste après' : 'vient juste avant') : `est ${espacer(pas)} de ${plus ? 'plus' : 'moins'} que`;
+      const quoi = pas === 1 ? (plus ? 'vient juste après' : 'vient juste avant') : `vaut ${espacer(pas)} de ${plus ? 'plus' : 'moins'} que`;
       return { type, m, pas, plus, id: `a-${m}-${pas}-${plus}`, enonce: `Quel nombre ${quoi} ${grand(`${espacer(m)} ?`)}`, saisie: true, bonne: espacer(r) };
     }
     if (type === 'droite') { // lire ou placer un grand nombre sur une droite graduée (un petit trait vaut u)
@@ -95,7 +95,7 @@ export function explication(q) {
   if (q.type === 'ecrire' || q.type === 'lire') return `<p>${m ? `La classe des mille : <b>${m}</b> (avant « mille »). La classe des unités : <b>${String(u).padStart(3, '0')}</b> (toujours trois chiffres).` : ''} ${espacer(n)} se lit « ${enLettres(n)} ».</p>`;
   if (q.type === 'valeur') return `<p>Le chiffre ${q.c} est au rang des <b>${VALEUR[q.r]}</b> : il vaut ${q.c} × ${espacer(10 ** q.r)} = <b>${q.bonne}</b>.</p>`;
   if (q.type === 'zero') return `<p>Je place ${espacer(n)} dans le tableau : rang des ${RANGS[q.r]} → <b>${q.bonne}</b>.${q.bonne === '0' ? ' Le zéro garde la place de ce rang vide.' : ''}</p>`;
-  if (q.type === 'decomposer') return `<p>${espacer(n)} = ${q.parts.map((x) => espacer(x)).join(' + ')}. Chaque chiffre vaut selon sa place ; les zéros n'apportent rien.</p>`;
+  if (q.type === 'decomposer') return `<p>${espacer(n)} = ${q.parts.map((x) => espacer(x)).join(' + ')}. Chaque chiffre vaut selon sa place. Les zéros ne s'écrivent pas dans la décomposition, mais dans le nombre, ils gardent la place des rangs vides.</p>`;
   return `<p>${q.pas === 1 ? (q.plus ? 'Juste après : j\'ajoute 1' : 'Juste avant : j\'enlève 1') : `J'${q.plus ? 'ajoute' : 'enlève'} 1 au rang des ${RANGS[String(q.pas).length - 1]}`} (attention aux échanges) : ${espacer(q.m)} ${q.plus ? '+' : '−'} ${espacer(q.pas)} = <b>${q.bonne}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

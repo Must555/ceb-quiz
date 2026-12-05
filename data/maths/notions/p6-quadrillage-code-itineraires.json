@@ -16,7 +16,7 @@
   "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
  ],
  "decouvrir": {
-  "consigne": "Touche une case du plan pour lire son code. Puis suis Hugo, de la gare jusqu'au parc : à chaque repère, regarde de quel côté il tourne.",
+  "consigne": "Touche une case du plan pour lire son code. Puis suis Hugo, de la gare jusqu'au parc : à chaque repère, regarde s'il tourne, et de quel côté.",
   "manip": "itineraire6",
   "options": {}
  },
@@ -54,7 +54,7 @@
   },
   {
    "titre": "Dire où tourner",
-   "texte": "quand je décris un itinéraire, je dis <u>à quel repère</u> ✓ je tourne. Dire seulement <s>« tourne à droite »</s> ✗ ne suffit pas."
+   "texte": "quand je décris un itinéraire, je dis <u>à quel repère</u> ✓ je tourne : « je tourne à droite à la fontaine ». Dire seulement <s>« je tourne à droite »</s> ✗, sans le repère, ne suffit pas."
   }
  ],
  "parents": "Quadrillage codé, plan, point de vue ; itinéraire avec au moins quatre repères (bloc 1.1, p. 93-94)."

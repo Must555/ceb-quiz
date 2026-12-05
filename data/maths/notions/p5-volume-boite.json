@@ -4,7 +4,7 @@
  "id": "volume-boite",
  "titre": "Le volume d'une boite",
  "emoji": "1f4e6",
- "miseAJour": "2026-12-04",
+ "miseAJour": "2026-12-05",
  "seo": {
   "titre": "Le volume d'une boite – Maths 5e primaire",
   "description": "Trouver le volume d'une boite en cm³, couche par couche, et l'estimer. Cours simple et exercices corrigés."
@@ -49,11 +49,11 @@
  "pieges": [
   {
    "titre": "Les cubes cachés comptent",
-   "texte": "je ne compte <s>pas seulement les cubes que je vois</s> ✗. <u>Les cubes cachés à l'intérieur comptent aussi</u> ✓."
+   "texte": "compter <s>seulement les cubes que je vois</s> ✗ est faux. <u>Les cubes cachés à l'intérieur comptent aussi</u> ✓."
   },
   {
    "titre": "Multiplier, et pas additionner",
-   "texte": "5 cm, 3 cm et 4 cm ne donnent <s>pas 5 + 3 + 4 = 12 cm³</s> ✗. C'est <u>15 cubes par couche × 4 couches = 60 cm³</u> ✓."
+   "texte": "pour une boite de 5 cm, 3 cm et 4 cm, additionner <s>5 + 3 + 4 = 12 cm³</s> ✗ est faux. C'est <u>15 cubes par couche × 4 couches = 60 cm³</u> ✓."
   }
  ],
  "parents": "Déterminer le volume d'une boite parallélépipédique ou cubique en nombre de cm³ ; estimer le volume d'une boite en cm³ avant de le mesurer ; choisir l'estimation la plus plausible (bloc 2.2, p. 83-84 ; bloc 2.3, p. 85)."

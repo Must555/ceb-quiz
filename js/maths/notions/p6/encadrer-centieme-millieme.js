@@ -5,7 +5,7 @@
 // calculatrice (4 chiffres après la virgule, en dix-millièmes) pour encadrer au millième.
 import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType, fmt } from '../../outils.js';
 import { espacer } from '../../lettres.js';
-import { PRENOMS, probleme, explicationProbleme } from '../../contextes.js';
+import { PRENOMS, probleme, explicationProbleme, il } from '../../contextes.js';
 import { dec, droite, placerSurDroite } from '../p5/decimaux-millieme.js';
 
 export const NIVEAUX = [
@@ -72,7 +72,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const [x, y] = rnd() < 0.5 ? [x0, y0] : [y0, x0];
       if (x === y || (Math.floor(x / 100) === Math.floor(y / 100)) !== (niveau === 2)) return null;
       const u = plusPetit ? 'secondes' : 'm', g = (plusPetit ? x < y : x > y) ? a : b;
-      return probleme({ id: `pb-${epreuve}-${x}-${y}`, histoire: `${epreuve}, ${a} a fait ${dec(x)} ${u} et ${b} ${dec(y)} ${u}.`, question: `Qui ${gagne} ?`, calcul: x > y ? `${dec(x)} > ${dec(y)}` : `${dec(x)} < ${dec(y)}`, choix: [a, b], bonne: g, cherche: plusPetit ? 'le plus petit temps : je compare la partie entière, puis les dixièmes, puis les centièmes.' : 'la plus grande longueur : je compare la partie entière, puis les dixièmes, puis les centièmes.', etapes: [`${dec(x)} ${signe(x, y)} ${dec(y)} (${Math.floor(x / 100) === Math.floor(y / 100) ? `mêmes dixièmes ; je compare les centièmes : ${Math.floor(x / 10) % 10} et ${Math.floor(y / 10) % 10}` : `je compare les dixièmes : ${Math.floor(x / 100) % 10} et ${Math.floor(y / 100) % 10}`})`], phrase: `C'est ${g} qui ${gagne}.` });
+      return probleme({ id: `pb-${epreuve}-${x}-${y}`, histoire: `${epreuve}, ${a} a fait ${dec(x)} ${u} et ${b} ${dec(y)} ${u}.`, question: `Qui ${gagne} ?`, calcul: x > y ? `${dec(x)} > ${dec(y)}` : `${dec(x)} < ${dec(y)}`, choix: [a, b], bonne: g, cherche: plusPetit ? 'le plus petit temps : je compare la partie entière, puis les dixièmes, puis les centièmes.' : 'la plus grande longueur : je compare la partie entière, puis les dixièmes, puis les centièmes.', etapes: [`${dec(x)} ${signe(x, y)} ${dec(y)} (${Math.floor(x / 100) === Math.floor(y / 100) ? `mêmes dixièmes ; je compare les centièmes : ${Math.floor(x / 10) % 10} et ${Math.floor(y / 10) % 10}` : `je compare les dixièmes : ${Math.floor(x / 100) % 10} et ${Math.floor(y / 100) % 10}`})`], phrase: `C'est ${g} qui ${il(g) === 'elle' ? gagne.replace('le plus rapide', 'la plus rapide') : gagne}.` });
     }
     // Droite graduée : un petit intervalle vaut 0,1, 0,01 ou 0,001 ; au Défi, droites « sous-graduées » (0,05 ; 0,02 ; 0,005).
     const u = niveau === 0 ? choisir(rnd, [100, 10]) : niveau === 1 ? choisir(rnd, [10, 1]) : choisir(rnd, [50, 20, 5, 1]);
@@ -97,11 +97,11 @@ export function explication(q) {
   if (q.type === 'comparer') return q.sorte === 'naturel' ? `<p>Même nombre de chiffres : je compare chiffre par chiffre en partant de la gauche : ${espacer(q.x / 1000)} <b>${{ '<': '&lt;', '>': '&gt;', '=': '=' }[q.bonne]}</b> ${espacer(q.y / 1000)}.</p>`
     : `<p>J'écris les deux nombres avec autant de chiffres après la virgule : ${fmt3(q.x)} et ${fmt3(q.y)}. Je compare la partie entière, puis les dixièmes, les centièmes, les millièmes : ${dec(q.x)} <b>${{ '<': '&lt;', '>': '&gt;', '=': '=' }[q.bonne]}</b> ${dec(q.y)}.</p>`;
   if (q.type === 'ranger') return `<p>J'écris tous les nombres avec 3 chiffres après la virgule : ${[...q.vs].sort((a, b) => a - b).map(fmt3).join(' ; ')}. Je compare d'abord les dixièmes, puis les centièmes. Le nombre le plus long n'est pas forcément le plus grand. Réponse : <b>${q.bonne}</b>.</p>`;
-  if (q.type === 'encadrer') return `<p>${PRES[q.u][0].toUpperCase() + PRES[q.u].slice(1)}, les deux nombres ont ${q.u === 100 ? 'un chiffre' : q.u === 10 ? 'deux chiffres' : 'trois chiffres'} après la virgule et un écart de ${dec(q.u)} : <b>${fx(q.bas, q.u)}</b> &lt; ${q.calc ? 'le nombre' : dec(q.v)} &lt; <b>${fx(q.haut, q.u)}</b>.</p>`;
+  if (q.type === 'encadrer') return `<p>${PRES[q.u][0].toUpperCase() + PRES[q.u].slice(1)}, les deux nombres ont ${q.u === 100 ? 'un chiffre' : q.u === 10 ? 'deux chiffres' : 'trois chiffres'} après la virgule et un écart de ${dec(q.u)}. Donc <b>${fx(q.bas, q.u)}</b> &lt; ${q.calc ? 'le nombre' : dec(q.v)} &lt; <b>${fx(q.haut, q.u)}</b>.</p>`;
   if (q.type === 'intercaler') return `<p>${dec(q.bas)} = ${fmt3(q.bas)} et ${dec(q.haut)} = ${fmt3(q.haut)}. Avec les millièmes, je trouve des nombres entre les deux : ${fmt3(q.bas + 1)}, ${fmt3(q.bas + 5)}, ${fmt3(q.bas + 9)}…</p>`;
   const ab = `Entre ${dec(q.a)} et ${dec(q.a + 10 * q.u)}, il y a 10 petits intervalles : l'écart est ${dec(10 * q.u)}, donc chaque petit trait ajoute ${dec(q.u)}.`;
-  if (q.type === 'placer') return `<p>${ab} ${dec(q.a + q.t * q.u)} = ${dec(q.a)} + ${q.t} × ${dec(q.u)} : je compte ${q.t} trait${q.t > 1 ? 's' : ''} à partir de ${dec(q.a)}. C'est la flèche <b>${q.bonne}</b>.</p>`;
-  return `<p>${ab} La flèche est sur le ${q.t}<sup>${q.t === 1 ? 'er' : 'e'}</sup> trait : ${dec(q.a)} + ${q.t} × ${dec(q.u)} = <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'placer') return `<p>${ab} ${dec(q.a + q.t * q.u)} = ${dec(q.a)} + (${q.t} × ${dec(q.u)}). Je compte ${q.t} trait${q.t > 1 ? 's' : ''} à partir de ${dec(q.a)}. C'est la flèche <b>${q.bonne}</b>.</p>`;
+  return `<p>${ab} La flèche est sur le ${q.t}<sup>${q.t === 1 ? 'er' : 'e'}</sup> trait. ${dec(q.a)} + (${q.t} × ${dec(q.u)}) = <b>${q.bonne}</b>.</p>`;
 }
 const fmt3 = (v) => { const s = dec(v); const [en, d = ''] = s.split(','); return `${en},${d.padEnd(3, '0')}`; };
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

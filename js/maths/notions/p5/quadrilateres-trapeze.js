@@ -45,7 +45,7 @@ const VF = [
   ['Les diagonales d\'un parallélogramme se coupent en leur milieu.', 'Vrai', 'Dans le parallélogramme, le rectangle, le losange et le carré, les diagonales se coupent en leur milieu.'],
   ['Les diagonales d\'un losange sont perpendiculaires.', 'Vrai', 'Dans le losange (et le carré), les diagonales se coupent à angle droit.'],
   ['Les médianes d\'un rectangle sont ses axes de symétrie.', 'Vrai', 'Le rectangle a 2 axes de symétrie : ses médianes.'],
-  ['Les diagonales d\'un rectangle sont ses axes de symétrie.', 'Faux', 'Si on plie un rectangle le long d\'une diagonale, les deux parties ne se superposent pas.'],
+  ['Les diagonales d\'un rectangle sont ses axes de symétrie.', 'Faux', 'Si on plie un rectangle le long d\'une diagonale, les deux parties ne se superposent pas (sauf si ce rectangle est un carré).'],
   ['En reliant les milieux des côtés d\'un rectangle, on obtient un losange.', 'Vrai', 'Les 4 segments ont la même longueur : c\'est un losange inscrit dans le rectangle.'],
 ];
 // Propriétés à comparer.

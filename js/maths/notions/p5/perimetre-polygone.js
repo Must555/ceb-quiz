@@ -66,7 +66,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const qui = prenom(rnd), sorte = choisir(rnd, ['cloture', 'pelouse', 'tapis']);
     if (sorte === 'cloture') { const L = entre(rnd, 8, 25), l = entre(rnd, 5, L - 1); return probleme({ id: `pb-c-${L}-${l}`, histoire: `Le potager de ${qui} est un rectangle de ${L} m sur ${l} m. On veut l'entourer d'une clôture.`, question: 'Combien de mètres de clôture faut-il ?', calcul: `(${L} + ${l}) × 2`, implicites: [2], bonne: String(2 * (L + l)), cherche: 'le tour du potager : le périmètre, (longueur + largeur) × 2.', etapes: [`${L} + ${l} = ${L + l}`, `${L + l} × 2 = ${2 * (L + l)}`], phrase: `Il faut ${2 * (L + l)} m de clôture.`, unite: 'm' }); }
     if (sorte === 'pelouse') { const b = entre(rnd, 6, 20), h = entre(rnd, 4, 12); return probleme({ id: `pb-p-${b}-${h}`, histoire: `Une pelouse a la forme d'un parallélogramme. Sa base mesure ${b} m et sa hauteur ${h} m.`, question: 'Quelle est son aire, en m² ?', calcul: `${b} × ${h}`, bonne: String(b * h), cherche: 'l\'aire du parallélogramme : base × hauteur.', etapes: [`${b} × ${h} = ${b * h}`], phrase: `La pelouse mesure ${b * h} m².`, unite: 'm²' }); }
-    const L = entre(rnd, 2, 5), l = entre(rnd, 2, L);
+    const L = entre(rnd, 2, 4), l = entre(rnd, 1, L - 1);
     return probleme({ id: `pb-t-${L}-${l}`, histoire: `${qui} achète un tapis rectangulaire de ${L} m sur ${l} m pour sa chambre.`, question: 'Quelle est l\'aire du tapis, en m² ?', calcul: `${L} × ${l}`, bonne: String(L * l), cherche: 'l\'aire du rectangle : longueur × largeur.', etapes: [`${L} × ${l} = ${L * l}`], phrase: `Le tapis mesure ${L * l} m².`, unite: 'm²' });
   });
 }

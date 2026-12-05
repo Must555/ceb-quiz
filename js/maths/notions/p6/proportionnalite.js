@@ -80,8 +80,8 @@ export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'probleme') return explicationProbleme(q);
   const v = (n) => (q.argent ? eur(n * q.un) : espacer(n * q.un));
-  if (q.type === 'multiple') return `<p>${q.b} = ${q.a} × ${q.k} : il y a ${q.k} fois plus ${de(q.g)}, donc ${q.k} fois plus. ${v(q.a)} × ${q.k} = <b>${q.bonne}</b>.</p>`;
-  if (q.type === 'parUn') return `<p>Je passe par 1 : ${v(q.a)} : ${q.a} = ${v(1)} pour 1. Pour ${q.b} : ${v(1)} × ${q.b} = <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'multiple') return `<p>${q.b} = ${q.a} × ${q.k} : il y a ${q.k} fois plus ${de(q.g)}, donc ${q.k} fois plus ${q.argent ? 'cher' : de(q.d.replace(/ \(.*\)$/, '').toLowerCase())}. ${v(q.a)} × ${q.k} = <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'parUn') return `<p>Je passe par 1. Pour 1 : ${v(q.a)} : ${q.a} = ${v(1)}. Pour ${q.b} : ${v(1)} × ${q.b} = <b>${q.bonne}</b>.</p>`;
   if (q.type === 'somme') return `<p>${q.a + q.b} = ${q.a} + ${q.b} : j'additionne les deux colonnes. ${v(q.a)} + ${v(q.b)} = <b>${q.bonne}</b>.</p>`;
   if (q.type === 'fleche') return `<p>${q.xs.map((x) => `${x} → ${x * q.k}`).join(' ; ')} : chaque nombre est multiplié par ${q.k}. La règle est <b>× ${q.k}</b>. (« + » ne marche pas pour toutes les flèches.)</p>`;
   return `<p>« ${q.n} sur ${q.d} » : le numérateur (${q.n}) compte ceux dont on parle, le dénominateur (${q.d}) compte tout le groupe. Réponse : <b>${q.bonne}</b>.</p>`;

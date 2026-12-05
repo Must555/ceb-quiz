@@ -75,6 +75,6 @@ export function explication(q) {
   if (q.type === 'comparer') return `<p>J'écris les deux mesures dans la même unité : ${mesure6(q.a, 'a')} et ${mesure6(q.b, 'a')}. Le plus grand terrain mesure <b>${q.bonne}</b>.</p>`;
   if (q.type === 'complexe') return `<p>${q.h} ha = ${e(q.h * 100)} a ; ${e(q.h * 100)} a + ${q.a} a = ${mesure6(q.v, 'a')}${q.u === 'm²' ? ` ; 1 a = 100 m², donc ${mesure6(q.v, 'm²')}` : ''}. Réponse : <b>${q.bonne} ${q.u}</b>.</p>`;
   const grand2 = E[q.u1] > E[q.u2], f = grand2 ? E[q.u1] / E[q.u2] : E[q.u2] / E[q.u1];
-  return `<p>1 ${grand2 ? q.u1 : q.u2} = ${e(f)} ${grand2 ? q.u2 : q.u1}. ${grand2 ? `Je multiplie par ${e(f)}` : `Je divise par ${e(f)}`} : ${mesure6(q.v, q.u1)} = <b>${mesure6(q.v, q.u2)}</b>.</p>`;
+  return `<p>1 ${grand2 ? q.u1 : q.u2} = ${e(f)} ${grand2 ? q.u2 : q.u1}. ${grand2 ? `Je multiplie par ${e(f)}` : `Je divise par ${e(f)}`}. ${mesure6(q.v, q.u1)} = <b>${mesure6(q.v, q.u2)}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

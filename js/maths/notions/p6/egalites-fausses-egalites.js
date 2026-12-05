@@ -78,7 +78,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 function pb(rnd) {
   const qui = prenom(rnd), n = entre(rnd, 2, 6), [x, x1, y, y1] = choisir(rnd, [['cahiers', 'cahier', 'stylos', 'stylo'], ['pains', 'pain', 'croissants', 'croissant'], ['cartes postales', 'carte postale', 'enveloppes', 'enveloppe']]);
   const px = 100 * entre(rnd, 8, 35), py = 100 * entre(rnd, 5, 20) + choisir(rnd, [0, 50]), t = px + py;
-  return probleme({ id: `pb-${x}-${n}-${px}-${py}`, histoire: `${qui} achète ${n} ${x} à ${eur(px)} € et ${n} ${y} à ${eur(py)} €.`, question: `Combien paie-t-${il(qui)} en tout ?`, calcul: `(${eur(px)} + ${eur(py)}) × ${n}`, bonne: dec(t * n), cherche: `le prix de tout : je calcule d'abord le prix ${/^(carte|enveloppe)/.test(x1) ? 'd\'une' : 'd\'un'} ${x1} et ${/^(carte|enveloppe)/.test(y1) ? 'd\'une' : 'd\'un'} ${y1} ensemble (entre parenthèses), puis je multiplie par ${n}.`, etapes: [`${eur(px)} + ${eur(py)} = ${eur(t)} €`, `${eur(t)} × ${n} = ${eur(t * n)} €`], phrase: `${qui} paie ${eur(t * n)} €.` });
+  return probleme({ id: `pb-${x}-${n}-${px}-${py}`, histoire: `${qui} achète ${n} ${x} à ${eur(px)} € et ${n} ${y} à ${eur(py)} €.`, question: `Combien paie-t-${il(qui)} en tout ?`, calcul: `(${eur(px)} + ${eur(py)}) × ${n}`, bonne: dec(t * n), cherche: `le prix de tout : je calcule d'abord le prix ${/^(carte|enveloppe)/.test(x1) ? 'd\'une' : 'd\'un'} ${x1} et ${/^(carte|enveloppe)/.test(y1) ? 'd\'une' : 'd\'un'} ${y1} ensemble (entre parenthèses), puis je multiplie par ${n}.`, etapes: [`J'écris le calcul : (${eur(px)} + ${eur(py)}) × ${n}`, `${eur(px)} + ${eur(py)} = ${eur(t)} €`, `${eur(t)} × ${n} = ${eur(t * n)} €`], phrase: `${qui} paie ${eur(t * n)} €.` });
 }
 
 export function estJuste(q, r) {
@@ -89,7 +89,7 @@ export function estJuste(q, r) {
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'vrai' || q.type === 'signe') return `<p>Je calcule chaque côté : ${q.g} = ${dec(q.v)} et ${q.d} = ${dec(q.w)}. ${q.v === q.w ? 'Les deux côtés ont la même valeur : l\'égalité est <b>vraie</b> (signe =).' : 'Les deux côtés n\'ont pas la même valeur : l\'égalité est <b>fausse</b> (signe ≠).'}</p>`;
-  if (q.type === 'corriger') return `<p>À gauche : ${q.g} = ${dec(q.v)}. À droite, il faut aussi ${dec(q.v)} : ${q.ecr.replace('…', `<b>${q.bonne}</b>`)} = ${dec(q.v)}.</p>`;
+  if (q.type === 'corriger') return `<p>À gauche : ${q.g} = ${dec(q.v)}. À droite, il faut aussi ${dec(q.v)}. ${q.ecr.replace('…', `<b>${q.bonne}</b>`)} = ${dec(q.v)}.</p>`;
   if (q.type === 'parentheses') return `<p>Je calcule d'abord ce qui est entre parenthèses, puis le reste : ${q.t} = <b>${q.bonne}</b>.</p>`;
   if (q.type === 'ou') return `<p>${q.t1} = ${dec(valeur(q.t1))} ; ${q.t2} = ${dec(valeur(q.t2))}. Les parenthèses changent le résultat. Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'ordre') return q.sorte === '+' ? `<p>J'additionne d'abord ${q.x[0]} + ${q.x[1]} = ${espacer(q.x[0] + q.x[1])}, puis ${espacer(q.x[0] + q.x[1])} + ${q.m} = <b>${q.bonne}</b>. Dans une addition, je peux changer l'ordre.</p>`

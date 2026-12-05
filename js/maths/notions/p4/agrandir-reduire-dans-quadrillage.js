@@ -34,7 +34,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'cote') {
       const reduire = niveau > 0 && rnd() < 0.4, k = reduire ? 2 : niveau === 0 ? 2 : entre(rnd, 2, 3), fig = reduire ? agrandir(f, 2) : f, [W] = taille(fig);
       if (W < 2 || (reduire && W < 4)) return null;
-      return { type, k, reduire, n: W, id: `c-${cle(fig)}-${k}-${reduire}`, enonce: `Cette figure mesure <b>${W} carreaux de large</b>. On ${reduire ? 'la réduit : 2 (2 fois plus petite)' : `l'agrandit × ${k} (${k} fois plus grande)`}. Combien de carreaux de large mesurera-t-elle ?${dessin(seule(fig))}`, saisie: true, bonne: String(reduire ? W / 2 : W * k) };
+      return { type, k, reduire, n: W, id: `c-${cle(fig)}-${k}-${reduire}`, enonce: `Cette figure mesure <b>${W} carreaux de large</b>. On ${reduire ? 'divise ses longueurs par 2 (2 fois plus petite)' : `l'agrandit × ${k} (${k} fois plus grande)`}. Combien de carreaux de large mesurera-t-elle ?${dessin(seule(fig))}`, saisie: true, bonne: String(reduire ? W / 2 : W * k) };
     }
     if (type === 'facteur') {
       const k = entre(rnd, 2, 3), reduire = rnd() < 0.3, [a, b] = reduire ? [agrandir(f, 2), f] : [f, agrandir(f, k)];
@@ -69,7 +69,7 @@ export { estJuste };
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'cote') return `<p>${q.reduire ? `Réduire : 2, c'est diviser toutes les longueurs par 2 : ${q.n} : 2 = <b>${q.n / 2}</b> carreaux de large.` : `Agrandir × ${q.k}, c'est multiplier toutes les longueurs par ${q.k} : ${q.n} × ${q.k} = <b>${q.n * q.k}</b> carreaux de large.`}</p>`;
+  if (q.type === 'cote') return `<p>${q.reduire ? `Réduire de moitié, c'est diviser toutes les longueurs par 2. ${q.n} : 2 = <b>${q.n / 2}</b> carreaux de large.` : `Agrandir × ${q.k}, c'est multiplier toutes les longueurs par ${q.k}. ${q.n} × ${q.k} = <b>${q.n * q.k}</b> carreaux de large.`}</p>`;
   if (q.type === 'facteur') return `<p>Je compare ${q.dim} : ${q.w} carreaux pour la bleue, ${q.w2} pour l'orange. ${q.reduire ? `${q.w} : ${q.w2} = <b>2</b>` : `${q.w} × ${q.k} = ${q.w2} : <b>× ${q.k}</b>`}. Tous les autres côtés ont changé de la même façon.</p>`;
   if (q.type === 'nature') return `<p>${q.s === 'agr' ? 'Tous les côtés sont 2 fois plus longs, la forme est la même : c\'est <b>un agrandissement</b>.' : q.s === 'red' ? 'Tous les côtés sont 2 fois plus courts, la forme est la même : c\'est <b>une réduction</b>.' : 'Un seul sens a été allongé : la figure est déformée. <b>Ni l\'un ni l\'autre</b> : dans un agrandissement, tous les côtés changent de la même façon.'}</p>`;
   return `<p>Dans l'agrandissement × ${q.k}, <b>tous</b> les côtés sont multipliés par ${q.k} : la largeur (${q.w} → ${q.w * q.k}) et la hauteur (${q.h} → ${q.h * q.k}). C'est la figure <b>${q.bonne}</b> ; les autres sont déformées.</p>`;

@@ -48,6 +48,6 @@ export const espacer = (n, sep = ' ') => String(n).replace(/\B(?=(\d{3})+(?!\d)
 // Chiffre du rang r (0 = unités, 1 = dizaines…).
 export const chiffre = (n, r) => Math.floor(n / 10 ** r) % 10;
 
-export const RANGS = ['unités', 'dizaines', 'centaines', 'unités de mille', 'dizaines de mille', 'centaines de mille', 'unités de million', 'dizaines de million', 'centaines de million', 'unités de milliard', 'dizaines de milliard', 'centaines de milliard'];
+export const RANGS = ['unités', 'dizaines', 'centaines', 'unités de mille', 'dizaines de mille', 'centaines de mille', 'unités de millions', 'dizaines de millions', 'centaines de millions', 'unités de milliards', 'dizaines de milliards', 'centaines de milliards'];
 export const SIGLES = ['U', 'D', 'C', 'UM', 'DM', 'CM', 'UMi', 'DMi', 'CMi', 'UMd', 'DMd', 'CMd'];
 export const singulier = (rang) => rang.replace(/s\b/g, '');

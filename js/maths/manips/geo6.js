@@ -184,7 +184,7 @@ export function arbre6(el) {
   });
   const afficher = () => {
     const b = a === null ? null : BETES[a], i = b ? ns.indexOf(b[1]) : -1, j = b && branches[i].sous ? (b[2] ? 0 : 1) : undefined;
-    const msg = b ? `${b[0][0].toUpperCase()}${b[0].slice(1)} a ${b[1]} patte${b[1] > 1 ? 's' : ''} : branche « ${branches[i].t} ».${branches[i].sous ? ` Cet animal vole-t-il ? ${b[2] ? 'Oui' : 'Non'} : branche « ${b[2] ? 'oui' : 'non'} ».` : ' Cette branche ne se sépare pas.'}` : 'Touche un animal pour suivre son chemin dans l\'arbre.';
+    const msg = b ? `${b[0][0].toUpperCase()}${b[0].slice(1)} ${b[1] === 0 ? 'n\'a pas de pattes' : `a ${b[1]} patte${b[1] > 1 ? 's' : ''}`} : branche « ${branches[i].t} ».${branches[i].sous ? ` Cet animal vole-t-il ? ${b[2] ? 'Oui' : 'Non'} : branche « ${b[2] ? 'oui' : 'non'} ».` : ' Cette branche ne se sépare pas.'}` : 'Touche un animal pour suivre son chemin dans l\'arbre.';
     el.innerHTML = `<div class="actions" role="group" aria-label="Animaux">${choixBtns('a', BETES.map((x, k) => [k, x[0].replace(/^(le |la |l')/, '')]), a)}</div>
 <div class="m-centre">${dessinArbre(['Combien de pattes ?', 'Vole-t-il ?'], branches, { chemin: b ? [i, j] : null })}</div>
 <p class="bulle" aria-live="polite">${msg}</p>
@@ -207,7 +207,7 @@ export function sondage6(el) {
 <div class="m-centre">${tab}</div>
 <div class="m-centre p6-cote">${marque(bandesVerticales(data), 'dg-b', s ?? -1)}${marque(batonnets6(data), 'p6-baton', s ?? -1)}</div>
 <div class="m-centre">${marque(circulaire6(data.map(([n, v]) => [n, v / total])), 'ci-p', s ?? -1)}</div>
-<p class="bulle" aria-live="polite">${s === null ? `${total} élèves ont dit leur sport préféré. Touche un sport.` : `${data[s][0]} : ${data[s][1]} élèves sur ${total}. Dans le disque, c'est ${part} du disque.`}</p>`;
+<p class="bulle" aria-live="polite">${s === null ? `${total} élèves ont dit leur sport préféré. Touche un sport.` : `${data[s][0][0].toUpperCase()}${data[s][0].slice(1)} : ${data[s][1]} élèves sur ${total}, c'est ${part} du disque.`}</p>`;
   };
   clics(el, (d) => { if (d.s !== undefined) s = Number(d.s); afficher(); });
   afficher();
@@ -225,7 +225,7 @@ export const ENIGME6 = {
     ['Hugo ne fait ni natation ni tennis.', [[1, 1, false], [1, 4, false]]],
     ['L\'enfant qui fait du foot est plus âgé que Clara.', [[4, 0, false]]],
     ['Léa ne fait ni natation ni tennis.', [[0, 1, false], [0, 4, false]]],
-    ['Zoé ne fait pas de foot.', [[4, 0, false]]],
+    ['Zoé ne fait pas de foot.', [[2, 0, false]]],
   ],
 };
 export function enigme6(el) {

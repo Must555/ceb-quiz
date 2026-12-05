@@ -90,7 +90,7 @@ export function estJuste(q, r) { if (q.choix) return r === q.bonne; const k = q.
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'calcul') return `<p>Astuce pour ${NOM[q.a]} : ${ASTUCES[q.a][4]}.</p><ol class="etapes-calc">${q.etapes.map((x) => `<li>${x}</li>`).join('')}</ol><p>Réponse : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'calcul') return `<p>Astuce pour « ${NOM[q.a]} » : ${ASTUCES[q.a][4]}.</p><ol class="etapes-calc">${q.etapes.map((x) => `<li>${x}</li>`).join('')}</ol><p>Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'x10') { const n = String(q.f).length - 1, rangs = `${n} rang${n > 1 ? 's' : ''}`; return `<p>${q.fois ? `Multiplier par ${e(q.f)} : chaque chiffre vaut ${e(q.f)} fois plus ; il glisse de ${rangs} vers la gauche.` : `Diviser par ${e(q.f)} : chaque chiffre vaut ${e(q.f)} fois moins ; il glisse de ${rangs} vers la droite.`} ${dec(q.v)} ${q.fois ? '×' : ':'} ${e(q.f)} = <b>${q.bonne}</b>.</p>`; }
   if (q.type === 'trou') { const B = q.b * q.k, P = q.a * B; return `<p>J'utilise la table : ${q.a} × ${q.b} = ${q.a * q.b}, donc ${q.a} × ${e(B)} = ${e(P)}. ${q.sorte === 'd1' ? `Le nombre caché est ${e(B)} × ${q.a} = ${e(P)}.` : q.sorte === 'd2' ? `${e(P)} : ${q.a} = ${e(B)}.` : ''} Réponse : <b>${q.bonne}</b>.</p>`; }
   if (q.type === 'div-tete') {
@@ -98,7 +98,7 @@ export function explication(q) {
     if (q.sorte === 'moitie') return `<p>Diviser par 4, c'est prendre la moitié de la moitié : la moitié de ${e(q.n)} = ${e(q.n / 2)} ; la moitié de ${e(q.n / 2)} = <b>${q.bonne}</b>.</p>`;
     return `<p>Je décompose ${e(q.n)} en deux nombres faciles à diviser par ${q.d} : ${e(q.n)} = ${e(q.dz * q.d)} + ${q.n - q.dz * q.d}.</p><ol class="etapes-calc"><li>${e(q.dz * q.d)} : ${q.d} = ${q.dz}</li><li>${q.n - q.dz * q.d} : ${q.d} = ${q.q - q.dz}</li><li>${q.dz} + ${q.q - q.dz} = <b>${q.bonne}</b></li></ol>`;
   }
-  if (q.type === 'astuce') return `<p>Pour ${NOM[q.a]} : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'astuce') return `<p>Pour « ${NOM[q.a]} », le résultat est <b>${q.bonne}</b>.</p>`;
   if (q.type === 'cent') return q.add ? `<p>100 − ${q.a} = <b>${q.bonne}</b>.</p>` : `<p>${q.x} × ${q.y} = 100. Réponse : <b>${q.bonne}</b>.</p>`;
   return `<p>${q.v === 'a' ? `${dec(q.a * 100)} est 10 fois plus petit que ${q.a} : le résultat est 10 fois plus petit que ${q.a * q.b}.` : q.v === 'b' ? `${dec(q.b * 100)} est 10 fois plus petit que ${q.b} : le résultat est 10 fois plus petit que ${q.a * q.b}.` : `${q.a * 10} est 10 fois plus grand que ${q.a} : le résultat est 10 fois plus grand que ${q.a * q.b}.`} Réponse : <b>${q.bonne}</b>.</p>`;
 }

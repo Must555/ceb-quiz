@@ -4,7 +4,7 @@
  "id": "quadrilateres-trapeze",
  "titre": "Les quadrilatères, dont le trapèze",
  "emoji": "1f537",
- "miseAJour": "2026-12-04",
+ "miseAJour": "2026-12-05",
  "seo": {
   "titre": "Les quadrilatères et le trapèze – Maths 5e",
   "description": "Trapèze, trapèze isocèle, trapèze rectangle, parallélogramme, losange : nommer et comparer. Cours simple et exercices corrigés."
@@ -33,9 +33,9 @@
  },
  "exemples": [
   {
-   "titre": "Qui suis-je ? J'ai deux côtés parallèles, et mes deux autres côtés ont la même longueur.",
+   "titre": "Qui suis-je ? J'ai seulement deux côtés parallèles, et mes deux autres côtés ont la même longueur.",
    "etapes": [
-    "Deux côtés parallèles : c'est un trapèze.",
+    "Seulement deux côtés parallèles : c'est un trapèze.",
     "Les deux autres côtés sont de même longueur : il est isocèle."
    ],
    "resultat": "Le trapèze isocèle"
@@ -44,9 +44,9 @@
    "titre": "Un carré a 4 angles droits et 4 côtés égaux. Quels autres noms a-t-il ?",
    "etapes": [
     "Il a 4 angles droits : c'est un rectangle.",
-    "Il a 4 côtés égaux : c'est un losange."
+    "Il a 4 côtés égaux : c'est un losange. Ses côtés opposés sont parallèles : c'est un parallélogramme."
    ],
-   "resultat": "C'est aussi un rectangle et un losange"
+   "resultat": "C'est aussi un rectangle, un losange et un parallélogramme"
   }
  ],
  "pieges": [
@@ -56,7 +56,7 @@
   },
   {
    "titre": "Les diagonales du losange",
-   "texte": "elles ne sont <s>pas de même longueur</s> ✗, en général. Mais elles sont <u>perpendiculaires</u> ✓."
+   "texte": "dire qu'elles <s>ont toujours la même longueur</s> ✗ est faux. Mais elles sont toujours <u>perpendiculaires</u> ✓."
   }
  ],
  "parents": "Identifier carré, rectangle, losange, parallélogramme, trapèze, trapèze isocèle, trapèze rectangle ; énoncer les propriétés des diagonales et des médianes ; reconnaitre les quadrilatères dont les diagonales ou les médianes sont des axes de symétrie ; comparer deux quadrilatères (bloc 1.2, p. 79-80)."

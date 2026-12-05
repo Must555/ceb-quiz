@@ -70,6 +70,6 @@ export function explication(q) {
   if (q.type === 'comparer') return `<p>J'écris les deux volumes dans la même unité : ${mesure6(q.a, 'dm³')} et ${mesure6(q.b, 'dm³')}. Le plus grand est <b>${q.bonne}</b>.</p>`;
   if (q.type === 'litres') return `<p>1 dm³ = 1 l ; 1 m³ = 1 000 dm³ = 1 000 l ; 1 cm³ = 1 ml ; 1 l = 100 cl. Réponse : <b>${q.bonne} ${q.u2}</b>.</p>`;
   const g = E[q.u1] > E[q.u2], f = g ? E[q.u1] / E[q.u2] : E[q.u2] / E[q.u1];
-  return `<p>1 ${g ? q.u1 : q.u2} = ${e(f)} ${g ? q.u2 : q.u1}. ${g ? `Je multiplie par ${e(f)}` : `Je divise par ${e(f)}`} (d'une unité de volume à la suivante, × 1 000) : ${mesure6(q.v, q.u1)} = <b>${mesure6(q.v, q.u2)}</b>.</p>`;
+  return `<p>1 ${g ? q.u1 : q.u2} = ${e(f)} ${g ? q.u2 : q.u1}. ${g ? `Je multiplie par ${e(f)}` : `Je divise par ${e(f)}`} (d'une unité de volume à la suivante, × 1 000). ${mesure6(q.v, q.u1)} = <b>${mesure6(q.v, q.u2)}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

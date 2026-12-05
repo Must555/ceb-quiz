@@ -87,6 +87,6 @@ export function explication(q) {
   if (q.type === 'zeros') return `<p>${PAS[grandeur6(q.a)] > 1 ? `Pour ${grandeur6(q.a) === 'aire' ? 'les aires' : 'les volumes'}, chaque unité vaut ${PAS[grandeur6(q.a)] === 2 ? '100' : '1 000'} fois la suivante. ` : ''}1 ${q.a} = <b>${mesure6(q.v, q.b)}</b>.</p>`;
   if (q.type === 'parm2') return `<p>${q.kg} kg = ${e(q.kg * 1000)} g ; ${e(q.kg * 1000)} : ${q.m2} = ${q.g} g par m², soit ${nombreEn6(q.g * 1000, 'kg')} kg par m². Réponse : <b>${q.bonne}</b>.</p>`;
   const k1 = exp6(q.u1), k2 = exp6(q.u2), f = 10 ** Math.abs(k1 - k2);
-  return `<p>Pour ${NOM[q.g]}, ${PAS[q.g]} chiffre${PAS[q.g] > 1 ? 's' : ''} par unité dans l'abaque. 1 ${k1 > k2 ? q.u1 : q.u2} = ${e(f)} ${k1 > k2 ? q.u2 : q.u1}, donc ${k1 > k2 ? `je multiplie par ${e(f)}` : `je divise par ${e(f)}`} : ${mesure6(q.v, q.u1)} = <b>${mesure6(q.v, q.u2)}</b>.</p>`;
+  return `<p>Pour ${NOM[q.g]}, ${PAS[q.g]} chiffre${PAS[q.g] > 1 ? 's' : ''} par unité dans l'abaque. 1 ${k1 > k2 ? q.u1 : q.u2} = ${e(f)} ${k1 > k2 ? q.u2 : q.u1}, donc ${k1 > k2 ? `je multiplie par ${e(f)}` : `je divise par ${e(f)}`}. ${mesure6(q.v, q.u1)} = <b>${mesure6(q.v, q.u2)}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

@@ -138,7 +138,7 @@ ${choix !== null ? `<p class="bulle" aria-live="polite">${choix === bon ? `Oui, 
 // ------------------------------------------------------------ 10. ranger les étapes d'un problème
 export function etapes6(el) {
   const PB = [
-    { txt: 'Léo achète 3 cahiers à 2,40 € et un stylo à 1,30 €. Il paie avec un billet de 20 €. Combien lui rend-on ?', etapes: [['Combien coutent les cahiers ?', '3 × 2,40 = 7,20 €'], ['Combien coute tout l\'achat ?', '7,20 + 1,30 = 8,50 €'], ['Combien lui rend-on ?', '20 − 8,50 = 11,50 €']] },
+    { txt: 'Lucas achète 3 cahiers à 2,40 € et un stylo à 1,30 €. Il paie avec un billet de 20 €. Combien lui rend-on ?', etapes: [['Combien coutent les cahiers ?', '3 × 2,40 = 7,20 €'], ['Combien coute tout l\'achat ?', '7,20 + 1,30 = 8,50 €'], ['Combien lui rend-on ?', '20 − 8,50 = 11,50 €']] },
     { txt: '24 élèves vont au musée. Le bus coute 180 € pour toute la classe et l\'entrée 3,50 € par élève. Combien paie chaque élève ?', etapes: [['Combien coute le bus pour un élève ?', '180 : 24 = 7,50 €'], ['Combien paie chaque élève ?', '7,50 + 3,50 = 11 €']] },
     { txt: 'Une recette pour 4 personnes demande 250 g de farine. Emma cuisine pour 12 personnes avec un paquet de 1 000 g. Combien de farine restera-t-il ?', etapes: [['Combien de fois la recette ?', '12 : 4 = 3'], ['Combien de farine faut-il ?', '250 × 3 = 750 g'], ['Combien en restera-t-il ?', '1 000 − 750 = 250 g']] },
   ];

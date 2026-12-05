@@ -190,7 +190,7 @@ ${menuTypes.length ? `<div class="types-exo"><p>Ou entraine-toi sur <b>un seul t
 </section>
 <section class="bloc" aria-labelledby="t7">
 <h2 id="t7">${emoji(racine, '1f46a')} Parents et enseignants</h2>
-<p class="mute-t">Attendu visé : référentiel de mathématiques du tronc commun (FWB), ${esc(annee.nom)}, bloc ${esc(n.bloc)} : ${T(esc(c.parents))} (p. ${esc(n.pages)}).</p>
+<p class="mute-t">Attendu visé : référentiel de mathématiques du tronc commun (FWB), ${esc(annee.nom)}, bloc ${esc(n.bloc)} : ${T(esc(c.parents))}${/\bp\. \d/.test(c.parents) ? '' : ` (p. ${esc(n.pages)}).`}</p>
 <p class="mute-t"><a href="${esc(plan.source)}">Voir le référentiel officiel</a></p>
 </section>
 </div>

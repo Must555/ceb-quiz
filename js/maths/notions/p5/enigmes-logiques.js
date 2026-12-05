@@ -65,7 +65,7 @@ export function explication(q) {
   const th = THEMES[q.th], cases = q.enfants.map((_, e) => th.titres.map((__, c) => (q.sol[e] === c ? '✓' : '✗')));
   const debut = '<p>Je note chaque indice : ✓ pour « oui », ✗ pour « non ». Après un ✓, je mets des ✗ dans le reste de sa ligne et de sa colonne. Quand il ne reste qu\'une case libre dans une ligne ou une colonne, c\'est un ✓.</p>';
   if (q.type === 'case') return `${debut}${dessin(tableau2(q.enfants, th.titres, cases))}<p>${q.enfants[q.e]} : ${th.titres[q.sol[q.e]]}. La case ${q.enfants[q.e]} – ${th.titres[q.c]} reçoit donc <b>${q.bonne}</b>.</p>`;
-  const decisif = q.sorte === 'quoi' ? `Dans la ligne de ${q.enfants[q.k]}, il y a ✗ partout sauf pour <b>${q.bonne}</b>.` : `Dans la colonne « ${th.titres[q.k]} », il y a ✗ partout sauf pour <b>${q.bonne}</b>.`;
+  const decisif = q.sorte === 'quoi' ? `Dans la ligne ${/^[AEIOUÉÈ]/.test(q.enfants[q.k]) ? 'd\'' : 'de '}${q.enfants[q.k]}, il y a ✗ partout sauf pour <b>${q.bonne}</b>.` : `Dans la colonne « ${th.titres[q.k]} », il y a ✗ partout sauf pour <b>${q.bonne}</b>.`;
   return `${debut}${dessin(tableau2(q.enfants, th.titres, cases))}<p>${decisif}</p>`;
 }
 export const bravo = (q) => (q.type === 'situation' ? q.pourquoi : `C'est bien ${q.bonne}.`);

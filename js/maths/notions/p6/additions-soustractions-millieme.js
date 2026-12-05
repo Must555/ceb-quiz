@@ -62,7 +62,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (sorte === 'monnaie') {
       const billet = choisir(rnd, [20, 50]), p = prix(rnd, billet === 20 ? 5 : 21, billet - 1), r = billet * 1000 - p;
-      return probleme({ id: `pb-m-${billet}-${p}`, histoire: `${qui} achète un jeu à ${eur(p)} €. ${maj(il(qui))} paie avec un billet de ${billet} €.`, question: 'Combien lui rend-on, en euros ?', calcul: `${billet} − ${eur(p)}`, bonne: eur(r), cherche: 'ce qui reste quand on enlève le prix du billet : une soustraction.', etapes: [`${billet},00 − ${eur(p)} = ${eur(r)} €`], phrase: `On rend ${eur(r)} € à ${qui}.` });
+      return probleme({ id: `pb-m-${billet}-${p}`, histoire: `${qui} achète un jeu à ${eur(p)} €. ${maj(il(qui))} paie avec un billet de ${billet} €.`, question: 'Combien lui rend-on, en euros ?', calcul: `${billet} − ${eur(p)}`, bonne: eur(r), cherche: 'ce qui reste du billet quand on enlève le prix du jeu : une soustraction.', etapes: [`${billet},00 − ${eur(p)} = ${eur(r)} €`], phrase: `On rend ${eur(r)} € à ${qui}.` });
     }
     const a = entre(rnd, 2, 9) * 1000 + entre(rnd, 1, 9) * 100, b = entre(rnd, 1, Math.floor(a / 1000) - 1 || 1) * 1000 + entre(rnd, 101, 999); // colis en kg, au gramme
     if (b >= a || b % 10 === 0) return null;

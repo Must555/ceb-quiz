@@ -67,7 +67,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const e = choisir(rnd, [20, 50, 100]), oc = objet(rnd, e, false, true);
     if (!oc) return null;
     const [o, c] = oc, leo = le(o);
-    return probleme({ id: `pb-m-${e}-${c}-${o}`, histoire: `${qui} dessine le plan de sa maison à l'échelle 1/${e}. Sur son plan, ${leo} mesure ${c} cm.`, question: `Combien de centimètres mesure ${leo} en vrai ?`, calcul: `${c} × ${e}`, bonne: String(c * e), cherche: `à l'échelle 1/${e}, 1 cm sur le plan représente ${e} cm en vrai.`, etapes: [`${c} × ${e} = ${c * e}`], phrase: `En vrai, ${leo} mesure ${c * e} cm${c * e >= 100 ? ` (${m2(c * e)} m)` : ''}.` });
+    return probleme({ id: `pb-m-${e}-${c}-${o}`, histoire: `${qui} dessine un plan à l'échelle 1/${e}. Sur son plan, ${leo} mesure ${c} cm.`, question: `Combien de centimètres mesure ${leo} en vrai ?`, calcul: `${c} × ${e}`, bonne: String(c * e), cherche: `à l'échelle 1/${e}, 1 cm sur le plan représente ${e} cm en vrai.`, etapes: [`${c} × ${e} = ${c * e}`], phrase: `En vrai, ${leo} mesure ${c * e} cm${c * e >= 100 ? ` (${m2(c * e)} m)` : ''}.` });
   });
 }
 

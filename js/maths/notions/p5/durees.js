@@ -15,7 +15,7 @@ export const NIVEAUX = [
 ];
 const dessin = (h) => `<span class="dessin">${h}</span>`;
 // [activité, début, fin, pronom, durée la plus courte vraisemblable (min)]
-const ACTIVITES = [['Le bus', 'part', 'arrive', 'il', 10], ['Le dessin animé', 'commence', 'finit', 'il', 10], ['Le cours de natation', 'commence', 'finit', 'il', 30], ['La répétition de la chorale', 'commence', 'finit', 'elle', 20], ['Le train', 'part', 'arrive', 'il', 15], ['La récréation', 'commence', 'finit', 'elle', 10], ['Le spectacle de l\'école', 'commence', 'finit', 'il', 30]];
+const ACTIVITES = [['Le bus', 'part', 'arrive', 'il', 10], ['Le dessin animé', 'commence', 'finit', 'il', 10, 30], ['Le cours de natation', 'commence', 'finit', 'il', 30], ['La répétition de la chorale', 'commence', 'finit', 'elle', 20], ['Le train', 'part', 'arrive', 'il', 15], ['La récréation', 'commence', 'finit', 'elle', 10, 30], ['Le spectacle de l\'école', 'commence', 'finit', 'il', 30]];
 // Durées plausibles (jours, fractions de jour).
 const PLAUSIBLE = [
   ['repeindre une chambre', 'un jour', ['une heure', 'un jour', 'un mois']],
@@ -39,9 +39,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types), x = tirer(rnd, niveau);
     if (!x) return null;
-    const { t, d } = x, [act, debut, fin, pr, min] = choisir(rnd, ACTIVITES), f = t + d, trajet = debut === 'part', finQ = `${fin}${fin.endsWith('e') ? '-t' : ''}-${pr}`;
+    const { t, d } = x, [act, debut, fin, pr, min, max = 60] = choisir(rnd, ACTIVITES), f = t + d, trajet = debut === 'part', finQ = `${fin}${fin.endsWith('e') ? '-t' : ''}-${pr}`;
     const Sujet = trajet ? 'Le trajet' : pr === 'il' ? 'Il' : 'Elle';
-    if (['arrivee', 'depart', 'duree'].includes(type) && d < min) return null;
+    if (['arrivee', 'depart', 'duree'].includes(type) && (d < min || d > max)) return null;
     if (type === 'arrivee') return { type, t, d, id: `a-${t}-${d}`, enonce: `${act} ${debut} à <b>${hm(t)}</b>. ${Sujet} dure <b>${d} minutes</b>. À quelle heure ${finQ} ?${niveau === 0 ? dessin(horloge(Math.floor(t / 60), t % 60)) : ' '}(Écris par exemple « 10 h 20 ».)`, saisie: true, bonne: hm(f), texte: true };
     if (type === 'depart') return { type, t, d, id: `d-${t}-${d}`, enonce: `${act} ${fin} à <b>${hm(f)}</b>. ${Sujet} a duré <b>${d} minutes</b>. À quelle heure ${debut === 'part' ? `est-${pr} parti${pr === 'elle' ? 'e' : ''}` : `a-t-${pr} commencé`} ? (Écris par exemple « 10 h 20 ».)`, saisie: true, bonne: hm(t), texte: true };
     if (type === 'duree') return { type, t, d, id: `u-${t}-${d}`, enonce: `${act} ${debut} à <b>${hm(t)}</b> et ${fin} à <b>${hm(f)}</b>. ${trajet ? 'Combien de minutes dure le trajet ?' : `Combien de minutes dure-t-${pr} ?`}`, saisie: true, bonne: String(d) };
@@ -56,7 +56,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (sorte === 'jours') { const n = 2 * entre(rnd, 2, 7); return { type, sorte, n, id: `p-j-${n}`, enonce: `Un atelier dure <b>${n} demi-journées</b>. Combien de jours entiers cela fait-il ?`, saisie: true, bonne: String(n / 2) }; }
       const q = choisir(rnd, [1, 3]); return { type, sorte, q, id: `p-q-${q}`, enonce: `Une journée entière dure 24 heures. Combien d'heures y a-t-il dans <b>${q === 1 ? 'un quart de journée' : 'trois quarts de journée'}</b> ?`, saisie: true, bonne: String(6 * q) };
     }
-    if (type === 'plausible') { const [a, bonne, choix] = choisir(rnd, PLAUSIBLE); return situation({ id: `pl-${a}`, question: `Quelle est la durée la plus plausible pour ${a} ?`, choix: melanger([...choix], rnd), bonne, pourquoi: `Pour ${a}, il faut environ ${bonne}.` }); }
+    if (type === 'plausible') { const [a, bonne, choix] = choisir(rnd, PLAUSIBLE); return situation({ id: `pl-${a}`, question: `Quelle est la durée la plus plausible pour ${a} ?`, choix: melanger([...choix], rnd), bonne, pourquoi: `${a[0].toUpperCase()}${a.slice(1)} prend environ ${bonne}.` }); }
     // Problèmes : additionner ou soustraire des durées (en minutes).
     const qui = prenom(rnd), sorte = choisir(rnd, ['lecture', 'reste', 'trajets']);
     if (sorte === 'lecture') { const a = entre(rnd, 10, 30), b = entre(rnd, 10, 30); return probleme({ id: `pb-l-${a}-${b}`, histoire: `${qui} lit ${a} minutes avant l'école et ${b} minutes le soir.`, question: 'Combien de minutes lit-' + il(qui) + ' en tout ?', calcul: `${a} + ${b}`, bonne: String(a + b), cherche: 'la durée totale : j\'additionne.', etapes: [`${a} + ${b} = ${a + b}`], phrase: `${qui} lit ${a + b} minutes${a + b >= 60 ? ` (${a + b - 60 ? `1 h ${String(a + b - 60).padStart(2, '0')}` : '1 h'})` : ''}.` }); }

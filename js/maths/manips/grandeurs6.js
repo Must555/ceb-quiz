@@ -164,13 +164,13 @@ export function losangeTrapeze6(el) {
       if (montrer) s += `<path d="M${X(B)} ${Y} L${X(B + bb)} ${Y} L${X(dec + bb + B)} ${y0} L${X(dec + bb)} ${y0} Z" class="m-bleu"/><text x="${X((B + bb) / 2)}" y="${Y + 20}" class="g4-lettre" text-anchor="middle">${B} + ${bb} = ${B + bb} cm</text>`;
       else s += `<text x="${X(B / 2)}" y="${Y + 20}" class="g4-lettre" text-anchor="middle">${B} cm</text><text x="${X(dec + bb / 2)}" y="${y0 - 4 + 0}" class="g4-lettre" text-anchor="middle" dy="-2">${bb} cm</text>`;
       s += `<line x1="${X(dec + 0.5)}" y1="${y0}" x2="${X(dec + 0.5)}" y2="${Y}" class="g4-pointille"/><text x="${X(dec + 0.5) + 5}" y="${(y0 + Y) / 2 + 5}" class="g4-lettre">${h} cm</text>`;
-      s = `<svg class="g4" viewBox="0 -16 ${X(B + bb + dec) + 20} ${H + 50}" width="${X(B + bb + dec) + 20}" role="img" aria-label="Un trapèze et sa copie retournée">${s}</svg>`;
+      s = `<svg class="g4" viewBox="0 -16 ${X(B + bb + dec) + 20} ${H + 50}" width="${X(B + bb + dec) + 20}" role="img" aria-label="Un trapèze et sa copie tournée d'un demi-tour">${s}</svg>`;
       texte = montrer ? `Parallélogramme : (${B} + ${bb}) × ${h} = ${(B + bb) * h} cm² ; un trapèze : ${(B + bb) * h} : 2 = <b>${((B + bb) * h) / 2} cm²</b>` : `Trapèze : grande base ${B} cm, petite base ${bb} cm, hauteur ${h} cm`;
-      bulle = montrer ? 'Deux trapèzes pareils, l\'un retourné, forment un parallélogramme de base « grande base + petite base ». Un trapèze en est <b>la moitié</b>.' : 'Colle une copie retournée du trapèze à droite.';
+      bulle = montrer ? 'Deux trapèzes pareils, l\'un tourné d\'un demi-tour, forment un parallélogramme de base « grande base + petite base ». Un trapèze en est <b>la moitié</b>.' : 'Colle à droite une copie du trapèze, tournée d\'un demi-tour.';
     }
     el.innerHTML = `<div class="actions" role="group" aria-label="Figure">${choixBtns('m', [['losange', 'Le losange'], ['trapeze', 'Le trapèze']], mode)}</div>
 <div class="m-centre">${s}</div><p class="m-nb" aria-live="polite">${texte}</p>
-<div class="actions">${btn('data-a="montrer"', mode === 'losange' ? (montrer ? 'Cacher les coins' : 'Montrer les 4 coins') : (montrer ? 'Retirer la copie' : 'Coller la copie retournée'))}</div>
+<div class="actions">${btn('data-a="montrer"', mode === 'losange' ? (montrer ? 'Cacher les coins' : 'Montrer les 4 coins') : (montrer ? 'Retirer la copie' : 'Coller la copie tournée'))}</div>
 <p class="bulle">${bulle}</p>`;
   };
   clics(el, (x) => { if (x.m) { mode = x.m; montrer = false; } if (x.a) montrer = !montrer; afficher(); });

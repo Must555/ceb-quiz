@@ -63,7 +63,7 @@ const propres = {
     const r = entre(rnd, 2, 6);
     return { type: 'ouverture', k, r, id: `o4-${r}`, enonce: `Je trace un hexagone régulier dans un cercle de ${r} cm de rayon. Quel est le périmètre de l'hexagone, en cm ?`, saisie: true, bonne: 6 * r };
   },
-  figure: (niveau, rnd) => { const [d, bonne, faux, pourquoi] = choisir(rnd, FIG); return situation({ id: `f-${d}`, question: `${d} Quel est le nom le plus précis de la figure que j'ai tracée ?`, choix: melanger([bonne, ...faux], rnd), bonne, pourquoi }); },
+  figure: (niveau, rnd) => { const [d, bonne, faux, pourquoi] = choisir(rnd, FIG); return situation({ id: `f-${d}`, question: `${d} ${/^Je trace une droite d\./.test(d) ? 'Que représente la dernière droite tracée, par rapport à d ?' : 'Quel est le nom le plus précis de la figure que j\'ai tracée ?'}`, choix: melanger([bonne, ...faux], rnd), bonne, pourquoi }); },
   ordre: (niveau, rnd) => {
     const nom = choisir(rnd, Object.keys(PROG)), et = PROG[nom], n = et.length, perm = melanger([...Array(n).keys()], rnd);
     if (perm.every((x, i) => x === i)) perm.reverse();

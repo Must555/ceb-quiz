@@ -4,7 +4,7 @@
  "id": "durees",
  "titre": "Durées : heure de départ, heure d'arrivée",
  "emoji": "23f1",
- "miseAJour": "2026-12-04",
+ "miseAJour": "2026-12-05",
  "seo": {
   "titre": "Durées : heure de départ, d'arrivée – Maths 5e",
   "description": "Calculer une durée, une heure d'arrivée ou de départ, même en passant l'heure. Cours simple et exercices corrigés."
@@ -16,7 +16,7 @@
   "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
  ],
  "decouvrir": {
-  "consigne": "Choisis l'heure de départ, puis la durée. L'aiguille avance : à quelle heure arrives-tu ?",
+  "consigne": "Choisis l'heure de départ, puis la durée. Regarde l'horloge d'arrivée : à quelle heure arrives-tu ?",
   "manip": "duree",
   "options": {}
  },
@@ -51,7 +51,7 @@
  "pieges": [
   {
    "titre": "Une heure a 60 minutes",
-   "texte": "9 h 45 + 35 min = <u>10 h 20</u> ✓, et pas <s>9 h 80</s> ✗. Après 59 minutes, on passe à l'heure suivante."
+   "texte": "9 h 45 + 35 min = <u>10 h 20</u> ✓, et pas <s>9 h 80</s> ✗. 60 minutes font 1 heure : après 9 h 59 vient 10 h 00."
   },
   {
    "titre": "Compter les minutes, pas les heures",
