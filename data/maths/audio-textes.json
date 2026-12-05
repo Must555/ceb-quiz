@@ -1940,8 +1940,8 @@
   "t": "Choisis un prix et une offre. La caisse calcule ce que tu paies."
  },
  "p5/achats/t2": {
-  "h": "c1694236",
-  "t": "Une remise , ou réduction, est l'argent qu'on retire du prix. Avec une remise de 25 % sur 40 €, je calcule d'abord la remise : 25 % de 40 €, c'est 10 €. Puis je l' enlève du prix : 40 € moins 10 € égale 30 € . Une remise de 50 %, c'est payer la moitié du prix. « Prix à partir de 15 € » : 15 € est le prix le plus bas . Certains articles coutent plus cher. « Jusqu'à 70 % de remise » : 70 % est la remise la plus grande . Beaucoup d'articles ont une remise plus petite. « 1 plus 1 gratuit » : j'en paie 1 et j'en reçois 2. « Le 2e à moitié prix » : le deuxième article coute la moitié de son prix. Bénéfice : je revends plus cher que j'ai acheté. Perte : je revends moins cher."
+  "h": "85a9dec5",
+  "t": "Une remise , ou réduction, est l'argent qu'on retire du prix. Avec une remise de 25 % sur 40 €, je calcule d'abord la remise : 25 % de 40 €, c'est 10 €. Puis je l' enlève du prix : 40 € moins 10 € égale 30 € . Une remise de 50 %, c'est payer la moitié du prix. « Prix à partir de 15 € » : 15 € est le prix le plus bas . Certains articles coutent plus cher. « Jusqu'à 70 % de remise » : 70 % est la remise la plus grande . Beaucoup d'articles ont une remise plus petite. « 1 plus 1 gratuit » : j'en paie 1 et j'en reçois 2. « Le 2e à moitié prix » : le deuxième article coute la moitié de son prix. Bénéfice : l'argent gagné quand je revends plus cher que je n'ai acheté (prix de vente moins prix d'achat). Perte : l'argent perdu quand je revends moins cher (prix d'achat moins prix de vente)."
  },
  "p5/achats/t3": {
   "h": "5e0dcd90",
@@ -2000,12 +2000,12 @@
   "t": "Multiplier par 9. 15 fois 9, c'est 150 moins 15 égale 135 , et pas 150 moins 9 égale 141 . J'enlève le nombre lui-même, pas 9. Multiplier par 0,5. 48 fois 0,5 égale 24 , c'est la moitié. Ce n'est pas 240 : quand on multiplie par 0,5, le résultat est plus petit."
  },
  "p5/cercle/t1": {
-  "h": "40fba9b0",
-  "t": "Ouvre le compas : l'écart entre la pointe et la mine, c'est le rayon. Fais tourner le compas : il trace un cercle."
+  "h": "4d7b5d1f",
+  "t": "Ouvre le compas : l'écart entre la pointe et la mine, c'est le rayon. Change l'ouverture du compas : le rayon et le diamètre changent. Fais tourner le rayon : il a toujours la même longueur."
  },
  "p5/cercle/t2": {
-  "h": "32d57ad6",
-  "t": "Les mots de la leçon. cercle : la ligne ronde, le bord. Le disque, c'est tout l'intérieur, comme une crêpe. centre : le point du milieu, où on pique la pointe du compas. rayon : un trait qui va du centre jusqu'au cercle, comme un rayon de roue de vélo. diamètre : un trait qui traverse tout le cercle en passant par le centre. Il est fait de 2 rayons bout à bout. arc : un morceau de cercle, tracé au compas sans faire le tour complet. [AB] : le segment, c'est-à-dire le trait droit, qui va du point A au point B. Tous les points du cercle sont à la même distance du centre . Le rayon va du centre au cercle. Le diamètre traverse le cercle en passant par le centre. Diamètre égale 2 fois rayon . Pour tracer un cercle de 3 cm de rayon, j' ouvre le compas de 3 cm . Je pique la pointe au centre, et je tourne. Tracer un triangle équilatéral au compas : d'abord, je trace [AB]. Ensuite, j'ouvre le compas de la longueur AB. Puis je trace un arc depuis A, et un arc depuis B. Les deux arcs se croisent en C. Tracer un triangle isocèle : même méthode, mais j'ouvre le compas d'une autre longueur que AB, par exemple 5 cm. Je garde la même ouverture pour les deux arcs. Alors AC égale BC égale 5 cm."
+  "h": "db0a0fbc",
+  "t": "Les mots de la leçon. cercle : la ligne ronde, le bord. Le disque, c'est tout l'intérieur, comme une crêpe. centre : le point du milieu, où on pique la pointe du compas. rayon : un trait qui va du centre jusqu'au cercle, comme un rayon de roue de vélo. diamètre : un trait qui traverse tout le cercle en passant par le centre. Il est fait de 2 rayons bout à bout. arc : un morceau de cercle, tracé au compas sans faire le tour complet. [AB] : le segment, c'est-à-dire le trait droit, qui va du point A au point B. Tous les points du cercle sont à la même distance du centre . Le rayon va du centre au cercle. Le diamètre traverse le cercle en passant par le centre. Diamètre égale 2 fois rayon . Pour tracer un cercle de 3 cm de rayon, j' ouvre le compas de 3 cm . Je pique la pointe au centre, et je tourne. Tracer un triangle équilatéral au compas : d'abord, je trace [AB]. Ensuite, j'ouvre le compas de la longueur AB. Puis je trace un arc depuis A, et un arc depuis B. Les deux arcs se croisent en C. Tracer un triangle isocèle : même méthode, mais j'ouvre le compas d'une autre longueur que AB, mais plus grande que la moitié de AB, par exemple 5 cm. Sinon, les deux arcs ne se croisent pas. Je garde la même ouverture pour les deux arcs. Alors AC égale BC égale 5 cm."
  },
  "p5/cercle/t3": {
   "h": "cd0705fb",
@@ -2244,8 +2244,8 @@
   "t": "Fais tourner les chiffres du tableau. Le nombre s'écrit en chiffres et en lettres. Regarde ce qui change quand tu passes d'une classe à l'autre."
  },
  "p5/nombres-million/t2": {
-  "h": "dd924d8b",
-  "t": "Les mots de la leçon. rang : la place d'un chiffre dans le nombre : les unités, les dizaines, les centaines… Chaque rang a sa colonne dans le tableau. classe : un groupe de 3 rangs. Il y a la classe des unités et la classe des mille. Pour lire un grand nombre, je fais d'abord des paquets de 3 chiffres, en partant de la droite. Puis je lis les paquets de gauche à droite. Le paquet de droite est la classe des unités . Le paquet à sa gauche est la classe des mille . Dans chaque classe, il y a les centaines , les dizaines et les unités . Pour lire 245318, je lis le paquet de gauche puis le mot « mille » : « deux-cent-quarante-cinq-mille ». Puis je lis le paquet de droite : « trois-cent-dix-huit ». J'écris un petit espace entre les deux classes : 245318, et pas 245318. Un million s'écrit 1000000 : c'est mille fois mille. Le zéro garde la place d'un rang vide. Dans 304050, il n'y a aucune dizaine de mille, aucune centaine et aucune unité : on écrit 0 à ces places. Sur une droite graduée, je cherche d'abord ce que vaut un petit trait. De 340000 à 350000, il y a 10 petits intervalles : un petit trait vaut 1000. L'orthographe : mille ne prend jamais de « s ». Cent et vingt prennent un « s » quand un nombre les multiplie et que rien ne les suit : deux-cents, quatre-vingts. Mais on écrit deux-cent-mille et quatre-vingt-trois. On relie tous les mots par des traits d'union."
+  "h": "91196d0c",
+  "t": "Les mots de la leçon. rang : la place d'un chiffre dans le nombre : les unités, les dizaines, les centaines… Chaque rang a sa colonne dans le tableau. classe : un groupe de 3 rangs. Il y a la classe des unités, puis la classe des mille. Avec 1000000 commence une troisième classe : la classe des millions. Pour lire un grand nombre, je fais d'abord des paquets de 3 chiffres, en partant de la droite. Puis je lis les paquets de gauche à droite. Le paquet de droite est la classe des unités . Le paquet à sa gauche est la classe des mille . Dans chaque classe, il y a les centaines , les dizaines et les unités . Pour lire 245318, je lis le paquet de gauche puis le mot « mille » : « deux-cent-quarante-cinq-mille ». Puis je lis le paquet de droite : « trois-cent-dix-huit ». J'écris un petit espace entre les deux classes : 245318, et pas 245318. Un million s'écrit 1000000 : c'est mille fois mille. Le zéro garde la place d'un rang vide. Dans 304050, il n'y a aucune dizaine de mille, aucune centaine et aucune unité : on écrit 0 à ces places. Sur une droite graduée, je cherche d'abord ce que vaut un petit trait. De 340000 à 350000, il y a 10 petits intervalles : un petit trait vaut 1000. L'orthographe : mille ne prend jamais de « s ». Cent et vingt prennent un « s » quand un nombre les multiplie et que rien ne les suit : deux-cents, quatre-vingts. Mais on écrit deux-cent-mille et quatre-vingt-trois. On relie tous les mots par des traits d'union."
  },
  "p5/nombres-million/t3": {
   "h": "014a9ccc",
@@ -2296,8 +2296,8 @@
   "t": "Une case se nomme par sa lettre, qui donne la colonne, puis par son chiffre, qui donne la ligne : C4. Pour décrire un itinéraire , je dis les déplacements et les points de repère : « Je pars de la gare, je passe devant l'école, je tourne à gauche au parc… ». Sur un plan, « tourner à droite » dépend du sens dans lequel on avance. Je me mets à la place du personnage . Quand une personne est face à moi , sa main droite est de mon côté gauche, et sa main gauche de mon côté droit."
  },
  "p5/plans-itineraires/t3": {
-  "h": "44c6a063",
-  "t": "Dans quelle case est la piscine ? La piscine est dans la colonne D et à la ligne 2. J'écris la lettre, puis le chiffre. D2. Théo est face à moi et lève la main droite. De quel côté je la vois ? Théo me regarde : sa droite est de l'autre côté que la mienne. Je vois donc sa main droite à ma gauche. Sa droite est à ma gauche."
+  "h": "1df2eb1e",
+  "t": "Dans quelle case est la piscine ? La piscine est dans la colonne D et à la ligne 2. J'écris la lettre, puis le chiffre. D2. Théo est face à moi et lève la main droite. De quel côté je la vois ? Théo me regarde : sa droite est du côté opposé à la mienne. Je vois donc sa main droite à ma gauche. Sa droite est à ma gauche."
  },
  "p5/plans-itineraires/t4": {
   "h": "d4280d82",
@@ -2352,8 +2352,8 @@
   "t": "Les faces sur les côtés. une pyramide a des faces triangulaires sur les côtés, et un prisme droit des faces rectangulaires . Je ne les confonds pas. Le cône. il a une pointe, mais dire « c'est une pyramide » est faux. Il n'est pas un polyèdre , car il a une surface arrondie."
  },
  "p5/proportionnalite/t1": {
-  "h": "6464d98f",
-  "t": "Change le nombre de paquets : le graphe fléché calcule le nombre de biscuits. Puis règle la vitesse du vélo : la distance suit la durée."
+  "h": "50829ce6",
+  "t": "Change le nombre de biscuits dans un paquet : le graphe fléché calcule les biscuits pour 1, 2, 3, 5 et 10 paquets. Puis règle la vitesse du vélo : la distance suit la durée."
  },
  "p5/proportionnalite/t2": {
   "h": "47553ac1",
@@ -2388,8 +2388,8 @@
   "t": "Choisis un mouvement : le motif glisse, se retourne, fait un demi-tour, double ou devient deux fois plus petit."
  },
  "p5/reconnaitre-mouvement/t2": {
-  "h": "cf3f5c78",
-  "t": "Les mots de la leçon. image : la figure qu'on obtient après le mouvement. axe de symétrie : la ligne de pliage, comme le pli d'un papillon découpé dans une feuille pliée. demi-tour : la moitié d'un tour. La figure se retrouve la tête en bas. Glisser : le motif se déplace sans tourner et sans se retourner. Pivoter : le motif tourne autour d'un point. Après un demi-tour , il a la tête en bas. Retourner : on voit le motif comme dans un miroir. Symétrie : chaque case de l'image est à la même distance de l'axe que la case de départ, mais de l'autre côté. Agrandir deux fois : chaque longueur est multipliée par 2 . Réduire de moitié : chaque longueur est divisée par 2 . Dans les deux cas, la forme reste la même."
+  "h": "e1f8b24a",
+  "t": "Les mots de la leçon. image : la figure qu'on obtient après le mouvement. axe de symétrie : la ligne de pliage, comme le pli d'un papillon découpé dans une feuille pliée. demi-tour : la moitié d'un tour. La figure se retrouve la tête en bas, et ce qui était à droite passe à gauche, sans effet de miroir. Glisser : le motif se déplace sans tourner et sans se retourner. Pivoter : le motif tourne autour d'un point. Après un demi-tour , il a la tête en bas, et sa droite passe à gauche, sans effet de miroir. Retourner : on voit le motif comme dans un miroir. Symétrie : chaque case de l'image est à la même distance de l'axe que la case de départ, sur la même ligne perpendiculaire à l'axe, mais de l'autre côté. Agrandir deux fois : chaque longueur est multipliée par 2 . Réduire de moitié : chaque longueur est divisée par 2 . Dans les deux cas, la forme reste la même."
  },
  "p5/reconnaitre-mouvement/t3": {
   "h": "ab12fde8",
