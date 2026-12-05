@@ -1,0 +1,62 @@
+{
+ "_doc": "Mission Maths, P6, Géométrie, notion 3. Rédigé le 05/12/2026 (lot P6 Géométrie). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "solides-prisme",
+ "titre": "Les solides, dont le prisme (synthèse)",
+ "emoji": "1f4e6",
+ "miseAJour": "2026-12-05",
+ "seo": {
+  "titre": "Les solides et le prisme – Maths 6e",
+  "description": "Polyèdres, prismes droits, pyramides : compter les faces, les arêtes et les sommets à partir de la base. Exercices."
+ },
+ "objectifs": [
+  "reconnaitre et nommer les solides ;",
+  "dire si un solide est un polyèdre ;",
+  "compter les faces, les arêtes et les sommets d'un prisme ou d'une pyramide ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis la base du prisme, de 3 à 8 côtés. Compte ses faces, ses arêtes et ses sommets. Fais la même chose avec la pyramide.",
+  "manip": "solides6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le cube, le pavé, le prisme et la pyramide sont des <b>polyèdres</b> : toutes leurs faces sont plates. Le cylindre, le cône et la sphère ont une partie arrondie : ce ne sont pas des polyèdres.",
+   "Un <b>prisme droit</b> a 2 bases pareilles. Ses faces latérales sont des rectangles. Le pavé et le cube sont aussi des prismes droits.",
+   "Pour compter les faces d'un prisme, je compte d'abord les côtés de sa base. Il y a un rectangle pour chaque côté. Ensuite, j'ajoute les 2 bases. Un prisme à base hexagonale a 6 + 2 = 8 faces.",
+   "Une <b>pyramide</b> a 1 seule base. Ses faces latérales sont des triangles. Une pyramide à base hexagonale a 6 + 1 = 7 faces.",
+   "Le cylindre a 2 bases pareilles, comme un prisme. Mais il a une surface arrondie : ce n'est pas un prisme."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Une boite de Toblerone : combien de faces ?",
+   "etapes": [
+    "Sa base est un triangle, qui a 3 côtés.",
+    "Il y a donc 3 rectangles.",
+    "J'ajoute les 2 triangles des bases : 3 + 2 = 5."
+   ],
+   "resultat": "5 faces"
+  },
+  {
+   "titre": "Un solide a une base carrée et 4 triangles qui se rejoignent en une pointe",
+   "etapes": [
+    "Une seule base, et des triangles qui montent jusqu'à une pointe : c'est une pyramide.",
+    "Sa base est un carré."
+   ],
+   "resultat": "Une pyramide à base carrée"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le cube est un prisme",
+   "texte": "le cube a 2 faces carrées en face l'une de l'autre, reliées par 4 autres carrés. Il est donc <u>un prisme droit</u> ✓. Dire qu'il <s>n'est pas un prisme</s> ✗ est faux."
+  },
+  {
+   "titre": "Les faces du prisme",
+   "texte": "un prisme à base triangulaire a <u>5 faces</u> ✓ : 3 rectangles et 2 triangles. Compter <s>3 faces</s> ✗, c'est oublier les 2 bases."
+  }
+ ],
+ "parents": "Solides : polyèdres, prisme, pyramide, cylindre, cône, sphère ; faces, arêtes, sommets (bloc 1.2, p. 94-95)."
+}

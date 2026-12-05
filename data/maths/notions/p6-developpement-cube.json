@@ -1,0 +1,63 @@
+{
+ "_doc": "Mission Maths, P6, Géométrie, notion 5. Rédigé le 05/12/2026 (lot P6 Géométrie). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "developpement-cube",
+ "titre": "Développement du cube ; assemblages de 5 cubes",
+ "emoji": "1f3b2",
+ "miseAJour": "2026-12-05",
+ "seo": {
+  "titre": "Développement du cube et assemblages – Maths 6e",
+  "description": "Les développements du cube, les faces opposées du dé, compter les cubes cachés, vues de face, de dessus, de côté. Exercices."
+ },
+ "objectifs": [
+  "reconnaitre un développement du cube ;",
+  "trouver les faces opposées d'un cube ;",
+  "compter les cubes d'un assemblage, même ceux qui sont cachés ;",
+  "reconnaitre un assemblage vu de face, de dessus ou de côté."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis un dessin de 6 carrés, puis plie-le : se ferme-t-il en cube ? Ensuite, choisis un assemblage de cubes et une vue : de face, de dessus ou de droite.",
+  "manip": "cube6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Un développement du cube a toujours <b>6 carrés</b>. Il existe 11 développements différents du cube.",
+   "Pour vérifier, je plie le dessin dans ma tête, face après face. Si deux carrés arrivent au même endroit, ce n'est pas un développement du cube. Un bloc de 2 carrés sur 2 ne marche jamais.",
+   "Dans un développement, deux faces opposées ne se touchent jamais. Sur une ligne de 3 carrés, le premier et le troisième sont des faces opposées.",
+   "Sur un dé, deux faces opposées font toujours 7 : le 1 et le 6, le 2 et le 5, le 3 et le 4.",
+   "Pour compter les cubes d'un assemblage, je compte aussi les cubes cachés, derrière ou en dessous d'un autre."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Une ligne de 4 carrés, avec un carré au-dessus du 2e et un carré en dessous du 3e",
+   "etapes": [
+    "Je plie la ligne de 4 carrés : elle fait le tour du cube.",
+    "Le carré du dessus ferme le haut.",
+    "Le carré du dessous ferme le bas."
+   ],
+   "resultat": "C'est un développement du cube"
+  },
+  {
+   "titre": "Sur un dé, la face 2 est en dessous. Quelle face est au-dessus ?",
+   "etapes": [
+    "Le dessus et le dessous sont des faces opposées.",
+    "Les faces opposées font 7.",
+    "7 − 2 = 5."
+   ],
+   "resultat": "La face 5"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "6 carrés ne suffisent pas",
+   "texte": "6 carrés collés ne font pas toujours un cube. Dire qu'un dessin avec un bloc de 2 carrés sur 2 <s>se plie en cube</s> ✗ est faux. Je <u>plie dans ma tête</u> ✓ pour vérifier."
+  },
+  {
+   "titre": "Les cubes cachés",
+   "texte": "un assemblage peut cacher un cube derrière un autre. Je compte <u>aussi les cubes cachés</u> ✓, et pas <s>seulement ceux que je vois</s> ✗."
+  }
+ ],
+ "parents": "Développements du cube ; assemblages de cinq cubes au plus et leurs vues (bloc 1.2, p. 96)."
+}

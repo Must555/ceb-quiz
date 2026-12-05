@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P6, Géométrie, notion 1. Rédigé le 05/12/2026 (lot P6 Géométrie). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "quadrillage-code-itineraires",
+ "titre": "Quadrillage codé et itinéraires",
+ "emoji": "1f9ed",
+ "miseAJour": "2026-12-05",
+ "seo": {
+  "titre": "Quadrillage codé et itinéraires – Maths 6e",
+  "description": "Lire le code d'une case, décrire un itinéraire avec quatre repères, à droite ou à gauche, le point de vue d'une photo. Exercices."
+ },
+ "objectifs": [
+  "lire et écrire le code d'une case dans un quadrillage ;",
+  "décrire un itinéraire avec au moins 4 points de repère ;",
+  "dire « à droite » ou « à gauche » en me mettant à la place de quelqu'un ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Touche une case du plan pour lire son code. Puis suis Hugo, de la gare jusqu'au parc : à chaque repère, regarde de quel côté il tourne.",
+  "manip": "itineraire6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Chaque case a un code. J'écris d'abord la lettre de sa colonne, puis le chiffre de sa ligne. La case B5 est dans la colonne B, sur la ligne 5.",
+   "Pour décrire un itinéraire, je dis les déplacements dans l'ordre. Je cite au moins 4 points de repère. Par exemple : « Je pars de la gare. Je passe devant la poste. Je tourne à droite à la fontaine. J'arrive au parc, en face de l'église. »",
+   "« À droite » et « à gauche » dépendent du sens dans lequel on avance. Je me mets à la place du personnage. Je peux aussi tourner le plan.",
+   "Une photo est prise d'un point de vue. Pour le trouver, je regarde quels objets sont devant, et lesquels sont cachés derrière."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Aller de la case B2 à la case E2",
+   "etapes": [
+    "Je reste sur la ligne 2.",
+    "Je compte les colonnes après B : C, D, E.",
+    "Cela fait 3 cases."
+   ],
+   "resultat": "3 cases vers la droite"
+  },
+  {
+   "titre": "Hugo descend la rue vers le bas du plan, puis il tourne à sa gauche",
+   "etapes": [
+    "Je me mets à sa place : il regarde vers le bas du plan.",
+    "Sa gauche est alors du côté droit du plan."
+   ],
+   "resultat": "Il part vers la droite du plan"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "La lettre d'abord",
+   "texte": "la case s'écrit <u>D3</u> ✓, avec la lettre d'abord. Écrire <s>3D</s> ✗ est faux."
+  },
+  {
+   "titre": "Dire où tourner",
+   "texte": "quand je décris un itinéraire, je dis <u>à quel repère</u> ✓ je tourne. Dire seulement <s>« tourne à droite »</s> ✗ ne suffit pas."
+  }
+ ],
+ "parents": "Quadrillage codé, plan, point de vue ; itinéraire avec au moins quatre repères (bloc 1.1, p. 93-94)."
+}

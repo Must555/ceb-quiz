@@ -1,0 +1,62 @@
+{
+ "_doc": "Mission Maths, P6, Données et logique, notion 1. Rédigé le 05/12/2026 (lot P6 Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "arbres-plusieurs-branches",
+ "titre": "Arbres à plusieurs branches ; ensembles",
+ "emoji": "1f333",
+ "miseAJour": "2026-12-05",
+ "seo": {
+  "titre": "Arbres à plusieurs branches et ensembles – Maths 6e",
+  "description": "Trier ou classer, lire un arbre à plusieurs branches, trouver le critère, trois ensembles, compter les possibilités. Exercices."
+ },
+ "objectifs": [
+  "trier et classer selon un critère ;",
+  "lire et compléter un arbre à plusieurs branches ;",
+  "placer des éléments dans trois ensembles qui se croisent ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Touche chaque animal pour suivre son chemin dans l'arbre : d'abord « Combien de pattes ? », puis « Vole-t-il ? ». Ensuite, affiche les mêmes animaux dans les trois ensembles.",
+  "manip": "arbre6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "<b>Trier</b>, c'est faire deux groupes : « rouge » et « pas rouge ». <b>Classer</b>, c'est faire plusieurs groupes selon un critère : « rouge », « bleu », « vert ».",
+   "Dans un <b>arbre</b>, chaque question ouvre une branche pour chaque réponse possible. « Comment viens-tu à l'école ? » peut ouvrir 4 branches : à pied, à vélo, en voiture, en bus.",
+   "Pour lire un arbre, je suis un chemin, du début jusqu'au bout d'une branche. Chaque bout de branche est un groupe.",
+   "Quand je pose les questions l'une après l'autre, chaque branche se sépare à nouveau. Le nombre de bouts de branches est le nombre de possibilités.",
+   "Avec trois ensembles qui se croisent, un élément placé au centre a les trois propriétés."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Un menu : 3 entrées au choix, puis 2 plats au choix. Combien de menus différents ?",
+   "etapes": [
+    "Je fais un arbre.",
+    "Chaque entrée ouvre 2 branches, une pour chaque plat.",
+    "3 entrées, avec 2 branches chacune : 3 × 2 = 6."
+   ],
+   "resultat": "6 menus différents"
+  },
+  {
+   "titre": "D'un côté : le chat, le chien, la vache. De l'autre : la poule, le serpent. Quel est le critère ?",
+   "etapes": [
+    "Le chat, le chien et la vache ont 4 pattes.",
+    "La poule a 2 pattes, et le serpent n'en a pas : ils n'ont pas 4 pattes."
+   ],
+   "resultat": "Le critère : « A-t-il 4 pattes ? »"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Trier ou classer",
+   "texte": "« rouge ou pas rouge », c'est <u>trier</u> ✓, car il y a deux groupes. « Rouge, bleu ou vert », c'est <u>classer</u> ✓, car il y a plusieurs groupes."
+  },
+  {
+   "titre": "Compter les possibilités",
+   "texte": "avec 3 entrées et 2 plats, il y a <u>6 menus</u> ✓, car chaque entrée va avec chaque plat. Additionner <s>3 + 2 = 5</s> ✗ est faux."
+  }
+ ],
+ "parents": "Trier, classer ; arbre à plusieurs branches ; trois ensembles avec intersections (bloc 4.1, p. 107)."
+}

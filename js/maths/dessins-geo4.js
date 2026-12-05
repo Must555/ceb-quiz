@@ -21,7 +21,7 @@ export const LIEUX = {
   marche: ['le marché', '1f34e'], stade: ['le stade', '1f3c6'], usine: ["l'usine", '1f3ed'], port: ['le port', '26f5'],
 };
 // lieux : { 'C4': 'piscine', … } ; robot : 'B1' (facultatif) ; chemin : liste de cases à relier ; W × H cases.
-export function plan(lieux, { robot = null, chemin = null, W = 6, H = 6, axe = null, colorie = [], legende = true } = {}) {
+export function plan(lieux, { robot = null, chemin = null, W = 6, H = 6, axe = null, colorie = [], legende = true, pion = '1f916' } = {}) {
   const C = 44, ox = 26, oy = 6, X = (c) => ox + c * C, Y = (l) => oy + (H - l) * C;
   let s = '';
   for (const k of colorie) { const [c, l] = lireCase(k); s += `<rect x="${X(c)}" y="${Y(l)}" width="${C}" height="${C}" class="pl-col"/>`; }
@@ -32,7 +32,7 @@ export function plan(lieux, { robot = null, chemin = null, W = 6, H = 6, axe = n
   if (axe !== null) s += `<line x1="${X(axe)}" y1="${oy - 4}" x2="${X(axe)}" y2="${oy + H * C + 4}" class="pl-axe"/>`;
   for (const [k, lieu] of Object.entries(lieux)) { const [c, l] = lireCase(k); s += img(LIEUX[lieu][1], X(c) + 5, Y(l) + 5, C - 10); }
   if (chemin) s += `<polyline points="${chemin.map((k) => { const [c, l] = lireCase(k); return `${X(c) + C / 2},${Y(l) + C / 2}`; }).join(' ')}" class="pl-chemin"/>`;
-  if (robot) { const [c, l] = lireCase(robot); s += img('1f916', X(c) + 6, Y(l) + 6, C - 12); }
+  if (robot) { const [c, l] = lireCase(robot); s += img(pion, X(c) + 6, Y(l) + 6, C - 12); }
   const w = ox + W * C + 6, h = oy + H * C + 26;
   const svg = `<svg class="plan" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="Un plan quadrillé, colonnes ${LETTRES.slice(0, W).split('').join(', ')}, lignes 1 à ${H}">${s}</svg>`;
   const noms = [...new Set(Object.values(lieux))];
