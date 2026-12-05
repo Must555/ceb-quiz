@@ -73,7 +73,7 @@ export function explication(q) {
   if (q.type === 'colorier') return `<p>${frac(q.k, q.n)} : l'unité coupée en ${q.n} parts égales, ${q.k} ${q.k > 1 ? 'coloriées' : 'coloriée'}.</p>${dessin(barreFraction(q.n, q.k))}`;
   if (q.type === 'unite') return `<p>L'unité entière, c'est ${frac(q.n, q.n)}. J'ai ${q.k} ${q.k > 1 ? NOMS[q.n] : NOM1[q.n]} : il en manque ${q.n} − ${q.k} = <b>${q.n - q.k}</b>.</p>`;
   if (q.type === 'egale') { const f = q.c / q.a; return `<p>On multiplie le numérateur et le dénominateur par le même nombre (× ${f}) : ${frac(q.a, q.b)} = ${frac(q.c, q.d)}.</p>`; }
-  if (q.type === 'comparer') return q.meme === 'den' ? `<p>Même dénominateur : les parts ont la même taille. Je compare les numérateurs : ${q.a} et ${q.c}. Réponse : <b>${q.bonne.replace('<', '&lt;').replace('>', '&gt;')}</b>.</p>` : `<p>Même numérateur : plus le dénominateur est grand, plus les parts sont petites. Réponse : <b>${q.bonne.replace('<', '&lt;').replace('>', '&gt;')}</b>.</p>`;
+  if (q.type === 'comparer') return q.meme === 'den' ? `<p>Même dénominateur : les parts ont la même taille. Je compare les numérateurs : ${q.a} et ${q.c}. Réponse : <b>${q.bonne.replace('<', '&lt;').replace('>', '&gt;')}</b>.</p>` : `<p>Même numérateur : plus le dénominateur est grand, plus les parts sont petites. ${Math.max(q.b, q.d)} > ${Math.min(q.b, q.d)}, donc les parts de ${frac(q.a, Math.max(q.b, q.d))} sont plus petites. Réponse : <b>${q.bonne.replace('<', '&lt;').replace('>', '&gt;')}</b>.</p>`;
   return `<p>${frac(1, q.n)} de ${q.m}, c'est ${q.m} : ${q.n} = ${q.m / q.n}. ${q.k > 1 ? `${frac(q.k, q.n)}, c'est ${q.k} fois plus : ${q.k} × ${q.m / q.n} = ` : ''}<b>${q.bonne} ${q.u}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

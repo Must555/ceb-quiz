@@ -61,6 +61,6 @@ export function explication(q) {
   if (q.type === 'trou') return `<p>À gauche : ${q.a} + ${q.b} = ${q.a + q.b}. À droite aussi, il faut ${q.a + q.b} : ${q.a + q.b} − ${q.c} = <b>${q.bonne}</b>. Le signe = veut dire « vaut autant que ».</p>`;
   if (q.type === 'parentheses') return `<p>D'abord les parenthèses : ${q.etape} = <b>${q.v}</b>.</p>`;
   if (q.type === 'equivalence') return `<p>À gauche : ${q.g} = ${q.v}. À droite, il faut aussi ${q.v} : ${q.d} × <b>${q.bonne}</b> = ${q.v}.</p>`;
-  return `<p>À gauche : ${q.g} = ${q.v}. À droite : ${q.v + q.b} − ${q.faux} = ${q.v + q.b - q.faux}, ce n'est pas ${q.v}. Il faut ${q.v + q.b} − <b>${q.b}</b> = ${q.v}.</p>`;
+  return `<p>À gauche : ${q.g} = ${q.v}. À droite : ${q.v + q.b} − ${q.faux} = ${q.v + q.b - q.faux}, ce n'est pas ${q.v}. Il faut ${q.v + q.b} − … = ${q.v}. Pour trouver le nombre qui manque, je calcule ${q.v + q.b} − ${q.v} = <b>${q.b}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

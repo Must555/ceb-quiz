@@ -36,8 +36,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     return part
       ? probleme({ id: `pb-p-${n}-${d}`, histoire: `${qui} partage ${n} billes entre ${d} enfants. Chacun reçoit le même nombre de billes.`, question: 'Combien de billes reçoit chaque enfant ?', calcul: `${n} : ${d}`, bonne: String(q),
         cherche: `${n} partagé en ${d} parts égales.`, etapes: [`${d} × ${q} = ${n}`, `${n} : ${d} = ${q}`], phrase: `Chaque enfant reçoit ${q} billes.` })
-      : probleme({ id: `pb-g-${n}-${d}`, histoire: `${qui} range ${n} œufs dans des boites de ${d}.`, question: `Combien de boites remplit-${il(qui)} ?`, calcul: `${n} : ${d}`, bonne: String(q),
-        cherche: `combien de paquets de ${d} il y a dans ${n}.`, etapes: [`${d} × ${q} = ${n}`, `${n} : ${d} = ${q}`], phrase: `${qui} remplit ${q} boites.` });
+      : probleme({ id: `pb-g-${n}-${d}`, histoire: d === 6 || d === 10 ? `${qui} range ${n} œufs dans des boites de ${d}.` : `${qui} range ${n} billes dans des sachets de ${d}.`, question: `Combien de ${d === 6 || d === 10 ? 'boites' : 'sachets'} remplit-${il(qui)} ?`, calcul: `${n} : ${d}`, bonne: String(q),
+        cherche: `combien de paquets de ${d} il y a dans ${n}.`, etapes: [`${d} × ${q} = ${n}`, `${n} : ${d} = ${q}`], phrase: `${qui} remplit ${q} ${d === 6 || d === 10 ? 'boites' : 'sachets'}.` });
   });
 }
 

@@ -68,6 +68,8 @@ export function estJuste(q, r) {
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'minutes') return `<p>1 h = 60 min. ${duree(q.m)} = ${Math.floor(q.m / 60)} × 60 min${q.m % 60 ? ` + ${q.m % 60} min` : ''} = ${q.m} min. Réponse : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'debut') { const h = Math.floor(q.d / 60), m = q.d % 60, t = q.t2 - 60 * h; const ls = [...(h ? [`${hm(q.t2)} − ${h} h = ${hm(t)}`] : []), ...(m ? [`${hm(t)} − ${m} min = ${hm(q.t1)}`] : [])];
+    return `<p>Je recule par bonds : d'abord les heures, puis les minutes.</p><ol class="etapes-calc">${ls.map((l) => `<li>${l}</li>`).join('')}</ol><p>${hm(q.t2)} − ${duree(q.d)} = <b>${hm(q.t1)}</b>.</p>`; }
   const lignes = bonds(q.t1, q.t2);
   const fin = q.type === 'fin' ? `${hm(q.t1)} + ${duree(q.d)} = <b>${hm(q.t2)}</b>` : q.type === 'debut' ? `${hm(q.t2)} − ${duree(q.d)} = <b>${hm(q.t1)}</b>` : `en tout : <b>${duree(q.d)}</b>`;
   return `<p>J'avance par bonds (jusqu'à l'heure pile, puis les heures, puis les minutes) :</p><ol class="etapes-calc">${lignes.map((l) => `<li>${l}</li>`).join('')}</ol><p>${fin}.${q.type === 'piege' ? ' Une heure a 60 minutes, pas 100 : on ne soustrait pas les heures en colonnes.' : ''}</p>`;

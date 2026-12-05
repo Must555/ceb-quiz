@@ -4,7 +4,7 @@
  "id": "diagonales-medianes-carre-rectangle",
  "titre": "Diagonales et médianes du carré et du rectangle ; l'équerre",
  "emoji": "1f4d0",
- "miseAJour": "2026-12-04",
+ "miseAJour": "2026-12-05",
  "seo": {
   "titre": "Diagonales et médianes du carré – Maths 3e",
   "description": "Tracer et reconnaitre les diagonales et les médianes du carré et du rectangle, vérifier l'angle droit à l'équerre. Exercices corrigés."
@@ -16,7 +16,7 @@
   "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
  ],
  "decouvrir": {
-  "consigne": "Allume les diagonales du rectangle, puis ses médianes. Fais la même chose avec le carré et pose l'équerre où elles se croisent.",
+  "consigne": "Allume les diagonales du rectangle, puis ses médianes. Fais la même chose avec le carré. Regarde si elles se coupent à angle droit (le petit carré).",
   "manip": "diag3",
   "options": {}
  },
@@ -46,7 +46,7 @@
  "pieges": [
   {
    "titre": "Les coins ou les milieux",
-   "texte": "un trait qui part du milieu d'un côté est une <u>médiane</u> ✓, et pas une <s>diagonale</s> ✗."
+   "texte": "un trait qui relie les milieux de deux côtés opposés est une <u>médiane</u> ✓. Dire que c'est une <s>diagonale</s> ✗ est faux : une diagonale relie deux coins opposés."
   },
   {
    "titre": "Le rectangle",

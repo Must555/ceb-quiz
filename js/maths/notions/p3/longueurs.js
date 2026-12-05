@@ -72,7 +72,7 @@ function pb(niveau, rnd) {
     return probleme({ id: `pb-r-${m}-${c}`, histoire: `${qui} a un ruban de ${m} m. ${elle ? 'Elle' : 'Il'} en coupe un morceau de ${c} cm.`, question: 'Combien de centimètres de ruban reste-t-il ?', calcul: `${m * 100} − ${c}`, implicites: [m * 100, 100], bonne: String(m * 100 - c), cherche: 'la longueur qui reste, en cm.', etapes: [`${m} m = ${m * 100} cm`, `${m * 100} − ${c} = ${m * 100 - c}`], phrase: `Il reste ${m * 100 - c} cm de ruban.` });
   }
   if (s === 'saut') {
-    const a = entre(rnd, 1, 2) * 100 + 10 * entre(rnd, 1, 9), b = a + 10 * entre(rnd, 1, 5);
+    const a = 150 + 10 * entre(rnd, 0, 6), b = a + 10 * entre(rnd, 1, 5); // sauts d'enfants : 1 m 50 à 2 m 60
     return probleme({ id: `pb-s-${a}-${b}`, histoire: `${qui} saute ${deux(a * 10, 'm', 'cm')}. Son amie saute ${deux(b * 10, 'm', 'cm')}.`, question: 'Combien de centimètres de plus saute son amie ?', calcul: `${b} − ${a}`, implicites: [a, b, 100], bonne: String(b - a), cherche: 'la différence, en cm.', etapes: [`${deux(a * 10, 'm', 'cm')} = ${a} cm ; ${deux(b * 10, 'm', 'cm')} = ${b} cm`, `${b} − ${a} = ${b - a}`], phrase: `Son amie saute ${b - a} cm de plus.` });
   }
   const a = 100 * entre(rnd, 2, 6), b = 50 * entre(rnd, 2, 7);

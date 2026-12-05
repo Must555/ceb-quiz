@@ -4,7 +4,7 @@
  "id": "hauteurs-medianes-diagonales-axes",
  "titre": "Hauteurs, médianes, diagonales, axes de symétrie",
  "emoji": "2194",
- "miseAJour": "2026-12-04",
+ "miseAJour": "2026-12-05",
  "seo": {
   "titre": "Diagonales, médianes, hauteurs, axes – Maths 4e",
   "description": "Reconnaitre diagonales, médianes, hauteurs et axes de symétrie du carré, du rectangle, du losange. Cours simple et exercices corrigés."
@@ -24,9 +24,9 @@
   "points": [
    "Une <b>diagonale</b> relie deux sommets qui ne se suivent pas. Un quadrilatère a 2 diagonales.",
    "Dans un quadrilatère, une <b>médiane</b> relie les milieux de deux côtés opposés. Un quadrilatère a 2 médianes.",
-   "Une <b>hauteur</b> part d'un sommet et tombe sur le côté opposé, qu'on appelle la base, en formant un angle droit.",
+   "Une <b>hauteur</b> part d'un sommet et tombe sur le côté opposé (ou sur ce côté allongé), qu'on appelle la base, en formant un angle droit.",
    "Un <b>axe de symétrie</b> partage la figure en deux moitiés. Quand on plie le long de l'axe, les deux moitiés se superposent exactement.",
-   "Les axes de symétrie : le <b>carré</b> en a 4 (ses 2 médianes et ses 2 diagonales). Le <b>rectangle</b> en a 2 (ses médianes). Le <b>losange</b> en a 2 (ses diagonales). Le <b>parallélogramme</b> n'en a aucun.",
+   "Les axes de symétrie : le <b>carré</b> en a 4 (ses 2 médianes et ses 2 diagonales). Le <b>rectangle</b> qui n'est pas un carré en a 2 (ses médianes). Le <b>losange</b> qui n'est pas un carré en a 2 (ses diagonales). Le <b>parallélogramme</b> qui n'est ni un rectangle ni un losange n'en a aucun.",
    "Dans le carré, le rectangle, le losange et le parallélogramme, les diagonales se coupent en leur milieu. Elles ont la même longueur dans le carré et le rectangle. Elles sont perpendiculaires dans le carré et le losange."
   ]
  },
@@ -51,7 +51,7 @@
  "pieges": [
   {
    "titre": "La diagonale du rectangle",
-   "texte": "la diagonale du rectangle <s>est un axe de symétrie</s> ✗ : c'est faux. Plie la feuille : les deux moitiés ne se superposent pas. <u>Seules les médianes sont des axes</u> ✓."
+   "texte": "la diagonale du rectangle <s>est un axe de symétrie</s> ✗ : c'est faux. Plie la feuille : les deux moitiés ne se superposent pas. Pour un rectangle qui n'est pas un carré, <u>seules les médianes sont des axes</u> ✓."
   },
   {
    "titre": "Médiane ou diagonale",

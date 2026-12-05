@@ -16,7 +16,7 @@
   "tracer au compas un triangle isocèle ou équilatéral."
  ],
  "decouvrir": {
-  "consigne": "Ouvre le compas : l'écart entre la pointe et la mine, c'est le rayon. Fais tourner le compas : il trace un cercle.",
+  "consigne": "Ouvre le compas : l'écart entre la pointe et la mine, c'est le rayon. Change l'ouverture du compas : le rayon et le diamètre changent. Fais tourner le rayon : il a toujours la même longueur.",
   "manip": "compas",
   "options": {}
  },
@@ -26,7 +26,7 @@
    "Le <b>rayon</b> va du centre au cercle. Le <b>diamètre</b> traverse le cercle en passant par le centre. <b>Diamètre = 2 × rayon</b>.",
    "Pour tracer un cercle de 3 cm de rayon, j'<b>ouvre le compas de 3 cm</b>. Je pique la pointe au centre, et je tourne.",
    "<b>Tracer un triangle équilatéral au compas</b> : d'abord, je trace [AB]. Ensuite, j'ouvre le compas de la longueur AB. Puis je trace un arc depuis A, et un arc depuis B. Les deux arcs se croisent en C.",
-   "<b>Tracer un triangle isocèle</b> : même méthode, mais j'ouvre le compas d'une <b>autre longueur</b> que AB, par exemple 5 cm. Je garde <b>la même ouverture</b> pour les deux arcs. Alors AC = BC = 5 cm."
+   "<b>Tracer un triangle isocèle</b> : même méthode, mais j'ouvre le compas d'une <b>autre longueur</b> que AB, mais plus grande que la moitié de AB, par exemple 5 cm. Sinon, les deux arcs ne se croisent pas. Je garde <b>la même ouverture</b> pour les deux arcs. Alors AC = BC = 5 cm."
   ]
  },
  "exemples": [

@@ -63,7 +63,7 @@ export function abaque5(el) {
   let g = 'masse', [v, u] = DEPART[g];
   const afficher = () => {
     const cols = COLS[g], E = UNITES5[g];
-    const chiffres = cols.map((c) => { const k = E[c]; return v >= 10 ** k || k <= E[u] ? String(Math.floor(v / 10 ** k) % 10) : ''; });
+    const chiffres = cols.map((c, i) => { const k = E[c]; return v >= 10 ** k || k <= E[u] ? String(i === 0 ? Math.floor(v / 10 ** k) : Math.floor(v / 10 ** k) % 10) : ''; });
     el.innerHTML = `<div class="actions" role="group" aria-label="Grandeur">${[['longueur', 'mètre'], ['masse', 'gramme'], ['capacite', 'litre']].map(([x, n]) => btn(`data-g="${x}" aria-pressed="${x === g}"`, n)).join('')}</div>
 <div class="m-defile"><table class="abaque"><tr>${cols.map((c) => `<th class="${c === u ? 'vise' : ''}">${c}</th>`).join('')}</tr><tr>${chiffres.map((c, i) => `<td class="${cols[i] === u ? 'vise' : ''}">${c}${cols[i] === u && E[u] > 0 ? '<b class="virgule">,</b>' : ''}</td>`).join('')}</tr></table></div>
 <p class="m-nb" aria-live="polite">${mesure5(v, u)}</p>

@@ -24,7 +24,8 @@
   "points": [
    "Un <b>rectangle</b> a 2 longueurs et 2 largeurs. Son périmètre = <b>(longueur + largeur) × 2</b>. Pour 6 cm sur 4 cm : (6 + 4) × 2 = 20 cm.",
    "Un <b>carré</b> a 4 côtés égaux. Son périmètre = <b>côté × 4</b>. Pour un côté de 5 cm : 5 × 4 = 20 cm.",
-   "Le périmètre est une <b>longueur</b> : il s'écrit en cm, ou en m."
+   "Le périmètre est une <b>longueur</b> : il s'écrit en cm, ou en m.",
+   "Je connais le périmètre et la longueur, et je cherche la largeur ? La <b>moitié du tour</b>, c'est une longueur + une largeur. Pour un périmètre de 20 cm et une longueur de 6 cm : 20 : 2 = 10 cm, puis 10 − 6 = <b>4 cm</b>."
   ]
  },
  "exemples": [
@@ -51,8 +52,8 @@
    "texte": "pour 6 cm sur 4 cm, 6 + 4 = 10 cm, c'est seulement la moitié du tour. Dire que le périmètre est <s>10 cm</s> ✗ est faux. Le périmètre est <u>20 cm</u> ✓."
   },
   {
-   "titre": "Périmètre ou aire",
-   "texte": "le périmètre se mesure en <u>cm</u> ✓. Pour le périmètre, on ne compte pas les carreaux de l'intérieur."
+   "titre": "Le tour, pas l'intérieur",
+   "texte": "le périmètre, c'est le tour de la figure. Dire qu'on compte <s>les carreaux de l'intérieur</s> ✗ est faux. Je mesure la longueur du <u>tour</u> ✓, en cm."
   }
  ],
  "parents": "Calculer le périmètre du rectangle et du carré (formule, cm, nombres entiers) (bloc 2.3, p. 55)."

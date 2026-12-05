@@ -3,7 +3,7 @@
 // plausibilité, vérifier à la calculatrice ou par l'opération réciproque ; résoudre des problèmes (schéma, calcul,
 // réponse communiquée) ; imaginer un énoncé à partir d'un résultat).
 import { entre, choisir, melanger, sansDoublon, grand, choisirType } from '../../outils.js';
-import { prenom, deuxPrenoms, il, probleme, explicationProbleme } from '../../contextes.js';
+import { prenom, deuxPrenoms, il, probleme, explicationProbleme, elider } from '../../contextes.js';
 import { estJuste, esp, situation } from './commun.js';
 
 export { estJuste };
@@ -49,7 +49,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (a === b) return null;
       const bonnes = [[`${a} + ${b}`, `Combien de pages ont-${filles ? 'elles' : 'ils'} lues à ${filles ? 'elles' : 'eux'} deux ?`], [`${Math.max(a, b)} − ${Math.min(a, b)}`, `Combien de pages ${a > b ? p1 : p2} a-t-${il(a > b ? p1 : p2)} lues de plus que ${a > b ? p2 : p1} ?`]];
       const [calc, bonne] = choisir(rnd, bonnes), autre = bonnes.find((x) => x[1] !== bonne)[1];
-      return situation({ id: `q-${a}-${b}-${calc}`, histoire: `${p1} a lu ${a} pages. ${p2} a lu ${b} pages.`, question: `Quelle question va avec le calcul ${calc} ?`, choix: melanger([bonne, autre, `Combien de livres ont-${filles ? 'elles' : 'ils'} lus ?`], rnd), bonne, pourquoi: calc.includes('+') ? `${calc} : on assemble les pages des deux enfants.` : `${calc} : on cherche l'écart entre les deux.` });
+      return situation({ id: `q-${a}-${b}-${calc}`, histoire: `${p1} a lu ${a} pages. ${p2} a lu ${b} pages.`, question: `Quelle question va avec le calcul ${calc} ?`, choix: melanger([elider(bonne), elider(autre), `Combien de livres ont-${filles ? 'elles' : 'ils'} lus ?`], rnd), bonne: elider(bonne), pourquoi: calc.includes('+') ? `${calc} : on assemble les pages des deux enfants.` : `${calc} : on cherche l'écart entre les deux.` });
     }
     const qui = prenom(rnd);
     if (type === 'probleme2') {

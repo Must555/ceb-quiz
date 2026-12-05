@@ -15,10 +15,10 @@ export const NIVEAUX = [
   { nom: 'Défi', detail: 'Presque uniquement des indices « non »', emoji: '1f3c6' },
 ];
 export const THEMES = [
-  { choses: ['le football', 'la natation', 'la danse', 'le judo'], titres: ['football', 'natation', 'danse', 'judo'], a: (p, c) => `${p} fait ${c.replace(/^le /, 'du ').replace(/^la /, 'de la ')}.`, na: (p, c) => `${p} ne fait pas ${c.replace(/^le /, 'de ').replace(/^la /, 'de ')}.`, qui: (c) => `Qui fait ${c.replace(/^le /, 'du ').replace(/^la /, 'de la ')} ?`, quoi: (p) => `Quel sport fait ${p} ?` },
-  { choses: ['le chat', 'le chien', 'le lapin', 'le hamster'], titres: ['chat', 'chien', 'lapin', 'hamster'], a: (p, c) => `${p} a ${c}.`, na: (p, c) => `${p} n'a pas ${c}.`, qui: (c) => `Qui a ${c} ?`, quoi: (p) => `Quel animal a ${p} ?` },
-  { choses: ['la pomme', 'la banane', 'la poire', 'la fraise'], titres: ['pomme', 'banane', 'poire', 'fraise'], a: (p, c) => `${p} mange ${c}.`, na: (p, c) => `${p} ne mange pas ${c}.`, qui: (c) => `Qui mange ${c} ?`, quoi: (p) => `Quel fruit mange ${p} ?` },
-  { choses: ['le vélo rouge', 'le vélo bleu', 'le vélo vert', 'le vélo jaune'], titres: ['rouge', 'bleu', 'vert', 'jaune'], a: (p, c) => `${p} a ${c}.`, na: (p, c) => `${p} n'a pas ${c}.`, qui: (c) => `Qui a ${c} ?`, quoi: (p) => `Quel vélo a ${p} ?` },
+  { choses: ['le football', 'la natation', 'la danse', 'le judo'], titres: ['football', 'natation', 'danse', 'judo'], regle: 'Chaque enfant fait un seul sport, et ils font tous un sport différent.', a: (p, c) => `${p} fait ${c.replace(/^le /, 'du ').replace(/^la /, 'de la ')}.`, na: (p, c) => `${p} ne fait pas ${c.replace(/^le /, 'de ').replace(/^la /, 'de ')}.`, qui: (c) => `Qui fait ${c.replace(/^le /, 'du ').replace(/^la /, 'de la ')} ?`, quoi: (p) => `Quel sport fait ${p} ?` },
+  { choses: ['le chat', 'le chien', 'le lapin', 'le hamster'], titres: ['chat', 'chien', 'lapin', 'hamster'], regle: 'Chaque enfant a un seul animal, et ce sont tous des animaux différents.', a: (p, c) => `${p} a ${c}.`, na: (p, c) => `${p} n'a pas ${c}.`, qui: (c) => `Qui a ${c} ?`, quoi: (p) => `Quel animal a ${p} ?` },
+  { choses: ['la pomme', 'la banane', 'la poire', 'la fraise'], titres: ['pomme', 'banane', 'poire', 'fraise'], regle: 'Chaque enfant mange un seul fruit, et ce sont tous des fruits différents.', a: (p, c) => `${p} mange ${c}.`, na: (p, c) => `${p} ne mange pas ${c}.`, qui: (c) => `Qui mange ${c} ?`, quoi: (p) => `Quel fruit mange ${p} ?` },
+  { choses: ['le vélo rouge', 'le vélo bleu', 'le vélo vert', 'le vélo jaune'], titres: ['rouge', 'bleu', 'vert', 'jaune'], regle: 'Chaque enfant a un seul vélo, et les vélos sont tous de couleurs différentes.', a: (p, c) => `${p} a ${c}.`, na: (p, c) => `${p} n'a pas ${c}.`, qui: (c) => `Qui a ${c} ?`, quoi: (p) => `Quel vélo a ${p} ?` },
 ];
 const PERMS = (() => { const r = []; const f = (a, rest) => (rest.length ? rest.forEach((x, i) => f([...a, x], rest.filter((_, j) => j !== i))) : r.push(a)); f([], [0, 1, 2, 3]); return r; })();
 // Indice : [enfant, chose, oui/non]. Solutions = permutations compatibles avec tous les indices.
@@ -46,14 +46,14 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const lignes = indices.map(([e, c, oui]) => (oui ? th.a : th.na)(enfants[e], th.choses[c]));
     const aide = niveau === 0 ? donnes[0] : null; // Découverte : la case du 1er indice « oui » est déjà cochée
     const grille = tableau2(enfants, th.titres, enfants.map((_, e) => th.titres.map((__, c) => `<button type="button" class="m-case" aria-label="Case à remplir">${aide && aide[0] === e && aide[1] === c ? '✓' : '&nbsp;'}</button>`)));
-    return { type: 'enigme', th: THEMES.indexOf(th), enfants, sol, indices, sorte, k, id: `e-${THEMES.indexOf(th)}-${sol.join('')}-${indices.map((x) => x.join('')).sort().join('.')}-${sorte}${k}`, enonce: `Lis les indices. Chaque enfant a une seule réponse, et elles sont toutes différentes. Remplis le tableau (✓ ou ✗) pour t'aider.<ul class="indices">${lignes.map((l) => `<li>${l}</li>`).join('')}</ul><b>${question}</b>${dessin(grille)}`, consigneVoix: `${lignes.join(' ')} ${question}`, choix: sorte === 'qui' ? [...enfants] : [...th.titres], bonne };
+    return { type: 'enigme', th: THEMES.indexOf(th), enfants, sol, indices, sorte, k, id: `e-${THEMES.indexOf(th)}-${sol.join('')}-${indices.map((x) => x.join('')).sort().join('.')}-${sorte}${k}`, enonce: `Lis les indices. ${th.regle} Remplis le tableau (✓ ou ✗) pour t'aider.<ul class="indices">${lignes.map((l) => `<li>${l}</li>`).join('')}</ul><b>${question}</b>${dessin(grille)}`, consigneVoix: `${lignes.join(' ')} ${question}`, choix: sorte === 'qui' ? [...enfants] : [...th.titres], bonne };
   });
 }
 
 export function explication(q) {
   const th = THEMES[q.th], cases = q.enfants.map((_, e) => th.titres.map((__, c) => (q.sol[e] === c ? '✓' : '✗')));
   // La ligne (ou la colonne) qui donne la réponse : trois ✗, il reste une seule case.
-  const decisif = q.sorte === 'quoi' ? `Dans la ligne ${/^[AEIOUÉÈ]/.test(q.enfants[q.k]) ? 'd\'' : 'de '}${q.enfants[q.k]}, il y a ✗ pour ${th.titres.filter((_, c) => c !== q.sol[q.k]).join(', ')} : il ne reste ${/^[AEIOUÉÈ]/.test(q.bonne) ? 'qu\'' : 'que '}<b>${q.bonne}</b>.` : `Dans la colonne « ${th.titres[q.k]} », il y a ✗ pour ${q.enfants.filter((_, e) => q.sol[e] !== q.k).join(', ')} : il ne reste ${/^[AEIOUÉÈ]/.test(q.bonne) ? 'qu\'' : 'que '}<b>${q.bonne}</b>.`;
+  const decisif = q.sorte === 'quoi' ? `Dans la ligne ${/^[AEIOUÉÈH]/.test(q.enfants[q.k]) ? 'd\'' : 'de '}${q.enfants[q.k]}, il y a ✗ pour ${th.titres.filter((_, c) => c !== q.sol[q.k]).join(', ')} : il ne reste que ${th.choses[q.sol[q.k]]} : <b>${q.bonne}</b>.` : `Dans la colonne « ${th.titres[q.k]} », il y a ✗ pour ${q.enfants.filter((_, e) => q.sol[e] !== q.k).join(', ')} : il ne reste ${/^[AEIOUÉÈH]/.test(q.bonne) ? 'qu\'' : 'que '}<b>${q.bonne}</b>.`;
   return `<p>Je note chaque indice : ✓ pour « oui », ✗ pour « non ». Après un ✓, je mets des ✗ dans le reste de sa ligne et de sa colonne. Quand il ne reste qu'une case libre dans une ligne ou une colonne, c'est un ✓.</p>${dessin(tableau2(q.enfants, th.titres, cases))}<p>${decisif}</p>`;
 }
 export const bravo = (q) => `C'est bien ${q.sorte === 'qui' ? q.bonne : THEMES[q.th].choses[q.sol[q.k]]}.`;

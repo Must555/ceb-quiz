@@ -77,7 +77,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     // développement d'un prisme droit à base triangulaire
     const inverse = rnd() < 0.5, bons = inverse ? ['bon1', 'bon2'] : [choisir(rnd, ['bon1', 'bon2'])], faux = melanger(['memeCote', 'quatre', 'unTri', 'deux'], rnd).slice(0, 3 - bons.length), liste = melanger([...bons, ...faux], rnd);
     const cible = inverse ? faux[0] : bons[0];
-    return { type: 'developpement', inverse, faux, id: `d-${inverse}-${liste.join('.')}`, enonce: `Lequel de ces dessins ${inverse ? '<b>n\'est pas</b>' : 'est'} un développement du prisme droit à base triangulaire ?${dessin(solide5('prisme-triangle'))}`, choix: liste.map((k, i) => choixDessin('ABC'[i], `<b>${'ABC'[i]}</b>${developpement(DEV[k], { c: 11 })}`)), bonne: 'ABC'[liste.indexOf(cible)] };
+    return { type: 'developpement', inverse, faux, lettresFaux: faux.map((k) => 'ABC'[liste.indexOf(k)]), id: `d-${inverse}-${liste.join('.')}`, enonce: `Lequel de ces dessins ${inverse ? '<b>n\'est pas</b>' : 'est'} un développement du prisme droit à base triangulaire ?${dessin(solide5('prisme-triangle'))}`, choix: liste.map((k, i) => choixDessin('ABC'[i], `<b>${'ABC'[i]}</b>${developpement(DEV[k], { c: 11 })}`)), bonne: 'ABC'[liste.indexOf(cible)] };
   });
 }
 
@@ -90,9 +90,9 @@ export function explication(q) {
       : { faces: `1 base + ${n} triangles = ${n + 1} faces`, aretes: `${n} arêtes autour de la base et ${n} qui montent au sommet : 2 × ${n} = ${2 * n} arêtes`, sommets: `${n} sommets autour de la base + 1 en haut = ${n + 1} sommets` };
     return `<p>La base a ${n} côtés. ${f[q.k].replace(/= (\d+) ([a-zê]+)$/, '= <b>$1 $2</b>')}.</p>`;
   }
-  if (q.type === 'vue') return `<p>Vu ${q.vue.replace(/^d[eu] /, (m) => (m === 'du ' ? 'du ' : 'de '))}, deux cubes placés l'un derrière l'autre ne montrent qu'un seul carré. Ici, on voit <b>${q.bonne}</b>.</p>`;
-  const raison = { memeCote: 'les deux triangles sont du même côté : en pliant, ils se superposeraient', quatre: 'il y a 4 rectangles au lieu de 3', unTri: 'il manque un triangle', deux: 'il n\'y a que 2 rectangles' };
+  if (q.type === 'vue') return `<p>Vu ${q.vue.replace(/^d[eu] /, (m) => (m === 'du ' ? 'du ' : 'de '))}, je dessine seulement les carrés que je vois : un cube caché derrière un autre ne compte pas. Ici, on voit <b>${q.bonne}</b>.</p>`;
+  const raison = { memeCote: 'les deux triangles sont du même côté ; en pliant, ils se superposeraient', quatre: 'il y a 4 rectangles au lieu de 3', unTri: 'il manque un triangle', deux: 'il n\'y a que 2 rectangles' };
   if (q.inverse) return `<p>Un prisme droit à base triangulaire a 2 triangles et 3 rectangles ; les triangles sont de part et d'autre de la bande de rectangles. Le dessin <b>${q.bonne}</b> ne va pas : ${raison[q.faux[0]]}. Les deux autres se plient bien en prisme.</p>`;
-  return `<p>Un prisme droit à base triangulaire a 2 triangles et 3 rectangles ; les triangles sont de part et d'autre de la bande de rectangles. C'est le dessin <b>${q.bonne}</b>. Les autres ne vont pas : ${q.faux.map((k) => raison[k]).join(' ; ')}.</p>`;
+  return `<p>Un prisme droit à base triangulaire a 2 triangles et 3 rectangles ; les triangles sont de part et d'autre de la bande de rectangles. C'est le dessin <b>${q.bonne}</b>. ${q.faux.map((k, i) => `Le dessin ${q.lettresFaux[i]} ne va pas : ${raison[k]}.`).join(' ')}</p>`;
 }
 export const bravo = () => '';

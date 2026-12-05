@@ -56,6 +56,6 @@ export function explication(q) {
   if (q.type === 'rectangle') return `<p>Le tour : 2 longueurs et 2 largeurs. (${q.L} + ${q.l}) × 2 = ${q.L + q.l} × 2 = <b>${q.p} cm</b>. (${q.L} + ${q.l} = ${q.L + q.l} n'est que la moitié du tour.)</p>`;
   if (q.type === 'carre') return `<p>Les 4 côtés du carré sont égaux : ${q.c} × 4 = <b>${q.p} cm</b>.</p>`;
   if (q.type === 'cote') return `<p>Les 4 côtés sont égaux : je partage le périmètre en 4. ${q.p} : 4 = <b>${q.c} cm</b>.</p>`;
-  return `<p>Le demi-tour (une longueur + une largeur) : ${q.p} : 2 = ${q.L + q.l} cm. ${q.L + q.l} − ${q.L} = <b>${q.l} cm</b>.</p>`;
+  return `<p>La moitié du tour, c'est une longueur + une largeur. ${q.p} : 2 = ${q.L + q.l} cm. ${q.L + q.l} − ${q.L} = <b>${q.l} cm</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

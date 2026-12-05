@@ -41,7 +41,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'mot') {
       const n = k * entre(rnd, 2, Math.min(10, Math.floor(100 / k))), vrai = rnd() < 0.5;
       const phrase = vrai ? choisir(rnd, [`${n} est un multiple de ${k}.`, `${k} est un diviseur de ${n}.`]) : choisir(rnd, [`${k} est un multiple de ${n}.`, `${n} est un diviseur de ${k}.`]);
-      return situation({ id: `w-${phrase}`, question: `Vrai ou faux ? « ${phrase} »`, choix: ['Vrai', 'Faux'], bonne: vrai ? 'Vrai' : 'Faux', pourquoi: `${n} = ${n / k} × ${k} : ${n} est un multiple de ${k}, et ${k} est un diviseur de ${n}. Le petit nombre est le diviseur, le grand nombre est le multiple.` });
+      return situation({ id: `w-${phrase}`, question: `Vrai ou faux ? « ${phrase} »`, choix: ['Vrai', 'Faux'], bonne: vrai ? 'Vrai' : 'Faux', pourquoi: `${n} = ${n / k} × ${k} : ${n} est un multiple de ${k}, et ${k} est un diviseur de ${n}. Ici, ${k} est le diviseur et ${n} est le multiple.` });
     }
     // situation : des paquets pareils, sans reste ?
     const qui = prenom(rnd), [obj, paquet, kk] = choisir(rnd, OBJETS.filter((o) => (niveau ? true : [2, 5, 10].includes(o[2])))), n = nombre(rnd, kk, oui) ?? kk * 7 + 1, sans = n % kk === 0;

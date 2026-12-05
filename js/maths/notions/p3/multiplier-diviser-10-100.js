@@ -49,9 +49,9 @@ export function explication(q) {
     x100: `× 100 : chaque chiffre glisse de deux rangs vers la gauche, deux 0 prennent la place des dizaines et des unités`,
     x20: `× 20, c'est × 2 puis × 10 : ${esp(n)} × 2 = ${esp(n * 2)}, puis ${esp(n * 2)} × 10`,
     x4: `× 4, c'est le double du double : ${esp(n)} → ${esp(n * 2)} → ${esp(n * 4)}`,
-    x8: `× 8 : je double trois fois : ${esp(n)} → ${esp(n * 2)} → ${esp(n * 4)} → ${esp(n * 8)}`,
-    d10: `: 10 : chaque chiffre glisse d'un rang vers la droite, le 0 des unités disparait`,
-    d4: `: 4, c'est la moitié de la moitié : ${esp(n)} → ${esp(n / 2)} → ${esp(n / 4)}`,
+    x8: `Pour × 8, je double trois fois : ${esp(n)} → ${esp(n * 2)} → ${esp(n * 4)} → ${esp(n * 8)}`,
+    d10: `Diviser par 10 un nombre qui finit par 0 : chaque chiffre glisse d'un rang vers la droite, et le 0 des unités disparait`,
+    d4: `Diviser par 4, c'est prendre la moitié de la moitié : ${esp(n)} → ${esp(n / 2)} → ${esp(n / 4)}`,
   }[q.op];
   return `<p>${comment}. ${esp(n)} ${ecr(q.op)} = <b>${esp(r)}</b>.</p>`;
 }

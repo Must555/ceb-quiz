@@ -15,7 +15,9 @@ export const NIVEAUX = [
 // Un décimal de 1, 2 ou 3 chiffres après la virgule (en millièmes), partie entière jusqu'à max.
 function nombre(rnd, max, nd) { const d = nd === 1 ? entre(rnd, 1, 9) * 100 : nd === 2 ? entre(rnd, 1, 99) * 10 : entre(rnd, 1, 999); return entre(rnd, 0, max) * 1000 + d; }
 const nd = (v) => (v % 10 ? 3 : v % 100 ? 2 : v % 1000 ? 1 : 0);
-const pose = (op, t, r) => colonnes(op, t, r, 3);
+// Autant de chiffres après la virgule que le nombre qui en a le plus.
+const nbDec = (x) => (dec(x).split(',')[1] ?? '').length;
+const pose = (op, t, r) => colonnes(op, t, r, Math.max(1, ...t.map(nbDec)));
 // Les prix s'écrivent avec deux chiffres après la virgule : 24,50 €.
 const eur = (v) => fmt(v / 10, 2), poseEur = (op, t, r) => colonnes(op, t.map((x) => x / 10), r / 10, 2);
 
@@ -73,8 +75,8 @@ export function estJuste(q, r) { return q.choix ? r === q.bonne : lireNombre(r, 
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'addition') return `<p>Virgule sous virgule ; j'ajoute des zéros pour avoir 3 chiffres après la virgule, puis je calcule de droite à gauche :</p>${pose('+', q.t, q.r)}<p>Réponse : <b>${q.bonne}</b>.</p>`;
-  if (q.type === 'soustraction') return `<p>Virgule sous virgule${q.entier ? ` (${dec(q.t[0])} = ${dec(q.t[0])},000)` : ''} ; j'ajoute des zéros, puis je calcule de droite à gauche avec les emprunts :</p>${pose('−', q.t, q.r)}<p>Je vérifie : ${q.bonne} + ${dec(q.t[1])} = ${dec(q.t[0])}. Réponse : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'addition') return `<p>Virgule sous virgule ; j'ajoute des zéros pour avoir le même nombre de chiffres après la virgule, puis je calcule de droite à gauche :</p>${pose('+', q.t, q.r)}<p>Réponse : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'soustraction') return `<p>Virgule sous virgule${q.entier ? ` (${dec(q.t[0])} = ${dec(q.t[0])},${'0'.repeat(Math.max(1, nbDec(q.t[1])))})` : ''} ; j'ajoute des zéros, puis je calcule de droite à gauche avec les emprunts :</p>${pose('−', q.t, q.r)}<p>Je vérifie : ${q.bonne} + ${dec(q.t[1])} = ${dec(q.t[0])}. Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'complement') return `<p>${dec(q.cible)} − ${dec(q.a)} = <b>${q.bonne}</b> (je vérifie : ${dec(q.a)} + ${q.bonne} = ${dec(q.cible)}).</p>`;
   if (q.type === 'erreur') return `<p>${q.qui} a mis le dernier chiffre de ${dec(q.a)} sous celui de ${dec(q.b)} : ${dec(q.a)} est devenu ${dec(q.a / 10)}. Virgule sous virgule, on trouve ${dec(q.a)} + ${dec(q.b)} = <b>${dec(q.a + q.b)}</b>.</p>`;
   return `<p>Pour vérifier une soustraction, j'additionne la différence et le nombre enlevé : ${dec(q.r)} + ${dec(q.b)} = ${dec(q.a)}. Réponse : <b>${q.bonne}</b>.</p>`;

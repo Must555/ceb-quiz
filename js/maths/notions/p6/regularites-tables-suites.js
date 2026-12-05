@@ -29,7 +29,7 @@ function pourquoi(n, d) {
 const PHRASES = {
   2: [['Tous les résultats sont pairs.', 'Tous les résultats finissent par 0 ou 5.'], ['Les résultats finissent par 0, 2, 4, 6 ou 8.', 'Les résultats finissent tous par 2.']],
   5: [['Les résultats finissent par 0 ou par 5.', 'Les résultats sont tous impairs.'], ['Un résultat sur deux finit par 0.', 'Les résultats finissent par 5 seulement.']],
-  9: [['La somme des chiffres de chaque résultat fait 9.', 'Les résultats sont tous impairs.'], ['Le chiffre des dizaines augmente de 1 et celui des unités diminue de 1.', 'Les résultats finissent tous par 9.']],
+  9: [['De 9 × 1 à 9 × 10, la somme des chiffres de chaque résultat fait 9.', 'Les résultats sont tous impairs.'], ['De 9 × 1 à 9 × 10, le chiffre des dizaines augmente de 1 et celui des unités diminue de 1.', 'Les résultats finissent tous par 9.']],
   3: [['La somme des chiffres fait 3, 6 ou 9.', 'Les résultats sont tous impairs.']],
   8: [['Les unités reviennent dans l\'ordre 8, 6, 4, 2, 0.', 'Les résultats finissent tous par 8.'], ['Ce sont les doubles de la table de 4.', 'Ce sont les doubles de la table de 3.']],
   6: [['Ce sont les doubles de la table de 3.', 'Ce sont les doubles de la table de 4.']],

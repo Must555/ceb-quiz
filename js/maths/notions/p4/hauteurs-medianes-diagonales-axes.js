@@ -67,6 +67,6 @@ export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'quel') return `<p>${q.k === 'diagonale' ? 'Le trait relie deux sommets qui ne se suivent pas : c\'est <b>une diagonale</b>.' : q.k === 'mediane' ? 'Le trait relie les milieux de deux côtés opposés : c\'est <b>une médiane</b>.' : 'Le trait part d\'un sommet et tombe sur le côté opposé (la base) en formant un angle droit : c\'est <b>une hauteur</b>.'}</p>`;
   if (q.type === 'axes') return `<p>${maj(NOM[q.f])} ${nAxes(q.bonne).replace(/(\d+)/, '<b>$1</b>').replace('aucun', '<b>aucun</b>')} : ${LESQUELS[q.f]}.</p>`;
-  return `<p>Je plie ${NOM[q.f]} le long du trait : ${q.oui ? 'les deux moitiés se superposent exactement. <b>Oui</b>, c\'est un axe de symétrie.' : 'les deux moitiés ne se superposent pas. <b>Non</b>, ce n\'est pas un axe de symétrie.'} ${maj(NOM[q.f].replace(/^ce /, 'le '))} : ses axes de symétrie sont ${LESQUELS[q.f]}.</p>`;
+  return `<p>Je plie ${NOM[q.f]} le long du trait : ${q.oui ? 'les deux moitiés se superposent exactement. <b>Oui</b>, c\'est un axe de symétrie.' : 'les deux moitiés ne se superposent pas. <b>Non</b>, ce n\'est pas un axe de symétrie.'} ${q.f === 'parallelogramme' ? 'Le parallélogramme n\'a aucun axe de symétrie.' : `${maj(NOM[q.f].replace(/^ce /, 'le '))} : ses axes de symétrie sont ${LESQUELS[q.f]}.`}</p>`;
 }
 export const bravo = (q) => (q.type === 'situation' ? q.pourquoi : q.type === 'axes' ? `${maj(NOM[q.f])} ${nAxes(q.bonne)}.` : '');

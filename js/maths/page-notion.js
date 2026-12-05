@@ -61,6 +61,7 @@ let vusVisite = [];
 function demarrer(niveau, type = null) {
   const deja = joueur ? vusDe(joueur, cle) : new Set(vusVisite);
   deja.serie = new Set(); // jamais deux fois le même exercice dans une série, même si tout a déjà été vu
+  deja.variante = variante; // leçons à variantes (par ex. divisions « avec les tables » ou « grands nombres »)
   const questions = type ? serieDuType(mod, type, deja, NB_QUESTIONS) : Array.from({ length: NB_QUESTIONS }, () => mod.creerQuestion(niveau, deja));
   serie = { niveau, type, i: 0, bons: 0, questions };
   poser();
@@ -181,6 +182,25 @@ function choisirType(bouton) {
   exo.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
+// Variantes : l'enfant choisit la sorte d'exercices ; le choix est gardé sur cet appareil.
+const boutonsVar = [...document.querySelectorAll('.variante')], CLE_VAR = `missionmaths.variante.${cle}`;
+let variante = boutonsVar[0]?.dataset.v ?? null;
+function appliquerVariante(v) {
+  if (!boutonsVar.some((b) => b.dataset.v === v)) return;
+  variante = v;
+  boutonsVar.forEach((b) => {
+    const actif = b.dataset.v === v;
+    b.setAttribute('aria-pressed', String(actif));
+    if (actif) JSON.parse(b.dataset.details).forEach((d, i) => { const s = document.querySelector(`.niveau[data-n="${i}"] small`); if (s) s.textContent = d; });
+  });
+  const menu = document.querySelector('.types-exo'); if (menu) menu.hidden = v !== boutonsVar[0].dataset.v; // les types existent seulement pour la 1re variante
+  try { localStorage.setItem(CLE_VAR, v); } catch {}
+}
+if (boutonsVar.length) {
+  let memo = null; try { memo = localStorage.getItem(CLE_VAR); } catch {}
+  appliquerVariante(memo ?? variante);
+  boutonsVar.forEach((b) => b.addEventListener('click', () => { appliquerVariante(b.dataset.v); serie = null; exo.innerHTML = '<div class="bilan depart"><p>Choisis maintenant un niveau.</p></div>'; }));
+}
 document.querySelectorAll('.niveau').forEach((b) => b.addEventListener('click', () => choisirNiveau(Number(b.dataset.n))));
 document.querySelectorAll('.type-exo').forEach((b) => b.addEventListener('click', () => choisirType(b)));
 

@@ -26,8 +26,8 @@ function frise(liste, { c = 17, vide = false } = {}) {
 }
 const regle = (m, k, i) => (k === 'retourner' && i % 2 ? retourner(m) : m);
 // Tuiles pour les pavages : n côtés réguliers (0 = disque), ou rectangle.
-const TUILES = { carré: 4, 'triangle (côtés égaux)': 3, 'hexagone (côtés égaux)': 6, rectangle: 'r', disque: 0, 'pentagone (côtés égaux)': 5, 'octogone (côtés égaux)': 8 };
-const PAVENT = new Set(['carré', 'triangle (côtés égaux)', 'hexagone (côtés égaux)', 'rectangle']);
+const TUILES = { carré: 4, 'triangle équilatéral': 3, 'hexagone régulier': 6, rectangle: 'r', disque: 0, 'pentagone régulier': 5, 'octogone régulier': 8 };
+const PAVENT = new Set(['carré', 'triangle équilatéral', 'hexagone régulier', 'rectangle']);
 function tuile(n) {
   let f;
   if (n === 0) f = '<circle cx="40" cy="40" r="30" class="g4-fig"/>';
@@ -72,6 +72,6 @@ export function explication(q) {
   if (q.type === 'suite') return `<p>${q.k === 'glisser' ? 'Chaque motif est le même que le précédent, juste un peu plus loin : il a glissé.' : 'Les motifs sont retournés une fois sur deux, comme dans un miroir.'} Le motif suivant est le motif <b>${q.bonne}</b>.</p>`;
   if (q.type === 'mouvement') return `<p>${q.k === 'glisser' ? 'Tous les motifs sont tournés dans le même sens : on passe de l\'un à l\'autre <b>par glissement</b>.' : 'Chaque motif est l\'image du précédent dans un miroir : on passe de l\'un à l\'autre <b>par retournement</b>.'}</p>`;
   if (q.type === 'erreur') return `<p>La règle : ${q.k === 'glisser' ? 'tous les motifs sont pareils (glissement)' : 'un motif sur deux est retourné'}. Le motif n° <b>${q.bonne}</b> a été retourné alors qu'il ne devait pas l'être : il ne suit pas la règle.</p>`;
-  return `<p>${q.inverse ? `Avec des ${q.bon.split(' ')[0]}s, il reste des trous entre les formes : on <b>ne peut pas</b> paver. Les carrés, les rectangles, les triangles et les hexagones à côtés égaux, eux, s'emboitent sans trou.` : `Les ${q.bon.split(' ')[0]}s s'emboitent sans trou ni chevauchement, comme un carrelage : on peut paver avec des <b>${q.bon.split(' ')[0]}s</b>. Avec des disques, ou des pentagones et des octogones à côtés égaux, il reste des trous.`}</p>`;
+  return `<p>${q.inverse ? `Avec des ${q.bon.split(' ')[0]}s, il reste des trous entre les formes : on <b>ne peut pas</b> paver. Les carrés, les rectangles, les triangles et les hexagones réguliers, eux, s'emboitent sans trou.` : `Les ${q.bon.split(' ')[0]}s s'emboitent sans trou ni chevauchement, comme un carrelage : on peut paver avec des <b>${q.bon.split(' ')[0]}s</b>. Avec des disques, ou des pentagones et des octogones à côtés égaux, il reste des trous.`}</p>`;
 }
 export const bravo = () => '';

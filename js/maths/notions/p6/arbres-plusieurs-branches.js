@@ -67,7 +67,7 @@ const propres = {
   critere: (niveau, rnd) => {
     const [nom, f] = choisir(rnd, CRITERES), oui = melanger(ANIMAUX.filter(f), rnd).slice(0, 3), non = melanger(ANIMAUX.filter((a) => !f(a)), rnd).slice(0, 3);
     if (oui.length < 2) return null;
-    const groupe = [...oui, ...non], faux = CRITERES.filter(([n, g]) => n !== nom && !groupe.every((a) => g(a) === f(a)));
+    const groupe = [...oui, ...non], faux = CRITERES.filter(([n, g]) => n !== nom && !groupe.every((a) => g(a) === f(a)) && !groupe.every((a) => g(a) !== f(a)));
     if (faux.length < 2) return null;
     const deux = melanger(faux, rnd).slice(0, 2).map((c) => c[0]);
     return situation({ id: `k-${nom}-${groupe.map((a) => a[0]).join()}`, question: `D'un côté : ${oui.map((a) => a[0]).join(', ')}. De l'autre : ${non.map((a) => a[0]).join(', ')}. Quel est le critère ?`, choix: melanger([nom, ...deux], rnd), bonne: nom, pourquoi: `Les animaux du premier groupe répondent « oui » à la question ${nom}. Ceux de l'autre répondent « non ».` });

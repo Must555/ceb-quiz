@@ -79,12 +79,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 export { estJuste };
 
 export function explication(q) {
-  if (q.type === 'zone') return `<p>Le jeton est-il « ${q.P[2]} » ? ${a(q.o, q.P) ? 'Oui' : 'Non'}. Est-il « ${q.Q[2]} » ? ${a(q.o, q.Q) ? 'Oui' : 'Non'}. ${q.z === 'AB' ? 'Les deux : il va <b>au milieu</b>.' : q.z === 'dehors' ? 'Aucun des deux : il va <b>dehors</b>.' : `Il va <b>${q.bonne}</b>.`}</p>`;
+  if (q.type === 'zone') return `<p>Le jeton va-t-il dans « ${q.P[2]} » ? ${a(q.o, q.P) ? 'Oui' : 'Non'}. Va-t-il dans « ${q.Q[2]} » ? ${a(q.o, q.Q) ? 'Oui' : 'Non'}. ${q.z === 'AB' ? 'Les deux : il va <b>au milieu</b>.' : q.z === 'dehors' ? 'Aucun des deux : il va <b>dehors</b>.' : `Il va <b>${q.bonne}</b>.`}</p>`;
   if (q.type === 'compter') return `<p>${q.quoi === 'A' || q.quoi === 'B' ? `Je compte les jetons de l'ensemble « ${(q.quoi === 'A' ? q.P : q.Q)[2]} », <b>sans oublier ceux du milieu</b> : ${q.n}.` : q.quoi === 'AB' ? `Je compte les jetons du milieu : ${q.n}.` : `Je compte les jetons dehors : ${q.n}.`} Réponse : <b>${q.n}</b>.</p>`;
   if (q.type === 'arbre') return `<p>${q.qs.map((x, k) => `${x} ${q.chemin[k] ? 'non' : 'oui'}`).join(' → ')} : le jeton arrive dans la case <b>${q.bonne}</b>.</p>${dessin(arbre(q.qs, { chemin: q.chemin }))}`;
   if (q.type === 'critere') return `<p>${q.crit === 'couleur' ? `Dans le groupe 1, tous les jetons sont ${q.val}s ; dans le groupe 2, aucun.` : q.crit === 'forme' ? `Dans le groupe 1, tous les jetons sont des ${NOMF[q.val]}s ; dans le groupe 2, aucun.` : 'Dans le groupe 1, tous les jetons sont grands ; dans le groupe 2, ils sont tous petits.'} Le critère est <b>${q.bonne}</b>.</p>`;
   if (q.type === 'tableau') return `<p>${q.quoi === 'case' ? `Je lis la case au croisement de la ligne « ${['filles', 'garçons'][q.i]} » et de la colonne « ${q.cols[q.j]} » : <b>${q.bonne}</b>.` : q.quoi === 'ligne' ? `J'additionne la ligne « ${['filles', 'garçons'][q.i]} » : ${q.t[q.i].join(' + ')} = <b>${q.bonne}</b>.` : `J'additionne la colonne « ${q.cols[q.j]} » : ${q.t[0][q.j]} + ${q.t[1][q.j]} = <b>${q.bonne}</b>.`}</p>`;
-  const lire = (k) => (q.echelle > 1 ? `${q.vs[k] / q.echelle} trait${q.vs[k] / q.echelle > 1 ? 's' : ''}, et un trait vaut ${q.echelle}, donc ${q.vs[k] / q.echelle} × ${q.echelle} = ${q.vs[k]}` : `${q.vs[k]}`);
+  const lire = (k) => (q.echelle > 1 ? `${q.vs[k] / q.echelle} trait${q.vs[k] / q.echelle > 1 ? 's' : ''} après le 0, et on compte de ${q.echelle} en ${q.echelle}, donc ${q.vs[k] / q.echelle} × ${q.echelle} = ${q.vs[k]}` : `${q.vs[k]}`);
   return `<p>${q.ecart ? `${TRANSPORTS[q.i]} : ${lire(q.i)} ; ${TRANSPORTS[q.j]} : ${lire(q.j)}. ${q.vs[q.i]} − ${q.vs[q.j]} = <b>${q.bonne}</b>.` : `La bande « ${TRANSPORTS[q.i]} » s'arrête à ${lire(q.i)}. Cela fait <b>${q.bonne}</b> élèves.`}</p>`;
 }
 export const bravo = () => '';

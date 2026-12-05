@@ -3,7 +3,7 @@
 // double entrée limité à seize cases). Mêmes énigmes qu'en 4e (chacune vérifiée : une seule solution), plus un exercice
 // de 3e : « une case sûre » (ce qu'un ou trois indices permettent d'affirmer à coup sûr).
 import { choisir, melanger, sansDoublon, choisirType } from '../../outils.js';
-import { PRENOMS } from '../../contextes.js';
+import { PRENOMS, elider } from '../../contextes.js';
 import { tableau2 } from '../../dessins-geo.js';
 import { dessin, estJuste } from '../p4/geo.js';
 import * as P4 from '../p4/enigmes-logiques.js';
@@ -39,16 +39,16 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     indices = melanger(indices, rnd);
     const grille = tableau2(enf, th.titres, enf.map((_, e) => th.titres.map((__, c) => { const x = indices.find(([ie, ic]) => ie === e && ic === c); return x ? (x[2] ? '✓' : '✗') : '&nbsp;'; })));
     const lignes = indices.map(([e, c, oui]) => PHRASE(th, oui, enf[e], c));
-    return { type: 'sure', sorte, t, enf, c1, c4, id: `s-${t}-${sorte}-${enf.join('')}-${c1}${c2}${c3}`, enonce: `Lis ${lignes.length > 1 ? 'les indices' : 'l\'indice'}. Chaque enfant a une seule réponse, et elles sont toutes différentes.<ul class="indices">${lignes.map((l) => `<li>${l}</li>`).join('')}</ul><b>Qu'est-ce qui est sûr ?</b>${dessin(grille)}`, choix: melanger([vrai, faux, inconnu], rnd), bonne: vrai, faux, inconnu };
+    return { type: 'sure', sorte, t, enf, c1, c4, id: `s-${t}-${sorte}-${enf.join('')}-${c1}${c2}${c3}`, enonce: `Lis ${lignes.length > 1 ? 'les indices' : 'l\'indice'}. ${th.regle}<ul class="indices">${lignes.map((l) => `<li>${l}</li>`).join('')}</ul><b>Qu'est-ce qui est sûr ?</b>${dessin(grille)}`, choix: melanger([vrai, faux, inconnu], rnd), bonne: vrai, faux, inconnu };
   });
 }
 
 export function explication(q) {
   if (q.type !== 'sure') return P4.explication(q);
   const th = P4.THEMES[q.t], ch = th.titres[q.c1];
-  const pourquoi = q.sorte === 'oui' ? `${PHRASE(th, true, q.enf[0], q.c1).replace(/\.$/, '')}, et les réponses sont toutes différentes : je mets ✗ dans le reste de la colonne « ${ch} ».`
-    : q.sorte === 'ligne' ? `La ligne de ${q.enf[0]} a trois ✗ : il ne reste qu'une case, « ${th.titres[q.c4]} ».`
-      : `La colonne « ${ch} » a trois ✗ : il ne reste que la case de ${q.enf[3]}.`;
+  const pourquoi = q.sorte === 'oui' ? `${PHRASE(th, true, q.enf[0], q.c1).replace(/\.$/, '')}, et un seul enfant peut avoir « ${ch} » : je mets ✗ dans le reste de la colonne « ${ch} ».`
+    : q.sorte === 'ligne' ? `La ligne ${elider(`de ${q.enf[0]}`)} a trois ✗ : il ne reste qu'une case, « ${th.titres[q.c4]} ».`
+      : `La colonne « ${ch} » a trois ✗ : il ne reste que la case ${elider(`de ${q.enf[3]}`)}.`;
   return `<p>${pourquoi} Donc : <b>${q.bonne}</b></p><p>« ${q.faux} » est faux : ${q.sorte === 'oui' ? 'l\'indice dit le contraire' : 'un indice dit le contraire'}. « ${q.inconnu} » n'est pas sûr : aucun indice ne le dit.</p>`;
 }
 export const bravo = (q) => (q.type === 'sure' ? 'Bien raisonné : c\'est la seule case sûre.' : P4.bravo(q));

@@ -24,7 +24,7 @@ export function tables6(el) {
     6: 'Les doubles de la table de 3.',
     7: 'La table de 7 se retient par cœur : 7, 14, 21, 28, 35, 42, 49, 56, 63, 70.',
     8: 'Les unités reviennent toujours dans le même ordre : 8, 6, 4, 2, 0.',
-    9: 'Une diagonale ! Additionne les chiffres : ça fait toujours 9.',
+    9: 'Une diagonale ! De 9 × 1 à 9 × 10, additionne les chiffres : ça fait toujours 9.',
     10: 'Une seule colonne : ils finissent tous par 0.',
   };
   const afficher = () => {

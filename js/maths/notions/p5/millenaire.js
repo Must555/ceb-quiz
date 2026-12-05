@@ -79,6 +79,6 @@ export function explication(q) {
   if (q.type === 'centiemes') return q.sens ? `<p>1 seconde = 100 centièmes de seconde. ${Math.floor(q.cs / 100)} × 100 + ${q.cs % 100} = <b>${q.cs} centièmes</b>.</p>` : `<p>100 centièmes font 1 seconde : je divise par 100. ${q.cs} : 100 = <b>${q.bonne} s</b>.</p>`;
   if (q.type === 'gagnant') return `<p>À la course, le plus <b>petit</b> temps gagne. Je compare d'abord les secondes, puis les centièmes : ${[...q.temps].sort((a, b) => a[1] - b[1]).map(([p, v]) => `${p} (${t(v)})`).join(' &lt; ')}. <b>${q.bonne}</b> a gagné.</p>`;
   const [a, b] = [Math.min(q.x, q.y), Math.max(q.x, q.y)], s = Math.floor(b / 100) * 100;
-  return `<p>${s > a ? `De ${t(a)} à ${t(s)} : ${s - a} centièmes ; de ${t(s)} à ${t(b)} : ${b - s} centièmes. ${s - a} + ${b - s}` : `${b % 100} − ${a % 100}`} = <b>${b - a} centièmes</b>. ${q.r} a le plus petit temps : ${q.r} est plus rapide.</p>`;
+  return `<p>${s > a && b > s ? `De ${t(a)} à ${t(s)} : ${s - a} centièmes ; de ${t(s)} à ${t(b)} : ${b - s} centièmes. ${s - a} + ${b - s} = <b>${b - a} centièmes</b>` : s > a ? `De ${t(a)} à ${t(b)}, il y a <b>${b - a} centièmes</b>` : `${b % 100} − ${a % 100} = <b>${b - a} centièmes</b>`}. ${q.r} a le plus petit temps : ${q.r} est plus rapide.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

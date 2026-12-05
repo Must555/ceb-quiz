@@ -47,8 +47,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const aff = faux === 'zero' ? o.exact * 10 : faux === 'chiffres' ? Number(String(o.exact).split('').reverse().join('')) : faux === 'touche' ? o.exact + choisir(rnd, [1, -1]) * 10 ** (String(o.exact).length - 1) * entre(rnd, 2, 4) : o.exact;
       // « plausible » = proche de l'estimation (moins de 30 % d'écart) ; on écarte les cas limites.
       const ok = Math.abs(aff - o.est) <= 0.3 * o.est, exactOk = Math.abs(o.exact - o.est) <= 0.3 * o.est;
-      if (!exactOk || (faux && ok) || aff <= 0 || aff === o.exact && faux) return null;
-      return { type: 'situation', id: `p-${o.calc}-${aff}`, enonce: `<span class="histoire">La calculatrice affiche : ${o.calc} = ${e(aff)}.</span> <b>Ce résultat est-il plausible ?</b>`, choix: ['Oui', 'Non'], bonne: ok ? 'Oui' : 'Non', pourquoi: `J'estime : ${o.estTxt} = ${e(o.est)}. ${ok ? `${e(aff)} est proche de ${e(o.est)} : c'est plausible.` : `${e(aff)} est très loin de ${e(o.est)} : une touche a sans doute été mal tapée (le bon résultat est ${e(o.exact)}).`}` };
+      if (!exactOk || (faux && ok) || aff <= 0 || aff === o.exact && faux || (faux === 'chiffres' && o.exact % 10 === 0)) return null;
+      return { type: 'situation', id: `p-${o.calc}-${aff}`, enonce: `<span class="histoire">La calculatrice affiche : ${o.calc} = ${e(aff)}.</span> <b>Ce résultat est-il plausible ?</b>`, choix: ['Oui', 'Non'], bonne: ok ? 'Oui' : 'Non', pourquoi: `J'estime : ${o.estTxt} = ${e(o.est)}. ${ok ? `${e(aff)} est proche de ${e(o.est)} : c'est plausible.` : `${e(aff)} est très loin de ${e(o.est)}  : ce résultat ne peut pas être juste (le bon résultat est ${e(o.exact)}).`}` };
     }
     if (type === 'outil') {
       const [calc, outil] = choisir(rnd, [['300 × 2', 'mental'], ['50 : 10', 'mental'], ['1 000 − 1', 'mental'], ['25 × 4', 'mental'], ['4 000 + 600', 'mental'], ['4 528 × 37', 'calc'], ['98 765 + 45 678 + 12 345', 'calc'], ['76 543 − 18 769', 'calc'], ['8 976 × 49', 'calc']]);

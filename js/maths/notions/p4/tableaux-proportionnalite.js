@@ -59,6 +59,6 @@ export function explication(q) {
   if (q.type === 'multi') return `<p>1 kg → ${q.u}\u00a0€ : on multiplie par <b>${q.u}</b>. Vérification : ${q.ks.slice(1).map((k) => `${k} × ${q.u} = ${k * q.u}`).join(' ; ')}.</p>`;
   if (q.type === 'tableau') return `<p>On multiplie toujours par ${q.u} (1 → ${q.u}) : ${q.ks[q.cache]} × ${q.u} = <b>${q.u * q.ks[q.cache]}</b>.</p>`;
   if (q.type === 'colonnes') return `<p>${q.a + q.b} kg = ${q.a} kg + ${q.b} kg, donc le prix = ${q.u * q.a} + ${q.u * q.b} = <b>${q.u * (q.a + q.b)}\u00a0€</b>.</p>`;
-  return `<p>Je cherche le nombre par lequel on multiplie : 1 → ${q.bas[0]}. ${q.bonne === 'Oui' ? `Toutes les colonnes suivent (× ${q.u}) : <b>oui</b>.` : `Une colonne ne suit pas (× ${q.u}) : <b>non</b>.`}</p>`;
+  return `<p>Je cherche le nombre par lequel on multiplie : 1 → ${q.bas[0]}. ${q.bonne === 'Oui' ? `Toutes les colonnes suivent (× ${q.u}) : <b>oui</b>.` : (() => { const i = q.bas.findIndex((v, j) => v !== q.u * q.ks[j]); return `${q.ks[i]} × ${q.u} = ${q.u * q.ks[i]}, et pas ${q.bas[i]} : la colonne ${q.ks[i]} ne suit pas. <b>Non</b>.`; })()}</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

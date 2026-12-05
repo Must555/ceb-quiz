@@ -5,7 +5,7 @@
 // - Les pages du portfolio (images des examens) sont copiées au fur et à mesure qu'on les ouvre.
 // - Nouvelle version publiée = nouveau numéro VERSION : le navigateur la télécharge en arrière-plan,
 //   l'application propose « Mettre à jour », puis l'ancienne copie est effacée.
-const VERSION = 'd783ca1979ad';
+const VERSION = '9adee2c7b6eb';
 const COEUR = `coeur-${VERSION}`;
 const IMAGES = 'images-v1';
 const PAGES = 'pages-v1';
@@ -630,6 +630,7 @@ const FICHIERS = [
  "js/maths/manips/deplier2.js",
  "js/maths/manips/deux-tas.js",
  "js/maths/manips/diag3.js",
+ "js/maths/manips/division-paquets.js",
  "js/maths/manips/division-posee.js",
  "js/maths/manips/dix-plus.js",
  "js/maths/manips/doubles.js",

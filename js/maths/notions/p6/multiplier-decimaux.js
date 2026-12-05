@@ -80,7 +80,7 @@ export function explication(q) {
   const sans = (q2) => `Sans les virgules : ${espacer(q2.a[0])} × ${espacer(q2.b[0])} = ${espacer(q2.p[0])}. Chiffres après la virgule : ${q2.a[1]} + ${q2.b[1]} = ${q2.p[1]}.`;
   if (q.type === 'calcul' || q.type === 'virgule') return `<p>${sans(q)} ${q.p[1] ? `Je place la virgule : ${fmt(q.p[0], q.p[1])}${ecr(q.p) !== fmt(q.p[0], q.p[1]) ? ` = ${ecr(q.p)}` : ''}.` : ''} Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'chiffres') return `<p>Je compte les chiffres après la virgule dans les deux facteurs : ${q.a[1]} + ${q.b[1]} = <b>${q.p[1]}</b>. (${ecr(q.a)} × ${ecr(q.b)} = ${ecr(q.p)}.)</p>`;
-  if (q.type === 'estimer') return `<p>J'arrondis : ${ecr(q.a)} ≈ ${q.ra} et ${ecr(q.b)} ≈ ${q.rb} ; ${q.ra} × ${q.rb} = <b>${q.est}</b>. (Le calcul exact donne ${ecr(q.p)}.)</p>`;
+  if (q.type === 'estimer') return `<p>J'arrondis : ${[[q.a, q.ra], [q.b, q.rb]].filter(([x, r]) => ecr(x) !== String(r)).map(([x, r]) => `${ecr(x)} ≈ ${r}`).join(' et ')} ; ${q.ra} × ${q.rb} = <b>${q.est}</b>. (Le calcul exact donne ${ecr(q.p)}.)</p>`;
   return q.petit ? `<p>${ecr(q.f)} est plus petit que 1 : on prend seulement une partie de ${q.n}. ${q.n} × ${ecr(q.f)} = ${ecr(q.r)}, <b>plus petit que ${q.n}</b>.</p>` : `<p>${ecr(q.f)} est plus grand que 1 : on prend ${q.n} plus d'une fois. ${q.n} × ${ecr(q.f)} = ${ecr(q.r)}, <b>plus grand que ${q.n}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

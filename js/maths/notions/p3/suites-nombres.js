@@ -26,7 +26,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types);
     if (type === 'probleme') {
-      const qui = prenom(rnd), a = entre(rnd, 2, 30), k = choisir(rnd, [5, 10, 15, 20]), sem = entre(rnd, 4, 8), t = a + sem * k;
+      const qui = prenom(rnd), a = entre(rnd, 2, 30), k = entre(rnd, 1, 5), sem = entre(rnd, 4, 8), t = a + sem * k;
       return probleme({ id: `pb-${a}-${k}-${sem}`, histoire: `${qui} a ${a} € dans sa tirelire. Chaque semaine, ${il(qui)} ajoute ${k} €.`, question: `Combien aura-t-${il(qui)} après ${sem} semaines ?`, calcul: `${a} + ${sem} × ${k}`, bonne: String(t),
         cherche: `la suite qui commence à ${a} et augmente de ${k} chaque semaine.`, etapes: [Array.from({ length: sem + 1 }, (_, i) => a + i * k).join(' ; ')], phrase: `Après ${sem} semaines, ${qui} aura ${t} €.` });
     }
@@ -58,6 +58,7 @@ export function explication(q) {
   const regle = `La règle : <b>${s.regle}</b>. ${l.slice(0, 6).map(esp).join(' → ')}.`;
   if (q.type === 'erreur') return `<p>${regle} À la place de ${esp(l[q.t])}, on a écrit <b>${q.bonne}</b>.</p>`;
   if (q.type === 'trois') return `<p>${regle} Les trois nombres suivants sont ${esp(l[3])}, ${esp(l[4])} et <b>${esp(l[5])}</b>.</p>`;
-  return `<p>Je compare deux nombres qui se suivent : de ${esp(l[0])} à ${esp(l[1])}, ${s.op === '×' ? 'on double' : s.op === '+' ? `on ajoute ${s.k}` : `on enlève ${s.k}`}. Je vérifie sur toute la suite. ${regle}</p>`;
+  const i = q.type === 'manque' && q.t <= 1 ? 2 : 0; // deux nombres visibles, jamais le nombre caché
+  return `<p>Je compare deux nombres qui se suivent : de ${esp(l[i])} à ${esp(l[i + 1])}, ${s.op === '×' ? 'on double' : s.op === '+' ? `on ajoute ${s.k}` : `on enlève ${s.k}`}. Je vérifie sur toute la suite. ${regle}</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');
