@@ -14,6 +14,9 @@ import { rubans, sabliers, argent, figure as figureM, partage, mesure, COULEURS 
 import { triangle as triangle6 } from '../js/maths/notions/p6/aire-triangle.js';
 import { losange as losange6, trapeze as trapeze6 } from '../js/maths/notions/p6/aire-losange-trapeze.js';
 import { pave as pave6 } from '../js/maths/notions/p6/volume-cube-pave.js';
+import { polyReg, solideN, construction, arbre6, circulaire6 } from '../js/maths/dessins-p6geo.js';
+import { bandesVerticales } from '../js/maths/dessins-p5.js';
+import { MOTIFS, retourner } from '../js/maths/dessins-geo4.js';
 
 const BASE = new URL('../assets/emoji/', import.meta.url).href;
 const img = (code, t = 34) => `<img src="${BASE}${code}.webp" alt="" width="${t}" height="${t}">`;
@@ -23,6 +26,8 @@ const cote = (...d) => `<span class="ex-cote">${d.join('')}</span>`;
 const petits = (...d) => `<span class="ex-cote ex-petits">${d.join('')}</span>`; // dessins réduits côte à côte (horloges)
 const avec = (titre, d) => `<span class="ex-lot"><b>${titre}</b>${d}</span>`;
 // Dessins l'un sous l'autre, avec un signe entre eux (pour les dessins larges : lisible sur téléphone).
+// Une case à 3 cases au-dessus d'un axe horizontal, et son image (P6).
+const axeH = () => { const c = 20; let t = ''; for (let i = 0; i <= 5; i++) t += `<line x1="${4 + i * c}" y1="4" x2="${4 + i * c}" y2="${4 + 6 * c}" class="pl-l"/>`; for (let j = 0; j <= 6; j++) t += `<line x1="4" y1="${4 + j * c}" x2="${4 + 5 * c}" y2="${4 + j * c}" class="pl-l"/>`; t = `<rect x="${4 + 2 * c}" y="4" width="${c}" height="${c}" class="m-bleu"/><rect x="${4 + 2 * c}" y="${4 + 5 * c}" width="${c}" height="${c}" class="m-orange"/>${t}<line x1="0" y1="${4 + 3 * c}" x2="${8 + 5 * c}" y2="${4 + 3 * c}" class="pl-axe"/>`; return `<svg class="g4" viewBox="0 0 ${8 + 5 * c} ${8 + 6 * c}" width="${8 + 5 * c}" role="img" aria-label="Une case et son image de l'autre côté de l'axe">${t}</svg>`; };
 const pile = (signe, ...d) => `<span class="ex-lot">${d.join(`<span class="ex-fl" aria-hidden="true">${signe}</span>`)}</span>`;
 const fleche = (f = '→') => `<span class="ex-fl" aria-hidden="true">${f}</span>`;
 // n images en rangées de 5 (paquet : images groupées par k, séparées).
@@ -350,4 +355,15 @@ export default {
   'p6/calculer-fractions': [petits(disqueFraction(3, 1), fleche('+'), disqueFraction(6, 1), fleche('='), disqueFraction(6, 3)), avec('30 € en 5 parts', barreFraction(5, 2))],
   'p6/echelles-distances-carte': [echelleLineaire('2,5 km', 4), null],
   'p6/proportionnalite': [tableau2(['Prix (€)'], ['1', '4', '7'], [['2,50', '10', '<b>17,50</b>']], { coin: 'Cahiers' }), null],
+  // P6 Géométrie et Données (05/12/2026)
+  'p6/quadrillage-code-itineraires': [plan({}, { W: 6, H: 3, colorie: ['B2', 'C2', 'D2', 'E2'], chemin: ['B2', 'C2', 'D2', 'E2'], legende: false }), plan({}, { W: 6, H: 5, robot: 'D3', chemin: ['D5', 'D4', 'D3', 'E3', 'F3'], pion: '1f466', legende: false })],
+  'p6/polygones-reguliers': [polyReg(8, { taille: 120 }), polyReg(5, { taille: 120 })],
+  'p6/solides-prisme': [solideN(3, 'prisme'), solideN(4, 'pyramide')],
+  'p6/tracer-latte-equerre-compas': [construction('carre', 3, { w: 220 }), construction('hexagone', 3, { w: 220 })],
+  'p6/developpement-cube': [patron([[0, 1], [1, 1], [2, 1], [3, 1], [1, 0], [2, 2]], { couleurs: { '1,0': '#f6a5a0', '2,2': '#f6a5a0' } }), null],
+  'p6/glisser-retourner-pivoter': [axeH(), cote(rectangleQuadrille(6, 4, { u: 'carreaux' }), rectangleQuadrille(3, 2, { u: 'carreaux' }))],
+  'p6/frises-pavages-rosaces': [grilleMotifs([0, 1, 2, 3].map((i) => [(i % 2 ? retourner(MOTIFS.F) : MOTIFS.F).map(([x, y]) => [x + 1 + 4 * i, y + 1]), i % 2 ? 'm-orange' : 'm-bleu']), { W: 17, H: 5, c: 16 }), rosace(8, { numeros: true })],
+  'p6/arbres-plusieurs-branches': [arbre6(['Quelle entrée ?', 'Quel plat ?'], ['soupe', 'salade', 'melon'].map((t, i) => ({ t, sous: [{ t: 'pâtes', f: String(2 * i + 1) }, { t: 'poisson', f: String(2 * i + 2) }] }))), null],
+  'p6/diagrammes-bandes-batonnets-circulaires': [bandesVerticales([['foot', 9], ['danse', 5]]), circulaire6([['bus', 0.25], ['à pied', 0.5], ['vélo', 0.25]])],
+  'p6/enigmes-logiques': [null, tableau2(['Léa', 'Hugo', 'Zoé', 'Paul', 'Clara'], ['piano'], [['✗'], ['✗'], ['✗'], ['✗'], ['<b>✓</b>']])],
 };

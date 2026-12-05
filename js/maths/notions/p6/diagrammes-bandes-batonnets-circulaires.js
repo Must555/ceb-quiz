@@ -35,25 +35,25 @@ const propres = {
     return { type: 'batons', sorte, data, v, titre, id: `b-${titre}-${data.map((d) => d[1]).join('')}-${sorte}-${v}`, enonce: `On a demandé à des élèves : « ${titre} ? ». Voici leurs réponses. ${q[0]}${dessin(batonnets6(data, { titreX: titre }))}`, saisie: true, bonne: q[1] };
   },
   part: (niveau, rnd) => {
-    const fr = choisir(rnd, PARTS), sports = melanger(SPORTS, rnd).slice(0, fr.length), N = choisir(rnd, [20, 24, 28, 32, 40, 48]), i = entre(rnd, 0, fr.length - 1);
+    const fr = choisir(rnd, PARTS), sports = melanger([...SPORTS], rnd).slice(0, fr.length), N = choisir(rnd, [20, 24, 28, 32, 40, 48]), i = entre(rnd, 0, fr.length - 1);
     const [a, b] = fr[i];
     return { type: 'part', a, b, N, s: sports[i], id: `pa-${fr.map((f) => f.join('')).join('')}-${N}-${sports.join()}-${i}`, enonce: `Les ${N} élèves d'une école ont choisi un sport. Combien d'élèves ont choisi <b>${sports[i]}</b> ?${dessin(circulaire6(fr.map((f, k) => [nomSport(sports[k]), f[0] / f[1]])))}`, saisie: true, bonne: (N * a) / b };
   },
   quellePart: (niveau, rnd) => {
-    const fr = choisir(rnd, PARTS.slice(0, 2)), sports = melanger(SPORTS, rnd).slice(0, fr.length), i = entre(rnd, 0, fr.length - 1), deux = rnd() < 0.4 && fr.length === 3;
+    const fr = choisir(rnd, PARTS.slice(0, 2)), sports = melanger([...SPORTS], rnd).slice(0, fr.length), i = entre(rnd, 0, fr.length - 1), deux = rnd() < 0.4 && fr.length === 3;
     const cle = deux ? '3/4' : fr[i].join('/'), quoi = deux ? `${sports[fr.findIndex((f) => f[1] === 2)]} ou ${sports[fr.findIndex((f) => f[1] === 4)]}` : sports[i];
     return situation({ id: `qp-${fr.map((f) => f.join('')).join('')}-${sports.join()}-${i}-${deux}`, question: `Quelle part des élèves a choisi ${quoi} ?${dessin(circulaire6(fr.map((f, k) => [nomSport(sports[k]), f[0] / f[1]])))}`, choix: ['la moitié', 'un quart', 'trois quarts'], bonne: NOM_PART[cle], pourquoi: deux ? 'Une moitié et un quart du disque : cela fait trois quarts.' : `La part de ${quoi} occupe ${NOM_PART[cle]} du disque.` });
   },
   pct: (niveau, rnd) => {
-    const p = choisir(rnd, PCT), sports = melanger(SPORTS, rnd).slice(0, 3), i = entre(rnd, 0, 2), N = choisir(rnd, p[i] % 2 ? [100, 200] : [50, 100, 200]);
+    const p = choisir(rnd, PCT), sports = melanger([...SPORTS], rnd).slice(0, 3), i = entre(rnd, 0, 2), N = choisir(rnd, p[i] % 2 ? [100, 200] : [50, 100, 200]);
     return { type: 'pct', p: p[i], N, id: `pc-${p.join('')}-${N}-${sports.join()}-${i}`, enonce: `${N} élèves ont choisi un sport. Combien d'élèves ont choisi <b>${sports[i]}</b> ?${dessin(circulaire6(p.map((x, k) => [nomSport(sports[k]), x / 100]), { pct: true }))}`, saisie: true, bonne: (N * p[i]) / 100 };
   },
   echelle: (niveau, rnd) => {
-    const e = choisir(rnd, [2, 5, 10]), data = melanger(SPORTS, rnd).slice(0, 3).map((s) => [nomSport(s), e * entre(rnd, 2, 7)]);
+    const e = choisir(rnd, [2, 5, 10]), data = melanger([...SPORTS], rnd).slice(0, 3).map((s) => [nomSport(s), e * entre(rnd, 2, 7)]);
     return { type: 'echelle', e, id: `e-${e}-${data.map((d) => d[1]).join('')}`, enonce: `Sur ce diagramme, de combien d'élèves monte-t-on d'une ligne à la suivante ?${dessin(bandesVerticales(data, e))}`, saisie: true, bonne: e };
   },
   quel: (niveau, rnd) => {
-    const data = melanger(SPORTS, rnd).slice(0, 3).map((s) => [nomSport(s), entre(rnd, 2, 9)]);
+    const data = melanger([...SPORTS], rnd).slice(0, 3).map((s) => [nomSport(s), entre(rnd, 2, 9)]);
     if (new Set(data.map((d) => d[1])).size < 3) return null;
     const echange = data.map((d, i) => [d[0], data[(i + 1) % 3][1]]), change = data.map((d, i) => [d[0], i === 1 ? d[1] + (d[1] < 9 ? 1 : -1) : d[1]]);
     const ordre = melanger([['bon', data], ['a', echange], ['b', change]], rnd), k = ordre.findIndex((o) => o[0] === 'bon');

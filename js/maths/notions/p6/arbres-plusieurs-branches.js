@@ -53,13 +53,13 @@ const CHOIX = [
 const propres = {
   trier: (niveau, rnd) => { const [d, r] = choisir(rnd, TRI); return situation({ id: `t-${d}`, question: `${d} Est-ce trier ou classer ?`, choix: ['trier', 'classer'], bonne: r, pourquoi: r === 'trier' ? 'Il y a deux groupes : ceux qui ont la propriété, et ceux qui ne l\'ont pas. C\'est trier.' : 'Il y a plusieurs groupes, un pour chaque réponse. C\'est classer.' }); },
   chemin: (niveau, rnd) => {
-    const liste = melanger(ANIMAUX, rnd).slice(0, niveau === 0 ? 7 : 9), { branches, feuilles } = arbreAnimaux(liste);
+    const liste = melanger([...ANIMAUX], rnd).slice(0, niveau === 0 ? 7 : 9), { branches, feuilles } = arbreAnimaux(liste);
     if (branches.length < 3) return null;
     const a = choisir(rnd, liste), k = feuilles.findIndex(([n, v]) => n === a[1] && (v === null || v === a[2])) + 1;
     return { type: 'chemin', a: a[0], n: a[1], vole: a[2], double: feuilles[k - 1][1] !== null, id: `c-${a[0]}-${feuilles.map((f) => f.join('')).join('|')}`, enonce: `Dans quel bout de branche va <b>${a[0]}</b> ?${dessin(arbre6(['Combien de pattes ?', 'Vole-t-il ?'], branches))}`, choix: feuilles.map((_, i) => String(i + 1)), bonne: String(k) };
   },
   groupes: (niveau, rnd) => {
-    const liste = melanger(ANIMAUX, rnd).slice(0, 9), { branches, feuilles } = arbreAnimaux(liste);
+    const liste = melanger([...ANIMAUX], rnd).slice(0, 9), { branches, feuilles } = arbreAnimaux(liste);
     if (branches.length < 3) return null;
     const vide = branches.map((b) => (b.sous ? { ...b, sous: b.sous.map((s) => ({ ...s, f: '' })) } : { ...b, f: '' }));
     return { type: 'groupes', id: `g-${feuilles.map((f) => f.join('')).join('|')}`, enonce: `On trie des animaux avec cet arbre. Combien de groupes y a-t-il au bout des branches ?${dessin(arbre6(['Combien de pattes ?', 'Vole-t-il ?'], vide))}`, saisie: true, bonne: feuilles.length };

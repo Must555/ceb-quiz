@@ -70,14 +70,14 @@ function enigme(niveau, rnd, n) {
 }
 const propres = {
   nini: (niveau, rnd) => {
-    const t = entre(rnd, 0, THEMES.length - 1), th = THEMES[t], [p] = melanger(PRENOMS, rnd), [c, d, f] = melanger([0, 1, 2, 3, 4], rnd);
+    const t = entre(rnd, 0, THEMES.length - 1), th = THEMES[t], [p] = melanger([...PRENOMS], rnd), [c, d, f] = melanger([0, 1, 2, 3, 4], rnd);
     const bonne = `${sansArt(th.choses[c])} et ${sansArt(th.choses[d])}`;
     return situation({ id: `n-${t}-${p}-${c}${d}${f}`, question: `Indice : « ${th.nini(p, th.choses[c], th.choses[d])} » Dans quelles cases de la ligne ${deP(p)} mets-tu une croix ✗ ?`,
       choix: melanger([bonne, `${sansArt(th.choses[c])} seulement`, `toutes, sauf ${sansArt(th.choses[c])} et ${sansArt(th.choses[d])}`], rnd), bonne,
       pourquoi: `« Ni… ni… » veut dire : pas l'un, et pas l'autre. Je mets deux croix : ${p} – ${sansArt(th.choses[c])} et ${p} – ${sansArt(th.choses[d])}. L'indice ne dit pas ce que ${p} choisit.` });
   },
   age: (niveau, rnd) => {
-    const t = entre(rnd, 0, THEMES.length - 1), th = THEMES[t], [p, q] = melanger(PRENOMS, rnd), c = entre(rnd, 0, 4), autre = rnd() < 0.5;
+    const t = entre(rnd, 0, THEMES.length - 1), th = THEMES[t], [p, q] = melanger([...PRENOMS], rnd), c = entre(rnd, 0, 4), autre = rnd() < 0.5;
     return situation({ id: `a-${t}-${p}-${q}-${c}-${autre}`, question: `Indice : « ${th.age(p, th.choses[c])} » Que mets-tu dans la case ${autre ? q : p} – ${sansArt(th.choses[c])} ?`, choix: ['✓', '✗', 'je ne peux pas savoir'], bonne: autre ? 'je ne peux pas savoir' : '✗',
       pourquoi: autre ? `L'indice parle ${deP(p)}, pas ${deP(q)}. Pour ${q}, on ne peut pas encore savoir.` : `${p} ne peut pas être plus âgé que lui-même ou qu'elle-même. Ce n'est donc pas ${p} : je mets une croix.` });
   },
@@ -85,7 +85,7 @@ const propres = {
   enigme: (niveau, rnd, n = 5) => {
     const g = enigme(niveau, rnd, n);
     if (!g) return null;
-    const t = entre(rnd, 0, THEMES.length - 1), th = THEMES[t], enf = melanger(PRENOMS, rnd).slice(0, n), titres = th.choses.slice(0, n).map(sansArt), choses = th.choses.slice(0, n);
+    const t = entre(rnd, 0, THEMES.length - 1), th = THEMES[t], enf = melanger([...PRENOMS], rnd).slice(0, n), titres = th.choses.slice(0, n).map(sansArt), choses = th.choses.slice(0, n);
     const lignes = g.ind.map((i) => texteIndice({ ...th, choses }, enf, i));
     const intro = `Lis les indices. Chaque enfant a une seule réponse, et elles sont toutes différentes. Remplis le tableau (✓ ou ✗) pour t'aider.<ul class="indices">${lignes.map((l) => `<li>${l}</li>`).join('')}</ul>`;
     const grille = tableau2(enf, titres, enf.map(() => titres.map(() => vide)));
@@ -94,7 +94,7 @@ const propres = {
     return { type: 'enigme', t, n, enf, sol: g.sol, sorte, k, id: `e${n}-${t}-${g.sol.join('')}-${g.ind.map((i) => i.sorte + i.cases.flat().map(Number).join('')).sort().join('.')}-${sorte}${k}`, enonce: `${intro}<b>${question}</b>${dessin(grille)}`, consigneVoix: `${lignes.join(' ')} ${question}`, choix: sorte === 'qui' ? [...enf] : [...titres], bonne };
   },
   quelIndice: (niveau, rnd) => {
-    const t = entre(rnd, 0, THEMES.length - 1), th = THEMES[t], enf = melanger(PRENOMS, rnd).slice(0, 3), [c, d, f] = melanger([0, 1, 2, 3, 4], rnd);
+    const t = entre(rnd, 0, THEMES.length - 1), th = THEMES[t], enf = melanger([...PRENOMS], rnd).slice(0, 3), [c, d, f] = melanger([0, 1, 2, 3, 4], rnd);
     const ch = th.choses, bon = choisir(rnd, [th.na(enf[0], ch[c]), th.nini(enf[0], ch[d], ch[c]), th.age(enf[0], ch[c]), th.ninis(enf[1], enf[0], ch[c])]);
     const faux = [th.na(enf[0], ch[f]), th.na(enf[1], ch[c]), th.age(enf[2], ch[c])];
     return situation({ id: `q-${t}-${enf.join()}-${c}${d}${f}-${bon.length}`, question: `Quel indice permet de mettre une croix ✗ dans la case ${enf[0]} – ${sansArt(ch[c])} ?`, choix: melanger([bon, ...melanger(faux, rnd).slice(0, 2)], rnd), bonne: bon,

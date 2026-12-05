@@ -30,7 +30,7 @@ function enveloppe(pts) {
   return new Set(h.map((a, k) => [a, h[(k + 1) % h.length]].sort((u, v) => u - v).join('-')));
 }
 export function solideN(n, sorte = 'prisme', { w = 140 } = {}) {
-  const a = 52, b = 17, cx = 70, bas = 104, haut = 32, d = 90 + 180 / n + 14;
+  const a = 52, b = 20, cx = 70, bas = 102, haut = 32, d = 90 + 180 / n + 14;
   const t = Array.from({ length: n }, (_, i) => rad(d + (360 * i) / n));
   const pts = [...t.map((x) => [r1(cx + a * Math.cos(x)), r1(bas + b * Math.sin(x))]), ...(sorte === 'prisme' ? t.map((x) => [r1(cx + a * Math.cos(x)), r1(haut + b * Math.sin(x))]) : [[cx, 8]])];
   const devant = (i) => Math.sin(t[i]) + Math.sin(t[(i + 1) % n]) > 1e-6;
@@ -152,18 +152,19 @@ export function construction(fig, k, { w = 260 } = {}) {
 export function arbre6(questions, branches, { chemin = null } = {}) {
   const feuilles = [], dy = 32;
   branches.forEach((b, i) => (b.sous ? b.sous.forEach((s, j) => feuilles.push([i, j, s])) : feuilles.push([i, -1, b])));
-  const H = feuilles.length * dy + 34, x0 = 12, x1 = 96, x2 = 196, y = (k) => 44 + k * dy;
+  const l1 = Math.max(...branches.map((b) => b.t.length)), l2 = Math.max(0, ...feuilles.filter((f) => f[1] >= 0).map((f) => f[2].t.length));
+  const H = feuilles.length * dy + 34, x0 = 12, x1 = 80, f1 = x1 + l1 * 7.4 + 6, x2 = f1 + 30, xf = x2 + Math.max(l2 * 7.4 + 12, 30), y = (k) => 44 + k * dy;
   const yB = branches.map((_, i) => { const ks = feuilles.map((f, k) => (f[0] === i ? k : -1)).filter((k) => k >= 0); return (y(ks[0]) + y(ks.at(-1))) / 2; });
   const actif = (i, j) => !!chemin && chemin[0] === i && (j === undefined || chemin[1] === j);
-  let s = `<text x="4" y="18" class="ar-q p6-q">1. ${questions[0]}</text>${questions[1] ? `<text x="336" y="18" class="ar-q p6-q" style="text-anchor:end">2. ${questions[1]}</text>` : ''}`;
+  let s = `<text x="4" y="18" class="ar-q p6-q">1. ${questions[0]}</text>${questions[1] ? `<text x="${r1(Math.min(x2, 336 - questions[1].length * 7.4))}" y="18" class="ar-q p6-q">2. ${questions[1]}</text>` : ''}`;
   const y0 = (yB[0] + yB.at(-1)) / 2;
   s += `<circle cx="${x0}" cy="${r1(y0)}" r="5" class="c5-pt"/>`;
   branches.forEach((b, i) => {
     s += `<line x1="${x0}" y1="${r1(y0)}" x2="${x1 - 4}" y2="${r1(yB[i])}" class="ar-l${actif(i) ? ' actif' : ''}"/><text x="${x1}" y="${r1(yB[i] + 5)}" class="ar-m p6-br">${b.t}</text>`;
-    if (!b.sous) { s += `<text x="${x2 + 40}" y="${r1(yB[i] + 5)}" class="ar-n p6-f">${b.f}</text>`; return; }
+    if (!b.sous) { s += `<text x="${r1(xf)}" y="${r1(yB[i] + 5)}" class="ar-n p6-f">${b.f}</text>`; return; }
     b.sous.forEach((c, j) => {
       const k = feuilles.findIndex((f) => f[0] === i && f[1] === j);
-      s += `<line x1="${x1 + 66}" y1="${r1(yB[i])}" x2="${x2 - 4}" y2="${y(k)}" class="ar-l${actif(i, j) ? ' actif' : ''}"/><text x="${x2}" y="${y(k) + 5}" class="ar-m p6-br">${c.t}</text><text x="${x2 + 40}" y="${y(k) + 5}" class="ar-n p6-f">${c.f}</text>`;
+      s += `<line x1="${r1(f1)}" y1="${r1(yB[i])}" x2="${r1(x2 - 4)}" y2="${y(k)}" class="ar-l${actif(i, j) ? ' actif' : ''}"/><text x="${r1(x2)}" y="${y(k) + 5}" class="ar-m p6-br">${c.t}</text><text x="${r1(xf)}" y="${y(k) + 5}" class="ar-n p6-f">${c.f}</text>`;
     });
   });
   return `<svg class="g4 arbre" viewBox="0 0 340 ${H}" width="340" role="img" aria-label="Un arbre à plusieurs branches">${s}</svg>`;
