@@ -4,7 +4,7 @@
  "id": "perimetre",
  "titre": "Le périmètre : la longueur du contour",
  "emoji": "1f4d0",
- "miseAJour": "2026-12-04",
+ "miseAJour": "2026-12-05",
  "seo": {
   "titre": "Le périmètre – Maths 2e primaire",
   "description": "Le périmètre, c'est la longueur du contour : compter les carreaux, additionner les côtés. Cours simple et exercices corrigés."
@@ -47,11 +47,11 @@
  "pieges": [
   {
    "titre": "Le bord, et pas l'intérieur",
-   "texte": "le périmètre se mesure <u>sur le bord</u> ✓. On ne compte pas <s>les carreaux de l'intérieur</s> ✗."
+   "texte": "le périmètre se mesure <u>sur le bord</u> ✓. Compter <s>les carreaux de l'intérieur</s> ✗ est faux."
   },
   {
    "titre": "Tous les côtés",
-   "texte": "un rectangle a <u>4 côtés</u> ✓. Je n'additionne pas <s>seulement 2 côtés</s> ✗."
+   "texte": "un rectangle a <u>4 côtés</u> ✓. Additionner <s>seulement 2 côtés</s> ✗ est faux."
   }
  ],
  "parents": "Savoir que le périmètre est la longueur du contour ; montrer la surface d'une figure ; tracer dans un quadrillage le contour déplié d'un rectangle ou d'un carré en identifiant chaque côté (bloc 2.3, p. 41)."

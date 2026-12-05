@@ -37,7 +37,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const ecr = (v) => String(v).replace('.', ',');
     if (type === 'formule') return { type, b, h, u, aire, id: `f-${b}-${h}-${x}-${u}`, enonce: `Quelle est l'aire de ce triangle, en ${u}² ?${dessin(triangle(b, h, x, { u }))}`, saisie: true, bonne: ecr(aire) };
     if (type === 'moitie') { // le triangle, moitié du rectangle
-      return { type, b, h, u, aire, id: `m-${b}-${h}-${u}`, enonce: `Un rectangle mesure <b>${b} ${u}</b> sur <b>${h} ${u}</b>. On le coupe en deux par sa diagonale. <b>Quelle est l'aire d'un des deux triangles, en ${u}² ?</b>`, saisie: true, bonne: ecr(aire) };
+      return { type, b, h, u, aire, id: `m-${b}-${h}-${u}`, enonce: `${b === h ? `Un carré mesure <b>${b} ${u}</b> de côté.` : `Un rectangle mesure <b>${b} ${u}</b> sur <b>${h} ${u}</b>.`} On le coupe en deux par sa diagonale. <b>Quelle est l'aire d'un des deux triangles, en ${u}² ?</b>`, saisie: true, bonne: ecr(aire) };
     }
     if (type === 'hauteur') { // la vraie hauteur : pas le côté penché
       const c = Math.round(Math.hypot(b - x, h)); /* la vraie longueur du côté penché, arrondie */

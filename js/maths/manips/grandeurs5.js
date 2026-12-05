@@ -19,7 +19,7 @@ export function carre100(el, { mode = 'aire' } = {}) {
   const pris = new Set(Array.from({ length: mode === 'aire' ? 30 : 25 }, (_, i) => i));
   const afficher = () => {
     const k = pris.size, g = pgcd(k, 100) || 1;
-    const texte = mode === 'aire' ? `${k} cm² colorié${k > 1 ? 's' : ''} sur 100 cm² (1 dm²)` : mode === 'pourcent' ? `${k} cases sur 100 : <b>${k} %</b>` : `${k}/100${g > 1 && k ? ` = ${k / g}/${100 / g}` : ''} = ${k ? dec2(k) : '0'} = ${k} %`;
+    const texte = mode === 'aire' ? `${k} cm² colorié${k > 1 ? 's' : ''} sur 100 cm² (1 dm²)` : mode === 'pourcent' ? `${k} cases sur 100 : <b>${k} %</b>` : `${k}/100${g > 1 && k && k < 100 ? ` = ${k / g}/${100 / g}` : ''} = ${k ? dec2(k) : '0'} = ${k} %`;
     el.innerHTML = `<div class="m-centre m-c100">${dessinCarre100(0, { taille: 24, cases: [...pris] })}</div>
 <p class="m-nb" aria-live="polite">${texte}</p>
 <div class="actions">${[10, 25, 50, 100].map((x) => btn(`data-k="${x}"`, mode === 'aire' ? `${x} cm²` : `${x} %`)).join('')}${btn('data-k="0"', 'Effacer')}</div>
@@ -49,7 +49,7 @@ export function construction(el) {
   const afficher = () => {
     const v = c.map((r) => r.reduce((a, b) => a + b, 0));
     el.innerHTML = `<div class="m-centre m-deux">${c.map((r, k) => `<div class="fig-ab"><b>${'AB'[k]} : ${v[k]} cm³</b>${dessinCubes([r])}<div class="actions">${r.map((x, i) => `<span class="m-col">${btn(`data-k="${k}" data-i="${i}" data-d="1"`, '+', `Construction ${'AB'[k]}, colonne ${i + 1} : ajouter un cube`)}${btn(`data-k="${k}" data-i="${i}" data-d="-1"`, '−', `Construction ${'AB'[k]}, colonne ${i + 1} : retirer un cube`)}</span>`).join('')}</div></div>`).join('')}</div>
-<p class="m-nb" aria-live="polite">${v[0] === v[1] ? `Même volume : ${v[0]} cm³ chacune, avec des formes différentes !` : `A : ${v[0]} cm³ ; B : ${v[1]} cm³`}</p>
+<p class="m-nb" aria-live="polite">${v[0] === v[1] && v[0] > 0 ? `Même volume : ${v[0]} cm³ chacune${c[0].join() === c[1].join() ? '' : ', avec des formes différentes !'}` : `A : ${v[0]} cm³ ; B : ${v[1]} cm³`}</p>
 <p class="bulle">Chaque petit cube mesure 1 cm³. Ajoute ou retire des cubes pour que A et B aient le même volume.</p>`;
   };
   clics(el, (d) => { if (d.k !== undefined) { c[d.k][d.i] = borne(c[d.k][d.i] + Number(d.d), 0, 5); afficher(); } });
@@ -98,11 +98,11 @@ ${Array.from({ length: n }, (_, i) => `<g transform="translate(${60 + i * 36} 44
 export function duree(el) {
   let t = 9 * 60 + 45, d = 35;
   const afficher = () => {
-    const f = t + d, m = t % 60, passe = m + d > 60;
+    const f = t + d, m = t % 60, passe = m + d > 60, pile = m + d === 60;
     el.innerHTML = `<div class="m-centre m-deux"><div class="fig-ab"><b>Départ</b>${dessinHorloge(Math.floor(t / 60), m)}<span>${hm(t)}</span></div><div class="fig-ab"><b>Arrivée</b>${dessinHorloge(Math.floor(f / 60) % 24, f % 60)}<span>${hm(f)}</span></div></div>
 <p class="m-nb" aria-live="polite">${hm(t)} + ${d} min = ${hm(f)}</p>
 <div class="actions"><span>Départ : ${btn('data-t="-5"', '−5 min')}${btn('data-t="5"', '+5 min')}</span><span>Durée : ${btn('data-dd="-5"', '−5 min')}${btn('data-dd="5"', '+5 min')}</span></div>
-<p class="bulle">${passe ? `Je vais jusqu'à l'heure pile : ${hm(t)} + ${60 - m} min = ${hm(t + 60 - m)}, puis encore ${d - 60 + m} min : ${hm(f)}.` : `${hm(t)} + ${d} min = ${hm(f)} : on reste dans la même heure.`}</p>`;
+<p class="bulle">${passe ? `Je vais jusqu'à l'heure pile : ${hm(t)} + ${60 - m} min = ${hm(t + 60 - m)}, puis encore ${d - 60 + m} min : ${hm(f)}.` : pile ? `${hm(t)} + ${d} min = ${hm(f)} : j'arrive pile à l'heure suivante.` : `${hm(t)} + ${d} min = ${hm(f)} : on reste dans la même heure.`}</p>`;
   };
   clics(el, (x) => { if (x.t) t = borne(t + Number(x.t), 7 * 60, 21 * 60); if (x.dd) d = borne(d + Number(x.dd), 5, 60); afficher(); });
   afficher();
@@ -134,7 +134,7 @@ export function fractions5(el) {
     el.innerHTML = `<div class="m-centre">${barreFraction(n, k, { larg: 240 })}</div>
 <p class="m-nb" aria-live="polite">${k}/${n}${k > n ? ` = ${e}${r ? ` + ${r}/${n}` : ''}` : k === n ? ' = 1' : ''}${g > 1 && k % n ? ` (= ${k / g}/${n / g})` : ''}</p>
 <div class="actions"><span>Parts dans une barre : ${reglage('n', 'Nombre de parts')}</span><span>Parts coloriées : ${reglage('k', 'Parts coloriées')}</span></div>
-<p class="bulle">${k < n ? 'Moins de parts qu\'une barre entière : la fraction est plus petite que 1.' : k === n ? 'Une barre entière : la fraction vaut 1.' : `Plus qu'une barre entière : la fraction est plus grande que 1. ${n}/${n} = 1.`}</p>`;
+<p class="bulle">${k < n ? 'Moins de parts que dans une barre entière : la fraction est plus petite que 1.' : k === n ? 'Une barre entière : la fraction vaut 1.' : `Plus qu'une barre entière : la fraction est plus grande que 1. ${n}/${n} = 1.`}</p>`;
   };
   clics(el, (d) => { if (d.c === 'n') { n = borne(n + Number(d.d), 2, 10); k = Math.min(k, 3 * n); } if (d.c === 'k') k = borne(k + Number(d.d), 0, 3 * n); afficher(); });
   afficher();

@@ -42,6 +42,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'erreur') {
       // Calcul mal aligné : les derniers chiffres alignés au lieu des virgules.
       const a = entre(rnd, 2, 9) * 1000 + entre(rnd, 1, 9) * 100, b = entre(rnd, 1, 9) * 1000 + entre(rnd, 11, 99) * 10, faux = a / 10 + b, qui = prenom(rnd);
+      if (b % 100 === 0) return null; // b doit avoir 2 décimales, sinon l'erreur d'alignement n'existe pas
       const choix = ['Il faut aligner les virgules, pas les derniers chiffres.', 'Il a oublié une retenue.', 'Il n\'y a pas d\'erreur.'];
       return { type, a, b, faux, qui, id: `e-${a}-${b}`, enonce: `${qui} a calculé ${grand(`${dec(a)} + ${dec(b)} = ${dec(faux)}`)}Où est l'erreur ?`, choix: melanger(choix.map((c) => (il(qui) === 'elle' ? c.replace('Il a oublié', 'Elle a oublié') : c)), rnd), bonne: choix[0] };
     }
@@ -59,7 +60,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (sorte === 'monnaie') {
       const billet = choisir(rnd, [20, 50]), p = entre(rnd, billet === 20 ? 500 : 2100, billet * 100 - 50) * 10, r = billet * 1000 - p;
-      return probleme({ id: `pb-m-${billet}-${p}`, histoire: `${qui} achète un jeu à ${eur(p)} €. ${maj(il(qui))} paie avec un billet de ${billet} €.`, question: 'Combien lui rend-on, en euros ?', calcul: `${billet} − ${dec(p)}`, k: 3, bonne: eur(r), cherche: `ce qui reste quand on enlève le prix du billet (${billet} = ${billet},00).`, etapes: [`Je pose :${poseEur('−', [billet * 1000, p], r)}`, `Vérification : ${eur(r)} + ${eur(p)} = ${billet},00`], phrase: `On lui rend ${eur(r)} €.` });
+      return probleme({ id: `pb-m-${billet}-${p}`, histoire: `${qui} achète un jeu à ${eur(p)} €. ${maj(il(qui))} paie avec un billet de ${billet} €.`, question: 'Combien lui rend-on, en euros ?', calcul: `${billet} − ${dec(p)}`, k: 3, bonne: eur(r), cherche: `ce qui reste quand j'enlève le prix du jeu au billet de ${billet} € (${billet} = ${billet},00).`, etapes: [`Je pose :${poseEur('−', [billet * 1000, p], r)}`, `Vérification : ${eur(r)} + ${eur(p)} = ${billet},00`], phrase: `On lui rend ${eur(r)} €.` });
     }
     const L = entre(rnd, 2, 9) * 1000 + choisir(rnd, [0, 500, 250]), c = entre(rnd, 1, Math.floor(L / 1000) - 1) * 1000 + choisir(rnd, [750, 125, 600, 375]), r = L - c;
     if (r <= 0) return null;

@@ -113,9 +113,9 @@ export function estJuste(q, r) {
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'enonce') return `<p>(${q.n} × ${eur(q.p)}) : ${q.n} articles à ${eur(q.p)} € ; + ${eur(q.x)} : un seul article à ${eur(q.x)} € en plus. C'est le problème des <b>${q.n} gâteaux et d'une boisson</b>.</p>`;
+  if (q.type === 'enonce') return `<p>(${q.n} × ${eur(q.p)}) veut dire ${q.n} articles à ${eur(q.p)} €. « + ${eur(q.x)} » ajoute un seul article à ${eur(q.x)} €. C'est le problème des <b>${q.n} gâteaux et d'une boisson</b>.</p>`;
   const S = q.S, liste = `<ol class="etapes-calc">${S.etapes.map(([qq, c, r]) => `<li>${qq} ${c} = ${valeur(S, r)}</li>`).join('')}</ol>`;
-  if (q.type === 'inutile') return `<p>Je repère les données utiles : ${S.etapes.map((e) => e[1]).join(' ; ')}. Le nombre <b>${q.bonne}</b> n'est dans aucun calcul : il ne sert pas.</p>${liste}`;
+  if (q.type === 'inutile') return `<p>Les calculs utiles sont ${S.etapes.map((e) => e[1]).join(', puis ')}. Le nombre <b>${q.bonne}</b> n'est dans aucun calcul : il ne sert pas.</p>${liste}`;
   if (q.type === 'calcul') return `<p>J'écris les étapes dans l'ordre, puis en une seule ligne, avec des parenthèses pour ce qui se calcule d'abord : <b>${q.bonne}</b>.</p>${liste}`;
   return `<p>Chaque étape donne un nombre dont la suivante a besoin :</p>${liste}`;
 }

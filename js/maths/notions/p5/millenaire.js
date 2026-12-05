@@ -57,10 +57,10 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     // Problèmes : des années.
     const qui = prenom(rnd), sorte = choisir(rnd, ['fete', 'avant', 'duree']);
-    if (sorte === 'fete') { const a = entre(rnd, 1000, 1100); return probleme({ id: `pb-f-${a}`, histoire: `Le village de ${qui} a été fondé en ${a}.`, question: 'En quelle année le village fêtera-t-il son millénaire (1 000 ans) ?', calcul: `${a} + 1000`, bonne: String(a + 1000), implicites: [1000], cherche: 'l\'année, 1 000 ans plus tard : j\'ajoute 1 000.', etapes: [`${a} + 1 000 = ${a + 1000}`], phrase: `Le village fêtera son millénaire en ${a + 1000}.` }); }
+    if (sorte === 'fete') { const a = entre(rnd, 1027, 1100); return probleme({ id: `pb-f-${a}`, histoire: `Le village de ${qui} a été fondé en ${a}.`, question: 'En quelle année le village fêtera-t-il son millénaire (1 000 ans) ?', calcul: `${a} + 1000`, bonne: String(a + 1000), implicites: [1000], cherche: 'l\'année, 1 000 ans plus tard : j\'ajoute 1 000.', etapes: [`${a} + 1 000 = ${a + 1000}`], phrase: `Le village fêtera son millénaire en ${a + 1000}.` }); }
     if (sorte === 'avant') { const a = entre(rnd, 100, 400); return probleme({ id: `pb-a-${a}`, histoire: `Un pont romain a été construit en l'an ${a}.`, question: 'Combien d\'années avant l\'an 2000 le pont a-t-il été construit ?', calcul: `2000 − ${a}`, bonne: espacer(2000 - a), cherche: 'l\'écart entre les deux dates : 2000 moins l\'année du pont.', etapes: [`2 000 − ${a} = ${espacer(2000 - a)}`], phrase: `Le pont a été construit ${espacer(2000 - a)} ans avant l'an 2000.` }); }
     const n = entre(rnd, 2, 9);
-    return probleme({ id: `pb-d-${n}`, histoire: `Un chêne très vieux a ${n} siècles.`, question: 'Quel âge a-t-il, en années ?', calcul: `${n} × 100`, bonne: String(n * 100), implicites: [100], cherche: '1 siècle = 100 ans.', etapes: [`${n} × 100 = ${n * 100}`], phrase: `Le chêne a ${n * 100} ans.` });
+    return probleme({ id: `pb-d-${n}`, histoire: `Un très vieux chêne a ${n} siècles.`, question: 'Quel âge a-t-il, en années ?', calcul: `${n} × 100`, bonne: String(n * 100), implicites: [100], cherche: '1 siècle = 100 ans.', etapes: [`${n} × 100 = ${n * 100}`], phrase: `Le chêne a ${n * 100} ans.` });
   });
 }
 

@@ -56,7 +56,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'polyedre') {
       const [nom, oui] = choisir(rnd, POLY);
-      return situation({ id: `p-${nom}`, question: `${nom[0].toUpperCase() + nom.slice(1)} est-il un polyèdre ?`.replace('Une sphère est-il', 'Une sphère est-elle').replace('Une pyramide est-il', 'Une pyramide est-elle'), choix: ['Oui', 'Non'], bonne: oui ? 'Oui' : 'Non', pourquoi: oui ? `Toutes ses faces sont planes : c'est un polyèdre.` : `Sa surface est (en partie) courbe : ce n'est pas un polyèdre.` });
+      return situation({ id: `p-${nom}`, question: `${nom[0].toUpperCase() + nom.slice(1)} est-il un polyèdre ?`.replace('Une sphère est-il', 'Une sphère est-elle').replace('Une pyramide est-il', 'Une pyramide est-elle'), choix: ['Oui', 'Non'], bonne: oui ? 'Oui' : 'Non', pourquoi: oui ? `Toutes ses faces sont planes : c'est un polyèdre.` : `${nom === 'une sphère' ? 'Sa surface est toute courbe' : 'Une partie de sa surface est courbe'} : ce n'est pas un polyèdre.` });
     }
     if (type === 'lateral') {
       const sorte = choisir(rnd, ['prisme', 'pyramide']);

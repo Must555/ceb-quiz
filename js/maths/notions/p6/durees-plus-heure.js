@@ -22,7 +22,7 @@ function bonds(t1, t2) {
   return out;
 }
 // [activité, verbe du début, verbe de la fin, durée la plus longue vraisemblable (min), heure de début la plus tôt]
-const ACT = [['le film', 'commence', 'finit', 170, 10], ['le match', 'commence', 'finit', 120, 9], ['la visite du musée', 'commence', 'finit', 180, 10], ['le trajet en train', 'part', 'arrive', 300, 6], ['la randonnée', 'commence', 'finit', 300, 8]];
+const ACT = [['le film', 'commence', 'finit', 170, 10], ['le match', 'commence', 'finit', 120, 9], ['la visite du musée', 'commence', 'finit', 180, 10], ['le train', 'part', 'arrive', 300, 6], ['la randonnée', 'commence', 'finit', 300, 8]];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['duree', 'minutes', 'fin', 'minutes', 'duree'], ['duree', 'fin', 'debut', 'minutes', 'horaire'], ['horaire', 'duree', 'debut', 'fin', 'piege', 'horaire']][niveau];
@@ -31,9 +31,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const [act, v1, v2, dmax, tot] = choisir(rnd, ACT);
     const t1 = 60 * entre(rnd, tot, 16) + pas * entre(rnd, 0, 60 / pas - 1), d = pas * entre(rnd, Math.ceil(65 / pas), Math.floor(Math.min(dmax, niveau ? 300 : 180) / pas)), t2 = t1 + d;
     if (t2 > 22 * 60) return null;
-    if (type === 'duree') return { type, t1, t2, d, id: `d-${t1}-${t2}`, enonce: `${act[0].toUpperCase() + act.slice(1)} ${v1} à <b>${hm(t1)}</b> et ${v2} à <b>${hm(t2)}</b>. <b>Combien de temps dure-t-${act.startsWith('la') ? 'elle' : 'il'} ?</b>`, saisie: true, bonne: duree(d) };
-    if (type === 'fin') return { type, t1, t2, d, id: `f-${t1}-${d}`, enonce: `${act[0].toUpperCase() + act.slice(1)} ${v1} à <b>${hm(t1)}</b> et dure <b>${duree(d)}</b>. <b>À quelle heure ${act.startsWith('le trajet') ? 'arrive-t-il' : `finit-${act.startsWith('la') ? 'elle' : 'il'}`} ?</b>`, saisie: true, bonne: hm(t2) };
-    if (type === 'debut') return { type, t1, t2, d, id: `b-${t2}-${d}`, enonce: `${act[0].toUpperCase() + act.slice(1)} dure <b>${duree(d)}</b> et ${v2} à <b>${hm(t2)}</b>. <b>À quelle heure ${act.startsWith('le trajet') ? 'part-il' : `commence-t-${act.startsWith('la') ? 'elle' : 'il'}`} ?</b>`, saisie: true, bonne: hm(t1) };
+    if (type === 'duree') return { type, t1, t2, d, id: `d-${t1}-${t2}`, enonce: `${act[0].toUpperCase() + act.slice(1)} ${v1} à <b>${hm(t1)}</b> et ${v2} à <b>${hm(t2)}</b>. <b>${act === 'le train' ? 'Combien de temps dure le trajet' : `Combien de temps dure-t-${act.startsWith('la') ? 'elle' : 'il'}`} ?</b>`, saisie: true, bonne: duree(d) };
+    if (type === 'fin') return { type, t1, t2, d, id: `f-${t1}-${d}`, enonce: `${act[0].toUpperCase() + act.slice(1)} ${v1} à <b>${hm(t1)}</b> et ${act === 'le train' ? 'le trajet dure' : 'dure'} <b>${duree(d)}</b>. <b>À quelle heure ${act === 'le train' ? 'arrive-t-il' : `finit-${act.startsWith('la') ? 'elle' : 'il'}`} ?</b>`, saisie: true, bonne: hm(t2) };
+    if (type === 'debut') return { type, t1, t2, d, id: `b-${t2}-${d}`, enonce: `${act === 'le train' ? 'Le trajet dure' : `${act[0].toUpperCase() + act.slice(1)} dure`} <b>${duree(d)}</b> et ${act === 'le train' ? 'le train ' : ''}${v2} à <b>${hm(t2)}</b>. <b>À quelle heure ${act === 'le train' ? 'part-il' : `commence-t-${act.startsWith('la') ? 'elle' : 'il'}`} ?</b>`, saisie: true, bonne: hm(t1) };
     if (type === 'minutes') {
       const m = pas * entre(rnd, Math.ceil(65 / pas), Math.floor(300 / pas)), versMin = rnd() < 0.5;
       if (versMin) return { type, m, versMin, id: `m-${m}-1`, enonce: `Combien de minutes y a-t-il dans ${grand(`${duree(m)} ?`)}`, saisie: true, bonne: String(m) };

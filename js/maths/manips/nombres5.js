@@ -157,12 +157,19 @@ export function divisionPosee(el) {
 
 // ------------------------------------------------------------ 8. estimer, puis vérifier à la calculatrice
 export function estimer(el) {
-  let a, b, op, etape;
-  const arr = (x) => { const p = 10 ** (String(x).length - 1); return Math.round(x / p) * p; };
-  const nouveau = () => { op = Math.random() < 0.5 ? '+' : '×'; a = op === '+' ? hasard(1100, 8900) : hasard(12, 99); b = op === '+' ? hasard(1100, 8900) : hasard(12, 99); etape = 0; };
+  let a, b, op, etape, faux;
+  // Comme dans les exercices : à la dizaine sous 1 000, à la centaine au-delà, et jamais un 5 à arrondir.
+  const arr = (x) => (x < 1000 ? Math.round(x / 10) * 10 : Math.round(x / 100) * 100);
+  const sans5 = (x) => (x < 1000 ? x % 10 !== 5 : Math.floor((x % 100) / 10) !== 5);
+  const nouveau = () => {
+    op = Math.random() < 0.5 ? '+' : '×';
+    do { a = op === '+' ? hasard(1100, 8900) : hasard(12, 99); b = op === '+' ? hasard(1100, 8900) : hasard(12, 99); } while (!sans5(a) || !sans5(b));
+    faux = Math.random() < 0.4; etape = 0;
+  };
   const afficher = () => {
-    const est = op === '+' ? arr(a) + arr(b) : arr(a) * arr(b), exact = op === '+' ? a + b : a * b;
-    const msg = [`Combien environ ? Arrondis d'abord les nombres.`, `J'arrondis : ${espacer(arr(a))} ${op} ${espacer(arr(b))} = ${espacer(est)}.`, `La calculatrice affiche ${espacer(exact)}. C'est proche de ${espacer(est)} : le résultat est plausible.`][etape];
+    const est = op === '+' ? arr(a) + arr(b) : arr(a) * arr(b), exact = op === '+' ? a + b : a * b, aff = faux ? exact * 10 : exact;
+    const fin = faux ? `La calculatrice affiche ${espacer(aff)}. C'est très loin de ${espacer(est)} : ce résultat ne peut pas être juste. Une touche a été mal tapée.` : `La calculatrice affiche ${espacer(aff)}. C'est proche de ${espacer(est)} : le résultat est sans doute juste.`;
+    const msg = [`Combien environ ? Arrondis d'abord les nombres.`, `J'arrondis : ${espacer(arr(a))} ${op} ${espacer(arr(b))} = ${espacer(est)}.`, fin][etape];
     el.innerHTML = `<p class="m-nb">${espacer(a)} ${op} ${espacer(b)}</p><p class="bulle" aria-live="polite">${msg}</p>
 <div class="actions">${btn(`data-a="suite" ${etape === 2 ? 'disabled' : ''}`, etape === 0 ? 'Estimer' : 'Calculatrice')}${btn('data-a="n"', 'Un autre calcul')}</div>`;
   };

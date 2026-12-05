@@ -88,7 +88,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const txt = (m) => `${maj(depl(m[0]))}, puis ${depl(m[1])}`;
       const fx = melanger(faux, rnd).slice(0, 2).map(txt);
       if (fx.length < 2 || new Set(fx).size < 2) return null;
-      return situation({ id: `ch-${a}-${b}`, histoire: `${qui} habite la maison. ${maj(il(qui))} veut aller au parc.`, question: `Quel itinéraire ${il(qui) === 'elle' ? 'la' : 'le'} mène au parc ?${dessin(plan(lieux))}`, choix: melanger([txt(bon), ...fx], rnd), bonne: txt(bon), pourquoi: `La maison est en ${a}, le parc en ${b}. De la colonne ${LETTRES[c1]} à la colonne ${LETTRES[c2]} : ${pl(Math.abs(x), 'case')} ${vers(hx)}. De la ligne ${l1} à la ligne ${l2} : ${pl(Math.abs(y), 'case')} ${vers(hy)}.`, sorte: 'chemin', a, b });
+      return situation({ id: `ch-${a}-${b}`, histoire: `${qui} habite la maison. ${maj(il(qui))} veut aller au parc.`, question: `Quel itinéraire ${il(qui) === 'elle' ? 'la' : 'le'} mène au parc ?${dessin(plan(lieux))}`, choix: melanger([txt(bon), ...fx], rnd), bonne: txt(bon), pourquoi: `La maison est en ${a}, le parc en ${b}. De la colonne ${LETTRES[c1]} à la colonne ${LETTRES[c2]}, il y a ${pl(Math.abs(x), 'case')} ${vers(hx)}. De la ligne ${l1} à la ligne ${l2}, il y a ${pl(Math.abs(y), 'case')} ${vers(hy)}.`, sorte: 'chemin', a, b });
     }
     if (type === 'vue') {
       const v = choisir(rnd, ['face', 'dos', 'profil']), ch = choisir(rnd, ['#6b4423', '#e0b040', '#222', '#c0532a']), pu = choisir(rnd, ['#2f6fe0', '#2e8b57', '#e0533f', '#8a4fd8']), sens = choisir(rnd, [1, -1]);

@@ -27,7 +27,7 @@ const NOM = { 'x0,1': '× 0,1', 'x0,5': '× 0,5', 'x0,25': '× 0,25', x250: '× 
 const PAR_NIVEAU = [['x0,1', 'x0,5', 'd0,1', 'd0,5'], ['x0,25', 'd0,25', 'x250', 'd0,5', 'd0,1', 'x0,5'], Object.keys(A)];
 // Calculs à connaitre : [écriture avec …, réponse, pourquoi].
 const CONNUS = [
-  ['4 × 0,25 = …', '1', '4 quarts font 1.'], ['8 × 0,125 = …', '1', '8 × 0,125 = 1 : 0,125, c\'est un huitième.'], ['2 × 0,5 = …', '1', '2 moitiés font 1.'],
+  ['4 × 0,25 = …', '1', '4 quarts font 1.'], ['8 × 0,125 = …', '1', '0,125, c\'est un huitième, et 8 huitièmes font 1.'], ['2 × 0,5 = …', '1', '2 moitiés font 1.'],
   ['… × 0,125 = 1', '8', 'Il faut 8 huitièmes pour faire 1.'], ['… × 0,25 = 1', '4', 'Il faut 4 quarts pour faire 1.'],
   ['16 × 0,125 = …', '2', '8 × 0,125 = 1, donc 16 × 0,125 = 2.'], ['24 × 0,125 = …', '3', '8 × 0,125 = 1, donc 24 × 0,125 = 3.'], ['12 × 0,25 = …', '3', '4 × 0,25 = 1, donc 12 × 0,25 = 3.'],
   ['4 × 0,125 = …', '0,5', '8 × 0,125 = 1, donc 4 × 0,125 = la moitié de 1 = 0,5.'], ['40 × 0,25 = …', '10', '4 × 0,25 = 1, donc 40 × 0,25 = 10.'],
@@ -68,7 +68,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 function pb(rnd) {
   const qui = prenom(rnd), s = choisir(rnd, ['verres', 'paquets', 'demi']);
   if (s === 'verres') { const l = entre(rnd, 2, 9); return probleme({ id: `pb-v-${l}`, histoire: `${qui} verse ${l} litres de jus dans des verres de 0,25 litre.`, question: 'Combien de verres remplit-' + il(qui) + ' ?', calcul: `${l} : 0,25`, bonne: String(l * 4), cherche: 'le nombre de verres : combien de fois 0,25 l dans ' + l + ' l.', etapes: ['Dans 1 litre, il y a 4 verres de 0,25 l', `${l} : 0,25 = ${l} × 4 = ${l * 4}`], phrase: `${qui} remplit ${l * 4} verres.` }); }
-  if (s === 'paquets') { const n = entre(rnd, 3, 16); return probleme({ id: `pb-p-${n}`, histoire: `Un paquet de biscuits pèse 250 g. ${qui} achète ${n} paquets.`, question: 'Combien de grammes pèsent tous les paquets ?', calcul: `${n} × 250`, bonne: String(n * 250), cherche: 'la masse de tous les paquets.', etapes: [`${n} × 1 000 = ${e(n * 1000)}`, `${e(n * 1000)} : 4 = ${e(n * 250)} g`], phrase: `Les paquets pèsent ${e(n * 250)} g.` }); }
+  if (s === 'paquets') { const n = entre(rnd, 3, 16); return probleme({ id: `pb-p-${n}`, histoire: `Un paquet de biscuits pèse 250 g. ${qui} achète ${n} paquets.`, question: 'Combien de grammes pèsent tous les paquets ?', calcul: `${n} × 250`, bonne: String(n * 250), cherche: 'la masse de tous les paquets.', etapes: ['250 g, c\'est 1 000 g divisé par 4.', `${n} × 1 000 = ${e(n * 1000)}`, `${e(n * 1000)} : 4 = ${e(n * 250)} g`], phrase: `Les paquets pèsent ${e(n * 250)} g.` }); }
   const m = entre(rnd, 3, 20);
   return probleme({ id: `pb-d-${m}`, histoire: `Pour un bricolage, ${qui} coupe une ficelle de ${m} m en morceaux de 0,5 m.`, question: 'Combien de morceaux obtient-' + il(qui) + ' ?', calcul: `${m} : 0,5`, bonne: String(m * 2), cherche: 'combien de fois 0,5 m dans ' + m + ' m.', etapes: ['Dans 1 m, il y a 2 morceaux de 0,5 m', `${m} : 0,5 = ${m} × 2 = ${m * 2}`], phrase: `${qui} obtient ${m * 2} morceaux.` });
 }
@@ -86,6 +86,6 @@ export function explication(q) {
   }
   if (q.type === 'astuce') return `<p>« ${NOM[q.a]} » : <b>${q.bonne}</b>. ${q.a.startsWith('d') ? `Diviser par ${NOM[q.a].slice(2)}, c'est chercher combien de fois ${NOM[q.a].slice(2)} il y a dans le nombre.` : q.a === 'x250' ? '250 = 1 000 : 4.' : `Multiplier par ${NOM[q.a].slice(2)}, c'est prendre une partie du nombre.`}</p>`;
   if (q.type === 'connu') return `<p>${q.pq} Réponse : <b>${q.bonne}</b>.</p>`;
-  return q.add ? `<p>Il manque ${q.bonne} pour aller de ${dec(q.a)} à 1 : ${dec(q.a)} + <b>${q.bonne}</b> = 1.</p>` : `<p>Il faut ${q.f} fois ce nombre pour faire 1 : ${q.f} × <b>${q.bonne}</b> = 1 (1 : ${q.f} = ${q.bonne}).</p>`;
+  return q.add ? `<p>Il manque ${q.bonne} pour aller de ${dec(q.a)} à 1, car ${dec(q.a)} + <b>${q.bonne}</b> = 1.</p>` : `<p>Il faut ${q.f} fois ce nombre pour faire 1. ${q.f} × <b>${q.bonne}</b> = 1, car 1 : ${q.f} = ${q.bonne}.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

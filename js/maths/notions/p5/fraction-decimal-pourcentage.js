@@ -55,7 +55,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (sorte === 'quarts') { const n = 4 * entre(rnd, 5, 7); return probleme({ id: `pb-q-${n}`, histoire: `La classe de ${qui} compte ${n} élèves. Les 3/4 des élèves mangent à la cantine.`, question: 'Combien d\'élèves mangent à la cantine ?', calcul: `${n} : 4 × 3`, bonne: String(n * 3 / 4), cherche: `3/4 de ${n} : je cherche 1/4 (je divise par 4), puis 3/4 (je multiplie par 3).`, etapes: [`${n} : 4 = ${n / 4}`, `${n / 4} × 3 = ${n * 3 / 4}`], phrase: `${n * 3 / 4} élèves mangent à la cantine (75 % de la classe).` }); }
     if (sorte === 'cinquiemes') { const n = 5 * entre(rnd, 4, 12); return probleme({ id: `pb-c-${n}`, histoire: `${qui} a ${n} billes. Les 2/5 de ses billes sont bleues.`, question: `Combien de billes bleues a-t-${il(qui)} ?`, calcul: `${n} : 5 × 2`, bonne: String(n * 2 / 5), cherche: `2/5 de ${n} : je divise par 5, puis je multiplie par 2.`, etapes: [`${n} : 5 = ${n / 5}`, `${n / 5} × 2 = ${n * 2 / 5}`], phrase: `${n * 2 / 5} billes sont bleues.` }); }
     const n = 10 * entre(rnd, 3, 15);
-    return probleme({ id: `pb-d-${n}`, histoire: `L'école reçoit ${n} livres. 0,3 des livres, c'est-à-dire 3/10, sont des bandes dessinées.`, question: 'Combien de bandes dessinées l\'école reçoit-elle ?', calcul: `${n} : 10 × 3`, bonne: String(n * 3 / 10), cherche: `3/10 de ${n} : je divise par 10, puis je multiplie par 3.`, etapes: [`${n} : 10 = ${n / 10}`, `${n / 10} × 3 = ${n * 3 / 10}`], phrase: `L'école reçoit ${n * 3 / 10} bandes dessinées (30 %).` });
+    return probleme({ id: `pb-d-${n}`, histoire: `L'école reçoit ${n} livres. Trois dixièmes des livres (3/10, c'est-à-dire 0,3) sont des bandes dessinées.`, question: 'Combien de bandes dessinées l\'école reçoit-elle ?', calcul: `${n} : 10 × 3`, bonne: String(n * 3 / 10), cherche: `3/10 de ${n} : je divise par 10, puis je multiplie par 3.`, etapes: [`${n} : 10 = ${n / 10}`, `${n / 10} × 3 = ${n * 3 / 10}`], phrase: `L'école reçoit ${n * 3 / 10} bandes dessinées (30 %).` });
   });
 }
 
@@ -70,8 +70,9 @@ export function estJuste(q, r) {
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'carre') return `<p>${q.k} cases sur 100 : ${q.k}/100 = ${dec(q.k)} = ${q.k} %. Réponse : <b>${q.bonne}</b>.</p>`;
-  if (q.type === 'comparer') return `<p>J'écris tout en pourcentage : ${q.ea} = ${q.pa} % et ${q.eb} = ${q.pb} %. Donc ${q.ea} <b>${signeHtml(q.bonne)}</b> ${q.eb}.</p>`;
+  if (q.type === 'comparer') return `<p>J'écris tout en pourcentage : ${q.ea.endsWith('%') ? q.ea : `${q.ea} = ${q.pa} %`} et ${q.eb.endsWith('%') ? q.eb : `${q.eb} = ${q.pb} %`}. Donc ${q.ea} <b>${signeHtml(q.bonne)}</b> ${q.eb}.</p>`;
   const pt = q.pt, p = q.p;
+  if (['d-p', 'p-d'].includes(q.sorte) || (q.type === 'egale' && q.forme === 'decimal')) return `<p>${dec(p)}, ce sont ${p} centièmes : ${dec(p)} = ${frac(p, 100)} = ${p} %. Réponse : <b>${q.bonne}</b>.</p>`;
   return `<p>Je cherche la fraction sur 100 : ${frac(...pt)} = ${frac(pt[0] * (100 / pt[1]), 100)} (je multiplie en haut et en bas par ${100 / pt[1]}). Donc ${frac(...pt)} = ${dec(p)} = ${p} %. Réponse : <b>${q.bonne}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

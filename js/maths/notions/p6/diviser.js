@@ -82,7 +82,7 @@ function pb(rnd, niveau) {
   const n = niveau ? entre(rnd, 12, 20) : entre(rnd, 4, 9), Q = entre(rnd, 51, 189);
   if (Q % 10 === 0) return null;
   const D = Q * n;
-  return probleme({ id: `pb-k-${D}-${n}`, histoire: `Une classe de ${n} élèves paie ${fmt(D * 10, 2)} € pour une sortie. Chaque élève paie la même somme.`, question: 'Combien paie chaque élève, en euros ?', calcul: `${dx(D)} : ${n}`, bonne: dx(Q), cherche: 'la part d\'un élève : je divise le prix par ' + n + '.', etapes: etapes(D, n).lignes, phrase: `Chaque élève paie ${fmt(Q * 10, 2)} €.` });
+  return probleme({ id: `pb-k-${D}-${n}`, histoire: `Un groupe de ${n} élèves paie ${fmt(D * 10, 2)} € pour une sortie. Chaque élève paie la même somme.`, question: 'Combien paie chaque élève, en euros ?', calcul: `${dx(D)} : ${n}`, bonne: dx(Q), cherche: 'la part d\'un élève : je divise le prix par ' + n + '.', etapes: etapes(D, n).lignes, phrase: `Chaque élève paie ${fmt(Q * 10, 2)} €.` });
 }
 
 export function estJuste(q, r) {

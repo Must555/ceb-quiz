@@ -27,7 +27,7 @@ function pourquoi(n, d) {
 }
 // Vérités et faussetés sur les tables (pour « quelle phrase est vraie ? »).
 const PHRASES = {
-  2: [['Tous les résultats sont pairs.', 'Tous les résultats finissent par 0 ou 5.'], ['Ils finissent par 0, 2, 4, 6 ou 8.', 'Ils finissent tous par 2.']],
+  2: [['Tous les résultats sont pairs.', 'Tous les résultats finissent par 0 ou 5.'], ['Les résultats finissent par 0, 2, 4, 6 ou 8.', 'Les résultats finissent tous par 2.']],
   5: [['Les résultats finissent par 0 ou par 5.', 'Les résultats sont tous impairs.'], ['Un résultat sur deux finit par 0.', 'Les résultats finissent par 5 seulement.']],
   9: [['La somme des chiffres de chaque résultat fait 9.', 'Les résultats sont tous impairs.'], ['Le chiffre des dizaines augmente de 1 et celui des unités diminue de 1.', 'Les résultats finissent tous par 9.']],
   3: [['La somme des chiffres fait 3, 6 ou 9.', 'Les résultats sont tous impairs.']],
@@ -108,7 +108,7 @@ export function explication(q) {
   if (q.type === 'table') return `<p>${pourquoi(q.n, q.d)} ${q.bonne === 'Oui' ? `Oui : ${q.d} × ${q.n / q.d} = ${q.n}.` : `Non : ${q.n} n'est pas dans la table de ${q.d}.`}</p>`;
   if (q.type === 'intrus') return `<p>${pourquoi(q.faux, q.d)} Les trois autres sont dans la table de ${q.d}. L'intrus est <b>${q.faux}</b>.</p>`;
   if (q.type === 'phrase') return `<p>Je vérifie sur quelques résultats de la table de ${q.d} (${[1, 2, 3, 4, 5, 6].map((k) => k * q.d).join(', ')}…) : <b>${q.vrai}</b></p>`;
-  if (q.type === 'unites8') return `<p>Les unités de la table de 8 : 8, 6, 4, 2, 0, puis encore 8, 6, 4, 2, 0. 8 × ${q.k} = ${8 * q.k} : il finit par <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'unites8') return `<p>Dans la table de 8, les unités sont 8, 6, 4, 2, 0, puis encore 8, 6, 4, 2, 0. 8 × ${q.k} = ${8 * q.k}, donc il finit par <b>${q.bonne}</b>.</p>`;
   const pas = q.sorte === '×' ? `on multiplie par ${q.k}` : q.sorte === '+' ? `on ajoute ${dec(q.p)}` : `on retire ${dec(q.p)}`;
   return `<p>Je regarde comment on passe d'un nombre au suivant, sur plusieurs nombres : ${pas} à chaque fois (règle <b>${q.regle}</b>).</p><p class="suite-l">${q.s.map(dec).join(' ; ')}</p>`;
 }

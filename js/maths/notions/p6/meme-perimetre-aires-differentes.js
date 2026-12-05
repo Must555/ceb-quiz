@@ -61,7 +61,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'perimetre') return `<p>Périmètre = (longueur + largeur) × 2 = (${q.L} + ${q.l}) × 2 = <b>${q.bonne} ${q.u}</b> (une longueur).</p>`;
   if (q.type === 'aire') return `<p>Aire = longueur × largeur = ${q.L} × ${q.l} = <b>${q.bonne} ${q.u}²</b>.</p>`;
-  if (q.type === 'meme') return `<p>Même périmètre : la longueur + la largeur doit faire ${q.L + q.l} ${q.u}, comme ${q.L} + ${q.l}. ${q.bon[0]} + ${q.bon[1]} = ${q.L + q.l} : <b>${q.bonne}</b>. Mais l'aire change : ${q.L * q.l} ${q.u}² et ${q.bon[0] * q.bon[1]} ${q.u}².</p>`;
+  if (q.type === 'meme') return `<p>Même périmètre : la longueur + la largeur doit faire ${q.L + q.l} ${q.u}, comme ${q.L} + ${q.l}. ${q.bon[0]} + ${q.bon[1]} = ${q.L + q.l}, donc <b>${q.bonne}</b> convient. Mais l'aire change : ${q.L * q.l} ${q.u}² et ${q.bon[0] * q.bon[1]} ${q.u}².</p>`;
   return `<p>Je calcule les aires : ${q.rects.map(([a, b]) => `${a} × ${b} = ${a * b} ${q.u}²`).join(' ; ')}. La plus grande : <b>${q.bonne}</b> (le plus proche d'un carré).</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

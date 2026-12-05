@@ -57,9 +57,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, d, id: `p-${d}`, enonce: `On divise un nombre par <b>${d}</b>. Quel reste est possible ?`, choix: restes.map(String), bonne: String(bon) };
     }
     if (type === 'partage') { // que faire du reste ? (situation)
-      const qui = prenom(rnd), p = entre(rnd, 3, 6), eleves = entre(rnd, 4, 9) * p + entre(rnd, 1, p - 1), q = Math.floor(eleves / p);
+      const qui = prenom(rnd), p = choisir(rnd, [3, 4]), eleves = entre(rnd, 4, 9) * p + entre(rnd, 1, p - 1), q = Math.floor(eleves / p);
       const choix = melanger([String(q), String(q + 1), String(q - 1)], rnd);
-      return { type: 'situation', id: `s-${eleves}-${p}`, enonce: `<span class="histoire">${eleves} élèves partent en excursion. Chaque voiture emmène ${p} élèves. ${qui} se demande combien de voitures il faut.</span> <b>Combien de voitures faut-il pour emmener tout le monde ?</b>`, choix, bonne: String(q + 1), pourquoi: `${eleves} : ${p} = ${q} reste ${eleves - q * p}. ${q} voitures sont pleines, mais il reste ${eleves - q * p} élève${eleves - q * p > 1 ? 's' : ''} : il faut une voiture de plus, donc ${q + 1} voitures.` };
+      return { type: 'situation', id: `s-${eleves}-${p}`, enonce: `<span class="histoire">${eleves} élèves partent en excursion. Chaque voiture emmène ${p} élèves.</span> <b>Combien de voitures faut-il pour emmener tout le monde ?</b>`, choix, bonne: String(q + 1), pourquoi: `${eleves} : ${p} = ${q} reste ${eleves - q * p}. ${q} voitures sont pleines, mais il reste ${eleves - q * p} élève${eleves - q * p > 1 ? 's' : ''} : il faut une voiture de plus, donc ${q + 1} voitures.` };
     }
     // Problème : partage exact.
     const qui = prenom(rnd), q = entre(rnd, 12, niveau === 0 ? 99 : 250), n2 = q * d;

@@ -19,7 +19,7 @@ export function estJuste(q, r) {
 }
 const VIE = [
   ['Pour tracer un cercle de 6 cm de rayon, de combien ouvres-tu ton compas ?', ['6 cm', '3 cm', '12 cm'], '6 cm', 'L\'écart entre la pointe et la mine du compas, c\'est le rayon : 6 cm.'],
-  ['Pour tracer un cercle de 6 cm de diamètre, de combien ouvres-tu ton compas ?', ['3 cm', '6 cm', '12 cm'], '3 cm', 'Le compas s\'ouvre du rayon : 6 : 2 = 3 cm.'],
+  ['Pour tracer un cercle de 6 cm de diamètre, de combien ouvres-tu ton compas ?', ['3 cm', '6 cm', '12 cm'], '3 cm', 'J\'ouvre le compas de la longueur du rayon : 6 : 2 = 3 cm.'],
   ['Où pique-t-on la pointe du compas pour tracer un cercle ?', ['au centre', 'sur le cercle', 'n\'importe où'], 'au centre', 'La pointe reste au centre ; la mine tourne et trace le cercle.'],
   ['Tous les points d\'un cercle sont…', ['à la même distance du centre', 'à des distances différentes du centre', 'sur une droite'], 'à la même distance du centre', 'C\'est ce qui fait un cercle : chaque point est à un rayon du centre.'],
   ['Combien de diamètres peut-on tracer dans un cercle ?', ['autant qu\'on veut', '1', '2'], 'autant qu\'on veut', 'Tout segment qui passe par le centre et va d\'un bord à l\'autre est un diamètre : il y en a autant qu\'on veut.'],
@@ -56,8 +56,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'ouverture') { // situation : quelle ouverture pour un triangle équilatéral / isocèle ?
       const l = entre(rnd, 4, 8), equi = rnd() < 0.5, m = l + entre(rnd, 1, 3);
       return equi
-        ? situation({ id: `u-e-${l}`, question: `Je veux tracer au compas un triangle <b>équilatéral</b> ABC sur le segment [AB] de ${l} cm. De combien j'ouvre le compas ?`, choix: [`${l} cm`, `${2 * l} cm`, `${l / 2} cm`.replace('.', ',')], bonne: `${l} cm`, pourquoi: `Les 3 côtés doivent mesurer ${l} cm : j'ouvre le compas de la longueur AB, ${l} cm.` })
-        : situation({ id: `u-i-${l}-${m}`, question: `Je veux tracer au compas un triangle <b>isocèle</b> ABC sur [AB] de ${l} cm, avec AC = BC = ${m} cm. De combien j'ouvre le compas pour les deux arcs ?`, choix: [`${m} cm`, `${l} cm`, `${l + m} cm`], bonne: `${m} cm`, pourquoi: `Les deux arcs donnent AC et BC : j'ouvre le compas de ${m} cm et je garde la même ouverture.` });
+        ? situation({ id: `u-e-${l}`, question: `Je veux tracer au compas un triangle <b>équilatéral</b> ABC à partir du segment [AB] de ${l} cm. De combien j'ouvre le compas ?`, choix: [`${l} cm`, `${2 * l} cm`, `${l / 2} cm`.replace('.', ',')], bonne: `${l} cm`, pourquoi: `Les 3 côtés doivent mesurer ${l} cm : j'ouvre le compas de la longueur AB, ${l} cm.` })
+        : situation({ id: `u-i-${l}-${m}`, question: `Je veux tracer au compas un triangle <b>isocèle</b> ABC à partir du segment [AB] de ${l} cm, avec AC = BC = ${m} cm. De combien j'ouvre le compas pour les deux arcs ?`, choix: [`${m} cm`, `${l} cm`, `${l + m} cm`], bonne: `${m} cm`, pourquoi: `Les deux arcs donnent AC et BC : j'ouvre le compas de ${m} cm et je garde la même ouverture.` });
     }
     if (type === 'triangle') {
       const [f, bonne, p] = choisir(rnd, TRI), l = entre(rnd, 4, 7), m = l + entre(rnd, 1, 2);
@@ -74,6 +74,6 @@ export function explication(q) {
   if (q.type === 'nom') return `<p>${{ rayon: 'Le trait va du centre jusqu\'au cercle : c\'est <b>un rayon</b>.', diametre: 'Le trait traverse le cercle en passant par le centre : c\'est <b>un diamètre</b>.', autre: 'Le trait relie deux points du cercle sans passer par le centre : ce n\'est <b>ni un rayon ni un diamètre</b>.' }[q.sorte]}</p>`;
   if (q.type === 'centre') return `<p>Le centre est le point qui est à la même distance de tous les points du cercle : c'est le point <b>${q.bonne}</b>, au milieu.</p>`;
   if (q.type === 'calcul') return q.versD ? `<p>Diamètre = 2 × rayon = 2 × ${cm(q.r)} = <b>${cm(q.v)}</b>.</p>` : `<p>Rayon = diamètre : 2 = ${cm(2 * q.r)} : 2 = <b>${cm(q.v)}</b>.</p>`;
-  return `<p>Le compas s'ouvre du <b>rayon</b>, pas du diamètre : ${cm(q.d)} : 2 = <b>${cm(q.v)}</b>.</p>`;
+  return `<p>J'ouvre le compas de la longueur du <b>rayon</b>, pas du diamètre : ${cm(q.d)} : 2 = <b>${cm(q.v)}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'situation' ? q.pourquoi : '');

@@ -4,7 +4,7 @@
 // le nombre 1 additivement et multiplicativement ; bloc 3.2 : décompositions de 1 en dixièmes).
 // Les nombres sont gardés en millièmes entiers. L'arrondi n'est jamais demandé quand le chiffre des centièmes est 5.
 import { entre, choisir, melanger, sansDoublon, lireNombre, grand, choisirType } from '../../outils.js';
-import { deuxPrenoms, probleme, explicationProbleme } from '../../contextes.js';
+import { deuxPrenoms, probleme, explicationProbleme, il } from '../../contextes.js';
 import { dec } from './decimaux-millieme.js';
 import { espacer } from '../../lettres.js';
 
@@ -80,7 +80,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     const [epreuve, c1, c2] = choisir(rnd, CHRONO), e = entre(rnd, c1, c2), x = e * 1000 + entre(rnd, 1, 9) * 10, y = e * 1000 + entre(rnd, 1, 9) * 100;
     const g = x < y ? a : b;
-    return probleme({ id: `pb-c-${x}-${y}`, histoire: `À la ${epreuve}, ${a} a mis ${dec(x)} secondes et ${b} ${dec(y)} secondes.`, question: 'Qui a été le plus rapide ?', calcul: `${dec(Math.min(x, y))} < ${dec(Math.max(x, y))}`, choix: [a, b], bonne: g, cherche: 'le plus petit temps (le plus rapide met le moins de temps).', etapes: [`${dec(x)} = ${dec(x)}${dec(x).split(',')[1].length === 1 ? '0' : ''} ; ${dec(y)} = ${dec(y)}${dec(y).split(',')[1].length === 1 ? '0' : ''}`, `${dec(Math.min(x, y))} < ${dec(Math.max(x, y))}`], phrase: `${g} a été le plus rapide.` });
+    return probleme({ id: `pb-c-${x}-${y}`, histoire: `À la ${epreuve}, ${a} a mis ${dec(x)} secondes et ${b} ${dec(y)} secondes.`, question: 'Qui a été le plus rapide ?', calcul: `${dec(Math.min(x, y))} < ${dec(Math.max(x, y))}`, choix: [a, b], bonne: g, cherche: 'le plus petit temps (le plus rapide met le moins de temps).', etapes: [`${dec(x)} = ${dec(x)}${dec(x).split(',')[1].length === 1 ? '0' : ''} ; ${dec(y)} = ${dec(y)}${dec(y).split(',')[1].length === 1 ? '0' : ''}`, `${dec(Math.min(x, y))} < ${dec(Math.max(x, y))}`], phrase: `${g} a été ${il(g) === 'elle' ? 'la' : 'le'} plus rapide.` });
   });
 }
 

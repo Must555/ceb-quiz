@@ -108,7 +108,7 @@
    ],
    [
     "diagonale",
-    "un trait qui relie deux sommets qui ne se touchent pas, d'un coin au coin d'en face."
+    "un trait qui relie deux sommets qui ne sont pas voisins, d'un coin au coin d'en face."
    ],
    [
     "médiane",
@@ -653,7 +653,7 @@
    ],
    [
     "côté opposé",
-    "le côté d'en face, celui qui ne touche pas."
+    "le côté en face d'un sommet, celui qui ne le touche pas."
    ],
    [
     "se superposer",
@@ -1870,7 +1870,7 @@
    ],
    [
     "préfixes",
-    "le début du nom d'une unité, qui dit sa taille. Kilo veut dire × 1 000, hecto × 100, déca × 10. Déci veut dire : 10, centi : 100, milli : 1 000."
+    "le début du nom d'une unité, qui dit sa taille. Kilo veut dire × 1 000, hecto × 100, déca × 10. Déci veut dire « divisé par 10 », centi « divisé par 100 », milli « divisé par 1 000 »."
    ]
   ]
  },

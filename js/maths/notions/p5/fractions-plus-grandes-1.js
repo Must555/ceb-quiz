@@ -60,6 +60,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const meme = rnd() < 0.5 ? 'den' : 'num';
       let a, b, c, e;
       if (meme === 'den') { a = entre(rnd, 1, 2 * d); c = entre(rnd, 1, 2 * d); b = d; e = d; } else { a = entre(rnd, 2, 9); c = a; b = choisir(rnd, D); e = choisir(rnd, D); }
+      if (a === c && b === e) return null; // deux fois la même fraction
       if (a * e === c * b && rnd() < 0.7) return null;
       const sg = a * e < c * b ? '<' : a * e > c * b ? '>' : '=';
       return { type, meme, a, b, c, e, id: `r-${a}-${b}-${c}-${e}`, enonce: `Quel signe faut-il mettre ?${grand(`${frac(a, b)} … ${frac(c, e)}`)}`, consigneVoix: `${a} sur ${b}, ${c} sur ${e} : quel signe ?`, choix: ['<', '>', '='], bonne: sg };
@@ -68,9 +69,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const qui = prenom(rnd), sorte = choisir(rnd, ['pizzas', 'ruban', 'somme']);
     if (sorte === 'pizzas') { const k = entre(rnd, 3, 6), a = choisir(rnd, [1, 3]), dd = 4; return probleme({ id: `pb-p-${k}-${a}`, histoire: `${k} enfants mangent chacun ${f(a, dd)} de pizza.`, question: 'Quelle quantité de pizza mangent-ils en tout ? (Écris une fraction.)', calcul: `${k} × ${a}`, bonne: f(k * a, dd), frac: true, n: k * a, d: dd, cherche: `${k} fois ${f(a, dd)} de pizza.`, etapes: [`${k} × ${f(a, dd)} = ${f(k * a, dd)}`, ...(k * a > dd ? [`${f(k * a, dd)} = ${Math.floor(k * a / dd)} + ${f(k * a % dd, dd)}`.replace(' + 0/4', '')] : [])], phrase: `Ils mangent ${f(k * a, dd)} de pizza${k * a % dd === 0 ? ` (${k * a / dd} pizzas entières)` : k * a > dd ? `, c'est-à-dire ${Math.floor(k * a / dd)} pizza${Math.floor(k * a / dd) > 1 ? 's' : ''} et ${f(k * a % dd, dd)}` : ''}.` }); }
     if (sorte === 'ruban') { const dd = choisir(rnd, [4, 5, 10]), k = entre(rnd, 3, 8), a = entre(rnd, 1, dd - 1); if (k * a <= dd) return null; return probleme({ id: `pb-r-${k}-${a}-${dd}`, histoire: `${qui} coupe ${k} morceaux de ruban de ${f(a, dd)} de mètre chacun.`, question: `Quelle longueur de ruban a-t-${il(qui)} coupée en tout ? (Écris une fraction de mètre.)`, calcul: `${k} × ${a}`, bonne: f(k * a, dd), frac: true, n: k * a, d: dd, cherche: `${k} fois ${f(a, dd)} m.`, etapes: [`${k} × ${f(a, dd)} = ${f(k * a, dd)}`], phrase: `${qui} a coupé ${f(k * a, dd)} m de ruban, c'est plus que 1 m.` }); }
-    const dd = choisir(rnd, [3, 4, 6]), a = entre(rnd, 1, dd), b = entre(rnd, 1, dd);
+    const dd = choisir(rnd, [3, 4, 6]), a = entre(rnd, 1, dd - 1), b = entre(rnd, 1, dd - 1);
     if (a + b <= dd) return null;
-    return probleme({ id: `pb-s-${a}-${b}-${dd}`, histoire: `${qui} boit ${f(a, dd)} de litre de jus le matin et ${f(b, dd)} de litre le soir.`, question: 'Quelle quantité de jus boit-' + il(qui) + ' en tout ? (Écris une fraction de litre.)', calcul: `${a} + ${b}`, bonne: f(a + b, dd), frac: true, n: a + b, d: dd, cherche: `${f(a, dd)} + ${f(b, dd)} : même dénominateur.`, etapes: [`${a} + ${b} = ${a + b}`, `${f(a, dd)} + ${f(b, dd)} = ${f(a + b, dd)}`], phrase: `${qui} boit ${f(a + b, dd)} de litre de jus, plus d'un litre.` });
+    return probleme({ id: `pb-s-${a}-${b}-${dd}`, histoire: `${qui} verse ${f(a, dd)} de litre de jus dans une grande carafe, puis encore ${f(b, dd)} de litre.`, question: 'Quelle quantité de jus y a-t-il dans la carafe ? (Écris une fraction de litre.)', calcul: `${a} + ${b}`, bonne: f(a + b, dd), frac: true, n: a + b, d: dd, cherche: `${f(a, dd)} + ${f(b, dd)} : même dénominateur.`, etapes: [`${a} + ${b} = ${a + b}`, `${f(a, dd)} + ${f(b, dd)} = ${f(a + b, dd)}`], phrase: `${qui} boit ${f(a + b, dd)} de litre de jus, plus d'un litre.` });
   });
 }
 
@@ -89,7 +90,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   const simp = q.n && q.d ? simplifier(q.n, q.d) : null, s = simp && simp[1] !== q.d ? ` = ${frac(...simp)}` : '';
   const [sn, sd] = simp ?? [q.n, q.d], ent = q.n && q.d && q.n > q.d ? ` = ${Math.floor(sn / sd)}${sn % sd ? ` + ${frac(sn % sd, sd)}` : ''}` : '';
-  if (q.type === 'compare1') return `<p>Le dénominateur ${q.d} : l'unité est coupée en ${q.d} parts. ${q.n} parts : ${q.n < q.d ? `moins que ${q.d}, la fraction est <b>plus petite que 1</b>` : q.n === q.d ? `exactement ${q.d}, la fraction <b>vaut 1</b>` : `plus que ${q.d}, la fraction est <b>plus grande que 1</b>`}.</p>`;
+  if (q.type === 'compare1') return `<p>Le dénominateur ${q.d} : l'unité est coupée en ${q.d} parts. ${q.n} part${q.n > 1 ? 's' : ''} : ${q.n < q.d ? `moins que ${q.d}, la fraction est <b>plus petite que 1</b>` : q.n === q.d ? `exactement ${q.d}, la fraction <b>vaut 1</b>` : `plus que ${q.d}, la fraction est <b>plus grande que 1</b>`}.</p>`;
   if (q.type === 'lire') return `<p>Chaque barre est coupée en ${q.d} parts : le dénominateur est ${q.d}. Je compte toutes les parts coloriées : ${q.n}. Réponse : <b>${frac(q.n, q.d)}</b>${ent}.</p>`;
   if (q.type === 'entier') return `<p>${frac(q.d, q.d)} = 1. Dans ${frac(q.n, q.d)}, il y a ${q.e} fois ${frac(q.d, q.d)} (${q.e * q.d} parts) et il reste ${q.r} part${q.r > 1 ? 's' : ''} : ${frac(q.n, q.d)} = <b>${q.e} + ${frac(q.r, q.d)}</b>.</p>`;
   if (q.type === 'somme') return `<p>Même dénominateur : j'additionne les numérateurs. ${q.a} + ${q.b} = ${q.n}, donc ${frac(q.a, q.d)} + ${frac(q.b, q.d)} = <b>${frac(q.n, q.d)}</b>${s}${ent}.</p>`;

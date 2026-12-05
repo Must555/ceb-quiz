@@ -169,8 +169,8 @@ export default {
   'p2/doubles-moities': [cote(cadres(8), cadres(8)), cote(cadres(7), cadres(7, 1))],
   'p2/egalites-operation-inverse': [cote(cadres(6, 4), fleche('='), rangees(10, 5)), null],
   'p2/enigmes-logiques': [
-    tableau2(['Tom', 'Zoé'], [animal('1f431', 'chat'), animal('1f436', 'chien'), animal('1f430', 'lapin')], [['', '', X], ['', '', '']]),
-    tableau2(['Tom', 'Zoé'], [animal('1f431', 'chat'), animal('1f436', 'chien'), animal('1f430', 'lapin')], [['', '', ''], [X, X, V]]),
+    tableau2(['Théo', 'Zoé'], [animal('1f431', 'chat'), animal('1f436', 'chien'), animal('1f430', 'lapin')], [['', '', X], ['', '', '']]),
+    tableau2(['Théo', 'Zoé'], [animal('1f431', 'chat'), animal('1f436', 'chien'), animal('1f430', 'lapin')], [['', '', ''], [X, X, V]]),
   ],
   'p2/ensembles-arbre-tableau-diagramme': [
     `<span class="ensembles">${groupe('Groupe 1', ['1f34e', '1f353', '1f345'])}${groupe('Groupe 2', ['1f34c', '1f34b'])}</span>`,
@@ -327,8 +327,8 @@ export default {
   'p3/symetrie-dans-quadrillage': [grilleMotifs([[[[3, 1]], 'm-bleu'], [[[8, 1]], 'm-orange']], { W: 12, H: 3, axe: 6 }), grilleMotifs([[[[4, 0], [5, 0], [5, 1], [3, 2], [4, 2], [5, 2]], 'm-bleu'], [[[7, 0], [6, 0], [6, 1], [8, 2], [7, 2], [6, 2]], 'm-orange']], { W: 12, H: 3, axe: 6 })],
   'p3/trier-deux-criteres': [null, arbre2(['Est-il rouge ?', 'Est-il rond ?'])],
   'p3/enigmes-logiques': [
-    tableau2(['Emma', 'Paul', 'Léo', 'Zoé'], ['foot', 'tennis', 'danse', 'natation'], [['', V, '', ''], ['', X, '', ''], ['', X, '', ''], ['', X, '', '']].map((l, i) => (i === 0 ? [X, V, X, X] : l))),
-    tableau2(['Emma', 'Paul', 'Léo', 'Zoé'], ['foot', 'tennis', 'danse', 'natation'], [['', '', '', ''], [X, X, X, V], ['', '', '', ''], ['', '', '', '']]),
+    tableau2(['Emma', 'Paul', 'Jules', 'Zoé'], ['foot', 'tennis', 'danse', 'natation'], [['', V, '', ''], ['', X, '', ''], ['', X, '', ''], ['', X, '', '']].map((l, i) => (i === 0 ? [X, V, X, X] : l))),
+    tableau2(['Emma', 'Paul', 'Jules', 'Zoé'], ['foot', 'tennis', 'danse', 'natation'], [['', '', '', ''], [X, X, X, V], ['', '', '', ''], ['', '', '', '']]),
   ],
   // ------------------------------------------------------------ P6 Nombres et calculs
   'p6/grands-nombres-milliards': [numeration(['milliards', 'millions', 'mille', 'unités'], [7, 305, '000', '000']), numeration(['UMi', 'CM', 'DM', 'UM', 'C', 'D', 'U'], [2, 6, 8, 4, 0, 0, 0])],

@@ -94,6 +94,8 @@ const propres = {
     const intro = `Lis les indices. Chaque enfant a une seule réponse, et elles sont toutes différentes. Remplis le tableau (✓ ou ✗) pour t'aider.<ul class="indices">${lignes.map((l) => `<li>${l}</li>`).join('')}</ul>`;
     const grille = tableau2(enf, titres, enf.map(() => titres.map(() => vide)));
     const sorte = choisir(rnd, ['qui', 'quoi']), k = entre(rnd, 0, n - 1), question = sorte === 'qui' ? th.qui(choses[k]) : th.quoi(enf[k]);
+    // La réponse ne doit pas être donnée telle quelle par un indice « oui ».
+    if (g.ind.some((i) => i.cases.some(([e, c, v]) => v && (sorte === 'qui' ? c === k : e === k)))) return null;
     const bonne = sorte === 'qui' ? enf[g.sol.indexOf(k)] : titres[g.sol[k]];
     return { type: 'enigme', t, n, enf, titres, sol: g.sol, sorte, k, id: `e${n}-${t}-${g.sol.join('')}-${g.ind.map((i) => i.sorte + i.cases.flat().map(Number).join('')).sort().join('.')}-${sorte}${k}`, enonce: `${intro}<b>${question}</b>${dessin(grille)}`, consigneVoix: `${lignes.join(' ')} ${question}`, choix: sorte === 'qui' ? [...enf] : [...titres], bonne };
   },

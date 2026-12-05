@@ -4,7 +4,7 @@
  "id": "aire-losange-trapeze",
  "titre": "L'aire du losange et du trapèze",
  "emoji": "1f537",
- "miseAJour": "2026-12-04",
+ "miseAJour": "2026-12-05",
  "seo": {
   "titre": "L'aire du losange et du trapèze – Maths 6e",
   "description": "Aire du losange avec ses diagonales, aire du trapèze avec ses deux bases et sa hauteur, en lien avec le rectangle. Exercices corrigés."
@@ -16,7 +16,7 @@
   "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
  ],
  "decouvrir": {
-  "consigne": "Place le losange dans le rectangle qui l'entoure : il en remplit la moitié. Puis colle deux trapèzes pareils, l'un retourné : ils forment un parallélogramme.",
+  "consigne": "Regarde le losange dans le rectangle qui l'entoure : il en remplit la moitié. Puis colle deux trapèzes pareils, l'un tourné d'un demi-tour : ils forment un parallélogramme.",
   "manip": "losange-trapeze6",
   "options": {}
  },
@@ -24,7 +24,7 @@
   "points": [
    "Le losange remplit <b>la moitié</b> du rectangle qui l'entoure. Les côtés de ce rectangle mesurent autant que les diagonales.",
    "Donc <b>aire du losange = (grande diagonale × petite diagonale) : 2</b>.",
-   "Deux trapèzes pareils, dont l'un est retourné, forment un parallélogramme. Sa base mesure grande base + petite base. Le trapèze est la moitié de ce parallélogramme.",
+   "Deux trapèzes pareils, dont l'un est tourné d'un demi-tour, forment un parallélogramme. Sa base mesure grande base + petite base. Le trapèze est la moitié de ce parallélogramme.",
    "Donc <b>aire du trapèze = ((grande base + petite base) × hauteur) : 2</b>. D'abord, j'additionne les deux bases. Ensuite, je multiplie par la hauteur. Enfin, je divise par 2."
   ]
  },

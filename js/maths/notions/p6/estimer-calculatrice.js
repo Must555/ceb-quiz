@@ -68,7 +68,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const aff = v.toFixed(7), r = Math.round(v * 100), qui = prenom(rnd);
       const choix = [...new Set([fmt(r, 2), fmt(Math.floor(v * 100) === r ? r + 1 : Math.floor(v * 100), 2), aff.replace('.', ',')])];
       if (choix.length < 3) return null;
-      return situation({ id: `r-${t}-${n}`, histoire: `${qui} partage ${t} € entre ${n} enfants. La calculatrice affiche <b class="ecran-calc">${aff}</b>.`, question: 'Combien chaque enfant reçoit-il, arrondi au centime ?', choix: melanger(choix, rnd), bonne: fmt(r, 2), pourquoi: `Au centime près, je garde 2 chiffres après la virgule et je regarde le 3e : ${aff.replace('.', ',')} ≈ ${fmt(r, 2)} €.` });
+      return situation({ id: `r-${t}-${n}`, histoire: `${qui} calcule ${t} : ${n} avec la calculatrice. Elle affiche <b class="ecran-calc">${aff}</b>.`, question: 'Quel est ce résultat, arrondi au centième ?', choix: melanger(choix, rnd), bonne: fmt(r, 2), pourquoi: `Au centième près, je garde 2 chiffres après la virgule. Je regarde le 3e chiffre : s'il vaut 5 ou plus, j'ajoute 1 au 2e chiffre ; sinon, je le garde. ${aff.replace('.', ',')} ≈ ${fmt(r, 2)}.` });
     }
     // Budget : estimer pour décider (3 articles).
     const qui = prenom(rnd), p = entre(rnd, 8, 24) * 100 - choisir(rnd, [1, 5, 10]), n = 3, budget = choisir(rnd, [50, 60, 70]);

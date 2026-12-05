@@ -42,7 +42,7 @@ const propres = {
   quellePart: (niveau, rnd) => {
     const fr = choisir(rnd, PARTS.slice(0, 2)), sports = melanger([...SPORTS], rnd).slice(0, fr.length), i = entre(rnd, 0, fr.length - 1), deux = rnd() < 0.4 && fr.length === 3;
     const cle = deux ? '3/4' : fr[i].join('/'), quoi = deux ? `${sports[fr.findIndex((f) => f[1] === 2)]} ou ${sports[fr.findIndex((f) => f[1] === 4)]}` : sports[i];
-    return situation({ id: `qp-${fr.map((f) => f.join('')).join('')}-${sports.join()}-${i}-${deux}`, question: `Quelle part des élèves a choisi ${quoi} ?${dessin(circulaire6(fr.map((f, k) => [nomSport(sports[k]), f[0] / f[1]])))}`, choix: ['la moitié', 'un quart', 'trois quarts'], bonne: NOM_PART[cle], pourquoi: deux ? 'Une moitié et un quart du disque : cela fait trois quarts.' : `La part de ${quoi} occupe ${NOM_PART[cle]} du disque.` });
+    return situation({ id: `qp-${fr.map((f) => f.join('')).join('')}-${sports.join()}-${i}-${deux}`, question: `Quelle part des élèves a choisi ${quoi} ?${dessin(circulaire6(fr.map((f, k) => [nomSport(sports[k]), f[0] / f[1]])))}`, choix: ['la moitié', 'un quart', 'trois quarts'], bonne: NOM_PART[cle], pourquoi: deux ? 'Une moitié et un quart du disque : cela fait trois quarts.' : `La part ${`de ${quoi}`.replace(/^de le /, 'du ').replace(/^de les /, 'des ')} occupe ${NOM_PART[cle]} du disque.` });
   },
   pct: (niveau, rnd) => {
     const p = choisir(rnd, PCT), sports = melanger([...SPORTS], rnd).slice(0, 3), i = entre(rnd, 0, 2), N = choisir(rnd, p[i] % 2 ? [100, 200] : [50, 100, 200]);
@@ -72,7 +72,7 @@ export const { creerQuestion, estJuste, explication, bravo, texte } = lecon({
       return `<p>Je cherche le bâtonnet le plus haut : c'est celui du <b>${q.bonne}</b>.</p>`;
     }
     if (q.type === 'part') return `<p>La part de ${nomSport(q.s)} est ${NOM_PART[`${q.a}/${q.b}`]} du disque. ${q.b === 2 ? `La moitié de ${q.N}, c'est ${q.N} : 2` : `Un quart de ${q.N}, c'est ${q.N} : 4`} = <b>${q.bonne}</b>.</p>`;
-    if (q.type === 'pct') return `<p>${q.p} %, c'est ${q.p} élèves sur 100. ${q.N === 100 ? `Il y a 100 élèves : <b>${q.bonne}</b>.` : q.N === 50 ? `Il y a 50 élèves, la moitié de 100 : ${q.p} : 2 = <b>${q.bonne}</b>.` : `Il y a 200 élèves, le double de 100 : ${q.p} × 2 = <b>${q.bonne}</b>.`}</p>`;
+    if (q.type === 'pct') return `<p>${q.p} %, c'est ${q.p} élèves sur 100. ${q.N === 100 ? `Il y a 100 élèves : <b>${q.bonne}</b>.` : q.N === 50 ? `Il y a 50 élèves, la moitié de 100, donc ${q.p} : 2 = <b>${q.bonne}</b>.` : `Il y a 200 élèves, le double de 100, donc ${q.p} × 2 = <b>${q.bonne}</b>.`}</p>`;
     if (q.type === 'echelle') return `<p>Je lis les nombres à gauche : 0, ${q.e}, ${2 * q.e}… On monte de <b>${q.e}</b> élèves à chaque ligne.</p>`;
     return `<p>Je compare chaque bande avec la liste : ${q.data.map(([n, v]) => `${n} ${v}`).join(', ')}. Seul le diagramme <b>${q.bonne}</b> a toutes les bonnes hauteurs.</p>`;
   },

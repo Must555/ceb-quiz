@@ -4,7 +4,7 @@
  "id": "triangles-selon-angles-cotes",
  "titre": "Les triangles selon leurs angles et leurs côtés",
  "emoji": "1f53a",
- "miseAJour": "2026-12-04",
+ "miseAJour": "2026-12-05",
  "seo": {
   "titre": "Les triangles : angles et côtés – Maths 5e",
   "description": "Triangles acutangle, rectangle, obtusangle ; scalène, isocèle, équilatéral ; la hauteur. Cours simple et exercices corrigés."
@@ -25,7 +25,7 @@
    "<b>Selon ses angles</b>, un triangle est <b>acutangle</b> (3 angles aigus), <b>rectangle</b> (un angle droit) ou <b>obtusangle</b> (un angle obtus).",
    "<b>Selon ses côtés</b>, un triangle est <b>scalène</b> (3 côtés de longueurs différentes), <b>isocèle</b> (au moins 2 côtés de même longueur) ou <b>équilatéral</b> (3 côtés de même longueur).",
    "Un triangle a donc toujours <b>deux noms</b>, par exemple « rectangle isocèle ».",
-   "Un triangle ne peut avoir qu'<b>un seul</b> angle droit, ou un seul angle obtus.",
+   "Un triangle a <b>au plus un</b> angle droit ou obtus. Il ne peut pas avoir deux angles droits, ni deux angles obtus, ni un angle droit et un angle obtus.",
    "Un triangle équilatéral a 3 angles égaux : il est toujours acutangle.",
    "La <b>hauteur</b> d'un triangle part d'un sommet et tombe à angle droit sur le côté opposé."
   ]
@@ -42,7 +42,7 @@
   {
    "titre": "Un triangle avec deux angles droits, est-ce possible ?",
    "etapes": [
-    "Avec deux angles droits, les deux côtés partiraient tout droit, l'un à côté de l'autre, et ne se rejoindraient jamais."
+    "Avec deux angles droits sur le même côté, les deux autres côtés seraient parallèles, comme des rails : ils ne se rejoindraient jamais."
    ],
    "resultat": "Impossible"
   }

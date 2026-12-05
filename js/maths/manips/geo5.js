@@ -163,7 +163,7 @@ export function rosaces(el) {
 
 // ------------------------------------------------------------ 9. trois ensembles : ranger des enfants
 export function ensembles3(el) {
-  const E = [['Léa', 'AB', 'fait du sport et de la musique, mais ne lit pas'], ['Hugo', 'A', 'fait seulement du sport'], ['Zoé', 'ABC', 'fait du sport, de la musique et aime lire'], ['Lucie', 'C', 'aime lire, et c\'est tout'], ['Tom', 'BC', 'fait de la musique et aime lire, mais pas de sport'], ['Margaux', 'dehors', 'ne fait rien de tout cela'], ['Noé', 'AC', 'fait du sport et aime lire, mais pas de musique'], ['Paul', 'B', 'fait seulement de la musique']];
+  const E = [['Léa', 'AB', 'fait du sport et de la musique, mais ne lit pas'], ['Hugo', 'A', 'fait seulement du sport'], ['Zoé', 'ABC', 'fait du sport, de la musique et aime lire'], ['Lucie', 'C', 'aime lire, et c\'est tout'], ['Théo', 'BC', 'fait de la musique et aime lire, mais pas de sport'], ['Margaux', 'dehors', 'ne fait rien de tout cela'], ['Nathan', 'AC', 'fait du sport et aime lire, mais pas de musique'], ['Paul', 'B', 'fait seulement de la musique']];
   let n = 0;
   const afficher = () => {
     const c = {}; for (const [nom, z] of E.slice(0, n)) c[z] = c[z] ? `${c[z]}, ${nom}` : nom;
