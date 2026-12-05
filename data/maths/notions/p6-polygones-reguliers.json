@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P6, Géométrie, notion 2. Rédigé le 05/12/2026 (lot P6 Géométrie). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "polygones-reguliers",
+ "titre": "Les polygones réguliers (jusqu'au décagone)",
+ "emoji": "1f537",
+ "miseAJour": "2026-12-05",
+ "seo": {
+  "titre": "Les polygones réguliers – Maths 6e",
+  "description": "Pentagone, hexagone, heptagone, octogone, ennéagone, décagone : reconnaitre un polygone régulier, ses axes, son périmètre. Exercices."
+ },
+ "objectifs": [
+  "reconnaitre un polygone régulier ;",
+  "nommer les polygones de 5 à 10 côtés ;",
+  "trouver le nombre d'axes de symétrie d'un polygone régulier ;",
+  "utiliser ce que j'ai appris pour résoudre des problèmes de tous les jours."
+ ],
+ "decouvrir": {
+  "consigne": "Change le nombre de côtés, de 3 à 10. Regarde le nom du polygone, puis montre ses axes de symétrie.",
+  "manip": "polygones6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Un polygone est <b>régulier</b> quand tous ses côtés ont la même longueur, et que tous ses angles sont égaux.",
+   "Le nom d'un polygone vient du nombre de ses côtés. 5 côtés : <b>pentagone</b>. 6 côtés : <b>hexagone</b>. 7 côtés : <b>heptagone</b>. 8 côtés : <b>octogone</b>. 9 côtés : <b>ennéagone</b>. 10 côtés : <b>décagone</b>.",
+   "Le triangle équilatéral est le triangle régulier. Le carré est le quadrilatère régulier.",
+   "Un polygone régulier a <b>autant d'axes de symétrie que de côtés</b>. L'hexagone régulier en a 6.",
+   "Pour le périmètre d'un polygone régulier, je multiplie la longueur d'un côté par le nombre de côtés."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Un panneau « stop » a 8 côtés égaux et 8 angles égaux",
+   "etapes": [
+    "8 côtés, c'est un octogone.",
+    "Ses côtés et ses angles sont tous égaux : il est régulier."
+   ],
+   "resultat": "Un octogone régulier"
+  },
+  {
+   "titre": "Un pentagone régulier a des côtés de 4 cm. Quel est son périmètre ?",
+   "etapes": [
+    "Il a 5 côtés de 4 cm.",
+    "Je multiplie : 5 × 4 = 20."
+   ],
+   "resultat": "20 cm"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "4 côtés égaux ne suffisent pas",
+   "texte": "un losange a 4 côtés égaux, mais ses angles ne sont pas tous égaux. Dire qu'il <s>est régulier</s> ✗ est faux. Le seul quadrilatère régulier est le <u>carré</u> ✓."
+  },
+  {
+   "titre": "Hexagone ou heptagone",
+   "texte": "« hexa » veut dire 6, et « hepta » veut dire 7. L'hexagone a <u>6 côtés</u> ✓, et pas <s>7 côtés</s> ✗."
+  }
+ ],
+ "parents": "Polygones réguliers du pentagone au décagone ; axes de symétrie (bloc 1.2, p. 94-95)."
+}

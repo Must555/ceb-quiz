@@ -1,0 +1,65 @@
+{
+ "_doc": "Mission Maths, P6, Géométrie, notion 4. Rédigé le 05/12/2026 (lot P6 Géométrie). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "tracer-latte-equerre-compas",
+ "titre": "Tracer à la latte, à l'équerre et au compas",
+ "emoji": "1f4d0",
+ "miseAJour": "2026-12-05",
+ "seo": {
+  "titre": "Tracer à la latte, à l'équerre, au compas – Maths 6e",
+  "description": "Perpendiculaire, parallèle, losange, triangle équilatéral, hexagone régulier dans un cercle : les étapes des constructions. Exercices."
+ },
+ "objectifs": [
+  "choisir le bon instrument pour tracer ;",
+  "tracer une perpendiculaire et une parallèle ;",
+  "tracer un hexagone régulier dans un cercle ;",
+  "suivre un programme de construction, étape par étape."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis une figure : carré, parallèle, losange, triangle équilatéral ou hexagone. Appuie sur « Étape suivante » et regarde comment on la trace.",
+  "manip": "construction6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "La <b>latte</b> trace des traits droits et mesure. L'<b>équerre</b> trace les angles droits. Le <b>compas</b> trace des cercles et reporte une même longueur.",
+   "<b>Tracer une perpendiculaire à une droite d</b> : je pose un côté de l'angle droit de l'équerre le long de d. Puis je trace le long de l'autre côté.",
+   "<b>Tracer une parallèle à d</b> : d'abord, je trace une droite p perpendiculaire à d. Ensuite, je trace une droite perpendiculaire à p. Cette droite est parallèle à d.",
+   "<b>Tracer un hexagone régulier dans un cercle</b> : d'abord, je trace le cercle. Ensuite, sans changer l'ouverture, je pique la pointe sur le cercle. Je trace un petit arc qui coupe le cercle : c'est le point suivant. Puis je pique sur ce nouveau point, et je recommence jusqu'à avoir 6 points. Enfin, je relie les 6 points à la latte.",
+   "Dans l'hexagone régulier inscrit, chaque côté a la même longueur que le rayon du cercle.",
+   "<b>Tracer un triangle équilatéral</b>, comme en 5e : d'abord, je trace [AB]. Ensuite, j'ouvre le compas de la longueur AB. Puis je trace un arc depuis A et un arc depuis B. Les deux arcs se croisent en C.",
+   "<b>Tracer un losange</b> : d'abord, je trace deux segments perpendiculaires qui se coupent en leur milieu : ce sont ses diagonales. Ensuite, je relie leurs 4 bouts à la latte."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Tracer un carré de 4 cm de côté",
+   "etapes": [
+    "D'abord, je trace un segment [AB] de 4 cm.",
+    "Ensuite, avec l'équerre, je trace une perpendiculaire en A et une autre en B.",
+    "Puis je mesure 4 cm sur chacune : j'obtiens D et C.",
+    "Enfin, je relie D et C."
+   ],
+   "resultat": "Le carré ABCD"
+  },
+  {
+   "titre": "Un hexagone régulier est tracé dans un cercle de 3 cm de rayon. Combien mesure un côté ?",
+   "etapes": [
+    "J'ai gardé l'ouverture du rayon pour marquer les points.",
+    "Chaque côté est donc égal au rayon."
+   ],
+   "resultat": "3 cm"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Garder la même ouverture",
+   "texte": "pour l'hexagone, je garde <u>l'ouverture du rayon</u> ✓ jusqu'à la fin. Dire qu'on peut <s>changer l'ouverture en route</s> ✗ est faux : les côtés ne seraient plus égaux."
+  },
+  {
+   "titre": "Vérifier avec l'équerre",
+   "texte": "quand un angle a l'air droit, il ne l'est pas toujours. Je le <u>vérifie avec l'équerre</u> ✓, et pas <s>à l'œil</s> ✗."
+  }
+ ],
+ "parents": "Tracés à la latte, à l'équerre et au compas ; hexagone régulier inscrit ; figure composée selon des consignes (bloc 1.2, p. 95-96)."
+}

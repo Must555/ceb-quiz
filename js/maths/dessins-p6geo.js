@@ -62,8 +62,9 @@ export function vue(cases, { c = 20 } = {}) {
 // Cubes [[x, y, z]] (x vers la droite, y vers le haut, z vers le fond) → vues (sans doublon).
 const uniq = (l) => [...new Map(l.map((p) => [p.join(','), p])).values()];
 export const vueFace = (cubes) => uniq(cubes.map(([x, y]) => [x, y]));
-export const vueDessus = (cubes) => { const zmax = Math.max(...cubes.map((p) => p[2])); return uniq(cubes.map(([x, , z]) => [x, zmax - z])); };
-export const vueDroite = (cubes) => uniq(cubes.map(([, y, z]) => [z, y]));
+// Vue de dessus : le devant (z = 0) en bas du dessin. Vue de droite : on regarde depuis la droite, le devant est à droite.
+export const vueDessus = (cubes) => uniq(cubes.map(([x, , z]) => [x, z]));
+export const vueDroite = (cubes) => { const zmax = Math.max(...cubes.map((p) => p[2])); return uniq(cubes.map(([, y, z]) => [zmax - z, y])); };
 export const cleVue = (v) => { const x0 = Math.min(...v.map((p) => p[0])), y0 = Math.min(...v.map((p) => p[1])); return v.map(([x, y]) => `${x - x0},${y - y0}`).sort().join(';'); };
 
 // ------------------------------------------------------------ constructions pas à pas (1 cm = 20 px)
@@ -171,7 +172,7 @@ export function arbre6(questions, branches, { chemin = null } = {}) {
 // ------------------------------------------------------------ diagrammes
 // Diagramme en bâtonnets : [[valeur (nombre), effectif]], titreX sous l'axe ; echelle = valeur d'une graduation.
 export function batonnets6(donnees, { titreX = '', echelle = 1 } = {}) {
-  const max = Math.ceil(Math.max(...donnees.map((d) => d[1])) / echelle), u = Math.min(22, Math.floor(160 / max)), g = 34, B = 14 + max * u, W = 44;
+  const max = Math.ceil(Math.max(...donnees.map((d) => d[1])) / echelle), u = Math.min(22, Math.floor(160 / max)), g = 34, B = 14 + max * u, W = Math.max(44, Math.max(...donnees.map((d) => String(d[0]).length)) * 8 + 10);
   let s = '';
   for (let i = 0; i <= max; i++) s += `<line x1="${g}" y1="${B - i * u}" x2="${g + donnees.length * W}" y2="${B - i * u}" class="dg-l"/><text x="${g - 5}" y="${B - i * u + 4}" class="dg-n" text-anchor="end">${i * echelle}</text>`;
   donnees.forEach(([v, n], i) => { const x = g + i * W + W / 2; s += `<line x1="${x}" y1="${B}" x2="${x}" y2="${r1(B - (n / echelle) * u)}" class="p6-baton"/><text x="${x}" y="${B + 17}" class="dg-t" text-anchor="middle">${v}</text>`; });

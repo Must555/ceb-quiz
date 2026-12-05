@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P6, Données et logique, notion 3. Rédigé le 05/12/2026 (lot P6 Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "enigmes-logiques",
+ "titre": "Énigmes logiques (25 cases)",
+ "emoji": "1f50e",
+ "miseAJour": "2026-12-05",
+ "seo": {
+  "titre": "Énigmes logiques (25 cases) – Maths 6e",
+  "description": "Résoudre une énigme avec un tableau de 25 cases : indices « ni… ni… », « plus âgé que », vérifier sa solution. Exercices."
+ },
+ "objectifs": [
+  "résoudre une énigme avec un tableau de 25 cases ;",
+  "utiliser les indices « ni… ni… » et « plus âgé que » ;",
+  "vérifier ma solution avec chaque indice ;",
+  "raisonner sans deviner."
+ ],
+ "decouvrir": {
+  "consigne": "Lis les indices un par un. Touche une case pour y mettre une croix ✗, puis une coche ✓. L'énigme est résolue quand chaque ligne a une seule coche.",
+  "manip": "enigme6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Le tableau a 5 lignes et 5 colonnes : 25 cases. Chaque ligne a une seule coche ✓, et chaque colonne aussi.",
+   "Un indice « ni… ni… » donne deux croix ✗. « Zoé ne joue ni au foot ni au tennis » : je mets une croix dans Zoé-foot, et une croix dans Zoé-tennis.",
+   "Certains indices parlent de deux personnes. « Le joueur de tennis est plus âgé que Paul » : Paul ne peut pas être plus âgé que lui-même. Donc Paul ne joue pas au tennis.",
+   "Quand une ligne ou une colonne a déjà 4 croix, la dernière case est forcément une coche. Je regarde les lignes, et aussi les colonnes.",
+   "Après chaque nouvelle coche, je relis tous les indices. Un indice inutile au début peut servir plus tard."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "L'indice dit : « Le joueur de tennis est plus âgé que Paul. »",
+   "etapes": [
+    "Le joueur de tennis et Paul sont deux personnes différentes.",
+    "Paul ne joue donc pas au tennis."
+   ],
+   "resultat": "Une croix dans la case Paul-tennis"
+  },
+  {
+   "titre": "Dans la colonne « piano », il y a déjà 4 croix. La seule case libre est celle de Clara",
+   "etapes": [
+    "Quelqu'un joue du piano.",
+    "Ce ne peut être que Clara."
+   ],
+   "resultat": "Clara joue du piano"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "« Ni… ni… » ne donne que des croix",
+   "texte": "« Hugo ne fait ni judo ni natation » donne <u>deux croix</u> ✓. Croire que cet indice dit <s>quel sport fait Hugo</s> ✗ est faux."
+  },
+  {
+   "titre": "Vérifier à la fin",
+   "texte": "quand le tableau est rempli, je <u>relis chaque indice</u> ✓ avec ma solution. Si un indice n'est pas respecté, je cherche mon erreur."
+  }
+ ],
+ "parents": "Problèmes de logique déductive avec un tableau à double entrée de 25 cases au plus (bloc 4.1, p. 107)."
+}

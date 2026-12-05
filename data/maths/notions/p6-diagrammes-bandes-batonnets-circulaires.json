@@ -1,0 +1,61 @@
+{
+ "_doc": "Mission Maths, P6, Données et logique, notion 2. Rédigé le 05/12/2026 (lot P6 Données et logique). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "diagrammes-bandes-batonnets-circulaires",
+ "titre": "Diagrammes à bandes, en bâtonnets, circulaires",
+ "emoji": "1f4ca",
+ "miseAJour": "2026-12-05",
+ "seo": {
+  "titre": "Diagrammes à bandes, bâtonnets, circulaires – Maths 6e",
+  "description": "Lire un diagramme à bandes, en bâtonnets ou circulaire, l'échelle, les parts et les pourcentages, résoudre des problèmes. Exercices."
+ },
+ "objectifs": [
+  "lire un diagramme à bandes, en bâtonnets ou circulaire ;",
+  "utiliser l'échelle d'un diagramme ;",
+  "trouver un nombre à partir d'une part du disque ;",
+  "utiliser les nombres lus pour résoudre des problèmes."
+ ],
+ "decouvrir": {
+  "consigne": "24 élèves ont dit leur sport préféré. Regarde les réponses en tableau, en bandes, en bâtonnets et en disque. Touche un sport pour le voir dans les quatre dessins.",
+  "manip": "sondage6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Avant de lire un diagramme, je lis son <b>titre</b>, ce qui est écrit le long des côtés, et son <b>échelle</b>.",
+   "Dans un <b>diagramme à bandes</b>, la longueur de chaque bande donne l'effectif. Les bandes peuvent être debout ou couchées.",
+   "Un <b>diagramme en bâtonnets</b> se lit comme un diagramme à bandes, mais avec des traits fins. Il sert souvent pour des nombres, comme le nombre de frères et sœurs.",
+   "Dans un <b>diagramme circulaire</b>, le disque entier représente tout le groupe. La moitié du disque, c'est la moitié du groupe. Un quart du disque, c'est un quart du groupe. Une part peut aussi être écrite en pourcentage : 25 %, c'est un quart.",
+   "Pour résoudre un problème, je prends d'abord les nombres utiles dans le diagramme. Ensuite, je calcule : un total, une différence ou une part du groupe."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "La bande « foot » s'arrête au 9, et la bande « danse » au 5. Combien d'élèves de plus pour le foot ?",
+   "etapes": [
+    "Je cherche combien de plus : c'est une différence.",
+    "9 − 5 = 4."
+   ],
+   "resultat": "4 élèves de plus"
+  },
+  {
+   "titre": "Un diagramme circulaire montre 40 élèves. La part « bus » est un quart du disque",
+   "etapes": [
+    "Un quart du groupe : je divise par 4.",
+    "40 : 4 = 10."
+   ],
+   "resultat": "10 élèves viennent en bus"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "L'échelle",
+   "texte": "si chaque graduation vaut 5 élèves, une bande qui s'arrête à la 4e graduation fait <u>20 élèves</u> ✓, et pas <s>4 élèves</s> ✗."
+  },
+  {
+   "titre": "Un quart de combien ?",
+   "texte": "un quart de 40 élèves, c'est 10. Un quart de 100 élèves, c'est 25. Dire qu'un quart du disque fait <s>toujours le même nombre</s> ✗ est faux : cela dépend du <u>total</u> ✓."
+  }
+ ],
+ "parents": "Lire des diagrammes à bandes, en bâtonnets et circulaires ; résoudre des problèmes avec les données prélevées (bloc 4.1, p. 107)."
+}

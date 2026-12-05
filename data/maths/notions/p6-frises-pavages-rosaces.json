@@ -1,0 +1,59 @@
+{
+ "_doc": "Mission Maths, P6, Géométrie, notion 7. Rédigé le 05/12/2026 (lot P6 Géométrie). Balises permises : <b>, <s>, <u>.",
+ "annee": "p6",
+ "id": "frises-pavages-rosaces",
+ "titre": "Frises, pavages, rosaces",
+ "emoji": "1f338",
+ "miseAJour": "2026-12-05",
+ "seo": {
+  "titre": "Frises, pavages, rosaces – Maths 6e",
+  "description": "Le mouvement d'une frise, les polygones réguliers qui pavent, la fraction de tour d'une rosace. Exercices."
+ },
+ "objectifs": [
+  "reconnaitre le mouvement d'un motif dans une frise ;",
+  "savoir quels polygones réguliers peuvent paver ;",
+  "trouver de quelle fraction de tour pivote chaque motif d'une rosace ;",
+  "utiliser ce que j'ai appris pour créer mes propres motifs."
+ ],
+ "decouvrir": {
+  "consigne": "Choisis un motif et un mouvement pour faire une frise. Essaie de paver avec des triangles, des carrés, des pentagones ou des hexagones. Puis choisis le nombre de motifs de la rosace.",
+  "manip": "frises6",
+  "options": {}
+ },
+ "retiens": {
+  "points": [
+   "Dans une <b>frise</b>, le motif se répète sur une bande. D'un motif au suivant, il peut glisser, se retourner ou pivoter.",
+   "Un <b>pavage</b> recouvre une surface sans trou et sans chevauchement.",
+   "Parmi les polygones réguliers, trois seulement pavent tout seuls : le triangle équilatéral, le carré et l'hexagone régulier. Avec des octogones réguliers, il reste des trous carrés. On peut les remplir avec des carrés.",
+   "Dans une <b>rosace</b>, le motif pivote autour du centre. Tous les motifs ensemble font un tour complet. Avec 4 motifs, chacun pivote d'un quart de tour. Avec 6 motifs, d'un sixième de tour."
+  ]
+ },
+ "exemples": [
+  {
+   "titre": "Une frise de lettres F : un F, puis un F comme vu dans un miroir, puis un F, et ainsi de suite",
+   "etapes": [
+    "D'un motif au suivant, le F se voit comme dans un miroir."
+   ],
+   "resultat": "Le motif se retourne"
+  },
+  {
+   "titre": "Une rosace a 8 motifs. De combien pivote chaque motif ?",
+   "etapes": [
+    "Les 8 motifs font ensemble un tour complet.",
+    "Chacun pivote donc d'un tour partagé en 8."
+   ],
+   "resultat": "Un huitième de tour"
+  }
+ ],
+ "pieges": [
+  {
+   "titre": "Le pentagone ne pave pas",
+   "texte": "des pentagones réguliers laissent <u>des trous</u> ✓. Dire que tous les polygones réguliers <s>pavent</s> ✗ est faux."
+  },
+  {
+   "titre": "Compter les motifs",
+   "texte": "dans une rosace de 6 motifs, chaque motif pivote d'<u>un sixième de tour</u> ✓, et pas d'<s>un quart de tour</s> ✗."
+  }
+ ],
+ "parents": "Frises, pavages, rosaces par glissements, retournements et pivotements (bloc 1.3, p. 97)."
+}

@@ -626,3 +626,20 @@ button.ensemble { background:var(--panel); color:var(--txt); font:inherit; curso
 .p6-br { font-size:13px; } .p6-f { font-size:14px; }
 .p6-baton { stroke:#2f6fe0; stroke-width:6; stroke-linecap:round; }
 .p6-q { text-anchor:start; font-size:13px; }
+.m-titre { font-weight:800; margin:.8rem 0 .3rem; }
+.p6-plan { position:relative; display:inline-block; max-width:100%; }
+.p6-plan > svg { display:block; max-width:100%; height:auto; }
+.p6-grille { position:absolute; left:8.784%; top:2.027%; width:89.189%; height:89.189%; display:grid; grid-template-columns:repeat(6, 1fr); grid-template-rows:repeat(6, 1fr); }
+.p6-case { background:transparent; border:0; padding:0; cursor:pointer; border-radius:4px; }
+.p6-case:hover, .p6-case:focus-visible { outline:3px solid var(--accent, #2f6fe0); outline-offset:-3px; }
+.p6-cote { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:center; }
+.p6-cote > span { font-size:1.6rem; }
+.p6-sel { stroke:#e0533f !important; stroke-width:3 !important; }
+.dg-b.p6-sel, .ci-p.p6-sel { fill-opacity:1; }
+.p6-baton.p6-sel { stroke:#e0533f !important; stroke-width:8 !important; }
+.p6-tuile { fill:#9cc3f5; stroke:var(--txt); stroke-width:1.5; }
+.p6-carre { fill:#f6c445; }
+.p6-trou { fill:#f6a5a0; stroke:#e0533f; stroke-width:1.5; stroke-dasharray:4 3; }
+.p6-etapes { margin:.4rem 0 .4rem 1.2rem; text-align:left; }
+.p6-etapes li { margin:.2rem 0; }
+.p6-nb { font-size:1.15rem !important; line-height:1.35; }
