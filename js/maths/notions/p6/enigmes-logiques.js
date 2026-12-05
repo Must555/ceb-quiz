@@ -91,7 +91,7 @@ const propres = {
     const grille = tableau2(enf, titres, enf.map(() => titres.map(() => vide)));
     const sorte = choisir(rnd, ['qui', 'quoi']), k = entre(rnd, 0, n - 1), question = sorte === 'qui' ? th.qui(choses[k]) : th.quoi(enf[k]);
     const bonne = sorte === 'qui' ? enf[g.sol.indexOf(k)] : titres[g.sol[k]];
-    return { type: 'enigme', t, n, enf, sol: g.sol, sorte, k, id: `e${n}-${t}-${g.sol.join('')}-${g.ind.map((i) => i.sorte + i.cases.flat().map(Number).join('')).sort().join('.')}-${sorte}${k}`, enonce: `${intro}<b>${question}</b>${dessin(grille)}`, consigneVoix: `${lignes.join(' ')} ${question}`, choix: sorte === 'qui' ? [...enf] : [...titres], bonne };
+    return { type: 'enigme', t, n, enf, titres, sol: g.sol, sorte, k, id: `e${n}-${t}-${g.sol.join('')}-${g.ind.map((i) => i.sorte + i.cases.flat().map(Number).join('')).sort().join('.')}-${sorte}${k}`, enonce: `${intro}<b>${question}</b>${dessin(grille)}`, consigneVoix: `${lignes.join(' ')} ${question}`, choix: sorte === 'qui' ? [...enf] : [...titres], bonne };
   },
   quelIndice: (niveau, rnd) => {
     const t = entre(rnd, 0, THEMES.length - 1), th = THEMES[t], enf = melanger([...PRENOMS], rnd).slice(0, 3), [c, d, f] = melanger([0, 1, 2, 3, 4], rnd);
