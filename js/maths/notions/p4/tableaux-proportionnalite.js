@@ -44,7 +44,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const qui = prenom(rnd);
     if (rnd() < 0.5) {
       const o = entre(rnd, 1, 3), cr = 4 * o, k = entre(rnd, 2, 5);
-      return probleme({ id: `pb-c-${o}-${k}`, histoire: `Pour faire ${cr} crêpes, il faut ${o} œuf${o > 1 ? 's' : ''}. ${qui} veut faire ${cr * k} crêpes.`, question: 'Combien d\'œufs lui faut-il ?', calcul: `${o} × ${k}`, bonne: String(o * k), cherche: `combien de fois ${cr} crêpes dans ${cr * k} crêpes : ${cr * k} : ${cr} = ${k}.`, etapes: [`${cr * k} crêpes, c'est ${k} fois plus que ${cr} crêpes.`, `${o} × ${k} = ${o * k}`], phrase: `Il lui faut ${o * k} œufs.`, implicites: [k] });
+      return probleme({ id: `pb-c-${o}-${k}`, histoire: `Pour faire ${cr} crêpes, il faut ${o} œuf${o > 1 ? 's' : ''}. ${qui} veut faire ${cr * k} crêpes.`, question: 'Combien d\'œufs lui faut-il ?', calcul: `${o} × ${k}`, bonne: String(o * k), cherche: `combien de fois ${cr} crêpes dans ${cr * k} crêpes. ${cr * k} : ${cr} = ${k}.`, etapes: [`${cr * k} crêpes, c'est ${k} fois plus que ${cr} crêpes.`, `${o} × ${k} = ${o * k}`], phrase: `Il lui faut ${o * k} œufs.`, implicites: [k] });
     }
     const k = entre(rnd, 2, cher ? 3 : 6);
     return probleme({ id: `pb-k-${u}-${k}`, histoire: `Au marché, les ${p} coutent ${u}\u00a0€ le kilo. ${qui} en achète ${k} kg.`, question: `Combien paie-t-${il(qui)} ?`, calcul: `${u} × ${k}`, bonne: String(u * k), cherche: `le prix de ${k} kg, à ${u}\u00a0€ le kilo.`, etapes: [`${u} × ${k} = ${u * k}`], phrase: `${qui} paie ${u * k}\u00a0€.` });

@@ -39,7 +39,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const choix = ['La construction A', 'La construction B', 'Elles ont le même volume'];
       return { type, va, vb, id: `co-${a.join('')}-${b.join('')}`, enonce: `Quelle construction a le plus grand volume ? (Elles sont pleines.)<span class="dessin"><span class="fig-ab"><b>A</b>${cubes(boite(...a))}</span><span class="fig-ab"><b>B</b>${cubes(boite(...b))}</span></span>`, choix, bonne: va > vb ? choix[0] : vb > va ? choix[1] : choix[2] };
     }
-    const qui = prenom(rnd), L = entre(rnd, 4, 6), P = entre(rnd, 2, 4), H = entre(rnd, 2, 5);
+    const qui = prenom(rnd), L = entre(rnd, 3, 4), P = entre(rnd, 2, 3), H = entre(rnd, 2, 3);
     return probleme({ id: `pb-${L}-${P}-${H}`, histoire: `${qui} range des boites de jus dans un carton : ${P} rangées de ${L} boites au fond, et ${H} couches.`, question: 'Combien de boites de jus contient le carton ?', calcul: `${L} × ${P} × ${H}`, bonne: String(L * P * H), cherche: 'le nombre de boites : une couche, puis toutes les couches.', etapes: [`Une couche : ${L} × ${P} = ${L * P}`, `${H} couches : ${L * P} × ${H} = ${L * P * H}`], phrase: `Le carton contient ${L * P * H} boites de jus.` });
   });
 }

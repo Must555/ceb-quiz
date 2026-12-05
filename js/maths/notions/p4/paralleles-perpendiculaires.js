@@ -38,8 +38,8 @@ const OBJETS = [
   ['les deux aiguilles d\'une horloge à 2 h', 2, 'À 2 h, les aiguilles se croisent sans angle droit : ni parallèles, ni perpendiculaires.'],
 ];
 const TRACES = [
-  ['la perpendiculaire à la droite d qui passe par le point A', ['Je pose un bord de l\'angle droit de l\'équerre sur la droite d.', 'Je fais glisser l\'équerre le long de d jusqu\'à ce que l\'autre bord touche le point A.', 'Je trace le trait le long de ce bord, en passant par A.']],
-  ['une parallèle à la droite d, sur papier quadrillé', ['Je regarde comment la droite d avance dans le quadrillage (par exemple : 3 carreaux à droite pour 1 carreau vers le haut).', 'Je marque un point A, puis je compte la même chose à partir de A et je marque un 2e point.', 'Je relie les deux points avec la latte.']],
+  ['la perpendiculaire à la droite d qui passe par le point P', ['Je pose un bord de l\'angle droit de l\'équerre sur la droite d.', 'Je fais glisser l\'équerre le long de d jusqu\'à ce que l\'autre bord touche le point P.', 'Je trace le trait le long de ce bord, en passant par P.']],
+  ['une parallèle à la droite d, sur papier quadrillé', ['Je regarde comment la droite d avance dans le quadrillage (par exemple : 3 carreaux à droite pour 1 carreau vers le haut).', 'Je marque un point P, puis je compte la même chose à partir de P et je marque un 2e point.', 'Je relie les deux points avec la latte.']],
 ];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {

@@ -143,7 +143,7 @@ export function agrandirManip(el) {
   let k = 2, op = 'depart';
   const afficher = () => {
     const f = agr(base, k), w = 2 * k, h = 3 * k, c = k > 4 ? 10 : 14;
-    const msg = { depart: 'La figure de départ : 4 carreaux de large sur 6 de haut.', x2: 'Toutes les longueurs × 2 : 4 × 2 = 8 et 6 × 2 = 12. Même forme, plus grande.', x3: 'Toutes les longueurs × 3 : 4 × 3 = 12 et 6 × 3 = 18. Même forme, plus grande.', d2: 'Toutes les longueurs : 2 : 4 : 2 = 2 et 6 : 2 = 3. Même forme, plus petite.' }[op];
+    const msg = { depart: 'La figure de départ : 4 carreaux de large sur 6 de haut.', x2: 'On multiplie toutes les longueurs par 2. 4 × 2 = 8 et 6 × 2 = 12. Même forme, plus grande.', x3: 'On multiplie toutes les longueurs par 3. 4 × 3 = 12 et 6 × 3 = 18. Même forme, plus grande.', d2: 'On divise toutes les longueurs par 2. 4 : 2 = 2 et 6 : 2 = 3. Même forme, plus petite.' }[op];
     el.innerHTML = `<div class="m-centre">${grilleMotifs([[deplacer(f, 1, 1), 'm-bleu']], { W: w + 2, H: h + 2, c })}</div>
 <p class="m-nb" aria-live="polite">${w} carreaux de large, ${h} carreaux de haut</p>
 <div class="actions">${btn('data-k="depart"', 'Départ')}${btn('data-k="x2"', '× 2')}${btn('data-k="x3"', '× 3')}${btn('data-k="d2"', ': 2')}</div>

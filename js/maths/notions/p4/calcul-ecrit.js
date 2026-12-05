@@ -51,7 +51,7 @@ export function etapesSoustraction(a, b, k) {
   let prete = 0;
   for (let i = 0; i < da.length; i++) {
     const haut = da[i] - prete, bas = db[i] ?? 0;
-    if (i >= db.length && !prete && i > 0) { etapes.push(`${noms[i]} : ${da[i]} (rien à enlever)`); continue; }
+    if (i >= db.length && !prete && i > 0) { etapes.push(`${noms[i][0].toUpperCase()}${noms[i].slice(1)} : ${da[i]} (rien à enlever)`); continue; }
     const emprunt = haut < bas ? 10 : 0;
     const r = haut + emprunt - bas;
     let t = `${noms[i]} : ${da[i]}${prete ? ' − 1 (prêté)' : ''}`;

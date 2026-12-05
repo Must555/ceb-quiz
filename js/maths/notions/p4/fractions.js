@@ -57,7 +57,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, n, k, m, u, id: `d-${n}-${k}-${m}-${u}`, enonce: `Combien font ${frac(k, n)} de ${m} ${u} ?`, consigneVoix: `Combien font ${k} sur ${n} de ${m} ${u} ?`, saisie: true, bonne: String((m / n) * k) };
     }
     const qui = prenom(rnd), n = choisir(rnd, [6, 8, 10, 12]), k = entre(rnd, 1, n - 2);
-    return probleme({ id: `pb-${n}-${k}`, histoire: `Une pizza est coupée en ${n} parts égales. ${qui} en mange ${k}.`, question: 'Combien de parts reste-t-il ? (Écris le nombre de parts.)', calcul: `${n} − ${k}`, bonne: String(n - k), cherche: `les parts qui restent sur ${n}.`, etapes: [`${n} − ${k} = ${n - k}`, `Il reste ${n - k}/${n} de la pizza.`], phrase: `Il reste ${n - k} parts, soit ${n - k}/${n} de la pizza.` });
+    return probleme({ id: `pb-${n}-${k}`, histoire: `Une pizza est coupée en ${n} parts égales. ${qui} et ${il(qui) === 'elle' ? 'ses amies' : 'ses amis'} en mangent ${k}.`, question: 'Combien de parts reste-t-il ? (Écris le nombre de parts.)', calcul: `${n} − ${k}`, bonne: String(n - k), cherche: `les parts qui restent sur ${n}.`, etapes: [`${n} − ${k} = ${n - k}`, `Il reste ${n - k}/${n} de la pizza.`], phrase: `Il reste ${n - k} parts, soit ${n - k}/${n} de la pizza.` });
   });
 }
 

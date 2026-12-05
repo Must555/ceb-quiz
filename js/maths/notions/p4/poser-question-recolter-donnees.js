@@ -65,7 +65,7 @@ export { estJuste };
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'batonnets') { const k = Math.floor(q.n / 5), r = q.n % 5; return `<p>Je compte par paquets de 5 (le 5<sup>e</sup> bâtonnet barre les 4 autres) : ${k} paquet${k > 1 ? 's' : ''} de 5${r ? ` et ${r} bâtonnet${r > 1 ? 's' : ''} seul${r > 1 ? 's' : ''}` : ''}. ${k > 1 ? `${k} × 5` : '5'}${r ? ` + ${r}` : ''} = <b>${q.n}</b>.</p>`; }
-  if (q.type === 'plus') return `<p>Je compte les bâtonnets : ${q.os.map((o, i) => `${o} : ${q.ns[i]}`).join(' ; ')}. Le plus grand nombre : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'plus') return `<p>Je compte les bâtonnets : ${q.os.map((o, i) => `${o} : ${q.ns[i]}`).join(' ; ')}. Le plus grand nombre de bâtonnets est pour <b>${q.bonne}</b>.</p>`;
   if (q.type === 'total') return `<p>Chaque élève a répondu une fois : j'additionne tous les bâtonnets. ${q.ns.join(' + ')} = <b>${q.bonne}</b> élèves.</p>`;
   return `<p>« ${q.os[q.i]} » : ${q.ns[q.i]} ; « ${q.os[q.j]} » : ${q.ns[q.j]}. ${q.ns[q.i]} − ${q.ns[q.j]} = <b>${q.bonne}</b> élève${q.bonne > 1 ? 's' : ''} de plus.</p>`;
 }

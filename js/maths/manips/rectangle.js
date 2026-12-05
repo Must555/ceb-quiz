@@ -21,8 +21,8 @@ export function monter(el, { a = 8, b = 7 } = {}) {
     }).join('');
     el.querySelector('.chiffres').textContent = `${A} × ${B} = ${A * B}`;
     el.querySelector('.lettres').innerHTML = coupe
-      ? `${A} × ${B}, c'est 2 fois ${coupe} × ${B} : ${coupe * B} + ${coupe * B} = <b>${A * B}</b>`
-      : A === 9 ? `9 × ${B}, c'est 10 × ${B} moins ${B} (la rangée barrée) : ${10 * B} − ${B} = <b>${9 * B}</b>`
+      ? `${A} × ${B}, c'est 2 fois ${coupe} × ${B}, donc ${coupe * B} + ${coupe * B} = <b>${A * B}</b>`
+      : A === 9 ? `9 × ${B}, c'est 10 × ${B} moins ${B} (la rangée barrée), donc ${10 * B} − ${B} = <b>${9 * B}</b>`
         : `${A} rangées de ${B} points : <b>${A * B}</b> points.${A !== B ? ` Et ${B} × ${A} donne le même nombre !` : ''}`;
   };
   el.addEventListener('click', (e) => {

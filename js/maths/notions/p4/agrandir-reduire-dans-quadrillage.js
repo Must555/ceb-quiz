@@ -70,8 +70,8 @@ export { estJuste };
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'cote') return `<p>${q.reduire ? `Réduire de moitié, c'est diviser toutes les longueurs par 2. ${q.n} : 2 = <b>${q.n / 2}</b> carreaux de large.` : `Agrandir × ${q.k}, c'est multiplier toutes les longueurs par ${q.k}. ${q.n} × ${q.k} = <b>${q.n * q.k}</b> carreaux de large.`}</p>`;
-  if (q.type === 'facteur') return `<p>Je compare ${q.dim} : ${q.w} carreaux pour la bleue, ${q.w2} pour l'orange. ${q.reduire ? `${q.w} : ${q.w2} = <b>2</b>` : `${q.w} × ${q.k} = ${q.w2} : <b>× ${q.k}</b>`}. Tous les autres côtés ont changé de la même façon.</p>`;
-  if (q.type === 'nature') return `<p>${q.s === 'agr' ? 'Tous les côtés sont 2 fois plus longs, la forme est la même : c\'est <b>un agrandissement</b>.' : q.s === 'red' ? 'Tous les côtés sont 2 fois plus courts, la forme est la même : c\'est <b>une réduction</b>.' : 'Un seul sens a été allongé : la figure est déformée. <b>Ni l\'un ni l\'autre</b> : dans un agrandissement, tous les côtés changent de la même façon.'}</p>`;
+  if (q.type === 'facteur') return `<p>Je compare ${q.dim} : ${q.w} carreaux pour la bleue, ${q.w2} pour l'orange. ${q.reduire ? `${q.w} : ${q.w2} = <b>2</b>` : `${q.w} × ${q.k} = ${q.w2}, donc on a multiplié par ${q.k} : <b>× ${q.k}</b>`}. Tous les autres côtés ont changé de la même façon.</p>`;
+  if (q.type === 'nature') return `<p>${q.s === 'agr' ? 'Tous les côtés sont 2 fois plus longs, la forme est la même : c\'est <b>un agrandissement</b>.' : q.s === 'red' ? 'Tous les côtés sont 2 fois plus courts, la forme est la même : c\'est <b>une réduction</b>.' : 'Seule la largeur ou seule la hauteur a été allongée : la figure est déformée. <b>Ni l\'un ni l\'autre</b> : dans un agrandissement, tous les côtés changent de la même façon.'}</p>`;
   return `<p>Dans l'agrandissement × ${q.k}, <b>tous</b> les côtés sont multipliés par ${q.k} : la largeur (${q.w} → ${q.w * q.k}) et la hauteur (${q.h} → ${q.h * q.k}). C'est la figure <b>${q.bonne}</b> ; les autres sont déformées.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

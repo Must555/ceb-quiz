@@ -54,7 +54,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (!diviseurs.length || non.length < 3) return null;
       const bonne = choisir(rnd, diviseurs);
       const choix = melanger([bonne, ...melanger([...non], rnd).slice(0, 3)].map(String), rnd);
-      return { type, id: `dv-${n}-${bonne}`, n, enonce: `Quel nombre est un <b>diviseur</b> de ${grand(String(n))}<small>(il divise ${n} sans reste)</small>`, choix, bonne: String(bonne) };
+      return { type, id: `dv-${n}-${bonne}`, n, enonce: `Quel nombre est un <b>diviseur</b> de ${grand(String(n))}<small>(il divise ${n} sans reste)</small> ?`, choix, bonne: String(bonne) };
     }
     // lien entre tables : 8 × 7 = 2 × (4 × 7) ; 9 × 6 = 10 × 6 − 6 ; 6 × 7 = 2 × (3 × 7)
     const sorte = choisir(rnd, ['double8', 'neuf', 'double6']);
@@ -83,14 +83,14 @@ export function explication(q) {
   if (q.type === 'trou') return q.sorte === 'dividende'
     ? `<p>… : ${q.b} = ${q.a / q.b}, c'est chercher le nombre qui, partagé en ${q.b}, donne ${q.a / q.b}.</p><p>${q.b} × ${q.a / q.b} = <b>${q.a}</b>, donc ${q.a} : ${q.b} = ${q.a / q.b}.</p>`
     : `<p>${q.a} : … = ${q.a / q.b}, c'est chercher : ${q.a / q.b} × … = ${q.a}.</p><p>${q.a / q.b} × <b>${q.b}</b> = ${q.a}, donc ${q.a} : ${q.b} = ${q.a / q.b}.</p>`;
-  if (q.type === 'produit') { const t = TABLES.includes(q.a) ? q.a : q.b; return `<p>Table de ${t} : ${ligneTable(t)}.</p><p>${q.a} × ${q.b} = <b>${q.a * q.b}</b>${q.a !== q.b ? ` (et aussi ${q.b} × ${q.a} : l'ordre ne change rien).` : '.'}</p>`; }
-  if (q.type === 'manquant') return `<p>Je cherche combien de fois ${q.a} il faut pour faire ${q.a * q.b}. Table de ${q.a} : ${ligneTable(q.a)}.</p><p>${q.a} × <b>${q.b}</b> = ${q.a * q.b}.</p>`;
+  if (q.type === 'produit') { const t = TABLES.includes(q.a) ? q.a : q.b; return `<p>La table de ${t}, c'est ${ligneTable(t)}.</p><p>${q.a} × ${q.b} = <b>${q.a * q.b}</b>${q.a !== q.b ? ` (et aussi ${q.b} × ${q.a} : l'ordre ne change rien).` : '.'}</p>`; }
+  if (q.type === 'manquant') return `<p>Je cherche combien de fois ${q.a} il faut pour faire ${q.a * q.b}. La table de ${q.a}, c'est ${ligneTable(q.a)}.</p><p>${q.a} × <b>${q.b}</b> = ${q.a * q.b}.</p>`;
   if (q.type === 'division') return `<p>${q.a} : ${q.b}, c'est chercher : ${q.b} × … = ${q.a}.</p><p>${q.b} × ${q.bonne} = ${q.a}, donc ${q.a} : ${q.b} = <b>${q.bonne}</b>.</p>`;
-  if (q.type === 'multiple') return `<p>Un multiple de ${q.t} est dans la table de ${q.t} (et au-delà) : ${ligneTable(q.t)}.</p><p>${q.n % q.t === 0 ? `${q.n} = ${q.t} × ${q.n / q.t} : <b>oui</b>.` : `${q.n} n'y est pas : ${q.t} × ${Math.floor(q.n / q.t)} = ${q.t * Math.floor(q.n / q.t)} et il reste ${q.n % q.t} : <b>non</b>.`}</p>`;
-  if (q.type === 'diviseur') return `<p>Un diviseur de ${q.n} divise ${q.n} sans reste : ${q.n} : ${q.bonne} = ${q.n / Number(q.bonne)}.</p><p>Diviseurs de ${q.n} entre 2 et 10 : ${[2, 3, 4, 5, 6, 7, 8, 9, 10].filter((d) => q.n % d === 0 && d !== q.n).join(', ')}.</p>`;
-  if (q.sorte === 'double8') return `<p>8, c'est le double de 4 : 8 × ${q.g} = 2 × (4 × ${q.g}) = 2 × ${4 * q.g} = <b>${8 * q.g}</b>.</p>`;
-  if (q.sorte === 'neuf') return `<p>9 fois, c'est 10 fois moins 1 fois : 9 × ${q.g} = (10 × ${q.g}) − ${q.g} = ${10 * q.g} − ${q.g} = <b>${9 * q.g}</b>.</p>`;
-  return `<p>6, c'est le double de 3 : 6 × ${q.g} = 2 × (3 × ${q.g}) = 2 × ${3 * q.g} = <b>${6 * q.g}</b>.</p>`;
+  if (q.type === 'multiple') return `<p>Un multiple de ${q.t} est dans la table de ${q.t} (et au-delà). La table de ${q.t}, c'est ${ligneTable(q.t)}.</p><p>${q.n % q.t === 0 ? `${q.n} = ${q.t} × ${q.n / q.t} : <b>oui</b>.` : `${q.n} n'y est pas : ${q.t} × ${Math.floor(q.n / q.t)} = ${q.t * Math.floor(q.n / q.t)} et il reste ${q.n % q.t} : <b>non</b>.`}</p>`;
+  if (q.type === 'diviseur') return `<p>Un diviseur de ${q.n} divise ${q.n} sans reste, et ${q.n} : ${q.bonne} = ${q.n / Number(q.bonne)}.</p><p>Entre 2 et 10, les diviseurs de ${q.n} sont ${((t) => (t.length > 1 ? `${t.slice(0, -1).join(', ')} et ${t[t.length - 1]}` : t[0]))([2, 3, 4, 5, 6, 7, 8, 9, 10].filter((d) => q.n % d === 0 && d !== q.n))}.</p>`;
+  if (q.sorte === 'double8') return `<p>8, c'est le double de 4, donc 8 × ${q.g} = 2 × (4 × ${q.g}) = 2 × ${4 * q.g} = <b>${8 * q.g}</b>.</p>`;
+  if (q.sorte === 'neuf') return `<p>9 fois, c'est 10 fois moins 1 fois, donc 9 × ${q.g} = (10 × ${q.g}) − ${q.g} = ${10 * q.g} − ${q.g} = <b>${9 * q.g}</b>.</p>`;
+  return `<p>6, c'est le double de 3, donc 6 × ${q.g} = 2 × (3 × ${q.g}) = 2 × ${3 * q.g} = <b>${6 * q.g}</b>.</p>`;
 }
 
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'trou' ? `${q.a} : ${q.b} = ${q.a / q.b}.` : q.type === 'produit' ? `${q.a} × ${q.b} = ${q.a * q.b}.` : q.type === 'division' ? `${q.a} : ${q.b} = ${q.bonne}.` : '');

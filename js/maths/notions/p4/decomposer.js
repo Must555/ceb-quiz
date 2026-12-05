@@ -40,7 +40,7 @@ function probleme2(niveau, rnd) {
   if (n % 100 === 0) return null;
   const boites = Math.floor(n / 100);
   return probleme({ id: `pb-c-${n}`, histoire: `Une usine a fabriqué ${espacer(n)} crayons. Elle les range par boites de 100 crayons.`, question: 'Combien de boites pleines peut-elle remplir ?', calcul: `(${n} − ${n % 100}) : 100`, implicites: [n % 100], bonne: String(boites),
-    cherche: `combien de centaines il y a en tout dans ${espacer(n)}.`, etapes: [`1 millier = 10 centaines. Pour compter les centaines en tout, je cache les deux derniers chiffres : ${espacer(n).replace(/\d\d$/, '')}|${String(n % 100).padStart(2, '0')}.`, `Il y a ${boites} centaines en tout dans ${espacer(n)} : ${boites} boites de 100 et il reste ${n % 100} crayons.`], phrase: `${boites} boites pleines (il reste ${n % 100} crayons).` });
+    cherche: `combien de centaines il y a en tout dans ${espacer(n)}.`, etapes: [`1 millier = 10 centaines. Pour compter les centaines en tout, je cache les deux derniers chiffres : ${espacer(n).replace(/\d\d$/, '')}|${String(n % 100).padStart(2, '0')}.`, `Il y a ${boites} centaines en tout dans ${espacer(n)}, donc ${boites} boites de 100, et il reste ${n % 100} crayon${n % 100 > 1 ? 's' : ''}.`], phrase: `${boites} boites pleines (il reste ${n % 100} crayon${n % 100 > 1 ? 's' : ''}).` });
 }
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {

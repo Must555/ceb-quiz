@@ -27,7 +27,7 @@ export function abaque(el, { grandeur = 'longueur', virgule = false } = {}) {
     el.innerHTML = `${grandeur !== 'longueur' ? `<div class="actions" role="group" aria-label="Grandeur">${['capacite', 'masse'].map((x) => `<button type="button" class="btn-l" data-g="${x}" aria-pressed="${x === g}">${x === 'capacite' ? 'Capacité' : 'Masse'}</button>`).join('')}</div>` : ''}
 <div class="m-defile"><table class="abaque"><tr>${cols.map((c) => `<th class="${c === u ? 'vise' : ''}${us.includes(c) ? '' : ' grise'}">${c}</th>`).join('')}</tr><tr>${chiffres.map((c, i) => `<td class="${cols[i] === u ? 'vise' : ''}">${c}${cols[i] === u && virgule && ex(u) > 0 ? '<b class="virgule">,</b>' : ''}</td>`).join('')}</tr></table></div>
 <p class="m-nb" aria-live="polite">${mesure(v, u)}</p>
-<div class="actions"><span>Mesure : ${reglage('v', 'Mesure')}</span><span class="ab-unites">Unité : ${us.map((x) => `<button type="button" class="btn-l" data-u="${x}" aria-pressed="${x === u}">${x}</button>`).join('')}</span></div>
+<div class="actions"><span>Mesure : ${reglage('v', 'Mesure')}</span><span class="ab-unites">Unité : ${us.map((x) => { const t = nombreEn(v, x), ok = (t.split(',')[1] ?? '').length <= 3 && Number(t.replace(/\s/g, '').replace(',', '.')) <= 100000; return `<button type="button" class="btn-l" data-u="${x}" aria-pressed="${x === u}"${ok || x === u ? '' : ' disabled'}>${x}</button>`; }).join('')}</span></div>
 <p class="bulle">${us.map((x) => nombreEn(v, x)).map((t, i) => [t, us[i]]).filter(([t]) => (t.split(',')[1] ?? '').length <= 3 && Number(t.replace(/\s/g, '').replace(',', '.')) <= 100000).map(([t, x]) => `${t} ${x}`).join(' = ')}</p>`; // seulement les écritures du programme (millièmes au plus, 100 000 au plus)
   };
   clics(el, (d) => {
@@ -150,12 +150,12 @@ export function fractions(el, { mode = 'lire' } = {}) {
     el.innerHTML = `<div class="m-centre">${barreFraction(n, k)}</div>
 <p class="m-nb" aria-live="polite">${k}/${n}${k > 0 && k % n === 0 && n > 1 ? ` = ${k / n}` : n > 1 && g > 1 ? ` = ${k / g}/${n / g}` : ''}</p>
 <div class="actions"><span>Parts : ${reglage('n', 'Nombre de parts')}</span><span>${mode === 'somme' ? 'Ajouter des parts' : 'Colorier'} : ${reglage('k', 'Parts coloriées')}</span>${mode === 'somme' ? '<button type="button" class="btn-l" data-a="simp">Simplifier</button>' : ''}</div>
-<p class="bulle">${msg || `Dénominateur ${n} : l'unité est coupée en ${n} parts égales. Numérateur ${k} : ${k} part${k > 1 ? 's' : ''} coloriée${k > 1 ? 's' : ''}.`}</p>`;
+<p class="bulle">${msg || `Dénominateur ${n} : l'unité est coupée en ${n} part${n > 1 ? 's' : ''} égale${n > 1 ? 's' : ''}. Numérateur ${k} : ${k} part${k > 1 ? 's' : ''} coloriée${k > 1 ? 's' : ''}.`}</p>`;
   };
   clics(el, (d) => {
     if (d.c === 'n') { n = borne(n + Number(d.d), 1, 12); k = Math.min(k, n); }
     if (d.c === 'k') k = borne(k + Number(d.d), 0, mode === 'somme' ? 2 * n : n);
-    if (d.a === 'simp') { const g = pgcd(k, n); if (g > 1) { const av = `${k}/${n}`; k /= g; n /= g; return afficher(n === 1 ? `${av} = ${k} : ${k === 1 ? 'l\'unité entière' : `${k} unités entières`}.` : `${av} = ${k}/${n} : même grandeur, avec des parts plus grandes.`); } return afficher('On ne peut plus simplifier.'); }
+    if (d.a === 'simp') { const g = pgcd(k, n); if (g > 1) { const av = `${k}/${n}`; k /= g; n /= g; return afficher(n === 1 ? `${av} = ${k}, c'est ${k === 1 ? 'l\'unité entière' : `${k} unités entières`}.` : `${av} = ${k}/${n} : même grandeur, avec des parts plus grandes.`); } return afficher('On ne peut plus simplifier.'); }
     afficher();
   });
   afficher();
@@ -168,7 +168,7 @@ export function proportionnalite(el) {
   const afficher = () => {
     el.innerHTML = `<p class="m-q">1 kg de fruits coute <b class="m-prix">${u} €</b></p><div class="actions">${reglage('u', 'Prix du kilo')}</div>
 <div class="m-defile">${tableau2(['kg', '€'], ks.map(() => ''), [ks, ks.map((k) => k * u)]).replace(/<thead>[\s\S]*?<\/thead>/, '')}</div>
-<p class="bulle">On passe de la 1<sup>re</sup> ligne à la 2<sup>e</sup> en multipliant par ${u}. Et 5 kg = 2 kg + 3 kg : ${2 * u} + ${3 * u} = ${5 * u} €.</p>`;
+<p class="bulle">On passe de la 1<sup>re</sup> ligne à la 2<sup>e</sup> en multipliant par ${u}. Et 5 kg = 2 kg + 3 kg, donc ${2 * u} + ${3 * u} = ${5 * u} €.</p>`;
   };
   clics(el, (d) => { if (d.c) { u = borne(u + Number(d.d), 1, 9); afficher(); } });
   afficher();

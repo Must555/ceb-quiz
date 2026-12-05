@@ -36,7 +36,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     const qui = prenom(rnd);
     if (rnd() < 0.5) {
-      const a = entre(rnd, 1, d - 2), b = entre(rnd, 1, d - a - 1);
+      const a = entre(rnd, 1, Math.floor(d / 2)), b = entre(rnd, 1, Math.min(Math.floor(d / 2), d - a - 1));
       return probleme({ id: `pb-s-${a}-${b}-${d}`, histoire: `${qui} mange ${f(a, d)} d'un gâteau, et son frère en mange ${f(b, d)}.`, question: 'Quelle part du gâteau ont-ils mangée ensemble ? (Écris une fraction.)', calcul: `${a} + ${b}`, bonne: f(a + b, d), cherche: `${f(a, d)} + ${f(b, d)} : même dénominateur.`, etapes: [`${a} + ${b} = ${a + b}`, `${f(a, d)} + ${f(b, d)} = ${f(a + b, d)}${simplifier(a + b, d)[1] !== d ? ` = ${f(...simplifier(a + b, d))}` : ''}`], phrase: `Ils ont mangé ${f(a + b, d)} du gâteau.`, n: a + b, d, frac: true });
     }
     const k = entre(rnd, 2, 5), q4 = choisir(rnd, [4, 8, 10]);
