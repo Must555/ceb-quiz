@@ -84,14 +84,23 @@ export function dire(texte, bouton) {
   parler(texte, { onFin: () => bouton?.setAttribute('aria-pressed', 'false') });
 }
 
+// Chaque fichier commence par ~1,5 s de silence : un haut-parleur ou un casque en veille met un instant à se réveiller
+// et mangeait la première lettre (au premier clic sur une page). Une fois le son réveillé (un fichier a joué il y a
+// moins de 30 s), on saute ce silence : il ne reste qu'environ 0,3 s avant la voix.
+const SAUT = 1.25, EVEIL_MS = 30000;
+let sonEveille = 0; // dernier moment où un fichier jouait
 // Joue un enregistrement ; si le fichier ne charge pas, repli (voix de l'appareil).
 export function jouer(url, bouton, repli) {
+  const eveille = (lecteur && !lecteur.paused) || Date.now() - sonEveille < EVEIL_MS;
   taire();
   document.querySelectorAll('.btn-voix[aria-pressed="true"]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-  const a = new Audio(url);
+  const a = new Audio(eveille ? `${url}#t=${SAUT}` : url);
+  if (eveille) a.addEventListener('loadedmetadata', () => { if (a.currentTime < SAUT && a.duration > SAUT + 1) a.currentTime = SAUT; }, { once: true });
   lecteur = a;
   bouton?.setAttribute('aria-pressed', 'true');
-  const fin = () => { if (lecteur === a) lecteur = null; bouton?.setAttribute('aria-pressed', 'false'); };
+  const vivant = () => { sonEveille = Date.now(); };
+  a.addEventListener('playing', vivant); a.addEventListener('timeupdate', vivant);
+  const fin = () => { vivant(); if (lecteur === a) lecteur = null; bouton?.setAttribute('aria-pressed', 'false'); };
   a.onended = fin;
   a.onerror = () => { fin(); repli?.(); };
   a.play().catch(() => { fin(); repli?.(); });
