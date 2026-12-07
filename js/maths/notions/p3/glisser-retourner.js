@@ -57,7 +57,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'quel') return `<p>${q.k === 'glisser' ? 'Le motif orange est tourné dans le même sens que le bleu : il a seulement <b>glissé</b>.' : 'Le motif orange est comme le bleu vu dans un miroir : il a été <b>retourné</b>.'}</p>`;
-  if (q.type === 'cases') return `<p>Je prends un carré du motif bleu et le même carré du motif orange, puis je compte les cases entre eux : <b>${q.dx}</b> cases vers la droite.</p>`;
+  if (q.type === 'cases') return `<p>Je prends un carré du motif bleu et le même carré du motif orange, puis je compte de combien de cases ce carré avance : <b>${q.dx}</b> cases vers la droite.</p>`;
   return `<p>Glisser, c'est déplacer sans tourner ni retourner : le motif garde son sens et avance de ${q.d} cases exactement. C'est l'image <b>${q.bonne}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'situation' ? q.pourquoi : '');

@@ -9,7 +9,7 @@ export { estJuste };
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Décomposer : 46 + 38', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'Compenser : + 9, − 19, + 99 ; trois nombres', emoji: '1f680' },
-  { nom: 'Défi', detail: '6 × 12 = 6 × 10 + 6 × 2 ; jusqu\'à 1 000', emoji: '1f3c6' },
+  { nom: 'Défi', detail: '6 × 12 = (6 × 10) + (6 × 2) ; jusqu\'à 1 000', emoji: '1f3c6' },
 ];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
@@ -34,7 +34,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (niveau === 0 || rnd() < 0.5) {
       const a = entre(rnd, 25, 68), b = entre(rnd, 15, 29);
       return probleme({ id: `pb-a-${a}-${b}`, histoire: `${qui} a ${a} images. Pour son anniversaire, on lui en offre ${b}.`, question: `Combien d'images a-t-${il(qui)} maintenant ?`, calcul: `${a} + ${b}`, bonne: String(a + b),
-        cherche: `${a} + ${b}.`, etapes: [`${a} + ${b - (b % 10)} = ${a + b - (b % 10)}`, `${a + b - (b % 10)} + ${b % 10} = ${a + b}`], phrase: `${qui} a maintenant ${a + b} images.` });
+        cherche: `${a} + ${b}.`, etapes: b % 10 ? [`${a} + ${b - (b % 10)} = ${a + b - (b % 10)}`, `${a + b - (b % 10)} + ${b % 10} = ${a + b}`] : [`${b}, ce sont des dizaines entières : ${a} + ${b} = ${a + b}`], phrase: `${qui} a maintenant ${a + b} images.` });
     }
     const a = entre(rnd, 120, 450), b = choisir(rnd, [19, 29, 99]);
     if (b >= a) return null;
@@ -45,12 +45,13 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'decomposer') { const d = q.b - (q.b % 10); return `<p>Je décompose ${q.b} = ${d} + ${q.b % 10} : ${esp(q.a)} + ${d} = ${esp(q.a + d)}, puis ${esp(q.a + d)} + ${q.b % 10} = <b>${esp(q.a + q.b)}</b>.</p>`; }
-  if (q.type === 'moins') { const d = q.b - (q.b % 10); return `<p>Je décompose ${q.b} = ${d} + ${q.b % 10} : ${esp(q.a)} − ${d} = ${esp(q.a - d)}, puis ${esp(q.a - d)} − ${q.b % 10} = <b>${esp(q.a - q.b)}</b>.</p>`; }
+  if ((q.type === 'decomposer' || q.type === 'moins') && q.b % 10 === 0) return `<p>${q.b}, ce sont des dizaines entières : je les ${q.type === 'moins' ? 'enlève' : 'ajoute'} d'un coup. ${esp(q.a)} ${q.type === 'moins' ? '−' : '+'} ${q.b} = <b>${esp(q.type === 'moins' ? q.a - q.b : q.a + q.b)}</b>.</p>`;
+  if (q.type === 'decomposer') { const d = q.b - (q.b % 10); return `<p>Je décompose ${q.b} = ${d} + ${q.b % 10}. Puis ${esp(q.a)} + ${d} = ${esp(q.a + d)}, puis ${esp(q.a + d)} + ${q.b % 10} = <b>${esp(q.a + q.b)}</b>.</p>`; }
+  if (q.type === 'moins') { const d = q.b - (q.b % 10); return `<p>Je décompose ${q.b} = ${d} + ${q.b % 10}. Puis ${esp(q.a)} − ${d} = ${esp(q.a - d)}, puis ${esp(q.a - d)} − ${q.b % 10} = <b>${esp(q.a - q.b)}</b>.</p>`; }
   if (q.type === 'compenser') return q.plus
     ? `<p>${q.b} = ${q.r} − 1. J'ajoute ${q.r} : ${esp(q.a)} + ${q.r} = ${esp(q.a + q.r)}. J'ai ajouté 1 de trop : j'enlève 1 → <b>${esp(q.a + q.b)}</b>.</p>`
     : `<p>${q.b} = ${q.r} − 1. J'enlève ${q.r} : ${esp(q.a)} − ${q.r} = ${esp(q.a - q.r)}. J'ai enlevé 1 de trop : je rajoute 1 → <b>${esp(q.a - q.b)}</b>.</p>`;
   if (q.type === 'trois') return `<p>Je cherche les amis de ${q.ami} : ${q.x} + ${q.y} = ${q.ami}. Puis ${q.ami} + ${q.z} = <b>${esp(q.x + q.y + q.z)}</b>.</p>`;
-  return `<p>Je découpe ${q.n} = 10 + ${q.n - 10} : ${q.k} × 10 = ${q.k * 10} et ${q.k} × ${q.n - 10} = ${q.k * (q.n - 10)}. Puis ${q.k * 10} + ${q.k * (q.n - 10)} = <b>${q.k * q.n}</b>.</p>`;
+  return `<p>Je découpe ${q.n} = 10 + ${q.n - 10}. Puis ${q.k} × 10 = ${q.k * 10} et ${q.k} × ${q.n - 10} = ${q.k * (q.n - 10)}. Enfin, ${q.k * 10} + ${q.k * (q.n - 10)} = <b>${q.k * q.n}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

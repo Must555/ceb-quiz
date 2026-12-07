@@ -56,7 +56,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   const s = q.s, l = s.l;
   const regle = `La règle : <b>${s.regle}</b>. ${l.slice(0, 6).map(esp).join(' → ')}.`;
-  if (q.type === 'erreur') return `<p>${regle} À la place de ${esp(l[q.t])}, on a écrit <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'erreur') { const op = s.op === '×' ? 'on double' : s.op === '+' ? `on ajoute ${s.k}` : `on enlève ${s.k}`, paires = [0, 1, 2, 3, 4].filter((i) => i !== q.t && i + 1 !== q.t).slice(0, 2); return `<p>Je compare des nombres qui se suivent, loin du nombre douteux : ${paires.map((i) => `de ${esp(l[i])} à ${esp(l[i + 1])}`).join(', puis ')}, ${op}. La règle : <b>${s.regle}</b>. Après ${esp(l[q.t - 1])}, je dois donc trouver ${esp(l[q.t])}. On a écrit <b>${q.bonne}</b> : c'est lui, le nombre faux.</p>`; }
   if (q.type === 'trois') return `<p>${regle} Les trois nombres suivants sont ${esp(l[3])}, ${esp(l[4])} et <b>${esp(l[5])}</b>.</p>`;
   const i = q.type === 'manque' && q.t <= 1 ? 2 : 0; // deux nombres visibles, jamais le nombre caché
   return `<p>Je compare deux nombres qui se suivent : de ${esp(l[i])} à ${esp(l[i + 1])}, ${s.op === '×' ? 'on double' : s.op === '+' ? `on ajoute ${s.k}` : `on enlève ${s.k}`}. Je vérifie sur toute la suite. ${regle}</p>`;

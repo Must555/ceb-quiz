@@ -51,14 +51,14 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const [p1, p2] = deuxPrenoms(rnd), p = paire(1, rnd);
     if (!p || p[0] === p[1]) return null;
     const [a, b] = p, plus = rnd() < 0.5, qui = (a > b) === plus ? p1 : p2;
-    return situation({ id: `v-${a}-${b}-${plus}`, histoire: `Au jeu, ${p1} a ${esp(a)} points et ${p2} a ${esp(b)} points.`, question: `Qui a le ${plus ? 'plus' : 'moins'} de points ?`, choix: [p1, p2], bonne: qui, pourquoi: `${esp(Math.max(a, b))} > ${esp(Math.min(a, b))} : je compare d'abord les centaines, puis les dizaines, puis les unités. ${qui} a le ${plus ? 'plus' : 'moins'} de points.`, a, b, il: il(qui) });
+    return situation({ id: `v-${a}-${b}-${plus}`, histoire: `Au jeu, ${p1} a ${esp(a)} points et ${p2} a ${esp(b)} points.`, question: `Qui a le ${plus ? 'plus' : 'moins'} de points ?`, choix: [p1, p2], bonne: qui, pourquoi: `${String(a).length !== String(b).length ? `${esp(Math.max(a, b))} a ${String(Math.max(a, b)).length} chiffres, ${esp(Math.min(a, b))} n'en a que ${String(Math.min(a, b)).length} : le plus grand est ${esp(Math.max(a, b))}.` : `Je compare d'abord les centaines, puis les dizaines, puis les unités : ${esp(Math.max(a, b))} > ${esp(Math.min(a, b))}.`} ${qui} a le ${plus ? 'plus' : 'moins'} de points.`, a, b, il: il(qui) });
   });
 }
 
 const rangs = (n) => `${Math.floor(n / 100)} centaine${n >= 200 ? 's' : ''}, ${Math.floor(n / 10) % 10} dizaine${Math.floor(n / 10) % 10 > 1 ? 's' : ''}, ${n % 10} unité${n % 10 > 1 ? 's' : ''}`;
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
-  if (q.type === 'signe') return `<p>${String(q.a).length !== String(q.b).length ? 'Le nombre qui a le plus de chiffres est le plus grand.' : `Je compare rang par rang : ${esp(q.a)} (${rangs(q.a)}) et ${esp(q.b)} (${rangs(q.b)}).`} Donc <b>${esp(q.a)} ${q.bonne} ${esp(q.b)}</b>. La pointe du signe va vers le plus petit.</p>`;
+  if (q.type === 'signe') return `<p>${String(q.a).length !== String(q.b).length ? 'Le nombre qui a le plus de chiffres est le plus grand.' : `Je compare rang par rang : ${esp(q.a)} (${rangs(q.a)}) et ${esp(q.b)} (${rangs(q.b)}).`} Donc <b>${esp(q.a)} ${q.bonne} ${esp(q.b)}</b>.${q.bonne === '=' ? '' : ' La pointe du signe va vers le plus petit.'}</p>`;
   if (q.type === 'extreme' || q.type === 'ranger') return `<p>Je regarde d'abord les centaines, puis les dizaines, puis les unités : ${[...q.l].sort((x, y) => x - y).map(esp).join(' < ')}.${q.type === 'extreme' ? ` Réponse : <b>${q.bonne}</b>.` : ''}</p>`;
   if (q.type === 'dizaines' || q.type === 'centaines') return `<p>${esp(q.n)} est entre ${esp(q.bas)} et ${esp(q.haut)} : <b>${esp(q.bas)} < ${esp(q.n)} < ${esp(q.haut)}</b>.</p>`;
   return `<p>${esp(q.n)} est entre ${esp(q.bas)} et ${esp(q.bas + 100)}. Il est à ${q.n - q.bas} de ${esp(q.bas)} et à ${q.bas + 100 - q.n} de ${esp(q.bas + 100)} : la centaine la plus proche est <b>${q.bonne}</b>.</p>`;

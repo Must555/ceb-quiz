@@ -29,9 +29,9 @@
  },
  "exemples": [
   {
-   "titre": "La droite va de 10 en 10. La flèche est 3 traits après 500",
+   "titre": "La droite va de 10 en 10. La flèche est 3 intervalles après 500",
    "etapes": [
-    "3 traits de 10, cela fait 30.",
+    "3 intervalles de 10, cela fait 30.",
     "500 + 30 = 530."
    ],
    "resultat": "530"
@@ -40,7 +40,7 @@
    "titre": "0 et 200 sont écrits, avec 4 intervalles entre eux",
    "etapes": [
     "4 sauts pareils font 200.",
-    "Je cherche le saut : 4 × 50 = 200."
+    "Je cherche le saut : 4 × … = 200. Or, 4 × 50 = 200."
    ],
    "resultat": "Chaque intervalle vaut 50"
   }
@@ -51,8 +51,8 @@
    "texte": "je compte les <u>espaces entre les traits</u> ✓, et pas <s>les traits</s> ✗. De 0 à 100, avec 10 espaces, il y a 11 traits."
   },
   {
-   "titre": "Un petit trait ne vaut pas toujours 1",
-   "texte": "il vaut <u>ce que dit la graduation</u> ✓ : 10, 25, 50… Pas <s>toujours 1</s> ✗."
+   "titre": "Un intervalle ne vaut pas toujours 1",
+   "texte": "il vaut <u>ce que dit la graduation</u> ✓ : 10, 25, 50… Dire qu'il vaut <s>toujours 1</s> ✗ est faux."
   }
  ],
  "parents": "Situer, placer des nombres sur une droite graduée ou dans un tableau ; ordonner ; ordinalité (avant, après, entre) (bloc 3.1, p. 59)."

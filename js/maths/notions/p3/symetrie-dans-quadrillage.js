@@ -10,14 +10,14 @@ export const SANS_PROBLEME = true;
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'L\'image d\'une case', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'Compléter le dessin', emoji: '1f680' },
-  { nom: 'Défi', detail: 'Symétrique ou pas ? L\'erreur', emoji: '1f3c6' },
+  { nom: 'Défi', detail: 'Symétrique ou pas ? Le bon dessin', emoji: '1f3c6' },
 ];
 const AXE = 6, W = 12, H = 5;
 const cle = (c) => c.map((p) => p.join('')).join('.');
 const miroir = (c) => c.map(([a, b]) => [2 * AXE - a - 1, b]);
 function motif(rnd) { let m = MOTIFS[choisir(rnd, Object.keys(MOTIFS))]; for (let i = entre(rnd, 0, 3); i > 0; i--) m = tourner(m); return rnd() < 0.5 ? retourner(m) : m; }
 const taille = (c) => [Math.max(...c.map((p) => p[0])) + 1, Math.max(...c.map((p) => p[1])) + 1];
-const OBJETS = [['les ailes d\'un papillon', 'Oui', 'Quand on plie le papillon au milieu du corps, les deux ailes se recouvrent.'], ['la lettre A', 'Oui', 'Pliée au milieu, la lettre A se recouvre.'], ['la lettre F', 'Non', 'Aucun pli ne fait se recouvrir les deux moitiés de la lettre F.'], ['un cœur', 'Oui', 'Plié au milieu, le cœur se recouvre.'], ['le chiffre 7', 'Non', 'Aucun pli ne fait se recouvrir les deux moitiés du 7.']];
+const OBJETS = [['un papillon', 'Oui', 'Quand on plie le papillon au milieu du corps, les deux ailes se recouvrent.'], ['la lettre A', 'Oui', 'Pliée au milieu, la lettre A se recouvre.'], ['la lettre F', 'Non', 'Aucun pli ne fait se recouvrir les deux moitiés de la lettre F.'], ['un cœur', 'Oui', 'Plié au milieu, le cœur se recouvre.'], ['le chiffre 7', 'Non', 'Aucun pli ne fait se recouvrir les deux moitiés du 7.']];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['case', 'objet', 'case', 'complete'], ['complete', 'case', 'complete', 'objet'], ['sym', 'complete', 'sym', 'case']][niveau];
@@ -39,9 +39,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       if (cands.some((c) => c.some(([a]) => a >= W))) return null;
       return { type, id: `p-${cle(M)}-${k}`, enonce: `Quel dessin complète la figure bleue par symétrie (axe rouge) ?${dessin(grilleMotifs([[M, 'm-bleu']], { W, H, c: 20, axe: AXE }))}`, choix: cands.map((c, i) => choixDessin('ABC'[i], `<b>${'ABC'[i]}</b>${grilleMotifs([[M, 'm-bleu'], [c, 'm-orange']], { W, H, c: 16, axe: AXE })}`)), bonne: 'ABC'[k] };
     }
-    const oui = rnd() < 0.5, autre = oui ? im : choisir(rnd, [deplacer(M, 2 * d + w, 0), deplacer(im, 1, 0)]);
+    const oui = rnd() < 0.5, raison = rnd() < 0.5 ? 'glisse' : 'loin', autre = oui ? im : raison === 'glisse' ? deplacer(M, 2 * d + w, 0) : deplacer(im, 1, 0);
     if (autre.some(([a]) => a >= W)) return null;
-    return { type, oui, id: `s-${cle(M)}-${oui}-${cle(autre)}`, enonce: `La figure (bleue et orange) est-elle symétrique par rapport à l'axe rouge ?${dessin(grilleMotifs([[M, 'm-bleu'], [autre, 'm-orange']], { W, H, c: 20, axe: AXE }))}`, choix: ['Oui', 'Non'], bonne: oui ? 'Oui' : 'Non' };
+    return { type, oui, raison, id: `s-${cle(M)}-${oui}-${cle(autre)}`, enonce: `La figure (bleue et orange) est-elle symétrique par rapport à l'axe rouge ?${dessin(grilleMotifs([[M, 'm-bleu'], [autre, 'm-orange']], { W, H, c: 20, axe: AXE }))}`, choix: ['Oui', 'Non'], bonne: oui ? 'Oui' : 'Non' };
   });
 }
 
@@ -49,6 +49,6 @@ export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'case') return `<p>Je compte depuis l'axe : la case est à ${q.d} carreau${q.d > 1 ? 'x' : ''} à gauche. Son image est de l'autre côté, sur la même ligne, à la même distance : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'complete') return `<p>Chaque carré va de l'autre côté de l'axe, à la même distance, sur la même ligne : le dessin est retourné, comme dans un miroir. C'est le dessin <b>${q.bonne}</b>.</p>`;
-  return q.oui ? '<p><b>Oui</b> : si je plie le long de l\'axe, chaque carré orange tombe sur un carré bleu.</p>' : '<p><b>Non</b> : en pliant le long de l\'axe, les carrés ne se recouvrent pas (le dessin a glissé, ou il est trop loin de l\'axe).</p>';
+  return q.oui ? '<p><b>Oui</b> : si je plie le long de l\'axe, chaque carré orange tombe sur un carré bleu.</p>' : q.raison === 'glisse' ? '<p><b>Non</b>. Le dessin orange n\'est pas retourné : il a seulement glissé, comme une copie. Un dessin symétrique est retourné, comme dans un miroir.</p>' : '<p><b>Non</b>. Le dessin orange est bien retourné, mais il est 1 carreau trop loin de l\'axe : chaque carré doit être à la même distance de l\'axe que son carré bleu.</p>';
 }
 export const bravo = (q) => (q.type === 'situation' ? q.pourquoi : '');

@@ -55,7 +55,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, a, b, id: `co-${a}-${b}`, enonce: `Une même tarte. <b>Quelle part est la plus grande ?</b>`, choix: [`1/${a}`, `1/${b}`], bonne: `1/${Math.min(a, b)}` };
     }
     const qui = prenom(rnd), n = choisir(rnd, niveau ? [6, 8] : [4, 6, 8]), k = entre(rnd, 1, n - 2);
-    return probleme({ id: `pb-${n}-${k}`, histoire: `Une tarte est coupée en ${n} parts égales. ${qui} et ses amis en mangent ${k}.`, question: 'Combien de parts reste-t-il ?', calcul: `${n} − ${k}`, bonne: String(n - k), cherche: `les parts qui restent ; il reste ${n - k}/${n} de la tarte.`, etapes: [`${n} − ${k} = ${n - k}`, `Il reste ${n - k} parts sur ${n} : ${n - k}/${n} de la tarte`], phrase: `Il reste ${n - k} parts, c'est-à-dire ${n - k}/${n} de la tarte.` });
+    return probleme({ id: `pb-${n}-${k}`, histoire: `Une tarte est coupée en ${n} parts égales. ${qui} et ses amis en mangent ${k}.`, question: 'Combien de parts reste-t-il ?', calcul: `${n} − ${k}`, bonne: String(n - k), cherche: `les parts qui restent.`, etapes: [`${n} − ${k} = ${n - k}`, `Il reste ${n - k} parts sur ${n} : ${n - k}/${n} de la tarte`], phrase: `Il reste ${n - k} parts, c'est-à-dire ${n - k}/${n} de la tarte.` });
   });
 }
 
@@ -72,7 +72,7 @@ export function explication(q) {
   if (q.type === 'lire') return `<p>L'unité est coupée en <b>${q.n}</b> parts égales (le dénominateur) ; <b>${q.k}</b> part${q.k > 1 ? 's sont coloriées' : ' est coloriée'} (le numérateur) : <b>${q.k}/${q.n}</b>, ${lit(q.k, q.n)}.</p>`;
   if (q.type === 'mots') return `<p>Le <b>dénominateur</b> (en bas, ${q.n}) dit en combien de parts on coupe ; le <b>numérateur</b> (en haut, ${q.k}) dit combien on en prend. Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'unite') return `<p>L'unité coupée en ${q.n} parts égales : il faut les ${q.n} parts. ${q.n}/${q.n} = 1. Réponse : <b>${q.n}</b>.</p>`;
-  if (q.type === 'reste') return `<p>La barre entière, c'est ${q.n}/${q.n}. J'en ai ${q.k}/${q.n} : il manque ${q.n} − ${q.k} = ${q.n - q.k} parts, donc <b>${q.n - q.k}/${q.n}</b>.</p>`;
+  if (q.type === 'reste') return `<p>La barre entière, c'est ${q.n}/${q.n}. J'en ai ${q.k}/${q.n} : il manque ${q.n} − ${q.k} = ${q.n - q.k} part${q.n - q.k > 1 ? 's' : ''}, donc <b>${q.n - q.k}/${q.n}</b>.</p>`;
   if (q.type === 'mesure') { const tot = MESURES.find((x) => x[0] === q.k && x[1] === q.n && x[2] === q.m)[5]; return `<p>${q.m} = ${espacer(tot)} ${q.u}. Je partage en ${q.n}, et ${espacer(tot)} : ${q.n} = ${tot / q.n}${q.k > 1 ? `. J'en prends ${q.k}, et ${tot / q.n} × ${q.k} = ${q.r}` : ''}. Réponse : <b>${q.r} ${q.u}</b>.</p>`; }
   return `<p>Plus on coupe la tarte en parts, plus les parts sont petites. 1/${q.a} et 1/${q.b} : la plus grande part est <b>${q.bonne}</b> (la tarte est coupée en moins de parts).</p>`;
 }

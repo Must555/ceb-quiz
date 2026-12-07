@@ -43,9 +43,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, p, choix: choix.map(([L, l]) => choixDessin(`${L} sur ${l}`, `<span class="ex-lot"><b>${L} sur ${l}</b>${rectCarreaux(L, l, 16)}</span>`)), bonne: `${best[0]} sur ${best[1]}`, dims: choix, id: `fi-${p}-${choix.map((d) => d.join('x')).join('-')}`, enonce: `Avec un fil de <b>${p} cm</b>, on forme ces rectangles (même périmètre : ${p} cm). <b>Lequel a la plus grande aire ?</b>` };
     }
     const qui = prenom(rnd), L = entre(rnd, 4, 7), l = entre(rnd, 2, L - 1);
-    if (niveau < 2) return probleme({ id: `pb-c-${L}-${l}`, histoire: `${qui} pose des carrelages carrés sur un sol rectangulaire : ${L} carrelages sur la longueur et ${l} sur la largeur.`, question: 'Combien de carrelages pose-t-' + il(qui) + ' ?', calcul: `${L} × ${l}`, bonne: String(L * l), cherche: 'le nombre de carrelages : des rangées pareilles.', etapes: [`${l} rangées de ${L} carrelages`, `${L} × ${l} = ${L * l}`], phrase: `${qui} pose ${L * l} carrelages.` });
+    if (niveau < 2) return probleme({ id: `pb-c-${L}-${l}`, histoire: `${qui} pose des carrelages carrés sur un sol rectangulaire : ${L} carrelages sur la longueur et ${l} sur la largeur.`, question: 'Combien de carrelages pose-t-' + il(qui) + ' ?', calcul: `${l} × ${L}`, bonne: String(L * l), cherche: 'le nombre de carrelages : des rangées pareilles.', etapes: [`${l} rangées de ${L} carrelages`, `${l} × ${L} = ${L * l}`], phrase: `${qui} pose ${L * l} carrelages.` });
     const k = entre(rnd, 2, 4);
-    return probleme({ id: `pb-p-${L}-${l}-${k}`, histoire: `Un sol est couvert de ${l} rangées de ${L} carreaux. ${qui} ajoute ${k} rangées de ${L} carreaux.`, question: 'Combien de carreaux y a-t-il maintenant ?', calcul: `${L} × ${l + k}`, implicites: [l + k], bonne: String(L * (l + k)), cherche: 'le nombre de carreaux : des rangées pareilles.', etapes: [`${l} + ${k} = ${l + k} rangées`, `${L} × ${l + k} = ${L * (l + k)}`], phrase: `Il y a ${L * (l + k)} carreaux.` });
+    return probleme({ id: `pb-p-${L}-${l}-${k}`, histoire: `Un sol est couvert de ${l} rangées de ${L} carreaux. ${qui} ajoute ${k} rangées de ${L} carreaux.`, question: 'Combien de carreaux y a-t-il maintenant ?', calcul: `${l + k} × ${L}`, implicites: [l + k], bonne: String(L * (l + k)), cherche: 'le nombre de carreaux : des rangées pareilles.', etapes: [`${l} + ${k} = ${l + k} rangées`, `${l + k} × ${L} = ${L * (l + k)}`], phrase: `Il y a ${L * (l + k)} carreaux.` });
   });
 }
 
@@ -59,7 +59,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'compter') return `<p>Je compte les carreaux bleus un par un, sans en oublier : <b>${q.n}</b> carreaux. C'est l'aire de la figure.</p>`;
-  if (q.type === 'rectangle') return `<p>${q.l} rangées de ${q.L} carrés : ${q.L} × ${q.l} = <b>${q.L * q.l}</b> carrés de 1 cm.</p>`;
+  if (q.type === 'rectangle') return `<p>${q.l} rangées de ${q.L} carrés, donc ${q.l} × ${q.L} = <b>${q.L * q.l}</b> carrés de 1 cm.</p>`;
   if (q.type === 'comparer') return `<p>A recouvre ${q.a} carreaux, B en recouvre ${q.b}. ${q.a === q.b ? 'Formes différentes, mais <b>même aire</b>.' : `La plus grande aire : <b>${q.bonne}</b>.`}</p>`;
   return `<p>Les aires : ${q.dims.map(([L, l]) => `${L} × ${l} = ${L * l}`).join(' ; ')} carreaux. Même périmètre, mais pas la même aire. La plus grande aire est celle du <b>${q.bonne}</b> (la forme la plus proche du carré).</p>`;
 }

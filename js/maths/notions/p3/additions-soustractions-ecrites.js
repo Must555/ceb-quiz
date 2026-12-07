@@ -71,8 +71,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
         cherche: `${a} + ${b} (je pose l'addition).`, etapes: [...etapesAdd(a, b), `${a} + ${b} = ${esp(a + b)}`], phrase: `Le musée a accueilli ${esp(a + b)} visiteurs.` });
     }
     const p = sous(1, rnd); if (!p) return null; const [a, b] = p;
-    return probleme({ id: `pb-s-${a}-${b}`, histoire: `${qui} veut acheter un vélo à ${a} €. ${il(qui) === 'elle' ? 'Elle' : 'Il'} a déjà ${b} €.`, question: 'Combien d\'euros lui manque-t-il ?', calcul: `${a} − ${b}`, bonne: String(a - b),
-      cherche: `${a} − ${b} (je pose la soustraction).`, etapes: [...etapes3(a, b), `Je vérifie : ${a - b} + ${b} = ${a}`], phrase: `Il lui manque ${a - b} €.` });
+    return probleme({ id: `pb-s-${a}-${b}`, histoire: `La classe de ${qui} part en voyage scolaire. Le voyage coute ${a} €. La classe a déjà récolté ${b} €.`, question: 'Combien d\'euros manque-t-il encore ?', calcul: `${a} − ${b}`, bonne: String(a - b),
+      cherche: `${a} − ${b} (je pose la soustraction).`, etapes: [...etapes3(a, b), `Je vérifie : ${a - b} + ${b} = ${a}`], phrase: `Il manque encore ${a - b} €.` });
   });
 }
 // Opération posée, sans le résultat.

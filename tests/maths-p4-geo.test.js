@@ -31,7 +31,7 @@ test('plan codé : itinéraire suivi pas à pas depuis le texte ; la case lue da
       for (const [, n, d] of t.matchAll(/(\d+) cases? vers (?:la|le) (droite|gauche|haut|bas)/g)) { c += D[d][0] * n; l += D[d][1] * n; }
       assert.ok(c >= 0 && c < 6 && l >= 1 && l <= 6, t);
       if (q.type === 'itin') assert.equal(q.bonne, G.nomCase(c, l), t);
-      else assert.ok(q.pourquoi.includes(`J'arrive en ${G.nomCase(c, l)}`), t);
+      else assert.ok(q.pourquoi.includes(`arrive en ${G.nomCase(c, l)}`), t);
     }
     if (q.type === 'case') { // la position de l'image du lieu dans le SVG
       const code = G.LIEUX[q.lieux[q.k]][1], m = q.enonce.match(new RegExp(`${code}\\.webp" x="(\\d+)" y="(\\d+)"`));

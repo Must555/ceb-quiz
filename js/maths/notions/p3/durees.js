@@ -24,7 +24,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const type = choisirType(rnd, types);
     if (type === 'unite') {
       const [quoi, u] = choisir(rnd, ACTIVITES), i = ORDRE.indexOf(u), choix = melanger(ORDRE.filter((x, j) => Math.abs(j - i) >= 2), rnd).slice(0, 2);
-      return { type, quoi, u, id: `un-${quoi}`, enonce: `En quelle unité mesures-tu la durée de : <b>${quoi}</b> ?`, choix: melanger([u, ...choix], rnd).map((x) => NOMS[x]), bonne: NOMS[u] };
+      return { type, quoi, u, id: `un-${quoi}`, enonce: `<b>${quoi[0].toUpperCase() + quoi.slice(1)}</b>. En quelle unité mesures-tu cette durée ?`, choix: melanger([u, ...choix], rnd).map((x) => NOMS[x]), bonne: NOMS[u] };
     }
     if (type === 'conv') {
       const [quoi, u, v] = choisir(rnd, niveau === 0 ? CONV.slice(0, 4) : CONV);
@@ -52,7 +52,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (niveau < 2) {
       const n = entre(rnd, 2, 5), d = choisir(rnd, [5, 10, 15]);
       if (n * d > 60) return null; // une activité jusqu'à une heure
-      return probleme({ id: `pb-e-${n}-${d}`, histoire: `${qui} s'entraine au saut à la corde : ${n} fois ${d} minutes.`, question: 'Combien de minutes saute-t-' + il(qui) + ' en tout ?', calcul: `${n} × ${d}`, bonne: String(n * d), cherche: 'le temps total, en minutes.', etapes: [`${n} × ${d} = ${n * d}`], phrase: `${qui} saute ${n * d} minutes.` });
+      return probleme({ id: `pb-e-${n}-${d}`, histoire: `Cette semaine, ${qui} s'entraine ${n} fois au saut à la corde, ${d} minutes chaque fois.`, question: 'Combien de minutes saute-t-' + il(qui) + ' en tout cette semaine ?', calcul: `${n} × ${d}`, bonne: String(n * d), cherche: 'le temps total, en minutes.', etapes: [`${n} × ${d} = ${n * d}`], phrase: `${qui} saute ${n * d} minutes.` });
     }
     const t = 60 * entre(rnd, 13, 16) + 5 * entre(rnd, 7, 11), d = 5 * entre(rnd, 4, 9), f = t + d, hp = Math.ceil(t / 60) * 60;
     if (f <= hp) return null;
@@ -76,6 +76,7 @@ export function explication(q) {
     const hp = Math.ceil((q.t + 1) / 60) * 60;
     if (q.t % 60 + q.d > 60 && q.type === 'fin') return `<p>J'avance jusqu'à l'heure pile : de ${hm(q.t)} à ${hm(hp)}, il y a ${hp - q.t} min. Il reste ${q.d} − ${hp - q.t} = ${q.t + q.d - hp} min. ${hm(hp)} + ${q.t + q.d - hp} min = <b>${hm(q.t + q.d)}</b>.</p>`;
     if (q.t % 60 + q.d > 60) return `<p>J'avance par bonds : ${hm(q.t)} → ${hm(hp)} : ${hp - q.t} min ; ${hm(hp)} → ${hm(q.t + q.d)} : ${q.t + q.d - hp} min. ${hp - q.t} + ${q.t + q.d - hp} = ${q.d} min. ${q.type === 'duree' ? `Durée : <b>${q.d} minutes</b>` : `Fin : <b>${hm(q.t + q.d)}</b>`}.</p>`;
+    if (q.type === 'duree') return `<p>Je compte les minutes de ${hm(q.t)} à ${hm(q.t + q.d)} : ${q.t % 60 + q.d === 60 ? `jusqu'à l'heure pile, il manque ${60 - (q.t % 60)} min` : q.t % 60 === 0 ? `depuis l'heure pile, ${q.d} min` : `${(q.t + q.d) % 60} − ${q.t % 60} = ${q.d} min`}. Durée : <b>${q.d} minutes</b>.</p>`;
     return `<p>${hm(q.t)} + ${q.d} min = ${hm(q.t + q.d)}${q.t % 60 + q.d === 60 ? ' (l\'heure pile)' : ''}. ${q.type === 'duree' ? `Durée : <b>${q.d} minutes</b>` : `Fin : <b>${hm(q.t + q.d)}</b>`}.</p>`;
   }
   return `<p>${q.a} dure ${q.d1} min ; ${q.b.toLowerCase()} dure ${q.d2} min. L'activité la plus longue : <b>${q.bonne}</b> (ce n'est pas l'heure de fin qui compte, c'est le temps entre le début et la fin).</p>`;

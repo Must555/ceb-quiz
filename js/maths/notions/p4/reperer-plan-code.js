@@ -66,7 +66,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const lieux = quartier(rnd, 5, it.cases), but = choisir(rnd, Object.keys(LIEUX).filter((x) => !Object.values(lieux).includes(x)));
       lieux[it.arrivee] = but;
       const qui = choisir(rnd, PRENOMS), autres = melanger(Object.entries(lieux).filter(([k]) => k !== it.arrivee), rnd).slice(0, 2).map(([, v]) => v);
-      return situation({ id: `l-${it.depart}-${it.moves.flat().join('')}-${but}`, histoire: `${qui} part de la case ${it.depart} (là où est le robot). ${maj(il(qui))} se déplace ${phrase}.`, question: `Où arrive-t-${il(qui)} ?${dessin(plan(lieux, { robot: it.depart }))}`, choix: melanger([but, ...autres].map((x) => maj(LIEUX[x][0])), rnd), bonne: maj(LIEUX[but][0]), pourquoi: `Je pars de ${it.depart} et je compte les cases franchies : ${it.cases.slice(1).join(', ')}. J'arrive en ${it.arrivee} : ${LIEUX[but][0]}.`, sorte: 'lieu', cases: it.cases });
+      return situation({ id: `l-${it.depart}-${it.moves.flat().join('')}-${but}`, histoire: `${qui} part de la case ${it.depart} (là où est le robot). ${maj(il(qui))} se déplace ${phrase}.`, question: `Où arrive-t-${il(qui)} ?${dessin(plan(lieux, { robot: it.depart }))}`, choix: melanger([but, ...autres].map((x) => maj(LIEUX[x][0])), rnd), bonne: maj(LIEUX[but][0]), pourquoi: `${qui} part de ${it.depart}. Je compte les cases franchies : ${it.cases.slice(1).join(', ')}. ${maj(il(qui))} arrive en ${it.arrivee} : ${LIEUX[but][0]}.`, sorte: 'lieu', cases: it.cases });
     }
     if (type === 'repere') { // itinéraire décrit avec des repères (lieux) : « jusqu'à la piscine, puis jusqu'à la gare »
       const it = itineraire(rnd, 3);

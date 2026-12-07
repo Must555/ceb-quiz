@@ -27,7 +27,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     // probleme
     const [quoi, k, unite] = choisir(rnd, OBJ.filter((o) => T[niveau].includes(o[1]))), n = entre(rnd, 2, 10), qui = prenom(rnd);
-    return probleme({ id: `pb-${quoi}-${n}`, histoire: quoi === 'tricycles' ? `Dans la cour de l'école, il y a ${n} tricycles.` : `${qui} a ${n} ${quoi}.`, question: `Combien ${de(unite)} y a-t-il en tout ?`, calcul: `${n} × ${k}`, implicites: [k], bonne: String(n * k),
+    return probleme({ id: `pb-${quoi}-${n}`, histoire: quoi === 'tricycles' ? `Dans la cour de l'école, il y a ${n} tricycles.` : quoi.startsWith('voitures') ? `Sur le parking, il y a ${n} voitures de 4 roues.` : `${qui} a ${n} ${quoi}.`, question: `Combien ${de(unite)} y a-t-il en tout ?`, calcul: `${n} × ${k}`, implicites: [k], bonne: String(n * k),
       cherche: `combien font ${n} fois ${k} ${unite}.`, etapes: [`${n} × ${k} = ${n * k}`], phrase: `Il y a ${n * k} ${unite} en tout.`, quiDit: il(qui) });
   });
 }

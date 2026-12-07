@@ -212,7 +212,7 @@ export default {
   'p3/multiplier-diviser-10-100': [null, null],
   'p3/nombres-1000': [blocs(6, 7, 2, { t: 3.4 }), blocs(4, 0, 9, { t: 3.4 })],
   'p3/parentheses-egalites-fausses-egalites': [null, null],
-  'p3/suites-nombres': [droite(920, 990, 10, { ecrits: [960, 970, 980, 990], cache: [930, 940, 950] }), null],
+  'p3/suites-nombres': [droite(920, 980, 10, { ecrits: [960, 970, 980], cache: [930, 940, 950] }), null],
   'p3/tables-3-4-6': [cote(rangees(18, 9), fleche('+'), rangees(18, 9)), rangees(42, 6)],
   // ------------------------------------------------------------------ P3
   'p3/additions-soustractions-ecrites': [posee(456, 278, '+', 734, { sur: ['1', '1', ''] }), posee(700, 245, '−', 455, { sur: ['6', '9', '10'], raye: [0, 1, 2] })],
@@ -228,7 +228,7 @@ export default {
   'p3/multiplier-diviser-10-100': [null, null],
   'p3/nombres-1000': [blocs(6, 7, 2, { t: 3.4 }), blocs(4, 0, 9, { t: 3.4 })],
   'p3/parentheses-egalites-fausses-egalites': [null, null],
-  'p3/suites-nombres': [droite(920, 990, 10, { ecrits: [960, 970, 980, 990], cache: [930, 940, 950] }), null],
+  'p3/suites-nombres': [droite(920, 980, 10, { ecrits: [960, 970, 980], cache: [930, 940, 950] }), null],
   'p3/tables-3-4-6': [cote(rangees(18, 9), fleche('+'), rangees(18, 9)), rangees(42, 6)],
   // ------------------------------------------------------------------ P4
   'p4/achats': [cote(avec('8 €', img('1f4d8', 44)), fleche('+'), avec('moitié prix : 4 €', img('1f4d8', 44))), cote(avec('achat : 6 €', img('1f4d6', 44)), fleche(), avec('vente : 9 €', img('1f4d6', 44)))],

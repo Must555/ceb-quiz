@@ -47,7 +47,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 }
 
 export function estJuste(q, r) {
-  const v = lireNombre(String(r ?? '').trim().replace(/\s*(cm|m|unités)\.?$/i, ''));
+  const s = String(r ?? '').trim(), tapee = s.match(/(km|dm|cm|mm|m)\.?$/i)?.[1]?.toLowerCase(), attendue = q.type === 'probleme' ? q.phrase.match(/\d (cm|m)\b/)?.[1] : null;
+  if (tapee && attendue && tapee !== attendue) return false;
+  const v = lireNombre(s.replace(/\s*(cm|m|unités)\.?$/i, ''));
   return v !== null && v === Number(q.bonne);
 }
 
@@ -55,7 +57,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'rectangle') return `<p>Le tour : 2 longueurs et 2 largeurs. (${q.L} + ${q.l}) × 2 = ${q.L + q.l} × 2 = <b>${q.p} cm</b>. (${q.L} + ${q.l} = ${q.L + q.l} n'est que la moitié du tour.)</p>`;
   if (q.type === 'carre') return `<p>Les 4 côtés du carré sont égaux : ${q.c} × 4 = <b>${q.p} cm</b>.</p>`;
-  if (q.type === 'cote') return `<p>Les 4 côtés sont égaux : je partage le périmètre en 4. ${q.p} : 4 = <b>${q.c} cm</b>.</p>`;
+  if (q.type === 'cote') return `<p>Les 4 côtés sont égaux : je partage le périmètre en 4. ${q.c > 10 ? `Diviser par 4, c'est prendre la moitié de la moitié : ${q.p} → ${q.p / 2} → <b>${q.c}</b>. Chaque côté mesure <b>${q.c} cm</b>.` : `${q.p} : 4 = <b>${q.c} cm</b>.`}</p>`;
   return `<p>La moitié du tour, c'est une longueur + une largeur. ${q.p} : 2 = ${q.L + q.l} cm. ${q.L + q.l} − ${q.L} = <b>${q.l} cm</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

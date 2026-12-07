@@ -24,7 +24,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'compter') {
       const n = entre(rnd, 3, niveau ? 6 : 4), liste = Array.from({ length: n }, () => choisir(rnd, niveau ? PIECES.slice(2) : [1000, 500, 200, 100, 50, 20, 10])).sort((a, b) => b - a);
       const t = liste.reduce((a, b) => a + b, 0);
-      return { type, liste, t, id: `cp-${liste.join('-')}`, enonce: `Combien d'argent y a-t-il ?${dessin(monnaie(liste))}`, saisie: true, bonne: eu(t), c: t };
+      return { type, liste, t, id: `cp-${liste.join('-')}`, enonce: `Combien d'argent y a-t-il ? Écris avec € et c (par exemple : 3 € 40 c).${dessin(monnaie(liste))}`, saisie: true, bonne: eu(t), c: t };
     }
     if (type === 'payer') { // payer le compte juste : une seule poignée de pièces donne exactement le prix
       const p = 100 * entre(rnd, 1, niveau ? 6 : 3) + 10 * entre(rnd, 1, 9), bonne = [];
@@ -50,12 +50,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const n = niveau === 1 ? choisir(rnd, [2, 3]) : 3, arts = melanger([...ARTICLES], rnd).slice(0, n), prix = arts.map((a) => prixDe(rnd, a));
       const t = prix.reduce((a, b) => a + b, 0);
       if (prix.every((p) => p % 100 === 0)) return null;
-      return { type, arts, prix, t, id: `to-${prix.join('-')}`, enonce: `${arts.map((a, i) => `${a[0][0].toUpperCase() + a[0].slice(1)} coute <b>${eu(prix[i])}</b>.`).join(' ')} <b>Combien faut-il payer en tout ?</b>`, saisie: true, bonne: eu(t), c: t };
+      return { type, arts, prix, t, id: `to-${prix.join('-')}`, enonce: `${arts.map((a, i) => `${a[0][0].toUpperCase() + a[0].slice(1)} coute <b>${eu(prix[i])}</b>.`).join(' ')} <b>Combien faut-il payer en tout ?</b> Écris avec € et c.`, saisie: true, bonne: eu(t), c: t };
     }
     if (type === 'monnaie') {
       const art = choisir(rnd, ARTICLES), p = prixDe(rnd, art), billet = choisir(rnd, [500, 1000, 2000].filter((b) => b > p && b <= 4 * p + 500));
       if (p % 100 === 0 || !billet) return null;
-      return { type, billet, p, art, id: `mo-${billet}-${p}`, enonce: `${art[0][0].toUpperCase() + art[0].slice(1)} coute <b>${eu(p)}</b>. Je paie avec un billet de <b>${eu(billet)}</b>. <b>Combien me rend-on ?</b>`, saisie: true, bonne: eu(billet - p), c: billet - p };
+      return { type, billet, p, art, id: `mo-${billet}-${p}`, enonce: `${art[0][0].toUpperCase() + art[0].slice(1)} coute <b>${eu(p)}</b>. Je paie avec un billet de <b>${eu(billet)}</b>. <b>Combien me rend-on ?</b> Écris avec € et c.`, saisie: true, bonne: eu(billet - p), c: billet - p };
     }
     if (type === 'assez') {
       const art = choisir(rnd, ARTICLES), p = prixDe(rnd, art), a = 100 * Math.max(1, Math.round(p / 100) + choisir(rnd, [-1, 0, 1])), qui = prenom(rnd);
@@ -74,13 +74,13 @@ function pb(niveau, rnd) {
   }
   const p1 = prixDe(rnd, a1), p2 = prixDe(rnd, a2), billet = p1 + p2 < 500 ? 500 : p1 + p2 < 1000 ? 1000 : 2000;
   if (p1 + p2 >= billet || (p1 % 100 === 0 && p2 % 100 === 0)) return null;
-  return probleme({ id: `pb-m-${p1}-${p2}`, histoire: `${qui} achète ${a1[0]} à ${eu(p1)} et ${a2[0]} à ${eu(p2)}. ${il(qui) === 'elle' ? 'Elle' : 'Il'} paie avec un billet de ${eu(billet)}.`, question: 'Combien de centimes lui rend-on ?', calcul: `${billet} − ${p1} − ${p2}`, implicites: [billet, p1, p2], bonne: String(billet - p1 - p2), c: billet - p1 - p2, cherche: 'la monnaie, en centimes : le billet moins le total.', etapes: [`Total : ${eu(p1)} + ${eu(p2)} = ${eu(p1 + p2)}`, `${eu(billet)} − ${eu(p1 + p2)} = ${eu(billet - p1 - p2)}`, `${eu(billet - p1 - p2)} = ${billet - p1 - p2} c`], phrase: `On lui rend ${eu(billet - p1 - p2)}, c'est-à-dire ${billet - p1 - p2} c.` });
+  return probleme({ id: `pb-m-${p1}-${p2}`, histoire: `${qui} achète ${a1[0]} à ${eu(p1)} et ${a2[0]} à ${eu(p2)}. ${il(qui) === 'elle' ? 'Elle' : 'Il'} paie avec un billet de ${eu(billet)}.`, question: 'Combien lui rend-on ?', calcul: `${billet} − ${p1} − ${p2}`, implicites: [billet, p1, p2], bonne: String(billet - p1 - p2), c: billet - p1 - p2, cherche: 'la monnaie : le prix du billet moins le total.', etapes: [`Total : ${eu(p1)} + ${eu(p2)} = ${eu(p1 + p2)}`, `${eu(billet)} − ${eu(p1 + p2)} = ${eu(billet - p1 - p2)}`, `${eu(billet - p1 - p2)} = ${billet - p1 - p2} c`], phrase: `On lui rend ${eu(billet - p1 - p2)}, c'est-à-dire ${billet - p1 - p2} c.` });
 }
 
 export function estJuste(q, r) {
   if (q.choix) return r === q.bonne;
   if (q.type === 'probleme') { const c = lireEuros(r) ?? lireNombre(String(r ?? '').trim().replace(/\s*[a-zé]+\.?$/i, '')); return c !== null && c === q.c; }
-  const c = lireEuros(r);
+  const s = String(r ?? '').trim(), deuxNb = s.match(/^(\d+)\s+(\d{1,2})$/), c = lireEuros(r) ?? (deuxNb ? 100 * Number(deuxNb[1]) + Number(deuxNb[2]) : /^\d+$/.test(s) && q.c < 100 ? Number(s) : null); // « 8 40 » = 8 € 40 c ; « 70 » = 70 c quand il n'y a pas d'euro
   if (q.type === 'convertir') return c === q.cv || (c === null && /^\d+$/.test(String(r ?? '').trim()) && Number(r) === q.cv);
   return c !== null && c === q.c;
 }
@@ -88,7 +88,7 @@ export function estJuste(q, r) {
 const P = (x) => (x >= 100 ? eu(x) : `${x} c`);
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'compter') { const e = q.liste.filter((x) => x >= 100), c = q.liste.filter((x) => x < 100), se = e.reduce((a, b) => a + b, 0), sc = c.reduce((a, b) => a + b, 0); return `<p>J'ajoute d'abord les euros${e.length ? ` : ${e.map((x) => x / 100).join(' + ')} = ${se / 100} €` : ' : aucun'} ; puis les centimes${c.length ? ` : ${c.join(' + ')} = ${sc} c` : ' : aucun'}${sc >= 100 ? ` = ${eu(sc)}` : ''}. En tout : <b>${eu(q.t)}</b>.</p>`; }
+  if (q.type === 'compter') { const e = q.liste.filter((x) => x >= 100), c = q.liste.filter((x) => x < 100), se = e.reduce((a, b) => a + b, 0), sc = c.reduce((a, b) => a + b, 0); return `<p>J'ajoute d'abord les euros${e.length ? ` : ${e.length > 1 ? `${e.map((x) => x / 100).join(' + ')} = ` : ''}${se / 100} €` : ' : aucun'} ; puis les centimes${c.length ? ` : ${c.length > 1 ? `${c.join(' + ')} = ` : ''}${sc} c` : ' : aucun'}${sc >= 100 ? ` = ${eu(sc)}` : ''}. En tout : <b>${eu(q.t)}</b>.</p>`; }
   if (q.type === 'payer') { const e = q.liste.filter((x) => x >= 100), c = q.liste.filter((x) => x < 100), se = e.reduce((a, b) => a + b, 0), sc = c.reduce((a, b) => a + b, 0); const s = (l, t) => (l.length > 1 ? `${l.map(P).join(' + ')} = ${t}` : t); return `<p>${e.length ? `Les euros : ${s(e, eu(se))}. ` : ''}Les centimes : ${s(c, `${sc} c`)}. Ensemble : <b>${eu(q.p)}</b>, juste le prix.</p>`; }
   if (q.type === 'convertir') return q.sens === 'c' ? `<p>1 € = 100 c, donc ${q.e} € = ${q.e * 100} c ; ${q.e * 100} + ${q.c} = <b>${q.cv} c</b>.</p>` : `<p>100 c = 1 €. Dans ${q.t} c, il y a ${Math.floor(q.t / 100)} fois 100 c et il reste ${q.t % 100} c : <b>${eu(q.t)}</b>.</p>`;
   if (q.type === 'total') { const le = q.prix.map((p) => Math.floor(p / 100)).filter((x) => x), lc = q.prix.map((p) => p % 100).filter((x) => x), se = le.reduce((a, b) => a + b, 0), sc = lc.reduce((a, b) => a + b, 0), liste = (l, t, u) => (l.length > 1 ? `${l.join(' + ')} = ${t} ${u}` : `${t} ${u}`); return `<p>${le.length ? `Les euros : ${liste(le, se, '€')}.` : 'Il n\'y a pas d\'euro entier.'} ${lc.length ? `Les centimes : ${liste(lc, sc, 'c')}${sc >= 100 ? ` = ${eu(sc)}` : ''}.` : 'Il n\'y a pas de centimes.'} Total : <b>${eu(q.t)}</b>.</p>`; }

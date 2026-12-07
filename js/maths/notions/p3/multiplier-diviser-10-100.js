@@ -36,9 +36,9 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 function probleme3(niveau, rnd) {
   const qui = prenom(rnd);
   if (niveau === 0) { const n = entre(rnd, 3, 9); return probleme({ id: `pb-10-${n}`, histoire: `Un paquet contient 10 cartes. ${qui} achète ${n} paquets.`, question: 'Combien de cartes a-t-' + il(qui) + ' ?', calcul: `${n} × 10`, bonne: String(n * 10), cherche: `${n} × 10.`, etapes: [`${n} × 10 = ${esp(n * 10)} (les chiffres glissent d'un rang vers la gauche)`], phrase: `${qui} a ${esp(n * 10)} cartes.` }); }
-  if (niveau === 1) { const n = entre(rnd, 6, 24); return probleme({ id: `pb-4-${n}`, histoire: `Une table a 4 pieds. Dans la classe, il y a ${n} tables.`, question: 'Combien de pieds de table y a-t-il en tout ?', calcul: `${n} × 4`, bonne: String(n * 4), cherche: `${n} × 4 : le double du double.`, etapes: [`Le double de ${n} : ${n * 2}`, `Le double de ${n * 2} : ${n * 4}`], phrase: `Il y a ${n * 4} pieds de table.` }); }
+  if (niveau === 1) { const n = entre(rnd, 6, 24); return probleme({ id: `pb-4-${n}`, histoire: `Une table a 4 pieds. Dans la classe, il y a ${n} tables.`, question: 'Combien de pieds de table y a-t-il en tout ?', calcul: `${n} × 4`, bonne: String(n * 4), cherche: `${n} × 4, c'est-à-dire le double du double.`, etapes: [`Le double de ${n}, c'est ${n * 2}.`, `Le double de ${n * 2}, c'est ${n * 4}.`], phrase: `Il y a ${n * 4} pieds de table.` }); }
   const n = 4 * entre(rnd, 5, 25);
-  return probleme({ id: `pb-d4-${n}`, histoire: `${qui} partage ${n} autocollants en 4 tas égaux.`, question: 'Combien d\'autocollants y a-t-il dans un tas ?', calcul: `${n} : 4`, bonne: String(n / 4), cherche: `${n} : 4 : la moitié de la moitié.`, etapes: [`La moitié de ${n} : ${n / 2}`, `La moitié de ${n / 2} : ${n / 4}`], phrase: `Il y a ${n / 4} autocollants dans un tas.` });
+  return probleme({ id: `pb-d4-${n}`, histoire: `${qui} partage ${n} autocollants en 4 tas égaux.`, question: 'Combien d\'autocollants y a-t-il dans un tas ?', calcul: `${n} : 4`, bonne: String(n / 4), cherche: `${n} : 4, c'est-à-dire la moitié de la moitié.`, etapes: [`La moitié de ${n}, c'est ${n / 2}.`, `La moitié de ${n / 2}, c'est ${n / 4}.`], phrase: `Il y a ${n / 4} autocollants dans un tas.` });
 }
 
 export function explication(q) {

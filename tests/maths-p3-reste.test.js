@@ -185,7 +185,7 @@ test('P3 : exercices ajoutés le 04/12 (payer juste, décrire un itinéraire, tr
   const nature = (A, B, P) => { const d2 = (U, V) => (U[0] - V[0]) ** 2 + (U[1] - V[1]) ** 2, [x, y, z] = [d2(A, B), d2(B, P), d2(A, P)].sort((m, n) => m - n); return { rectangle: x + y === z, isocele: x === y || y === z }; };
   const tr = questions('triangles');
   for (const q of tr.filter((x) => x.type === 'dansRect')) {
-    const n = nature([0, q.h], [q.L, q.h], [q.x, 0]), attendu = n.rectangle ? 'un triangle rectangle' : n.isocele ? 'un triangle isocèle' : 'aucun des trois';
+    const n = nature([0, q.h], [q.L, q.h], [q.x, 0]), attendu = n.rectangle ? 'un triangle rectangle' : n.isocele ? 'un triangle isocèle' : 'aucun de ces noms';
     assert.ok(!(n.rectangle && n.isocele)); assert.equal(q.bonne, attendu);
   }
   const po = tr.filter((x) => x.type === 'pointe');
