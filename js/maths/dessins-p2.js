@@ -40,9 +40,10 @@ export function rangee(noms) {
   const s = noms.map((n, i) => img(OBJETS2[n][0], 14 + i * 62, 14, 48)).join(''), w = 28 + noms.length * 62;
   return `<svg class="scene" viewBox="0 0 ${w} 80" width="${w}" role="img" aria-label="Des objets sur une étagère"><rect x="4" y="64" width="${w - 8}" height="8" rx="2" class="meuble"/>${s}</svg>`;
 }
-// Une étagère à deux planches : objet du haut, objet du bas.
-export function etagere(haut, bas) {
-  return `<svg class="scene" viewBox="0 0 160 160" width="150" role="img" aria-label="Une étagère à deux planches"><rect x="10" y="66" width="140" height="8" class="meuble"/><rect x="10" y="146" width="140" height="8" class="meuble"/><rect x="10" y="6" width="8" height="148" class="meuble"/><rect x="142" y="6" width="8" height="148" class="meuble"/>${img(OBJETS2[haut][0], 56, 16, 48)}${img(OBJETS2[bas][0], 56, 96, 48)}</svg>`;
+// Une étagère à plusieurs planches : les objets de haut en bas, un par planche.
+export function etagere(...objs) {
+  const n = objs.length, H = 80 * n;
+  return `<svg class="scene" viewBox="0 0 160 ${H}" width="150" role="img" aria-label="Une étagère à ${n} planches">${objs.map((o, k) => `<rect x="10" y="${66 + 80 * k}" width="140" height="8" class="meuble"/>${img(OBJETS2[o][0], 56, 16 + 80 * k, 48)}`).join('')}<rect x="10" y="6" width="8" height="${H - 12}" class="meuble"/><rect x="142" y="6" width="8" height="${H - 12}" class="meuble"/></svg>`;
 }
 // Bande orientée de 0 à n, jeton sur la case c.
 export function bandeOrientee(n, c) {

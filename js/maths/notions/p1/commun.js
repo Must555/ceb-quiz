@@ -7,8 +7,23 @@ import { elider } from '../../contextes.js';
 export const LIMITE = 20; // champ des nombres et des calculs en P1 (référentiel, p. 31-33)
 export const COMPTINE = 39; // chaine orale
 
+// Unités : si l'élève écrit une unité, elle doit être la bonne (« 8 mètres » est refusé pour 8 cm).
+// L'unité attendue vient de q.unite, ou de la phrase réponse du problème (« Il faut 46 m de clôture. »).
+const UNITES = { cm: 'cm', centimetre: 'cm', m: 'm', metre: 'm', km: 'km', kilometre: 'km', mm: 'mm', millimetre: 'mm', kg: 'kg', kilo: 'kg', kilogramme: 'kg', g: 'g', gramme: 'g', l: 'l', litre: 'l', cl: 'cl', centilitre: 'cl', s: 's', sec: 's', seconde: 's', min: 'min', minute: 'min', h: 'h', heure: 'h', '€': '€', euro: '€', c: 'c', centime: 'c', an: 'an', jour: 'jour' };
+const sansAccent = (t) => String(t ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const unite = (mot) => (mot ? UNITES[mot] ?? UNITES[mot.replace(/s$/, '')] ?? null : null);
+export function uniteAttendue(q) {
+  if (q.unite) return unite(sansAccent(q.unite));
+  const m = sansAccent(q.phrase).match(new RegExp(`(?:^|\\D)${q.bonne}\\s*([a-z€]+)`));
+  return unite(m?.[1]);
+}
 export function estJuste(q, reponse) {
   if (q.choix) return String(reponse) === String(q.bonne);
+  const tapee = unite(sansAccent(reponse).trim().match(/\d\s*([a-z€]+)\.?$/)?.[1]), attendue = tapee ? uniteAttendue(q) : null;
+  if (tapee && attendue && tapee !== attendue) {
+    const v = lireNombre(reponse), k = { 'm>cm': 100, 'kg>g': 1000, 'l>cl': 100, 'min>s': 60, 'h>min': 60, '€>c': 100 }[`${tapee}>${attendue}`];
+    return k !== undefined && v !== null && v * k === Number(q.bonne); // « 1 m » accepté pour 100 cm
+  }
   return lireNombre(reponse) === Number(q.bonne);
 }
 

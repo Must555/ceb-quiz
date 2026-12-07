@@ -22,7 +22,7 @@ const LONG = [
   ['la hauteur d\'une table', '1 m', ['10 cm', '10 m'], 'un peu moins haut qu\'un enfant de 7 ans'],
   ['une cuillère à soupe', '20 cm', ['2 cm', '2 m'], 'un peu moins qu\'une latte de 30 cm'],
   ['la longueur d\'une classe', '8 m', ['8 cm', '80 m'], 'plusieurs grands pas d\'adulte'],
-  ['une gomme', '4 cm', ['1 cm', '4 m'], 'la largeur de quatre doigts'],
+  ['une gomme', '4 cm', ['40 cm', '4 m'], 'la largeur de quatre doigts'],
   ['la hauteur d\'un arbre de la cour', '10 m', ['10 cm', '90 m'], 'bien plus haut qu\'une maison d\'un étage'],
   ['un lit', '2 m', ['2 cm', '20 m'], 'un peu plus grand qu\'un adulte couché'],
   ['une fourchette', '20 cm', ['2 cm', '2 m'], 'un peu moins qu\'une latte de 30 cm'],
@@ -32,7 +32,7 @@ const MASSE = [
   ['un enfant de 7 ans', '25 kg', ['2 kg', '90 kg'], 'environ 25 paquets de sucre de 1 kg'],
   ['un sac de pommes de terre', '5 kg', ['50 kg', '90 kg'], 'environ 5 paquets de sucre'],
   ['une pastèque', '3 kg', ['30 kg', '90 kg'], 'environ 3 paquets de sucre'],
-  ['un adulte', '70 kg', ['7 kg', '1 kg'], 'bien plus lourd qu\'un enfant de 25 kg'],
+  ['un adulte', '70 kg', ['1 kg', '7 kg'], 'bien plus lourd qu\'un enfant de 25 kg'],
   ['un cartable rempli', '3 kg', ['30 kg', '80 kg'], 'environ 3 paquets de sucre'],
   ['un chien moyen', '15 kg', ['1 kg', '90 kg'], 'plus léger qu\'un enfant de 7 ans'],
   ['un melon', '1 kg', ['10 kg', '50 kg'], 'à peu près un paquet de sucre'],
@@ -44,7 +44,7 @@ const DUREE = [
   ['enfiler un pull', '10 secondes', ['10 heures', '90 minutes'], 'c\'est très court'],
   ['se brosser les dents', '2 minutes', ['2 heures', '2 secondes'], 'quelques minutes'],
   ['manger une tartine', '5 minutes', ['5 secondes', '5 heures'], 'quelques minutes'],
-  ['dormir toute une nuit', '10 heures', ['10 secondes', '10 minutes'], 'très long : plusieurs heures'],
+  ['dormir toute une nuit', '10 heures', ['10 secondes', '10 minutes'], 'c\'est très long, plusieurs heures'],
   ['regarder un dessin animé', '20 minutes', ['20 secondes', '20 heures'], 'quelques minutes'],
 ];
 const REF = [
@@ -62,7 +62,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'long' || type === 'masse' || type === 'duree') {
       const [o, bonne, faux, ref] = choisir(rnd, { long: LONG, masse: MASSE, duree: DUREE }[type]);
       const q = type === 'duree' ? `Combien de temps faut-il pour ${o}, à peu près ?` : type === 'masse' ? `Combien pèse ${o}, à peu près ?` : o.startsWith('la ') ? `Quelle est ${o}, à peu près ?` : `Combien mesure ${o}, à peu près ?`;
-      return situation({ id: `${type}-${o}`, question: q, choix: melanger([bonne, ...faux], rnd), bonne, pourquoi: `${bonne} : ${ref}. Les autres mesures ne sont pas possibles pour cet objet.` });
+      return situation({ id: `${type}-${o}`, question: q, choix: melanger([bonne, ...faux], rnd), bonne, pourquoi: `${bonne} : ${ref}. Les autres mesures ne sont pas possibles ici.` });
     }
     // juger une estimation : trop petite, trop grande ou possible (les faux sont [plus petit, plus grand])
     const liste = [...LONG, MASSE[1], MASSE[4]], [o, bonne, [petit, gros], ref] = choisir(rnd, liste), qui = prenom(rnd), k = choisir(rnd, ['possible', 'trop petite', 'trop grande']);

@@ -173,7 +173,7 @@ export default {
     tableau2(['Théo', 'Zoé'], [animal('1f431', 'chat'), animal('1f436', 'chien'), animal('1f430', 'lapin')], [['', '', ''], [X, X, V]]),
   ],
   'p2/ensembles-arbre-tableau-diagramme': [
-    `<span class="ensembles">${groupe('Groupe 1', ['1f34e', '1f353', '1f345'])}${groupe('Groupe 2', ['1f34c', '1f34b'])}</span>`,
+    `<span class="ensembles">${groupe('Groupe 1', ['1f352', '1f353'])}${groupe('Groupe 2', ['1f34c', '1f34b'])}</span>`,
     diagramme([['chat', 6], ['chien', 4], ['lapin', 2]]),
   ],
   'p2/reperer-dans-quadrillage': [

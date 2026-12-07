@@ -37,10 +37,14 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'du' || q.type === 'recompose') { const d = Math.floor(q.n / 10), u = q.n % 10; return `<p>${q.n} = ${d} dizaines et ${u} unité${u > 1 ? 's' : ''} = ${d * 10} + ${u}. Réponse : <b>${q.bonne}</b>.</p>${dessin(barres(d, u))}`; }
+  if (q.type === 'du' || q.type === 'recompose') { const d = Math.floor(q.n / 10), u = q.n % 10; return `<p>${q.n} = ${d} dizaine${d > 1 ? 's' : ''} et ${u} unité${u > 1 ? 's' : ''} = ${d * 10} + ${u}. Réponse : <b>${q.bonne}</b>.</p>${dessin(barres(d, u))}`; }
   if (q.type === 'cent') return `<p>100, c'est 10 dizaines. ${q.a} = ${q.a / 10} dizaines ; il manque ${10 - q.a / 10} dizaine${10 - q.a / 10 > 1 ? 's' : ''} : <b>${q.bonne}</b>. (${q.a} + ${q.bonne} = 100.)</p>`;
   if (q.type === 'cent2') { const up = Math.ceil(q.a / 10) * 10; return `<p>De ${q.a} à ${up} : ${up - q.a}. De ${up} à 100 : ${100 - up}. ${up - q.a} + ${100 - up} = <b>${q.bonne}</b>. (${q.a} + ${q.bonne} = 100.)</p>`; }
   if (q.type === 'manque') return `<p>${q.n} − ${q.a} = <b>${q.bonne}</b> : ${q.a} + ${q.bonne} = ${q.n}.</p>`;
-  return `<p>${q.a} paquets de ${q.b} : ${Array(q.a).fill(q.b).join(' + ')} = ${q.x}. Donc ${q.x} = ${q.a} × ${q.b} : il manque <b>${q.bonne}</b>.</p>`;
+  const { a, b, x } = q, fin = `Donc ${x} = ${a} × ${b}. Il manque <b>${q.bonne}</b>.`;
+  if (q.inv) return `<p>Combien de paquets de ${b} pour faire ${x} ? Je compte par ${b} : ${Array.from({ length: a }, (_, i) => b * (i + 1)).join(', ')}. Cela fait ${a} paquets. ${fin}</p>`;
+  if (a === 2) { const d = x - (x % 10), u = x % 10; return `<p>2 paquets pareils : je cherche la moitié de ${x}. ${u ? `${x} = ${d} + ${u}. La moitié de ${d}, c'est ${d / 2} ; la moitié de ${u}, c'est ${u / 2}. ${d / 2} + ${u / 2} = ${b}.` : `La moitié de ${x}, c'est ${b}.`} ${fin}</p>`; }
+  const p1 = Math.floor(x / (10 * a)) * 10 * a, r = x - p1, k = r / a;
+  return `<p>Je partage ${x} en ${a} paquets pareils.${p1 ? ` ${p1}, c'est ${a} paquets de ${p1 / a}.` : ''}${r ? ` ${p1 ? 'Il reste' : 'Je partage'} ${r} : je compte par ${a}, ${Array.from({ length: k }, (_, i) => a * (i + 1)).join(', ')}, cela fait ${k} dans chaque paquet.` : ''}${p1 && r ? ` ${p1 / a} + ${k} = ${b}.` : ''} ${fin}</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

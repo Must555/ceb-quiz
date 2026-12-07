@@ -12,7 +12,7 @@ export const NIVEAUX = [
   { nom: 'Défi', detail: '× 20, les régularités', emoji: '1f3c6' },
 ];
 const REG = [
-  ['Les résultats de la table de 2 sont tous…', ['pairs', 'impairs', 'plus grands que 20'], 'pairs', 'La table de 2 donne 2, 4, 6… 20 : les nombres pairs.'],
+  ['Les résultats de la table de 2 sont tous…', ['pairs', 'impairs', 'plus grands que 20'], 'pairs', 'La table de 2 donne 2, 4, 6… 20 : ce sont des nombres pairs.'],
   ['Les résultats de la table de 10 finissent tous par…', ['0', '1', '5'], '0', '10, 20, 30… : tous les résultats finissent par 0.'],
   ['Les résultats de la table de 5 finissent tous par…', ['0 ou 5', '5', '2 ou 5'], '0 ou 5', '5, 10, 15, 20… : ils finissent par 5 ou par 0.'],
   ['Quel nombre est dans la table de 5 ?', ['35', '32', '27'], '35', '35 finit par 5 : 7 × 5 = 35. 32 et 27 ne finissent ni par 0 ni par 5.'],
@@ -27,12 +27,13 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types), t = choisir(rnd, niveau === 0 ? [2, 10] : [2, 5, 10]), n = entre(rnd, 1, 10), sens = rnd() < 0.5;
     const ecr = sens ? `${n} × ${t}` : `${t} × ${n}`;
-    if (type === 'table') return { type, t, n, id: `t-${ecr}`, enonce: `Calcule :${grand(`${ecr} = …`)}`, saisie: true, bonne: String(n * t) };
-    if (type === 'trou') return { type, t, n, id: `h-${ecr}`, enonce: `Quel nombre manque ?${grand(sens ? `… × ${t} = ${n * t}` : `${t} × … = ${n * t}`)}`, saisie: true, bonne: String(n) };
+    if (type === 'table') return { type, t, n, sens, id: `t-${ecr}`, enonce: `Calcule :${grand(`${ecr} = …`)}`, saisie: true, bonne: String(n * t) };
+    if (type === 'trou') return { type, t, n, sens, id: `h-${ecr}`, enonce: `Quel nombre manque ?${grand(sens ? `… × ${t} = ${n * t}` : `${t} × … = ${n * t}`)}`, saisie: true, bonne: String(n) };
     if (type === 'choix') return { type, t, n, id: `c-${ecr}`, enonce: `${ecr} = …`, choix: propositions(rnd, n * t, [n + t, n * t + t, n * t - t, n * 10 + t].filter((x) => x > 0)), bonne: String(n * t) };
     if (type === 'regle') { const [question, choix, bonne, pourquoi] = choisir(rnd, REG); return situation({ id: `r-${question}`, question, choix, bonne, pourquoi }); }
     if (type === 'vingt') { const x = rnd() < 0.4 ? 10 : 20, m = entre(rnd, x === 10 ? 2 : 1, x === 10 ? 10 : 5); return { type, m, x, id: `v-${m}-${x}`, enonce: `Calcule :${grand(`${m} × ${x} = …`)}`, saisie: true, bonne: String(m * x) }; }
-    // Problèmes : roues, mains, billets.
+    // Problèmes : roues, mains, billets (au moins 2 objets).
+    if (n < 2) return null;
     const qui = prenom(rnd);
     if (t === 2) return probleme({ id: `pb-2-${n}`, histoire: `Dans le garage, il y a ${n} vélo${n > 1 ? 's' : ''}. Chaque vélo a 2 roues.`, question: 'Combien de roues y a-t-il ?', calcul: `${n} × 2`, bonne: String(2 * n), cherche: 'le nombre de roues.', etapes: [`${n} vélo${n > 1 ? 's' : ''} de 2 roues : ${n} × 2.`, `${n} × 2 = ${2 * n}`], phrase: `Il y a ${2 * n} roues.` });
     if (t === 5) return probleme({ id: `pb-5-${n}`, histoire: n > 1 ? `${qui} achète ${n} cahiers à 5 € chacun.` : `${qui} achète 1 cahier à 5 €.`, question: `Combien ${qui} paie-t-${il(qui)} ?`, calcul: `${n} × 5`, bonne: String(5 * n), cherche: n > 1 ? 'le prix de tous les cahiers.' : 'le prix à payer.', etapes: [`${n} fois 5 € : ${n} × 5.`, `${n} × 5 = ${5 * n}`], phrase: `${qui} paie ${5 * n} €.` });
@@ -46,6 +47,6 @@ export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   if (q.type === 'vingt') return q.x === 10 ? `<p>${q.m} × 10, c'est ${q.m} dizaines : <b>${q.m * 10}</b>.</p>` : `<p>${q.m} × 10 = ${q.m * 10} ; × 20, c'est le double : ${q.m * 10} + ${q.m * 10} = <b>${q.m * 20}</b>.</p>`;
   const { t, n } = q, suite = Array.from({ length: n }, (_, i) => t * (i + 1)).join(', ');
-  return `<p>Je récite la table de ${t} : ${suite}. ${n} × ${t} = <b>${n * t}</b>${q.type === 'trou' ? ` : il manque <b>${n}</b>` : ''}.${t === 2 ? ` (C'est le double de ${n}.)` : t === 10 ? ` (${n} dizaine${n > 1 ? 's' : ''}.)` : ''}</p>`;
+  return `<p>${q.sens === false && n !== t ? `${t} × ${n} = ${n} × ${t} : l'ordre ne change pas le résultat. ` : ''}Je récite la table de ${t} : ${suite}. ${n} × ${t} = <b>${n * t}</b>${q.type === 'trou' ? ` : il manque <b>${n}</b>` : ''}.${t === 2 ? ` (C'est le double de ${n}.)` : t === 10 ? ` (${n} dizaine${n > 1 ? 's' : ''}.)` : ''}</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

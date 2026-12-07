@@ -43,7 +43,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'combien') return q.p === 10 ? `<p>Je compte les barres par 10${q.u ? ', puis les cubes par 1' : ''} : <b>${q.n}</b>.</p>` : `<p>Je compte par ${q.p} : ${Array.from({ length: q.n }, (_, i) => q.p * (i + 1)).join(', ')}. Il y en a <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'combien') return q.p === 10 ? `<p>Je compte les barres par 10 : ${Array.from({ length: Math.floor(q.n / 10) }, (_, i) => 10 * (i + 1)).join(', ')}.${q.u ? ` Puis les cubes par 1 : ${Array.from({ length: q.u }, (_, i) => Math.floor(q.n / 10) * 10 + i + 1).join(', ')}.` : ''} Il y en a <b>${q.n}</b>.</p>` : `<p>Je compte par ${q.p} : ${Array.from({ length: q.n }, (_, i) => q.p * (i + 1)).join(', ')}. Il y en a <b>${q.bonne}</b>.</p>`;
   return `<p>On ${q.type === 'envers' ? 'enlève' : 'ajoute'} ${q.p} à chaque fois : ${q.type === 'envers' ? q.termes.join(', ') : [...q.termes, ...(q.type === 'suite' ? [Number(q.bonne)] : [])].join(', ')}. La réponse est <b>${q.bonne}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

@@ -27,7 +27,7 @@ const titre = (c, oui) => ({ rouge: ['rouge', 'pas rouge'], bleu: ['bleu', 'pas 
 const unJeton = (rnd) => ({ forme: choisir(rnd, FORMES), couleur: choisir(rnd, COULEURS), grand: rnd() < 0.5 });
 const decrire = (j) => `${j.grand ? 'grand' : 'petit'} ${NOM_F[j.forme]} ${j.couleur}`;
 const VIE = [
-  ['D\'un côté : pomme, fraise, tomate. De l\'autre : banane, citron.', 'la couleur (rouge ou pas rouge)', ['la taille', 'le gout']],
+  ['D\'un côté : cerise, fraise, framboise. De l\'autre : banane, citron.', 'la couleur (rouge ou pas rouge)', ['la taille', 'le gout']],
   ['D\'un côté : chat, chien, lapin. De l\'autre : poisson, escargot.', 'a des pattes ou n\'a pas de pattes', ['la couleur', 'la taille']],
   ['D\'un côté : vélo, voiture, camion. De l\'autre : bateau, kayak.', 'roule sur la route ou va sur l\'eau', ['la couleur', 'le nombre de places']],
   ['D\'un côté : 2, 4, 6, 8. De l\'autre : 1, 3, 5, 7.', 'pair ou impair', ['plus grand que 5', 'la couleur']],
@@ -55,7 +55,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'vie') { const [txt, bonne, autres] = choisir(rnd, VIE); return situation({ id: `v-${txt}`, histoire: `${prenom(rnd)} a trié. ${txt}`, question: 'Quel est le critère du tri ?', choix: melanger([bonne, ...autres], rnd), bonne, pourquoi: `Chaque groupe répond à une seule question : ${bonne}.` }); }
     if (type === 'arbre') {
-      const [c1, c2] = melanger(['rouge', 'carre', 'bleu', 'disque'], rnd).slice(0, 2); // pas « grand » : un jeton seul, rien pour comparer if (CRIT[c1][2] === CRIT[c2][2]) return null;
+      const [c1, c2] = melanger(['rouge', 'carre', 'bleu', 'disque'], rnd).slice(0, 2); // pas « grand » : un jeton seul, rien pour comparer
+      if (CRIT[c1][2] === CRIT[c2][2]) return null; // deux questions sur le même critère (rouge puis bleu) : une branche impossible
       const j = unJeton(rnd), r1 = CRIT[c1][1](j), r2 = CRIT[c2][1](j), n = (r1 ? 0 : 2) + (r2 ? 1 : 2);
       return { type, c1, c2, j, r1, r2, id: `a-${c1}-${c2}-${decrire(j)}`, enonce: `Je suis le chemin de l'arbre avec ce jeton. Dans quelle case arrive-t-il ?${dessin(jeton(j), arbre2([CRIT[c1][0], CRIT[c2][0]]))}`, choix: ['1', '2', '3', '4'], bonne: String(n) };
     }
@@ -84,7 +85,7 @@ export function explication(q) {
   if (q.type === 'critere') return `<p>À la question « ${CRIT[q.c][0]} », tous les jetons du groupe 1 répondent oui, et tous ceux du groupe 2 répondent non. Le critère est <b>${q.bonne}</b>.</p>`;
   if (q.type === 'arbre') return `<p>Ce jeton est un ${decrire(q.j)}. « ${CRIT[q.c1][0]} » : ${q.r1 ? 'oui, je vais à gauche' : 'non, je vais à droite'}. « ${CRIT[q.c2][0]} » : ${q.r2 ? 'oui, à gauche' : 'non, à droite'}. J'arrive dans la case <b>${q.bonne}</b>.</p>`;
   if (q.type === 'tableau') return `<p>Je prends la ligne « ${q.i ? 'garçons' : 'filles'} » et la colonne « ${q.cols[q.k]} ». À leur croisement : <b>${q.bonne}</b>.</p>`;
-  if (q.type === 'plus') return `<p>La bande du ${q.g[0]} arrive au ${q.g[1]}, celle du ${q.p[0]} au ${q.p[1]}. ${q.g[1]} − ${q.p[1]} = <b>${q.bonne}</b> enfants de plus.</p>`;
+  if (q.type === 'plus') return `<p>La bande du ${q.g[0]} arrive au ${q.g[1]}, celle du ${q.p[0]} au ${q.p[1]}. ${q.g[1]} − ${q.p[1]} = <b>${q.bonne}</b> enfant${Number(q.bonne) > 1 ? 's' : ''} de plus.</p>`;
   if (q.sorte === 'lire') return `<p>Je suis la bande du ${q.d[q.k][0]} jusqu'au bout et je lis le nombre en dessous : <b>${q.bonne}</b>.</p>`;
   return `<p>Je cherche la bande la plus ${q.sorte === 'plus' ? 'longue' : 'courte'} : c'est <b>${q.bonne}</b>.</p>`;
 }

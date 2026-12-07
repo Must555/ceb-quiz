@@ -10,7 +10,7 @@ export const SANS_PROBLEME = true; // des situations de la vie à la place
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Les mots, le plus long, la balance', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'Ranger, les verres, deux pesées', emoji: '1f680' },
-  { nom: 'Défi', detail: 'Rubans décalés, trois paquets à ranger', emoji: '1f3c6' },
+  { nom: 'Défi', detail: 'Rubans décalés, trois paquets : le plus lourd, le plus léger', emoji: '1f3c6' },
 ];
 const L = ['A', 'B', 'C'];
 const MOTS = [
@@ -56,7 +56,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'verres') { const k = niveau === 1 ? 2 : 3, s = new Set(); while (s.size < k) s.add(entre(rnd, 2, 9)); const t = [...s], moins = rnd() < 0.4; if (t.some((x, i) => t.some((y, j) => i !== j && Math.abs(x - y) < 2))) return null; return { type, t, moins, id: `v-${t.join('.')}-${moins}`, enonce: `Les verres sont pareils. Quel verre est le ${moins ? 'moins' : 'plus'} rempli ?${dessin(verres(t))}`, choix: L.slice(0, k), bonne: L[t.indexOf(moins ? Math.min(...t) : Math.max(...t))] }; }
     // trois : deux pesées pour ranger trois paquets
     const [a, b, c] = melanger(['rouge', 'bleu', 'vert', 'orange'], rnd).slice(0, 3);
-    return { type: 'trois', a, b, c, id: `t-${a}-${b}-${c}`, enonce: `Deux pesées : le paquet ${a} est plus lourd que le paquet ${b} ; le paquet ${b} est plus lourd que le paquet ${c}. Quel paquet est le plus léger ?${dessin(balance(a, b, 'g'), balance(b, c, 'g'))}`, choix: [`Le paquet ${a}`, `Le paquet ${b}`, `Le paquet ${c}`], bonne: `Le paquet ${c}` };
+    const leger = rnd() < 0.5; return { type: 'trois', a, b, c, leger, id: `t-${a}-${b}-${c}-${leger}`, enonce: `Deux pesées : le paquet ${a} est plus lourd que le paquet ${b} ; le paquet ${b} est plus lourd que le paquet ${c}. Quel paquet est le plus ${leger ? 'léger' : 'lourd'} ?${dessin(balance(a, b, 'g'), balance(b, c, 'g'))}`, choix: [a, b, c].sort().map((x) => `Le paquet ${x}`), bonne: `Le paquet ${leger ? c : a}` };
   });
 }
 
@@ -66,6 +66,6 @@ export function explication(q) {
   if (q.type === 'ranger') return `<p>Du plus court au plus long : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'balance') return `<p>Le plateau qui descend porte le paquet le plus lourd (${q.p === 'g' ? q.g : q.d}) ; celui qui monte, le plus léger. Réponse : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'verres') return `<p>Les verres sont pareils : je regarde jusqu'où monte l'eau. Réponse : <b>${q.bonne}</b>.</p>`;
-  return `<p>Du plus lourd au plus léger : ${q.a}, puis ${q.b}, puis ${q.c}. Le plus léger est le paquet <b>${q.c}</b>.</p>`;
+  return `<p>${q.a} est plus lourd que ${q.b}, et ${q.b} est plus lourd que ${q.c}. Du plus lourd au plus léger : ${q.a}, puis ${q.b}, puis ${q.c}. Le plus ${q.leger === false ? 'lourd' : 'léger'} est le paquet <b>${q.leger === false ? q.a : q.c}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'situation' ? q.pourquoi : '');

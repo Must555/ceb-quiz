@@ -89,7 +89,7 @@ export function chrono2(el) {
     if (!el.isConnected && minuterie) return arreter();
     const t = temps(), s = Math.floor(t) % 60, mn = Math.floor(t / 60), marche = debut !== null;
     const centre = `${dessinHorloge(12, mn, s)}<span class="m-ecran-l">${ecran(mn, s)}<small>min:s</small></span>`;
-    const msg = `${marche ? (defi ? 'Tape dans tes mains… et arrête à 10 secondes, sans regarder !' : `${Math.floor(t)} s`) : defi && t ? `Tu as arrêté à ${t.toFixed(1).replace('.', ',')} s ${Math.abs(t - 10) < 1 ? ': bravo, presque 10 secondes !' : t < 10 ? ': un peu trop tôt.' : ': un peu trop tard.'}` : `${mn} min ${s} s`}`;
+    const msg = `${marche ? (defi ? 'Tape dans tes mains… et arrête à 10 secondes, sans regarder !' : `${Math.floor(t)} s`) : defi && t ? `Tu as arrêté à environ ${Math.round(t)} s ${Math.abs(t - 10) < 1 ? ': bravo, presque 10 secondes !' : t < 10 ? ': un peu trop tôt.' : ': un peu trop tard.'}` : `${mn} min ${s} s`}`;
     // Pendant la marche, on ne refait que l'horloge et le message : les boutons restent en place (un toucher n'est jamais perdu).
     if (seulementTemps && el.querySelector('.m-centre')) { el.querySelector('.m-centre').innerHTML = centre; el.querySelector('.m-nb').innerHTML = msg; return; }
     el.innerHTML = `<div class="m-centre">${centre}</div>
@@ -119,7 +119,7 @@ export function estimer2(el) {
 <p class="m-q">Combien pour <b>${nom}</b> ?</p>
 <div class="actions">${props.map((p) => btn(`data-p="${p}" aria-pressed="${p === choix}"`, p)).join('')}</div>
 <p class="m-msg" aria-live="polite">${choix === null ? 'Touche la mesure possible.' : choix === bonne ? `Oui ! ${nom[0].toUpperCase() + nom.slice(1)} : environ ${bonne}.` : `Vérifie : ${choix}, ce n'est pas possible. C'est environ ${bonne}.`}</p>
-<p class="bulle">Pour estimer, je compare avec ce que je connais : 1 cm, c'est la largeur d'un doigt ; 1 m, un grand pas ; 1 kg, un paquet de farine ; 1 litre, une brique de lait.</p>`;
+<p class="bulle">Pour estimer, je compare avec ce que je connais : 1 cm, c'est la largeur d'un doigt ; 1 m, un grand pas ; 1 kg, un paquet de sucre ; 1 litre, une brique de lait.</p>`;
   };
   clics(el, (d) => { if (d.p) choix = d.p; if (d.o) { i = Number(d.o); choix = null; } afficher(); });
   afficher();
@@ -165,7 +165,7 @@ export function deplier2(el) {
       fig = `<svg class="poly-s" viewBox="0 0 ${tot * 14 + 20} 40" width="${tot * 14 + 20}" role="img" aria-label="Le contour déplié en ligne droite">${g}</svg>`;
     }
     el.innerHTML = `<div class="m-centre m-defile">${fig}</div>
-<p class="m-msg" aria-live="polite">${deplie ? `Périmètre : ${cotes.join(' + ')} = ${tot} carreaux` : 'Chaque côté a sa couleur.'}</p>
+<p class="m-msg" aria-live="polite">${deplie ? `Périmètre : ${cotes.join(' + ')} = ${tot} côtés de carreaux` : 'Chaque côté a sa couleur.'}</p>
 <div class="actions">${btn('data-a="deplier"', deplie ? 'Replier' : 'Déplier')}${btn('data-a="autre"', '🎲 Un autre rectangle')}</div>
 <p class="bulle">Le <b>périmètre</b>, c'est la longueur du contour : j'additionne la longueur de tous les côtés.</p>`;
   };

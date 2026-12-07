@@ -68,7 +68,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
   const regle = { carre: '4 côtés de même longueur, 4 sommets, 4 angles droits', rectangle: '2 grands côtés et 2 petits côtés, 4 sommets, 4 angles droits', triangle: '3 côtés, 3 sommets', disque: 'tout rond, ni côté droit ni sommet', cercle: 'juste le trait rond' };
-  if (q.type === 'nom' || q.type === 'compter') return `<p>${maj(NOMS[q.f])} : ${regle[q.f]}.${q.angle ? ' Même tourné, il garde son nom.' : ''}${q.type === 'compter' ? ` Réponse : <b>${q.bonne}</b>.` : ''}</p>`;
+  if (q.type === 'nom' || q.type === 'compter') return `<p>${maj(NOMS[q.f])} : ${regle[q.f]}.${q.angle ? ' Même tourné, il garde son nom.' : ''}${q.type === 'compter' && q.f === 'triangle' && q.bonne === '0' ? ' Ce triangle n\'a aucun coin bien carré, comme le coin d\'une feuille.' : ''}${q.type === 'compter' ? ` Réponse : <b>${q.bonne}</b>.` : ''}</p>`;
   if (q.type === 'droit') return `<p>Un angle droit est un coin <b>bien carré</b>, comme le coin d'une feuille. Les autres coins sont trop ouverts ou trop fermés.</p>${dessin(coin(90))}`;
   if (q.type === 'rond') return `<p>${q.f === 'cercle' ? 'Seulement le trait rond : c\'est le <b>cercle</b>.' : 'Toute la surface ronde est coloriée : c\'est le <b>disque</b>.'}</p>`;
   return `<p>Le trait pointillé coupe le ${ASSEMBLAGES[q.sorte][0]} en <b>${q.bonne}</b>.</p>`;

@@ -81,7 +81,7 @@ export function paires(el) {
   let n = 7;
   const afficher = () => {
     el.innerHTML = `<div class="m-ligne"><span>Jetons : ${reglage('n', 'Jetons')}</span></div><div class="m-centre">${objets(n, 'etoile', { disposition: 'paires' })}</div>
-<p class="m-nb" aria-live="polite">${n} : ${n % 2 ? 'impair' : 'pair'}</p><p class="bulle">${n % 2 ? `${(n - 1) / 2} paires et 1 jeton tout seul : ${n} est impair.` : `${n / 2} paires, aucun jeton seul : ${n} est pair.`}</p>`;
+<p class="m-nb" aria-live="polite">${n} : ${n % 2 ? 'impair' : 'pair'}</p><p class="bulle">${n % 2 ? `${(n - 1) / 2} paire${n > 3 ? 's' : ''} et 1 jeton tout seul : ${n} est impair.` : `${n / 2} paire${n > 2 ? 's' : ''}, aucun jeton seul : ${n} est pair.`}</p>`;
   };
   clics(el, (d) => { if (d.c) n = borne(n + Number(d.d), 1, 20); afficher(); });
   afficher();

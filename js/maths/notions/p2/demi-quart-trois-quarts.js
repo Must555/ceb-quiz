@@ -41,6 +41,6 @@ export function explication(q) {
   if (q.type === 'quarts') return `<p>4 parts égales : ce sont des quarts. ${q.k} part${q.k > 1 ? 's sont coloriées' : ' est coloriée'} : <b>${q.bonne}</b>.</p>`;
   if (q.type === 'combien') return `<p>${q.k === 2 ? '2 demis' : '4 quarts'} font le tout : <b>${q.k}</b>.</p>`;
   if (q.type === 'demi') return q.q === '2q' ? `<p>Je coupe un demi en deux parts égales : 2 quarts. Donc <b>2 quarts</b> font un demi.</p>` : q.q === '3q' ? `<p>4 quarts font le tout ; 3 quarts, c'est le tout moins <b>un quart</b>.</p>` : `<p>En coupant en 4, les parts sont plus petites qu'en coupant en 2 : <b>un demi</b> est plus grand qu'un quart.</p>`;
-  return `<p>Je partage les ${q.n} pommes en ${q.quoi === 'quart' ? '4' : '2'} parts égales : ${q.quoi === 'quart' ? `${q.n / 4} + ${q.n / 4} + ${q.n / 4} + ${q.n / 4} = ${q.n}` : `${q.n / 2} + ${q.n / 2} = ${q.n}`}. Une part : <b>${q.bonne}</b> pommes.</p>`;
+  return `<p>Je partage les ${q.n} pommes en ${q.quoi === 'quart' ? '4' : '2'} parts égales. ${q.quoi === 'quart' ? `Le quart, c'est la moitié de la moitié : la moitié de ${q.n}, c'est ${q.n / 2} ; la moitié de ${q.n / 2}, c'est ${q.n / 4}.` : `La moitié de ${q.n}, c'est ${q.n / 2}.`} Une part, c'est <b>${q.bonne}</b> pomme${Number(q.bonne) > 1 ? 's' : ''}.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');
