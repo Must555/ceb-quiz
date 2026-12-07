@@ -34,7 +34,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const k = entre(rnd, 0, 2);
     if (op === '+') {
       const h = [[`${qui} a ${a} images dans son album. Pour son anniversaire, ${il(qui)} en reçoit ${b}.`, `Combien d'images ${qui} a-t-${il(qui)} maintenant ?`, `${qui} a ${r} images.`],
-        [`Dans le bus, il y a ${a} personnes. À l'arrêt, ${b} personnes montent.`, 'Combien de personnes y a-t-il maintenant dans le bus ?', `Il y a ${r} personnes dans le bus.`],
+        [`Dans la cour, il y a ${a} enfants. À la récréation, ${b} enfants arrivent.`, 'Combien d\'enfants y a-t-il maintenant dans la cour ?', `Il y a ${r} enfants dans la cour.`],
         [`${qui} a ${a} € dans sa tirelire. Sa grand-mère lui donne ${b} €.`, `Combien d'euros ${qui} a-t-${il(qui)} maintenant ?`, `${qui} a ${r} €.`]][k];
       return probleme({ id: `pb-p-${a}-${b}-${k}`, histoire: h[0], question: h[1], calcul: `${a} + ${b}`, bonne: String(r), cherche: 'combien il y en a après : on ajoute.', etapes: etapes(c), phrase: h[2] });
     }
@@ -71,6 +71,6 @@ export function explication(q) {
   const [a, op, b] = q.c;
   if (q.type === 'dizaines') return `<p>Je calcule avec les dizaines : ${a / 10} ${op} ${b / 10} = ${val([a / 10, op, b / 10])}, donc ${a} ${op} ${b} = <b>${q.bonne}</b>.</p>`;
   const e = etapes(q.c);
-  return `<p>${b >= 10 ? 'D\'abord les dizaines, puis les unités' : 'J\'avance (ou je recule) jusqu\'à la dizaine ronde, puis je continue'} :</p><ol class="etapes-calc">${e.map((x) => `<li>${x}</li>`).join('')}</ol><p>Réponse : <b>${q.bonne}</b>.</p>`;
+  return `<p>${b >= 10 ? 'D\'abord les dizaines, puis les unités' : (q.c[1] === '+' ? 'Je vais d\'abord jusqu\'à la dizaine, puis je continue' : 'Je descends d\'abord jusqu\'à la dizaine, puis je continue')} :</p><ol class="etapes-calc">${e.map((x) => `<li>${x}</li>`).join('')}</ol><p>Réponse : <b>${q.bonne}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

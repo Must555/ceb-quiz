@@ -11,7 +11,7 @@ export const SANS_PROBLEME = true; // des déplacements dans le quadrillage à l
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Ligne ou colonne ? Quelle colonne ?', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'Où est l\'objet ?, suivre un trajet', emoji: '1f680' },
-  { nom: 'Défi', detail: 'Comme le modèle, six objets vus du dessus', emoji: '1f3c6' },
+  { nom: 'Défi', detail: 'Comme le modèle, six objets rangés dans le quadrillage', emoji: '1f3c6' },
 ];
 const nomO = (n) => OBJETS2[n][1];
 const deO = (n) => nomO(n).replace(/^le /, 'du ').replace(/^les /, 'des ').replace(/^la /, 'de la ').replace(/^l'/, 'de l\'');
@@ -39,13 +39,13 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'ou') { const vrai = `${rang(col)} colonne, ${rang(lig)} ligne`, f1 = `${rang(lig)} colonne, ${rang(col)} ligne`, f2 = `${rang(col === W ? col - 1 : col + 1)} colonne, ${rang(lig)} ligne`; return { type, items, n, id: `o-${items.flat().join('')}`, enonce: `Où ${est(n)} ${nomO(n)} ?${dessin(grilleNC(W, H, items))}`, choix: melanger([...new Set([vrai, f1, f2])], rnd), bonne: vrai }; }
     if (type === 'trajet') {
       const [c2, l2, n2] = items[1], dx = c2 - col, dy = l2 - lig; if (!dx || !dy) return null;
-      const txt = `${Math.abs(dx)} case${Math.abs(dx) > 1 ? 's' : ''} vers la ${dx > 0 ? 'droite' : 'gauche'}, puis ${Math.abs(dy)} case${Math.abs(dy) > 1 ? 's' : ''} vers le ${dy > 0 ? 'haut' : 'bas'}`;
-      return { type, items, n, n2, txt, id: `t-${items.flat().join('')}`, enonce: `Je pars ${deO(n)}. Je me déplace de ${txt}. Sur quoi j'arrive ?${dessin(grilleNC(W, H, items))}`, choix: melanger(items.slice(1).map((x) => nomO(x[2])), rnd), bonne: nomO(n2) };
+      const txt = `${Math.abs(dx)} case${Math.abs(dx) > 1 ? 's' : ''} vers la ${dx > 0 ? 'droite' : 'gauche'}, puis de ${Math.abs(dy)} case${Math.abs(dy) > 1 ? 's' : ''} vers le ${dy > 0 ? 'haut' : 'bas'}`;
+      return { type, items, n, n2, txt, id: `t-${items.flat().join('')}`, enonce: `Je pars ${deO(n)}. Je me déplace de ${txt}. Sur quoi est-ce que j'arrive ?${dessin(grilleNC(W, H, items))}`, choix: melanger(items.slice(1).map((x) => nomO(x[2])), rnd), bonne: nomO(n2) };
     }
     // modele : un objet n'est pas à la même place sur la copie
     const k = entre(rnd, 0, items.length - 1), libres = Array.from({ length: W * H }, (_, i) => [(i % W) + 1, Math.floor(i / W) + 1]).filter(([a, b]) => !items.some((x) => x[0] === a && x[1] === b)), [na, nb] = choisir(rnd, libres);
     const copie = items.map((x, i) => (i === k ? [na, nb, x[2]] : x));
-    return { type: 'modele', items, k, id: `m-${items.flat().join('')}-${k}-${na}${nb}`, enonce: `Six objets vus du dessus. On a voulu refaire le modèle sur la copie. Sur la copie, quel objet n'est pas à sa place ?${dessin(`<div class="fig-ab"><b>Modèle</b>${grilleNC(W, H, items, { c: 34 })}</div>`, `<div class="fig-ab"><b>Copie</b>${grilleNC(W, H, copie, { c: 34 })}</div>`)}`, choix: melanger(items.map((x) => nomO(x[2])), rnd).slice(0, 6), bonne: nomO(items[k][2]) };
+    return { type: 'modele', items, k, id: `m-${items.flat().join('')}-${k}-${na}${nb}`, enonce: `Six objets sont rangés dans le quadrillage. On a voulu refaire le modèle sur la copie. Sur la copie, quel objet n'est pas à sa place ?${dessin(`<div class="fig-ab"><b>Modèle</b>${grilleNC(W, H, items, { c: 34 })}</div>`, `<div class="fig-ab"><b>Copie</b>${grilleNC(W, H, copie, { c: 34 })}</div>`)}`, choix: melanger(items.map((x) => nomO(x[2])), rnd).slice(0, 6), bonne: nomO(items[k][2]) };
   });
 }
 

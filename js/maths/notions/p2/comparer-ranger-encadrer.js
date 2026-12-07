@@ -45,7 +45,8 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const a = entre(rnd, 10, 95), ecart = niveau === 2 ? entre(rnd, 3, 5) : 2, b = a + ecart;
       if (b > 100) return null;
       if (ecart === 2) return { type, a, b, id: `e-${a}-${b}`, enonce: `Quel nombre est entre <b>${a}</b> et <b>${b}</b> ?${dessin(bande(a - 1, b + 1, { cache: [a + 1] }))}`, saisie: true, bonne: String(a + 1) };
-      const dedans = entre(rnd, a + 1, b - 1), choix = melanger([dedans, a - entre(rnd, 1, 4), b + entre(rnd, 1, 4)], rnd).map(String);
+      const dedans = entre(rnd, a + 1, b - 1), choix = melanger([dedans, a - entre(rnd, 1, 4), Math.min(100, b + entre(rnd, 1, 4))], rnd).map(String);
+      if (b >= 100 || a < 5) return null; // leurres entre 0 et 100
       return { type, a, b, id: `e-${a}-${b}-${dedans}`, enonce: `Quel nombre est entre <b>${a}</b> et <b>${b}</b> ?`, choix, bonne: String(dedans) };
     }
     if (type === 'phrase') {
@@ -69,7 +70,7 @@ export function explication(q) {
     const pourquoi = a === b ? 'Les deux nombres sont pareils.' : da !== db ? `Je regarde les dizaines : ${da} ${da < db ? '<' : '>'} ${db}.` : `Les dizaines sont pareilles (${da}) ; je regarde les unités : ${a % 10} ${a % 10 < b % 10 ? '<' : '>'} ${b % 10}.`;
     return `<p>${pourquoi} Donc <b>${a} ${s} ${b}</b>. ${s === '=' ? '' : 'La pointe du signe montre le plus petit nombre.'}</p>`;
   }
-  if (q.type === 'plusgrand') return `<p>Je compare d'abord les dizaines, puis les unités : le plus ${q.petit ? 'petit' : 'grand'} est <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'plusgrand') { const { a, b } = q, da = Math.floor(a / 10), db = Math.floor(b / 10); return `<p>${da !== db ? `Je regarde les dizaines : ${da} et ${db}.` : `Les dizaines sont pareilles (${da}) ; je regarde les unités : ${a % 10} et ${b % 10}.`} Le plus ${q.petit ? 'petit' : 'grand'} est <b>${q.bonne}</b>.</p>`; }
   if (q.type === 'ranger') return `<p>Je compare d'abord les dizaines ; si elles sont pareilles, les unités. ${q.croissant ? 'Du plus petit au plus grand' : 'Du plus grand au plus petit'} : <b>${q.bonne}</b>.</p>`;
   return `<p>Entre ${q.a} et ${q.b}, il y a ${Array.from({ length: q.b - q.a - 1 }, (_, i) => q.a + 1 + i).join(', ')}. Réponse : <b>${q.bonne}</b>.</p>`;
 }

@@ -19,7 +19,7 @@ const LATTE = [
   ['Ma latte a glissé pendant que je traçais. Mon trait est…', 'pas droit', ['bien droit', 'plus long'], 'Si la latte bouge, le trait n\'est pas droit : je la tiens bien avec l\'autre main.'],
   ['Par deux points, combien de traits bien droits différents puis-je tracer ?', '1', ['2', 'beaucoup'], 'Par deux points, il ne passe qu\'une seule droite.'],
   ['Par un seul point, combien de traits bien droits puis-je tracer ?', 'beaucoup', ['1', '2'], 'Par un seul point, je peux faire passer des traits dans toutes les directions.'],
-  ['Pour tracer un carré sur du papier pointé, je relie combien de points ?', '4', ['3', '6'], 'Le carré a 4 sommets : je relie 4 points, un par sommet.'],
+  ['Pour tracer un carré sur du papier pointé, combien de sommets est-ce que je relie ?', '4', ['3', '6'], 'Le carré a 4 sommets : je les relie avec la latte.'],
   ['Deux moitiés qui « se superposent », c\'est-à-dire…', 'elles tombent exactement l\'une sur l\'autre', ['elles ont la même couleur', 'elles sont l\'une à côté de l\'autre'], 'Se superposer, c\'est tomber exactement l\'une sur l\'autre quand on plie.'],
   ['Je plie une feuille en deux et je découpe une forme sur le pli. Ouverte, la forme est…', 'symétrique', ['coupée en morceaux', 'toujours un carré'], 'Le pli devient l\'axe de symétrie : les deux moitiés sont pareilles.'],
 ];

@@ -25,7 +25,7 @@ const ROLES = [
   ['Mon maillot de foot porte le 10.', '10', 'un numéro', 'Le 10 du maillot sert à reconnaitre le joueur : c\'est un numéro.'],
   ['Dans la boite, il y a 36 crayons.', '36', 'une quantité', 'Le 36 dit combien il y a de crayons : c\'est une quantité.'],
   ['Juliette est la 1re de la file pour le toboggan.', '1', 'une position', 'Le 1 dit la place de Juliette : elle est la première. C\'est une position.'],
-  ['Pour appeler les pompiers, on fait le 112.', '112', 'un numéro', 'On ne compte rien avec 112 : c\'est un numéro de téléphone.'],
+  ['Pour aller à l\'école, je prends le bus 95.', '95', 'un numéro', 'On ne compte rien avec 95 : c\'est le numéro du bus.'],
 ];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {

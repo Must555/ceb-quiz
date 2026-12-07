@@ -26,7 +26,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'cache') { // un morceau de 3 lignes et 3 colonnes ; une case cachée
       const l = entre(rnd, 0, 7), c = entre(rnd, 0, 7), dl = entre(rnd, 0, 2), dc = niveau === 0 ? 1 : entre(rnd, 0, 2), v = (l + dl) * 10 + c + dc + 1;
       const vides = niveau === 2 ? [l * 10 + c + 1, (l + 2) * 10 + c + 3].filter((x) => x !== v) : [];
-      return { type, v, id: `c-${l}-${c}-${dl}-${dc}-${niveau === 2}`, enonce: `Quel nombre est caché ?${dessin(tableau(l, l + 2, c, c + 2, { cache: [v], vides }))}`, saisie: true, bonne: String(v) };
+      return { type, v, dl, dc, vides, id: `c-${l}-${c}-${dl}-${dc}-${niveau === 2}`, enonce: `Quel nombre est caché ?${dessin(tableau(l, l + 2, c, c + 2, { cache: [v], vides }))}`, saisie: true, bonne: String(v) };
     }
     if (type === 'apres') {
       const n = entre(rnd, 11, 99), apres = rnd() < 0.5;
@@ -46,13 +46,13 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const n = entre(rnd, 12, 59), bas = entre(rnd, 1, 3), dr = entre(rnd, 1, 3) * (rnd() < 0.5 ? 1 : -1), c = (n - 1) % 10;
     if (c + dr < 0 || c + dr > 9) return null;
     const r = n + 10 * bas + dr;
-    return { type: 'trajet', n, bas, dr, id: `t-${n}-${bas}-${dr}`, enonce: `Je pars de <b>${n}</b>. Je descends de ${bas} ligne${bas > 1 ? 's' : ''}, puis je vais de ${Math.abs(dr)} case${Math.abs(dr) > 1 ? 's' : ''} vers la ${dr > 0 ? 'droite' : 'gauche'}. Sur quel nombre est-ce que j'arrive ?`, saisie: true, bonne: String(r) };
+    return { type: 'trajet', n, bas, dr, id: `t-${n}-${bas}-${dr}`, enonce: `Je pars de <b>${n}</b>. Je descends de ${bas} ligne${bas > 1 ? 's' : ''}, puis je me déplace de ${Math.abs(dr)} case${Math.abs(dr) > 1 ? 's' : ''} vers la ${dr > 0 ? 'droite' : 'gauche'}. Sur quel nombre est-ce que j'arrive ?`, saisie: true, bonne: String(r) };
   });
 }
 
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
-  if (q.type === 'cache') return `<p>Dans une ligne, j'ajoute 1 à chaque case vers la droite ; dans une colonne, j'ajoute 10 à chaque ligne vers le bas. La case cachée est <b>${q.v}</b>.</p>`;
+  if (q.type === 'cache') { const v = q.v, voisins = [[q.dc > 0, v - 1, `À gauche, il y a ${v - 1}. Vers la droite, j'ajoute 1 : ${v - 1} + 1 = <b>${v}</b>.`], [q.dl > 0, v - 10, `Au-dessus, il y a ${v - 10}. Vers le bas, j'ajoute 10 : ${v - 10} + 10 = <b>${v}</b>.`], [q.dc < 2, v + 1, `À droite, il y a ${v + 1}. Vers la gauche, j'enlève 1 : ${v + 1} − 1 = <b>${v}</b>.`], [q.dl < 2, v + 10, `En dessous, il y a ${v + 10}. Vers le haut, j'enlève 10 : ${v + 10} − 10 = <b>${v}</b>.`]].find(([ok, n]) => ok && !(q.vides ?? []).includes(n)); return `<p>${voisins ? voisins[2] : `La case cachée est <b>${v}</b>.`}</p>`; }
   if (q.type === 'apres' || q.type === 'bord') return `<p>${q.apres ? `Juste après, c'est 1 de plus : ${q.n} + 1 = <b>${q.n + 1}</b>.${q.n % 10 === 9 ? ' On passe à la dizaine suivante.' : ''}${q.n % 10 === 0 ? ' Le nombre suivant commence une nouvelle ligne.' : ''}` : `Juste avant, c'est 1 de moins : ${q.n} − 1 = <b>${q.n - 1}</b>.`}</p>`;
   if (q.type === 'dix') return `<p>${q.plus ? `Une ligne plus bas, c'est 10 de plus : ${q.n} + 10 = <b>${q.n + 10}</b>` : `Une ligne plus haut, c'est 10 de moins : ${q.n} − 10 = <b>${q.n - 10}</b>`}. Le chiffre des unités ne change pas.</p>`;
   return `<p>Descendre de ${q.bas} ligne${q.bas > 1 ? 's' : ''} : + ${10 * q.bas} → ${q.n + 10 * q.bas}. Puis ${q.dr > 0 ? `+ ${q.dr}` : `− ${-q.dr}`} : <b>${q.bonne}</b>.</p>`;

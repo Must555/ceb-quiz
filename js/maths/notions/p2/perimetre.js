@@ -10,7 +10,7 @@ import { estJuste, dessin, situation } from './commun.js';
 
 export { estJuste };
 export const NIVEAUX = [
-  { nom: 'Découverte', detail: 'Contour ou surface ?, compter les carreaux du tour', emoji: '1f331' },
+  { nom: 'Découverte', detail: 'Contour ou surface ? Compter les côtés de carreaux du tour', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'Le périmètre en cm, le contour déplié', emoji: '1f680' },
   { nom: 'Défi', detail: 'Le côté qui manque, problèmes', emoji: '1f3c6' },
 ];
@@ -28,7 +28,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     const qui = prenom(rnd), L = entre(rnd, 5, 20), l = entre(rnd, 3, L - 1), sorte = choisir(rnd, ['jardin', 'cadre']);
     if (tour(L, l) > 100) return null;
     const h = { jardin: [`Le jardin de ${qui} est un rectangle de ${L} m sur ${l} m. ${il(qui) === 'elle' ? 'Elle' : 'Il'} veut mettre une clôture tout autour.`, 'Quelle longueur de clôture faut-il ?', 'm', `Il faut ${tour(L, l)} m de clôture.`], cadre: [`${qui} colle un ruban tout autour d'un cadre rectangulaire de ${L} cm sur ${l} cm.`, 'Quelle longueur de ruban lui faut-il ?', 'cm', `Il lui faut ${tour(L, l)} cm de ruban.`] }[sorte];
-    return probleme({ id: `pb-${sorte}-${L}-${l}`, histoire: h[0], question: h[1], calcul: `${L} + ${l} + ${L} + ${l}`, bonne: String(tour(L, l)), cherche: 'la longueur du contour : le périmètre.', etapes: [`Le tour : ${L} + ${l} + ${L} + ${l}.`, `${L} + ${l} + ${L} + ${l} = ${tour(L, l)}`], phrase: h[3] });
+    return probleme({ id: `pb-${sorte}-${L}-${l}`, histoire: h[0], question: h[1], calcul: `${L} + ${l} + ${L} + ${l}`, bonne: String(tour(L, l)), cherche: 'la longueur du contour : le périmètre.', etapes: [`Le tour : 2 longueurs et 2 largeurs.`, `${L} + ${l} + ${L} + ${l} = ${tour(L, l)}`], phrase: h[3] });
   });
 }
 

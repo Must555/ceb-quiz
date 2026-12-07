@@ -18,13 +18,16 @@ export const NIVEAUX = [
 ];
 const nomO = (n) => OBJETS2[n][1];
 const deO = (n) => nomO(n).replace(/^le /, 'du ').replace(/^les /, 'des ').replace(/^la /, 'de la ').replace(/^l'/, 'de l\'');
-const CONTRAIRE = [['au-dessus', 'en dessous'], ['devant', 'derrière'], ['à droite', 'à gauche'], ['avancer', 'reculer'], ['monter', 'descendre'], ['premier', 'dernier'], ['avant', 'après'], ['face à face', 'dos à dos']];
+const CONTRAIRE = [['au-dessus', 'en dessous'], ['devant', 'derrière'], ['à droite', 'à gauche'], ['avancer', 'reculer'], ['face à face', 'dos à dos']];
 
 export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
   const types = [['etagere', 'rangee', 'contraire', 'file'], ['facedos', 'bande', 'rangee', 'contraire', 'file'], ['autre', 'consignes', 'facedos', 'consignes', 'rangee']][niveau];
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types);
-    if (type === 'etagere') { const [h, b] = melanger(Object.keys(OBJETS2), rnd), haut = rnd() < 0.5; return { type, h, b, haut, id: `e-${h}-${b}-${haut}`, enonce: `Qu'est-ce qui est ${haut ? `au-dessus ${deO(b)}` : `en dessous ${deO(h)}`} ?${dessin(etagere(h, b))}`, choix: melanger([nomO(h), nomO(b)], rnd), bonne: nomO(haut ? h : b) }; }
+    if (type === 'etagere') { // trois planches : la réponse et un autre objet, jamais l'objet dont on parle
+      const l = melanger(Object.keys(OBJETS2), rnd).slice(0, 3), i = entre(rnd, 0, 2), haut = i === 2 || (i === 1 && rnd() < 0.5), r = l[haut ? i - 1 : i + 1];
+      return { type, l, i, haut, id: `e-${l.join('.')}-${i}-${haut}`, enonce: `Qu'est-ce qui est juste ${haut ? 'au-dessus' : 'en dessous'} ${deO(l[i])} ?${dessin(etagere(...l))}`, choix: melanger(l.filter((_, k) => k !== i).map(nomO), rnd), bonne: nomO(r) };
+    }
     if (type === 'rangee') {
       const l = melanger(Object.keys(OBJETS2), rnd).slice(0, niveau ? 4 : 3), i = entre(rnd, 1, l.length - 2), g = rnd() < 0.5;
       return { type, l, i, g, id: `r-${l.join('.')}-${i}-${g}`, enonce: `Tu regardes l'étagère. Qu'est-ce qui est juste à ${g ? 'gauche' : 'droite'} ${deO(l[i])} ?${dessin(rangee(l))}`, choix: melanger(l.filter((x, k) => k !== i).map(nomO), rnd), bonne: nomO(l[g ? i - 1 : i + 1]) };
@@ -34,7 +37,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const l = melanger(Object.keys(ANIMAUX), rnd).slice(0, 4), i = entre(rnd, 1, 2), dev = rnd() < 0.5, nomA = (a) => ANIMAUX[a][1];
       return { type, l, i, dev, id: `fi-${l.join('.')}-${i}-${dev}`, enonce: `Qui est juste ${dev ? 'devant' : 'derrière'} ${nomA(l[i])} ?${dessin(file(l))}`, choix: melanger(l.filter((_, k) => k !== i).map(nomA), rnd), bonne: nomA(l[dev ? i - 1 : i + 1]) };
     }
-    if (type === 'contraire') { const [a, b] = choisir(rnd, CONTRAIRE), sens = rnd() < 0.5, [x, y] = sens ? [a, b] : [b, a]; return situation({ id: `c-${x}`, question: `Le contraire de « ${x} », c'est…`, choix: melanger([y, ...melanger(CONTRAIRE.flat().filter((z) => z !== x && z !== y), rnd).slice(0, 2)], rnd), bonne: y, pourquoi: `« ${x} » et « ${y} » sont des contraires.` }); }
+    if (type === 'contraire') { const [a, b] = choisir(rnd, CONTRAIRE), sens = rnd() < 0.5, [x, y] = sens ? [a, b] : [b, a]; return situation({ id: `c-${x}`, question: `Le contraire ${/^[aeiouéèàâ]/.test(x) ? 'd\'' : 'de '}« ${x} », c'est…`, choix: melanger([y, ...melanger(CONTRAIRE.flat().filter((z) => z !== x && z !== y), rnd).slice(0, 2)], rnd), bonne: y, pourquoi: `« ${x} » et « ${y} » sont des contraires.` }); }
     if (type === 'facedos') {
       const sorte = choisir(rnd, ['face', 'dos', 'file']), [s1, s2] = { face: [1, -1], dos: [-1, 1], file: [1, 1] }[sorte];
       const noms = { face: 'face à face', dos: 'dos à dos', file: 'l\'un derrière l\'autre' };
@@ -55,7 +58,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 export function explication(q) {
   if (q.type === 'situation') return `<p>${q.pourquoi}</p>`;
-  if (q.type === 'etagere') return `<p>${nomO(q.h)[0].toUpperCase() + nomO(q.h).slice(1)} est sur la planche du haut, ${nomO(q.b)} sur la planche du bas. Réponse : <b>${q.bonne}</b>.</p>`;
+  if (q.type === 'etagere') return `<p>Sur l'étagère, de haut en bas : ${q.l.map(nomO).join(', ')}. Juste ${q.haut ? 'au-dessus' : 'en dessous'} ${deO(q.l[q.i])}, il y a <b>${q.bonne}</b>.</p>`;
   if (q.type === 'file') return `<p>La file avance vers le drapeau : celui qui est <b>devant</b> est plus près du drapeau, celui qui est <b>derrière</b> en est plus loin. Juste ${q.dev ? 'devant' : 'derrière'}, c'est <b>${q.bonne}</b>.</p>`;
   if (q.type === 'rangee') return `<p>Je regarde l'étagère comme sur le dessin, de gauche à droite : ${q.l.map(nomO).join(', ')}. Juste à ${q.g ? 'gauche' : 'droite'} ${deO(q.l[q.i])}, il y a <b>${q.bonne}</b>.</p>`;
   if (q.type === 'facedos') return `<p>${{ face: 'Ils se regardent : ils sont <b>face à face</b>.', dos: 'Ils se tournent le dos : ils sont <b>dos à dos</b>.', file: 'Ils regardent du même côté, l\'un après l\'autre : <b>l\'un derrière l\'autre</b>.' }[q.sorte]}</p>`;

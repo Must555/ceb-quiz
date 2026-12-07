@@ -14,10 +14,7 @@ export const NIVEAUX = [
 // « 14 », « 14 cm » : on accepte l'unité écrite si c'est la bonne.
 export function estJuste(q, r) {
   if (q.choix || !q.unite) return estJusteBase(q, r);
-  const t = String(r ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
-  const m = t.match(/^(\d+)\s*(cm|m)$/);
-  // « 14 cm » : l'unité doit être la bonne ; sinon (« 14 », « 14 centimètres »), la règle commune.
-  return m ? Number(m[1]) === Number(q.bonne) && m[2] === q.unite : estJusteBase(q, r);
+  return estJusteBase(q, r); // la règle commune vérifie l'unité écrite (q.unite) et accepte « 1 m » pour 100 cm
 }
 const CONV = [
   ['Combien de centimètres y a-t-il dans 1 mètre ?', ['100', '10', '50'], '100', '1 mètre, c\'est 100 centimètres : 1 m = 100 cm.'],

@@ -24,7 +24,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'trou') { const [a, b] = passe(rnd), g = rnd() < 0.5; return { type, a, b, g, id: `h-${a}-${b}-${g}`, enonce: `Quel nombre manque ?${grand(g ? `… + ${a} = ${a + b}` : `${a} + … = ${a + b}`)}`, saisie: true, bonne: String(b) }; }
     if (type === 'egal') { // deux additions : = ou ≠ ?
       const s = entre(rnd, 6, 18), a = entre(rnd, Math.max(1, s - 10), Math.min(9, s - 1)), c = entre(rnd, Math.max(1, s - 10), Math.min(9, s - 1)), d = s - c + choisir(rnd, [0, 0, 1, -1]);
-      if (a === c || d < 1 || s - a > 10) return null;
+      if (a === c || d < 1 || d > 10 || s - a > 10) return null;
       return { type, a, b: s - a, c, d, id: `e-${a}-${s - a}-${c}-${d}`, enonce: `Quel signe faut-il mettre : = ou ≠ ?${grand(`${a} + ${s - a} … ${c} + ${d}`)}`, consigneVoix: `Égal ou pas égal ? ${a} plus ${s - a}, et ${c} plus ${d}.`, choix: ['=', '≠'], bonne: s === c + d ? '=' : '≠' };
     }
     if (type === 'commut') { const a = entre(rnd, 1, 4), b = entre(rnd, 6, 9); return { type, a, b, id: `c-${a}-${b}`, enonce: `L'ordre ne change pas le résultat. Quel nombre manque ?${grand(`${a} + ${b} = ${b} + …`)}`, saisie: true, bonne: String(a) }; }
@@ -37,7 +37,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
-  if (q.type === 'table') return `<p>${q.a} + ${q.b} = <b>${q.a + q.b}</b>.${q.b > q.a ? ` Je peux commencer par le plus grand : ${q.b} + ${q.a}.` : ''}</p>`;
+  if (q.type === 'table') { const g = Math.max(q.a, q.b), p = Math.min(q.a, q.b), s = q.a + q.b; if (s > 10 && g < 10) return `<p>Je pars du plus grand, ${g}, et je passe par 10 : ${g} + ${10 - g} = 10, puis 10 + ${p - (10 - g)} = <b>${s}</b>.</p>`; return `<p>Je pars du plus grand, ${g}, et j'avance de ${p} : ${Array.from({ length: p }, (_, i) => g + i + 1).join(', ')}. ${q.a} + ${q.b} = <b>${s}</b>.</p>`; }
   if (q.type === 'amis') return `<p>${q.a} et <b>${10 - q.a}</b> sont des amis de 10 : ${q.a} + ${10 - q.a} = 10.</p>`;
   if (q.type === 'passe' || q.type === 'trou') { const { a, b } = q, c = 10 - a; return `<p>Je passe par 10 : ${a} + ${c} = 10, puis 10 + ${b - c} = ${a + b}. ${q.type === 'trou' ? `Il manque ${c} + ${b - c} = <b>${b}</b>.` : `Réponse : <b>${a + b}</b>.`}</p>`; }
   if (q.type === 'egal') return `<p>${q.a} + ${q.b} = ${q.a + q.b} et ${q.c} + ${q.d} = ${q.c + q.d}. ${q.a + q.b === q.c + q.d ? 'C\'est pareil : <b>=</b>.' : 'Ce n\'est pas pareil : <b>≠</b> (n\'est pas égal à).'}</p>`;
