@@ -32,7 +32,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       return { type, k, id: `re-${k}-${g}`, enonce: `Quelle est la règle de ce graphe fléché ?${dessin(grapheFleche(xs.map((x) => [x, x * k]), '?', { gauche: g, droite: d }))}`, choix: melanger([...new Set([`× ${k}`, `+ ${k}`, `× ${k + 1}`, `+ ${2 * k - 2}`])].slice(0, 4), rnd), bonne: `× ${k}` };
     }
     if (type === 'tableau') {
-      const xs = [1, 2, 3, 5], trou = entre(rnd, 1, 3), [coin, ligne, p] = rnd() < 0.5 ? ['Cahiers', 'Prix (€)', entre(rnd, 2, niveau ? 9 : 5)] : choisir(rnd, [['Crêpes', 'Œufs', 2], ['Gâteaux', 'Pommes', 3], ['Pizzas', 'Tomates', 4], ['Gâteaux', 'Œufs', 3]]);
+      const xs = [1, 2, 3, 5], trou = entre(rnd, 1, 3), [coin, ligne, p] = rnd() < 0.5 ? ['Cahiers', 'Prix (€)', entre(rnd, 2, niveau ? 9 : 5)] : choisir(rnd, [['Crêpes', 'Cuillères de sucre', 2], ['Gâteaux', 'Pommes', 3], ['Pizzas', 'Tomates', 4], ['Gâteaux', 'Œufs', 3]]);
       if (xs[trou] * p > 100) return null;
       return { type, p, xs, trou, coin, ligne, id: `ta-${coin}-${ligne}-${p}-${trou}`, enonce: `Complète le tableau :${dessin(tableau2([ligne], xs.map(String), [xs.map((x, i) => (i === trou ? '…' : String(x * p)))], { coin }))}`, saisie: true, bonne: String(xs[trou] * p) };
     }
@@ -42,7 +42,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'propor') {
       const [phrase, rep, pourquoi] = choisir(rnd, SIT);
-      return situation({ id: `pr-${phrase}`, histoire: phrase, question: 'Est-ce une situation de proportionnalité (2 fois plus, 2 fois plus) ?', choix: ['Oui', 'Non'], bonne: rep, pourquoi });
+      return situation({ id: `pr-${phrase}`, histoire: phrase, question: 'Est-ce une situation de proportionnalité (2 fois plus de l\'un, 2 fois plus de l\'autre) ?', choix: ['Oui', 'Non'], bonne: rep, pourquoi });
     }
     const qui = prenom(rnd);
     if (niveau < 2) {
@@ -51,7 +51,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     const a = entre(rnd, 2, 4), p = entre(rnd, 2, 6), b = entre(rnd, 5, 9);
     if (b * p > 100) return null;
-    return probleme({ id: `pb-c-${a}-${p}-${b}`, histoire: `${a} cahiers coutent ${a * p} €. ${qui} en veut ${b}.`, question: `Combien va-t-${il(qui)} payer ?`, calcul: `${a * p} : ${a} × ${b}`, bonne: String(b * p), cherche: 'le prix de 1 cahier, puis le prix des cahiers voulus.', etapes: [`1 cahier : ${a * p} : ${a} = ${p} €`, `${b} cahiers : ${b} × ${p} = ${b * p} €`], phrase: `${qui} va payer ${b * p} €.` });
+    return probleme({ id: `pb-c-${a}-${p}-${b}`, histoire: `${a} cahiers coutent ${a * p} €. ${qui} en veut ${b}.`, question: `Combien va-t-${il(qui)} payer ?`, calcul: `${a * p} : ${a} × ${b}`, bonne: String(b * p), cherche: 'le prix de 1 cahier, puis le prix des cahiers voulus.', etapes: [`Pour 1 cahier, ${a * p} : ${a} = ${p} €.`, `Pour ${b} cahiers, ${b} × ${p} = ${b * p} €.`], phrase: `${qui} va payer ${b * p} €.` });
   });
 }
 
@@ -67,6 +67,6 @@ export function explication(q) {
   if (q.type === 'graphe') return `<p>La règle est × ${q.k} : ${q.xs[q.trou]} × ${q.k} = <b>${q.xs[q.trou] * q.k}</b>.</p>`;
   if (q.type === 'regle') return `<p>2 donne ${2 * q.k}. Je cherche : 2 fois combien font ${2 * q.k} ? ${2 * q.k} : 2 = ${q.k}. Je vérifie avec les autres flèches : 3 × ${q.k} = ${3 * q.k} et 5 × ${q.k} = ${5 * q.k}. La règle est <b>× ${q.k}</b>.</p>`;
   if (q.type === 'tableau') { const un = { Cahiers: 'cahier', Crêpes: 'crêpe', Gâteaux: 'gâteau', Pizzas: 'pizza' }[q.coin], n = q.xs[q.trou], prix = q.ligne.startsWith('Prix'), quoi = q.ligne.toLowerCase(); return prix ? `<p>Pour 1 ${un}, le prix est ${q.p} €. Pour ${n} ${q.coin.toLowerCase()}, c'est ${n} fois plus : ${n} × ${q.p} = <b>${n * q.p}</b> €.</p>` : `<p>Pour 1 ${un}, il faut ${q.p} ${quoi}. Pour ${n} ${q.coin.toLowerCase()}, il faut ${n} fois plus : ${n} × ${q.p} = <b>${n * q.p}</b> ${quoi}.</p>`; }
-  return `<p>Je cherche le prix de 1 : ${q.n * q.p} : ${q.n} = <b>${q.p} €</b>.</p>`;
+  return `<p>Je cherche le prix d'un seul. Je calcule ${q.n * q.p} : ${q.n} = <b>${q.p} €</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : q.type === 'situation' ? q.pourquoi : '');

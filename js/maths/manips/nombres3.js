@@ -197,7 +197,7 @@ export function partage3(el) {
 <div class="actions">${choixBtns('nd', [['12-3', '12 et 3'], ['20-4', '20 et 4'], ['18-6', '18 et 6'], ['30-5', '30 et 5']], `${n}-${d}`)}</div>
 <div class="m-centre">${vue}</div>
 ${mode === 'partager' ? `<div class="actions">${btn(`data-a="donner" ${fini ? 'disabled' : ''}`, 'Donner un jeton à chacun')}</div>` : ''}
-<p class="bulle" aria-live="polite">${mode === 'partager' ? (fini ? `Chacun a ${q} jetons : ${n} : ${d} = ${q}.` : 'On donne un jeton à chacun, chacun son tour.') : `${q} paquets de ${d} : ${n} : ${d} = ${q}.`}</p>`;
+<p class="bulle" aria-live="polite">${mode === 'partager' ? (fini ? `Chacun a ${q} jetons. ${n} : ${d} = ${q}.` : 'On donne un jeton à chacun, chacun son tour.') : `${q} paquets de ${d}. ${n} : ${d} = ${q}.`}</p>`;
   };
   clics(el, (x) => { if (x.mode) { mode = x.mode; donnes = 0; } if (x.nd) { [n, d] = x.nd.split('-').map(Number); donnes = 0; } if (x.a === 'donner') donnes = Math.min(n, donnes + d); afficher(); });
   afficher();

@@ -10,7 +10,7 @@ import { hm, dite } from './grandeurs3.js';
 export const NIVEAUX = [
   { nom: 'Découverte', detail: 'Heures piles et demies', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'Et quart, moins le quart', emoji: '1f680' },
-  { nom: 'Défi', detail: 'Horloge et écran, avant et après', emoji: '1f3c6' },
+  { nom: 'Défi', detail: 'Horloge et écran ; quelle heure sera-t-il ?', emoji: '1f3c6' },
 ];
 const QUARTS = [[0], [0, 30], [0, 15, 30, 45]];
 const heure = (rnd, niveau) => 60 * entre(rnd, 1, 11) + choisir(rnd, niveau === 0 ? [0, 30] : niveau === 1 ? [15, 30, 45, 15, 45] : [0, 15, 30, 45]);
@@ -79,6 +79,8 @@ export function explication(q) {
   if (q.type === 'lire' || q.type === 'associer' || q.type === 'ecran') return `<p>${aig[0].toUpperCase() + aig.slice(1)} ; la petite aiguille montre ${Math.floor(q.t / 60)} h${m >= 30 ? ' (elle a déjà dépassé le chiffre)' : ''}. Il est <b>${hm(q.t)}</b>, c'est-à-dire ${dite(q.t)}.</p>`;
   if (q.type === 'dire') return `<p>${hm(q.t)} : ${m === 15 ? '15 minutes après l\'heure, c\'est « et quart »' : m === 30 ? '30 minutes après l\'heure, c\'est « et demie »' : 'il manque 15 minutes pour l\'heure suivante, c\'est « moins le quart »'}. On dit <b>${q.bonne}</b>.</p>`;
   if (q.type === 'minutes') return `<p>1 heure = 60 minutes ; un quart d'heure = 15 minutes ; une demi-heure = 30 minutes. <b>${q.quoi[0].toUpperCase() + q.quoi.slice(1)} = ${q.v} minutes</b>.</p>`;
-  return `<p>${hm(q.t)} + ${q.d} min = <b>${q.bonne}</b>.</p>`;
+  const hp = Math.ceil((q.t + 1) / 60) * 60;
+  if (q.t + q.d > hp) return `<p>${q.d} minutes, c'est ${{ 15: 'un quart d\'heure', 30: 'une demi-heure', 45: 'trois quarts d\'heure' }[q.d]}. J'avance d'abord jusqu'à l'heure pile : de ${hm(q.t)} à ${hm(hp)}, il y a ${hp - q.t} min. Il reste ${q.d} − ${hp - q.t} = ${q.t + q.d - hp} min. ${hm(hp)} + ${q.t + q.d - hp} min = <b>${q.bonne}</b>.</p>`;
+  return `<p>${q.d} minutes, c'est ${{ 15: 'un quart d\'heure', 30: 'une demi-heure', 45: 'trois quarts d\'heure' }[q.d]}. J'ajoute les minutes : ${m} + ${q.d} = ${m + q.d}${m + q.d === 60 ? ', c\'est l\'heure pile suivante' : ''}. Il sera <b>${q.bonne}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

@@ -40,14 +40,14 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 function probleme3(niveau, rnd) {
   const qui = prenom(rnd), elle = il(qui) === 'elle';
   const sorte = choisir(rnd, niveau ? ['double', 'quadruple', 'moitie', 'quart'] : ['double', 'moitie']), n = nombre(sorte, niveau ? 1 : 0, rnd), r = res(sorte, n);
-  if (r > 1000) return null;
+  if (r > 1000 || (sorte === 'quadruple' && n > 50)) return null; // une bille coute au plus 50 c
   const H = {
     double: [`${qui} a ${n} images. Sa sœur en a le double.`, 'Combien d\'images a sa sœur ?', `${n} × 2`, `Sa sœur a ${esp(r)} images.`],
     quadruple: [`Une bille coute ${n} c. Une toupie coute le quadruple.`, 'Combien de centimes coute la toupie ?', `${n} × 4`, `La toupie coute ${esp(r)} centimes.`],
     moitie: [`${qui} a ${n} billes. ${elle ? 'Elle' : 'Il'} en donne la moitié à son frère.`, 'Combien de billes donne-t-' + il(qui) + ' ?', `${n} : 2`, `${qui} donne ${esp(r)} billes.`],
     quart: [`Un rouleau de ${esp(n)} cm de ruban est coupé en 4 morceaux égaux.`, 'Combien mesure un morceau ?', `${n} : 4`, `Un morceau mesure ${esp(r)} cm.`],
   }[sorte];
-  const etapes = sorte === 'quadruple' ? [`Le double de ${n} : ${n * 2}`, `Le double de ${n * 2} : ${esp(r)}`] : sorte === 'quart' ? [`La moitié de ${n} : ${n / 2}`, `La moitié de ${n / 2} : ${esp(r)}`] : [`${H[2]} = ${esp(r)}`];
+  const etapes = sorte === 'quadruple' ? [`Le double de ${n}, c'est ${n * 2}.`, `Le double de ${n * 2}, c'est ${esp(r)}.`] : sorte === 'quart' ? [`La moitié de ${n}, c'est ${n / 2}.`, `La moitié de ${n / 2}, c'est ${esp(r)}.`] : [`${H[2]} = ${esp(r)}`];
   return probleme({ id: `pb-${sorte}-${n}`, histoire: H[0], question: H[1], calcul: H[2], implicites: [2, 4], bonne: String(r), cherche: `${MOTS[sorte][0]} de ${esp(n)}.`, etapes, phrase: H[3] });
 }
 
@@ -55,7 +55,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   const s = q.type === 'vaut' ? q.sorte : q.type, n = q.n, r = q.r;
   const comment = { double: `${esp(n)} × 2 = ${esp(r)}`, moitie: `${esp(n)} : 2 = ${esp(r)}`, quadruple: `le double du double : ${esp(n)} → ${esp(n * 2)} → ${esp(r)}`, quart: `la moitié de la moitié : ${esp(n)} → ${esp(n / 2)} → ${esp(r)}` }[s];
-  if (q.type === 'vaut') return `<p>${esp(r)} vaut ${MOTS[s][0]} de <b>${esp(n)}</b>, car ${MOTS[s][0]} de ${esp(n)}, c'est ${comment}.</p>`;
+  if (q.type === 'vaut') { const inv = { double: `je prends la moitié de ${esp(r)}, et ${esp(r)} : 2 = ${esp(n)}`, moitie: `je prends le double de ${esp(r)}, et ${esp(r)} × 2 = ${esp(n)}`, quadruple: `je prends le quart de ${esp(r)}, la moitié de la moitié : ${esp(r)} → ${esp(r / 2)} → ${esp(n)}`, quart: `je prends le quadruple de ${esp(r)}, le double du double : ${esp(r)} → ${esp(r * 2)} → ${esp(n)}` }[s]; return `<p>Je cherche le nombre dont ${esp(r)} est ${MOTS[s][0]}. Je fais le contraire : ${inv}. Je vérifie : ${MOTS[s][0]} de ${esp(n)}, c'est bien ${esp(r)}. Réponse : <b>${esp(n)}</b>.</p>`; }
   return `<p>${MOTS[s][0][0].toUpperCase() + MOTS[s][0].slice(1)} de ${esp(n)}, c'est ${comment}. Réponse : <b>${esp(r)}</b>.</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

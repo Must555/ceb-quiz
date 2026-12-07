@@ -10,7 +10,7 @@ import * as P4 from '../p4/enigmes-logiques.js';
 
 export { estJuste, SANS_PROBLEME } from '../p4/enigmes-logiques.js';
 export const NIVEAUX = [
-  { nom: 'Découverte', detail: 'Une case sûre, des indices « oui »', emoji: '1f331' },
+  { nom: 'Découverte', detail: 'Une case sûre, un ou trois indices', emoji: '1f331' },
   { nom: 'Entrainement', detail: 'Une case sûre, des indices « oui » et « non »', emoji: '1f680' },
   { nom: 'Défi', detail: 'Presque uniquement des indices « non »', emoji: '1f3c6' },
 ];

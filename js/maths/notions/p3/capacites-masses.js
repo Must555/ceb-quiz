@@ -40,7 +40,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'poids') {
       const poids = choisir(rnd, [[500, 200, 100], [500, 500], [200, 200, 100], [500, 200, 200, 100], [500, 100, 100, 50], [200, 100, 50]]), t = poids.reduce((a, b) => a + b, 0);
       if (t > 1000) return null;
-      return { type, poids, t, id: `po-${poids.join('-')}`, enonce: `Sur la balance, un paquet est en équilibre avec ces poids :${grand(poids.map((p) => `${p} g`).join(' + '))}Combien pèse le paquet ?`, saisie: true, bonne: String(t) };
+      return { type, poids, t, id: `po-${poids.join('-')}`, enonce: `Sur la balance, un paquet est en équilibre avec ces poids :${grand(poids.map((p) => `${p} g`).join(' + '))}Combien pèse le paquet, en grammes ?`, saisie: true, bonne: String(t), u: 'g' };
     }
     if (type === 'estimer') {
       const [quoi, v, u, faux] = choisir(rnd, ESTIMER);

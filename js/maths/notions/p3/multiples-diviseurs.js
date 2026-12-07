@@ -29,6 +29,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     if (type === 'diviseur') { const n = nombre(rnd, k, oui); if (!n) return null; return { type, k, n, id: `d-${k}-${n}`, enonce: `${k} est-il un diviseur de ${n} ?`, choix: ['Oui', 'Non'], bonne: n % k ? 'Non' : 'Oui' }; }
     if (type === 'jetons') {
       const n = niveau ? entre(rnd, 12, 36) : entre(rnd, 8, 25), kk = niveau ? choisir(rnd, [3, 4, 5, 6]) : choisir(rnd, [2, 5]);
+      if (n > 10 * kk) return null; // les tables s'arrêtent à 10 ×
       return { type, k: kk, n, id: `j-${kk}-${n}`, enonce: `On range ${n} jetons en rangées de ${kk}. ${n} est-il un multiple de ${kk} ?${dessin(rangees(n, kk))}`, choix: ['Oui', 'Non'], bonne: n % kk ? 'Non' : 'Oui' };
     }
     if (type === 'intrus') {

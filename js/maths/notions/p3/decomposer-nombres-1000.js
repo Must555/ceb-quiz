@@ -51,8 +51,12 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
 export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'additive' || q.type === 'manque') return `<p>${esp(q.n)} = ${Math.floor(q.n / 100)} centaine${q.n >= 200 ? 's' : ''}, ${Math.floor(q.n / 10) % 10} dizaine${Math.floor(q.n / 10) % 10 > 1 ? 's' : ''} et ${q.n % 10} unité${q.n % 10 > 1 ? 's' : ''} : <b>${esp(q.n)} = ${termes(q.n).join(' + ')}</b>.</p>`;
-  if (q.type === 'cent' || q.type === 'mille') { const r = q.tot - q.a, ronde = q.tot === 100 ? Math.ceil(q.a / 10) * 10 : Math.ceil(q.a / 100) * 100; return `<p>Je complète jusqu'à ${esp(q.tot)} : ${ronde > q.a ? `de ${esp(q.a)} à ${esp(ronde)}, il faut ${ronde - q.a} ; puis ` : ''}de ${esp(ronde)} à ${esp(q.tot)}, il faut ${esp(q.tot - ronde)}. En tout : <b>${esp(r)}</b>. Je vérifie : ${esp(q.a)} + ${esp(r)} = ${esp(q.tot)}.</p>`; }
+  if (q.type === 'cent' || q.type === 'mille') { const r = q.tot - q.a, ronde = q.tot === 100 ? Math.ceil(q.a / 10) * 10 : Math.ceil(q.a / 100) * 100; return `<p>Je complète jusqu'à ${esp(q.tot)} : ${ronde > q.a ? `de ${esp(q.a)} à ${esp(ronde)}, il faut ${ronde - q.a} ; puis ` : ''}de ${esp(ronde)} à ${esp(q.tot)}, il faut ${esp(q.tot - ronde)}.${ronde > q.a ? ` En tout : ${q.tot - ronde ? `${ronde - q.a} + ${esp(q.tot - ronde)} = ` : ''}<b>${esp(r)}</b>.` : ` Réponse : <b>${esp(r)}</b>.`} Je vérifie : ${esp(q.a)} + ${esp(r)} = ${esp(q.tot)}.</p>`; }
   if (q.type === 'dizaines') return `<p>${q.d} dizaines = ${q.d * 10} ; plus ${q.u} : <b>${esp(q.n)}</b>.</p>`;
-  return `<p>${q.x} × <b>${esp(q.y)}</b> = ${esp(q.tot)} : ${q.x} paquets de ${esp(q.y)} font ${esp(q.tot)}.</p>`;
+  const { x, y, tot } = q, fin = `Donc ${x} × <b>${esp(y)}</b> = ${esp(tot)} : ${x} paquets de ${esp(y)} font ${esp(tot)}.`;
+  if (y <= 10) return `<p>Je cherche combien de fois ${esp(x)} il faut pour faire ${esp(tot)}. Je compte de ${esp(x)} en ${esp(x)} : ${Array.from({ length: y }, (_, i) => esp(x * (i + 1))).join(', ')}. Cela fait ${y} fois. ${fin}</p>`;
+  if (x === 2) return `<p>2 paquets pareils : je cherche la moitié de ${esp(tot)}, c'est ${esp(y)}. ${fin}</p>`;
+  if (x === 4) return `<p>4 paquets pareils : je cherche la moitié de la moitié. ${esp(tot)} → ${esp(tot / 2)} → ${esp(y)}. ${fin}</p>`;
+  return `<p>Avec 10 paquets, chacun ferait ${esp(tot / 10)}. Avec 5 paquets, il y a 2 fois moins de paquets : chacun est 2 fois plus gros, ${esp(tot / 10)} × 2 = ${esp(y)}. ${fin}</p>`;
 }
 export const bravo = (q) => (q.type === 'probleme' ? q.phrase : '');

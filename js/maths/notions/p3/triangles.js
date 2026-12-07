@@ -16,7 +16,7 @@ export const NIVEAUX = [
 ];
 // Propositions qui s'excluent (un équilatéral est aussi isocèle : on classe d'après le nombre de côtés égaux).
 const MES = ['3 côtés égaux : équilatéral', '2 côtés égaux seulement : isocèle', 'aucun côté égal'];
-const NOMS = { rectangle: 'un triangle rectangle', isocele: 'un triangle isocèle', equilateral: 'un triangle équilatéral', aucun: 'aucun des trois' };
+const NOMS = { rectangle: 'un triangle rectangle', isocele: 'un triangle isocèle', equilateral: 'un triangle équilatéral', aucun: 'aucun de ces noms' };
 // Dessin : sorte → points et codage (angle droit, petits traits des côtés égaux), tourné de rot degrés.
 function triangle(sorte, rnd) {
   const a = entre(rnd, 4, 6), b = entre(rnd, 2, 4) + (sorte === 'rectangle' && 0);
@@ -53,14 +53,14 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const L = entre(rnd, 3, 6), h = entre(rnd, 2, 3), x = L % 2 === 0 && rnd() < 0.4 ? L / 2 : entre(rnd, 0, L), c = classer([0, h], [L, h], [x, 0]);
       const sorte = c.rectangle && c.isocele ? null : c.rectangle ? 'rectangle' : c.isocele ? 'isocele' : 'aucun';
       // Isocèle seulement avec le sommet au-dessus du milieu (l'explication le dit) ; Découverte : rectangle ou isocèle.
-      if (!sorte || (sorte === 'isocele' && 2 * x !== L) || (sorte === 'aucun' && (niveau === 0 || rnd() < 0.5))) return null;
+      if (!sorte || (sorte === 'rectangle' && x !== 0 && x !== L) || (sorte === 'isocele' && 2 * x !== L) || (sorte === 'aucun' && (niveau === 0 || rnd() < 0.5))) return null;
       return { type, sorte, L, h, x, id: `dr-${L}-${h}-${x}`, enonce: `Ce triangle est tracé dans un rectangle : un côté du triangle est un côté du rectangle, et son 3e sommet est sur le côté d'en face. <b>Quel est son nom ?</b>${dessin(dansRect(L, h, x))}`, choix: ['rectangle', 'isocele', 'aucun'].map((k) => NOMS[k]), bonne: NOMS[sorte] };
     }
     if (type === 'mesures') {
       const sorte = choisir(rnd, ['isocele', 'equilateral', 'aucun']), c = entre(rnd, 3, 9);
       const cotes = sorte === 'equilateral' ? [c, c, c] : sorte === 'isocele' ? melanger([c, c, c + choisir(rnd, [-2, -1, 1, 2])], rnd) : [c, c + 1, c + 3];
       if (cotes.some((x) => x < 2) || 2 * Math.max(...cotes) >= cotes.reduce((x, y) => x + y, 0)) return null;
-      return { type, sorte, cotes, id: `me-${cotes.join('-')}`, enonce: `Un triangle a des côtés de <b>${cotes.join(' cm, ')} cm</b>. <b>Quel est son nom ?</b>`, choix: MES, bonne: MES[{ equilateral: 0, isocele: 1, aucun: 2 }[sorte]] };
+      return { type, sorte, cotes, id: `me-${cotes.join('-')}`, enonce: `Un triangle a des côtés de <b>${cotes.join(' cm, ')} cm</b>. <b>Que peux-tu dire de ses côtés ?</b>`, choix: MES, bonne: MES[{ equilateral: 0, isocele: 1, aucun: 2 }[sorte]] };
     }
     if (type === 'angle') {
       const [q, r, pq] = choisir(rnd, [['Combien d\'angles droits a un triangle rectangle ?', '1', 'Un triangle rectangle a un seul angle droit.'], ['Combien de côtés égaux a un triangle équilatéral ?', '3', 'Équilatéral : les trois côtés ont la même longueur.'], ['Combien de côtés égaux a un triangle isocèle (qui n\'est pas équilatéral) ?', '2', 'Isocèle : deux côtés de même longueur.'], ['Combien de sommets a un triangle ?', '3', 'Un triangle a 3 sommets et 3 côtés.'], ['Avec quel instrument vérifie-t-on un angle droit ?', 'l\'équerre', 'Le coin de l\'équerre est un angle droit.']]);

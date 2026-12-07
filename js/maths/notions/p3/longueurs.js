@@ -38,7 +38,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
     }
     if (type === 'bas' || type === 'haut') {
       const [u1, u2] = choisir(rnd, [['m', 'cm'], ['dm', 'cm'], ['m', 'dm']]);
-      const k = M[u1] / M[u2], n = entre(rnd, 1, niveau ? 9 : 5), v = n * M[u1];
+      const k = M[u1] / M[u2], n = entre(rnd, 2, niveau ? 9 : 5), v = n * M[u1]; // pas « 1 dm = 1 × 10 cm »
       const [de, vers] = type === 'bas' ? [u1, u2] : [u2, u1];
       return { type, v, de, vers, k, id: `${type}-${v}-${de}`, enonce: `Convertis :${grand(`${mes(v, de)} = … ${vers}`)}`, saisie: true, bonne: String(en(v, vers)), u: vers };
     }
@@ -82,7 +82,7 @@ function pb(niveau, rnd) {
 
 export function estJuste(q, r) {
   if (q.choix) return r === q.bonne;
-  if (q.type === 'probleme') { const v = lireNombre(String(r ?? '').trim().replace(/\s*(cm|m)\.?$/i, '')); return v !== null && v === Number(q.bonne); }
+  if (q.type === 'probleme') { const s = String(r ?? '').trim(), tapee = s.match(/(km|dm|cm|mm|m)\.?$/i)?.[1]?.toLowerCase(), attendue = q.phrase.match(/\d (cm|m)\b/)?.[1]; if (tapee && tapee !== attendue) return false; const v = lireNombre(s.replace(/\s*[a-z]+\.?$/i, '')); return v !== null && v === Number(q.bonne); }
   return egal(r, Number(q.bonne) * { mm: 1, cm: 10, dm: 100, m: 1000, km: 1000000 }[q.u], q.u);
 }
 
