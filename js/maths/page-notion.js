@@ -193,7 +193,8 @@ function appliquerVariante(v) {
     b.setAttribute('aria-pressed', String(actif));
     if (actif) JSON.parse(b.dataset.details).forEach((d, i) => { const s = document.querySelector(`.niveau[data-n="${i}"] small`); if (s) s.textContent = d; });
   });
-  const menu = document.querySelector('.types-exo'); if (menu) menu.hidden = v !== boutonsVar[0].dataset.v; // les types existent seulement pour la 1re variante
+  // Chaque variante a son propre menu « un seul type d'exercice » (data-v) : on montre celui de la variante choisie.
+  document.querySelectorAll('.types-exo').forEach((m) => { if (m.dataset.v) m.hidden = m.dataset.v !== v; });
   try { localStorage.setItem(CLE_VAR, v); } catch {}
 }
 if (boutonsVar.length) {
@@ -219,9 +220,8 @@ if (manip) {
     monter(neuf, JSON.parse(options || '{}'));
   });
 }
-// 🔊 sur le menu des types d'exercices (petites classes) : la phrase, puis chaque choix.
-const menuTypes = $('.types-exo');
-if (menuTypes && PETITS) {
+// 🔊 sur le(s) menu(x) des types d'exercices (petites classes) : la phrase, puis chaque choix.
+if (PETITS) for (const menuTypes of document.querySelectorAll('.types-exo')) {
   const b = boutonVoix(() => aDire([$('p', menuTypes).textContent, ...[...menuTypes.querySelectorAll('.type-exo')].map((x) => x.textContent)].join('. ')), { etiquette: 'Écouter les types d\'exercices' });
   if (b) $('p', menuTypes).append(b);
 }

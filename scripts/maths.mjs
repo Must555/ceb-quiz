@@ -27,14 +27,17 @@ const ATTENTION = readFileSync(new URL('../assets/ui/pictos/warning.svg', import
 // ses niveaux = ceux où il sort au moins 10 fois sur 400 ; il n'est proposé que s'il a au moins 12 questions différentes
 // (une série de 10 sans répétition).
 export const SEUIL_TYPE = 10, MIN_DIFFERENTES = 12;
-export function typesExercices(mod, noms) {
+// deja0 : propriétés à poser sur le `deja` (Set) de l'échantillonnage, par ex. { variante: 'tables' } pour une leçon
+// à variantes (scripts/maths.mjs appelle alors typesExercices une fois par variante, avec le même `noms`).
+export function typesExercices(mod, noms, deja0 = {}) {
   // mulberry32 : un générateur de bonne qualité (le générateur linéaire des tests lie les tirages successifs).
   const graine = (x) => () => { x = (x + 0x6d2b79f5) | 0; let t = Math.imul(x ^ (x >>> 15), 1 | x); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const compte = new Map(), ids = new Map();
   for (let niv = 0; niv < 3; niv++) {
     const rnd = graine(7 + niv);
     for (let i = 0; i < 400; i++) {
-      const q = mod.creerQuestion(niv, new Set(), rnd), k = q.genre ?? q.type;
+      const deja = Object.assign(new Set(), deja0);
+      const q = mod.creerQuestion(niv, deja, rnd), k = q.genre ?? q.type;
       if (!compte.has(k)) { compte.set(k, [0, 0, 0]); ids.set(k, [new Set(), new Set(), new Set()]); }
       compte.get(k)[niv]++; ids.get(k)[niv].add(`i:${q.id}`).add(`t:${cleTexte(q)}`); // différentes par l'identifiant ET par ce que l'enfant voit
     }
@@ -121,7 +124,10 @@ function schemaClasses(n) {
 }
 
 // ------------------------------------------------------------------ page d'une notion
-function pageNotion(plan, annee, n, c, niveauxModule = null, menuTypes = [], variantes = null) {
+// Bloc « un seul type d'exercice » : un seul par leçon, ou un par variante (data-v), tous hors du premier cachés au départ.
+const blocTypes = (menuTypes, attrs = '') => (menuTypes.length ? `<div class="types-exo"${attrs}><p>Ou entraine-toi sur <b>un seul type d'exercice</b> (10 questions, sans étoile) :</p>
+<div class="types" role="group" aria-label="Type d'exercice">${menuTypes.map((t) => `<button type="button" class="type-exo" aria-pressed="false" data-genres="${esc(t.genres.join(' '))}" data-niveaux="${t.niveaux.join(' ')}">${T(esc(t.nom))}</button>`).join('')}</div></div>` : '');
+function pageNotion(plan, annee, n, c, niveauxModule = null, menuTypes = [], variantes = null, menusVariantes = null) {
   const racine = '../../';
   const toutes = notionsDe(annee);
   const duDomaine = toutes.filter((x) => x.domaine.id === n.domaine.id);
@@ -177,8 +183,9 @@ ${c.retiens.mots ? `<div class="mots"><p class="mots-t">Les mots de la leçon</p
 <h2 id="t5"><span class="num">5</span>Je m'entraine</h2>
 <p>Choisis ton niveau, du plus facile au plus difficile : 10 questions, une étoile si tu en réussis au moins 8. Les questions changent à chaque fois.</p>
 ${variantes ? `<div class="variantes" role="group" aria-label="Sorte d'exercices">${variantes.map((v, i) => `<button type="button" class="variante" data-v="${esc(v.id)}" data-details="${esc(JSON.stringify(v.niveaux.map((x) => x.detail)))}" aria-pressed="${i === 0}">${T(esc(v.nom))}</button>`).join('')}</div>` : ''}<div class="niveaux" role="group" aria-label="Niveau">${(niveaux ?? DEFAUT_NIVEAUX).map((x, i) => `<button type="button" class="niveau" data-n="${i}" aria-pressed="${i === 0}">${emoji(racine, x.emoji, '')}<b>${esc(x.nom)}</b><span class="diff d${i}"><span aria-hidden="true">${'●'.repeat(i + 1)}${'○'.repeat(2 - i)}</span> ${DIFFICULTE[i]}</span><small>${T(esc(x.detail))}</small><span class="ets">${emoji(racine, '2b50', 'et')}</span></button>`).join('')}</div>
-${menuTypes.length ? `<div class="types-exo"><p>Ou entraine-toi sur <b>un seul type d'exercice</b> (10 questions, sans étoile) :</p>
-<div class="types" role="group" aria-label="Type d'exercice">${menuTypes.map((t) => `<button type="button" class="type-exo" aria-pressed="false" data-genres="${esc(t.genres.join(' '))}" data-niveaux="${t.niveaux.join(' ')}">${T(esc(t.nom))}</button>`).join('')}</div></div>` : ''}
+${menusVariantes
+    ? menusVariantes.map((vm, i) => blocTypes(vm.menu, ` data-v="${esc(vm.id)}"${i ? ' hidden' : ''}`)).join('')
+    : blocTypes(menuTypes)}
 <div class="exo" id="exo" aria-live="polite"><noscript>Active JavaScript pour faire les exercices.</noscript></div>
 </section>
 
@@ -321,8 +328,12 @@ export async function genererMaths(lireJson) {
     for (const n of notionsDe(annee).filter((x) => x.statut === 'pret')) {
       const c = avecMots(await lireJson(`data/maths/notions/${annee.id}-${n.id}.json`), mots[`${annee.id}/${n.id}`]);
       const mod = await import(new URL(`../js/maths/notions/${annee.id}/${n.id}.js`, import.meta.url));
-      const { menu } = typesExercices(mod, nomsTypes[`${annee.id}/${n.id}`]);
-      out[`maths/${annee.id}/${n.id}.html`] = pageNotion(plan, annee, n, c, mod.NIVEAUX, menu, mod.VARIANTES ?? null);
+      // Leçon à variantes (ex. P5 division, « grands nombres » / « avec les tables ») : un menu « un seul type » par variante.
+      const menusVariantes = mod.VARIANTES
+        ? mod.VARIANTES.map((v) => ({ id: v.id, menu: typesExercices(mod, nomsTypes[`${annee.id}/${n.id}`], { variante: v.id }).menu }))
+        : null;
+      const menu = menusVariantes ? menusVariantes[0].menu : typesExercices(mod, nomsTypes[`${annee.id}/${n.id}`]).menu;
+      out[`maths/${annee.id}/${n.id}.html`] = pageNotion(plan, annee, n, c, mod.NIVEAUX, menu, mod.VARIANTES ?? null, menusVariantes);
       urls.push(lienNotion(annee, n));
       if (c.miseAJour) dates[lienNotion(annee, n)] = c.miseAJour;
     }
