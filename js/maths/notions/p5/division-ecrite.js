@@ -32,6 +32,12 @@ function tirer(niveau, rnd) {
   if (rnd() < 0.5) { const q = entre(rnd, 1, 9) * 100 + entre(rnd, 1, 9); n = q * d + entre(rnd, 0, d - 1); } // un zéro au quotient : 624 : 3 = 208
   return n >= 100 ? [n, d] : null;
 }
+// « Que faire du reste ? » (situation à arrondir au nombre supérieur) : nombres déjà ≤ 100, valable aux deux variantes.
+function situationReste(rnd) {
+  const p = choisir(rnd, [3, 4]), eleves = entre(rnd, 4, 9) * p + entre(rnd, 1, p - 1), q = Math.floor(eleves / p);
+  const choix = melanger([String(q), String(q + 1), String(q - 1)], rnd);
+  return { type: 'situation', id: `s-${eleves}-${p}`, enonce: `<span class="histoire">${eleves} élèves partent en excursion. Chaque voiture emmène ${p} élèves.</span> <b>Combien de voitures faut-il pour emmener tout le monde ?</b>`, choix, bonne: String(q + 1), pourquoi: `${eleves} : ${p} = ${q} reste ${eleves - q * p}. ${q} voitures sont pleines, mais il reste ${eleves - q * p} élève${eleves - q * p > 1 ? 's' : ''} : il faut une voiture de plus, donc ${q + 1} voitures.` };
+}
 // « 142 reste 5 », « 142 r 5 », « 142, reste 5 », « 3.230 reste 1 » ; pas « 142,5 » (ce serait un nombre décimal).
 const lireQR = (t) => { const m = String(t ?? '').trim().replace(/[.!]+$/, '').replace(/(\d)[\s  .](?=\d{3}\b)/g, '$1').match(/^(\d+)\s*,?\s*(?:reste|r|et\s+reste)\s*:?\s*(\d+)$/i); return m ? [Number(m[1]), Number(m[2])] : null; };
 
@@ -48,19 +54,30 @@ export const VARIANTES = [
 ];
 const OBJETS_T = [['billes', 'sachets'], ['images', 'enveloppes'], ['crayons', 'pots'], ['biscuits', 'assiettes'], ['cartes', 'paquets']];
 function creerTables(niveau, deja, rnd) {
-  const types = [['t-exacte', 't-exacte', 't-exacte', 't-probleme'], ['t-cache', 't-cache', 't-exacte', 't-probleme'], ['t-reste', 't-reste', 't-reste', 'reste-possible', 't-probleme']][niveau];
+  // Mêmes 6 types qu'en « Grands nombres » (menu « un seul type d'exercice »), adaptés aux tables (≤ 100) :
+  // t-exacte « Divisions exactes », t-reste « Quotient et reste », t-cache « Divisions à trou »,
+  // t-verifier « Vérifier une division », t-partage « Que faire du reste ? », t-probleme « Problèmes ».
+  const types = [
+    ['t-exacte', 't-exacte', 't-exacte', 't-probleme'],
+    ['t-cache', 't-cache', 't-exacte', 't-probleme'],
+    ['t-reste', 't-reste', 't-reste', 't-partage', 't-verifier', 't-probleme'],
+  ][niveau];
   return sansDoublon(deja, () => {
     const type = choisirType(rnd, types), d = entre(rnd, 2, 10), q = entre(rnd, 2, 10);
-    if (type === 'reste-possible') {
-      const dd = entre(rnd, 3, 9), restes = melanger([entre(rnd, 0, dd - 1), dd, dd + entre(rnd, 1, 3)], rnd), bon = restes.find((x) => x < dd);
-      return { type, d: dd, id: `tp-${dd}-${restes.join('.')}`, enonce: `On divise un nombre par <b>${dd}</b>. Quel reste est possible ?`, choix: restes.map(String), bonne: String(bon) };
-    }
+    if (type === 't-partage') return situationReste(rnd); // que faire du reste ? (situation, déjà ≤ 100)
     if (type === 't-exacte') return { type, n: d * q, d, q, id: `te-${d * q}-${d}`, enonce: `Calcule (pense à la table de ${d}) :${grand(`${d * q} : ${d}`)}`, saisie: true, bonne: String(q) };
     if (type === 't-reste') {
       if (d === 10 || q === 10) return null;
       const r = entre(rnd, 1, d - 1), n = d * q + r;
       if (n > 100) return null;
       return { type: 'qr', tables: true, n, d, id: `tr-${n}-${d}`, enonce: `Calcule :${grand(`${n} : ${d}`)}Écris le quotient et le reste, par exemple : <b>8 reste 3</b>.`, saisie: true, texte: true, bonne: `${q} reste ${r}` };
+    }
+    if (type === 't-verifier') {
+      if (d === 10 || q === 10) return null;
+      const r = entre(rnd, 1, d - 1), n = d * q + r;
+      if (n > 100) return null;
+      const bon = `${q} × ${d} + ${r}`;
+      return { type: 'verifier', n, d, q, r, id: `tv-${n}-${d}`, enonce: `${grand(`${n} : ${d} = ${q} reste ${r}`)}Quel calcul permet de vérifier ?`, choix: melanger([bon, `${q} × ${r} + ${d}`, `${q} + ${d} × ${r}`], rnd), bonne: bon };
     }
     if (type === 't-cache') {
       const sorte = rnd() < 0.5 ? 'dividende' : 'diviseur';
@@ -96,11 +113,7 @@ export function creerQuestion(niveau, deja = new Set(), rnd = Math.random) {
       const restes = melanger([entre(rnd, 0, d - 1), d, d + entre(rnd, 1, 3)], rnd), bon = restes.find((x) => x < d);
       return { type, d, id: `p-${d}`, enonce: `On divise un nombre par <b>${d}</b>. Quel reste est possible ?`, choix: restes.map(String), bonne: String(bon) };
     }
-    if (type === 'partage') { // que faire du reste ? (situation)
-      const qui = prenom(rnd), p = choisir(rnd, [3, 4]), eleves = entre(rnd, 4, 9) * p + entre(rnd, 1, p - 1), q = Math.floor(eleves / p);
-      const choix = melanger([String(q), String(q + 1), String(q - 1)], rnd);
-      return { type: 'situation', id: `s-${eleves}-${p}`, enonce: `<span class="histoire">${eleves} élèves partent en excursion. Chaque voiture emmène ${p} élèves.</span> <b>Combien de voitures faut-il pour emmener tout le monde ?</b>`, choix, bonne: String(q + 1), pourquoi: `${eleves} : ${p} = ${q} reste ${eleves - q * p}. ${q} voitures sont pleines, mais il reste ${eleves - q * p} élève${eleves - q * p > 1 ? 's' : ''} : il faut une voiture de plus, donc ${q + 1} voitures.` };
-    }
+    if (type === 'partage') return situationReste(rnd); // que faire du reste ? (situation)
     // Problème : partage exact.
     const qui = prenom(rnd), q = entre(rnd, 12, niveau === 0 ? 99 : 250), n2 = q * d;
     return probleme({ id: `pb-${n2}-${d}`, histoire: `${qui} range ${espacer(n2)} photos dans un album. ${maj(il(qui))} en met ${d} par page.`, question: 'Combien de pages remplit-' + il(qui) + ' ?', calcul: `${n2} : ${d}`, bonne: espacer(q), cherche: `combien de fois ${d} dans ${espacer(n2)} : une division.`, etapes: texteEtapes(n2, d), phrase: `${maj(il(qui))} remplit ${espacer(q)} pages.` });

@@ -20,19 +20,23 @@ test('types d\'exercices : le fichier des noms ne parle que de notions prêtes',
 for (const cle of pretes) {
   const mod = await import(`../js/maths/notions/${cle}.js`);
   test(`${cle} : chaque type d'exercice a un nom ; séries d'un seul type sans répétition`, () => {
-    const { menu, sansNom } = typesExercices(mod, noms[cle]);
-    // Une notion à un seul type (énigmes, problèmes) n'a pas de menu ; sinon, tout type rencontré est nommé.
-    if (Object.keys(noms[cle] ?? {}).length || sansNom.length > 1) assert.deepEqual(sansNom, [], `types sans nom : ${sansNom.join(', ')}`);
-    for (const k of Object.keys(noms[cle] ?? {})) assert.ok(noms[cle][k].length <= 40, `nom trop long : ${noms[cle][k]}`);
-    const rnd = graine(cle.length * 31);
-    for (const t of menu) {
-      const vus = new Set();
-      for (let seance = 0; seance < 3; seance++) {
-        const deja = new Set(vus); deja.serie = new Set();
-        const qs = serieDuType(mod, t, deja, 10, rnd);
-        for (const q of qs) assert.ok(t.genres.includes(genreDe(q)), `${t.nom} : ${genreDe(q)}`);
-        assert.equal(new Set(qs.map((q) => q.id)).size, 10, `${t.nom} : une question revient dans la série`);
-        qs.forEach((q) => vus.add(q.id));
+    // Leçon à variantes (ex. P5 division, « grands nombres » / « avec les tables ») : un menu par variante.
+    for (const variante of mod.VARIANTES ?? [null]) {
+      const { menu, sansNom } = typesExercices(mod, noms[cle], variante ? { variante: variante.id } : {});
+      // Une notion à un seul type (énigmes, problèmes) n'a pas de menu ; sinon, tout type rencontré est nommé.
+      if (Object.keys(noms[cle] ?? {}).length || sansNom.length > 1) assert.deepEqual(sansNom, [], `types sans nom${variante ? ` (${variante.id})` : ''} : ${sansNom.join(', ')}`);
+      for (const k of Object.keys(noms[cle] ?? {})) assert.ok(noms[cle][k].length <= 40, `nom trop long : ${noms[cle][k]}`);
+      const rnd = graine(cle.length * 31 + (variante ? variante.id.length : 0));
+      for (const t of menu) {
+        const vus = new Set();
+        for (let seance = 0; seance < 3; seance++) {
+          const deja = new Set(vus); deja.serie = new Set();
+          if (variante) deja.variante = variante.id;
+          const qs = serieDuType(mod, t, deja, 10, rnd);
+          for (const q of qs) assert.ok(t.genres.includes(genreDe(q)), `${t.nom} : ${genreDe(q)}`);
+          assert.equal(new Set(qs.map((q) => q.id)).size, 10, `${t.nom} : une question revient dans la série`);
+          qs.forEach((q) => vus.add(q.id));
+        }
       }
     }
   });
