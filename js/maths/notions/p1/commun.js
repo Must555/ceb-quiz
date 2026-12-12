@@ -40,6 +40,7 @@ export function completerTexte(a, n) {
   if (m <= 5) return `Je pars de ${a} et j'avance jusqu'à ${n} : ${Array.from({ length: m }, (_, i) => a + 1 + i).join(', ')}. J'ai avancé de <b>${m}</b>.`;
   if (a <= 5) return `L'ordre ne change rien : je cherche ${a} + … = ${n}, c'est comme … + ${a} = ${n}. Je pars de ${n} et je recule de ${a} : ${Array.from({ length: a }, (_, i) => n - 1 - i).join(', ')}. Il manque <b>${m}</b>.`;
   if (a < 10 && n >= 10) return `Je passe par 10 : ${a} + ${10 - a} = 10, puis 10 + ${n - 10} = ${n}. J'ai ajouté ${10 - a} + ${n - 10} = <b>${m}</b>.`;
+  if (a === 10) return `Je vois la dizaine : 10 + ${m} = ${n}. Il manque <b>${m}</b>.`;
   if (a >= 10) return `${a} = 10 + ${a - 10} et ${n} = 10 + ${n - 10}. Il manque ${n - 10} − ${a - 10} = <b>${m}</b>.`;
   return `Dans la maison du 10 et ses voisines : ${a} + ${m} = ${n}. Il manque <b>${m}</b>.`;
 }
