@@ -97,7 +97,7 @@ export function explication(q) {
   if (q.type === 'probleme') return explicationProbleme(q);
   if (q.type === 'dizaine' || q.type === 'simple') {
     const r = q.op === '+' ? q.a + q.b : q.a - q.b;
-    const aide = q.type === 'dizaine' ? (q.op === '+' ? `1 dizaine et ${r - 10} unité${r - 10 > 1 ? 's' : ''}, c'est ${r}.` : q.b === 10 ? `J'enlève la dizaine : il reste les ${r} unités.` : `J'enlève les ${q.b} unités : il reste la dizaine, 10.`) : `Je change seulement les unités : ${q.a % 10} ${q.op} ${q.b} = ${r % 10}.`;
+    const aide = q.type === 'dizaine' ? (q.op === '+' ? `1 dizaine et ${r - 10} unité${r - 10 > 1 ? 's' : ''}, c'est ${r}.` : q.b === 10 ? `J'enlève la dizaine : il reste ${r} unité${r > 1 ? 's' : ''}.` : `J'enlève ${q.b} unité${q.b > 1 ? 's' : ''} : il reste la dizaine, 10.`) : `Je change seulement les unités : ${q.a % 10} ${q.op} ${q.b} = ${r % 10}.`;
     return `<p>${aide} <b>${q.a} ${q.op} ${q.b} = ${r}</b>.</p>`;
   }
   if (q.type === 'plus') return `<p>${parDix(q.a, '+', q.b)}</p>${dessin(cadres(Math.max(q.a, q.b), Math.min(q.a, q.b), { nb: 2 }))}`;
